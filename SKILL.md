@@ -80,7 +80,8 @@ Never report a check you did not do.
 
 Always, for any UI: `checklists/ui/any-screen.md` and every file in
 `checklists/cross-cutting/` (input-and-focus, responsive, no-overlap,
-colour, accessibility, localisation, motion-timing, anti-slop).
+colour, never-stuck, accessibility, localisation, motion-timing,
+anti-slop).
 
 Always, for any gameplay event: `checklists/moments/any-moment.md`.
 
@@ -142,8 +143,9 @@ the checklists catch the rest.
    §8)
 8. **One primary action per screen**, and destructive actions need a
    confirm or an undo. (hierarchy-actions §1, §5)
-9. **Every press answers within 100 ms**, and no animation blocks
-   input. (motion-feedback §2, §3)
+9. **The player never feels stuck.** Every press answers within 100
+   ms; waits show a spinner or progress; heavy work never freezes the
+   frame; a busy button ignores repeat presses. (responsiveness §1–§5)
 10. **Every gameplay event has layered feedback sized to its
     importance.** A hit is a freeze, a flash, a push, particles, a
     sound and a small shake, not a number going down. Big moments stay
@@ -161,10 +163,10 @@ the checklists catch the rest.
 
 ## About the numbers
 
-Every number in `reference/` comes from a cited source. Some are
-labelled "(convention, unverified)" or "(tuning start, unverified)":
-those are sensible places to begin, especially for game feel, where
-published sources are mostly qualitative. Treat them as starting
-values to tune by playing, and keep the label when you quote them.
+Every number in `reference/` comes from a cited source. Those labelled
+"(convention, unverified)" or "(tuning start, unverified)" are places
+to begin, especially for game feel, where published sources are mostly
+qualitative. Tune them by playing, and keep the label when you quote
+them.
 
 Examples are in `examples/`; all sources are in `sources.md`.

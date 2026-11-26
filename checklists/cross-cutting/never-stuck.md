@@ -1,0 +1,25 @@
+# Never feels stuck
+
+Use when: always, for anything that loads, saves, calls a server, changes scene or does heavy work. A still screen with no explanation makes players press again and again.
+
+- [ ] [value] Every press is acknowledged within 100 ms, even when its result is slow. (responsiveness §1)
+- [ ] [value] The indicator matches the wait: nothing under 0.1 s, spinner or skeleton from 1 to 10 s, determinate progress above 10 s. (responsiveness §2)
+- [ ] [value] The indicator is delayed 150–300 ms and then held at least 300–500 ms, so it never flickers. (responsiveness §3)
+- [ ] [value] A control whose action is in flight ignores further presses. (responsiveness §4)
+- [ ] [value] A busy control keeps its label and width and shows a busy mark. (states §7)
+- [ ] [value] Purchases, claims and submits cannot fire twice. (hierarchy-actions §9)
+- [ ] [value] Heavy work runs off the main loop or in slices, so drawing and input never stop. (responsiveness §5)
+- [ ] [look] The loading animation keeps moving for the whole of every load, with no frozen frame. (responsiveness §5)
+- [ ] [value] A full-screen load has motion, forward-only progress and a line saying what is happening. (responsiveness §6)
+- [ ] [value] Any wait that can exceed 10 s has a cancel or a way back. (responsiveness §7)
+- [ ] [value] Every network wait has a timeout that ends in an error with a retry. (responsiveness §7)
+- [ ] [value] A screen change starts its transition on the press and loads underneath it. (responsiveness §8)
+- [ ] [value] Input during each wait is deliberately queued, ignored or allowed, and presses never replay in a burst afterwards. (responsiveness §9)
+- [ ] [value] The press that opened a screen cannot activate something on it. (hierarchy-actions §10)
+- [ ] [value] Saving and syncing show a small non-blocking mark and do not pause play. (responsiveness §10)
+- [ ] [value] Late content does not move the control the player is about to press. (responsiveness §11)
+- [ ] [value] A failed wait stops its indicator and shows what happened with retry or back. (responsiveness §12)
+- [ ] [value] The empty message never shows while loading. (states §11)
+- [ ] [value] Skeletons mirror the final layout. (states §14)
+- [ ] [value] No animation blocks input, and input during a transition is kept. (motion-feedback §2)
+- [ ] [value] In gameplay, a visible or audible change starts on the next tick after a press. (game-feel §1)

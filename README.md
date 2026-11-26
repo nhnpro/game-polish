@@ -12,9 +12,9 @@ behaviours.
 
 - `SKILL.md` — the workflow (declare, build, audit, report), the
   non-negotiables, and the index of checklists. Start here.
-- `checklists/` — 37 pass/fail checklists by case: screens,
+- `checklists/` — 38 pass/fail checklists by case: screens,
   components, gameplay moments, and always-on concerns.
-- `reference/` — 21 files of rules with reasons, checks, examples and
+- `reference/` — 22 files of rules with reasons, checks, examples and
   sources.
 - `examples/` — wrong and right side by side; open `index.html`.
 - `sources.md` — every source cited.
