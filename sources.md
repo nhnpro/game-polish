@@ -265,6 +265,12 @@ Every source cited in `reference/`, grouped by file. Labels such as
 - https://www.figma.com/blog/desperately-seeking-squircles/
 - https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape
 
+## responsiveness
+
+- https://www.nngroup.com/articles/response-times-3-important-limits/
+- https://vercel.com/design/guidelines
+- https://www.nngroup.com/articles/animation-duration/
+
 ## slop-tells
 
 - https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md

@@ -133,6 +133,7 @@ v Owned, locked, new and equipped items are tagged, not only tinted | visual-lan
 v Rarity uses the established colour order plus a second cue | colour-contrast 5
 v The purchase result is visible: success, failure and pending each have a state | states 8
 v The item is granted before the celebration plays | mobile-patterns 21
+v Currency is deducted on the press, before any animation | motion-feedback 25
 v Any press skips the reward sequence | motion-feedback 22
 v Real-money purchases need a confirm; the only undo is not inside something that expires | hierarchy-actions 17
 v No offer appears during onboarding | mobile-patterns 10
@@ -157,6 +158,8 @@ v A leaderboard row is one focus stop | menus 17
 v Ranks and scores are right-aligned in fixed-width digits; names are left-aligned | typography-numbers 9
 v Long lists reuse a small pool of rows | menus 18
 v Too much data is handled by sort, filter or paging | states 18
+v The list was tried with 0, 1 and 500+ items: empty prompt, single row, and no frame drop | states 19
+v Drag and drop lifts the item, marks valid slots, snaps on valid release and springs back on invalid | motion-feedback 28
 v Cells are not a uniform wall of identical cards: state, rarity and selection vary them | slop-tells 9
 
 @ ui/reward-claim.md | Reward, claim, daily reward, battle pass | you build any screen that gives the player something.

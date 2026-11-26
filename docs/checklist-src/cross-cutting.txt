@@ -95,8 +95,12 @@ v High-frequency actions (typing, list scrolling, rapid tab switching) are not a
 v Popovers and menus grow from the control that opened them | motion-feedback 8
 v Stagger is brief and plays once, not on every revisit | motion-feedback 11
 v Only position, scale, rotation and opacity are animated | motion-feedback 12
+v Every transition has a stated duration, easing, property and interrupt behaviour | motion-feedback 27
+v UI animation and timers run on real time, so menus work during pause and hit-stop | motion-feedback 26
+v Game state changes on the action frame; counters and flying rewards only present it | motion-feedback 25
 v Overshoot is small, squash preserves volume, and one thing moves at a time | motion-feedback 18
 v Each class of UI event has its own sound and, where supported, haptic | motion-feedback 14
+v Haptics use three consistent patterns: tick, thump, double pulse | motion-feedback 29
 v Repeated sounds are rate-limited and varied | motion-feedback 15
 v A sound lands on the frame of visual contact | motion-feedback 16
 v Feedback strength follows the importance of the event | motion-feedback 17

@@ -20,6 +20,7 @@ Also run: any-screen, button, text-and-numbers, popup-dialog.
 - [ ] [value] Rarity uses the established colour order plus a second cue. (colour-contrast §5)
 - [ ] [value] The purchase result is visible: success, failure and pending each have a state. (states §8)
 - [ ] [value] The item is granted before the celebration plays. (mobile-patterns §21)
+- [ ] [value] Currency is deducted on the press, before any animation. (motion-feedback §25)
 - [ ] [value] Any press skips the reward sequence. (motion-feedback §22)
 - [ ] [value] Real-money purchases need a confirm; the only undo is not inside something that expires. (hierarchy-actions §17)
 - [ ] [value] No offer appears during onboarding. (mobile-patterns §10)

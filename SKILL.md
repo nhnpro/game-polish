@@ -31,12 +31,12 @@ Targets: <devices, aspect ratios, input devices, languages>
 Per screen: primary action · states (loading, empty, error, ideal) · default focus · back
 Per element: states it has (rest, hover, pressed, focused, selected, disabled, loading)
 Per moment: intensity tier · layers planned (pose, reaction, effect, sound, haptic, camera, time, interface)
+Per transition: duration ms · easing · property · what an interrupt does
 Colour: the palette and what each colour means
 ```
 
-If the project already has a visual style, use it. If it has none,
-choose one that fits the game and say so; do not fall back on a
-generic app look.
+If the project has a visual style, use it. If not, choose one that
+fits the game and say so; never fall back on a generic app look.
 
 ### 2. Build
 

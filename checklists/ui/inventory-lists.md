@@ -22,4 +22,6 @@ Also run: any-screen, controls, icon, panel-card.
 - [ ] [value] Ranks and scores are right-aligned in fixed-width digits; names are left-aligned. (typography-numbers §9)
 - [ ] [value] Long lists reuse a small pool of rows. (menus §18)
 - [ ] [value] Too much data is handled by sort, filter or paging. (states §18)
+- [ ] [value] The list was tried with 0, 1 and 500+ items: empty prompt, single row, and no frame drop. (states §19)
+- [ ] [value] Drag and drop lifts the item, marks valid slots, snaps on valid release and springs back on invalid. (motion-feedback §28)
 - [ ] [value] Cells are not a uniform wall of identical cards: state, rarity and selection vary them. (slop-tells §9)

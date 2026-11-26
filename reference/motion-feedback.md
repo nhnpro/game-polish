@@ -170,3 +170,38 @@ Gameplay-moment feel (attack, hit, damage): see game-feel. Reduced motion and in
 **Check:** Count simultaneously looping UI animations per screen (gameplay excluded); the count is at most 1, and each checks the reduced-motion setting. On screen: only one thing on the screen pulses.
 **Wrong → Right:** Every badge, button and icon pulses → 1 slow pulse on the single primary call to action.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117 (numbers unverified)
+
+## §25 Game state changes at once; presentation follows
+**Rule:** Apply every change to game or economy state on the frame of the action (coins deducted, item granted, score added), and run counters, flying coins and ghost bars afterwards as presentation that reads from that state.
+**Why:** When the state waits for an animation, a second press during the animation sees stale values, buys twice or loses the reward if the screen closes.
+**Check:** Find where each value changes and confirm it is not inside an animation callback or completion handler; close the screen mid-animation and confirm the value is still correct.
+**Wrong → Right:** Gold subtracted when the coin-fly animation finishes, so a fast second tap buys with money already spent → gold subtracted on the tap; the counter rolls down to the new value over 300–600 ms.
+**Source:** Practitioner specification supplied with this skill (docs/research/peer-spec.txt) (convention, unverified)
+
+## §26 UI time keeps running during pause and hit-stop
+**Rule:** Drive UI animation, UI timers, cooldown displays and menu transitions from real (unscaled) time, not from game time that hit-stop, slow-motion or pause can stop.
+**Why:** If menus run on game time, a pause menu opened during hit-stop or slow-motion freezes or crawls, and the game feels broken.
+**Check:** Find the time source each UI animation uses; pause the game and set game speed to 0, then confirm menus still animate and respond.
+**Wrong → Right:** The pause menu fades in over 250 ms of game time, so with the game paused it never appears → the fade uses real time and appears in 250 ms.
+**Source:** Practitioner specification supplied with this skill (docs/research/peer-spec.txt) (convention, unverified)
+
+## §27 Every transition is specified before it is built
+**Rule:** For each transition, write down its duration in ms, easing curve, the property it animates and what happens if it is interrupted, instead of "animate smoothly".
+**Why:** An unspecified animation gets a default: linear, the wrong length, and blocking input. Writing the four values forces the decision.
+**Check:** Each animation in the code has an explicit duration and easing, and the brief lists interrupt behaviour for each screen transition.
+**Wrong → Right:** "Popup animates in" → "popup: 220 ms, ease-out, scale 0.93→1 plus opacity, a back press mid-way reverses it from the current value".
+**Source:** Practitioner specification supplied with this skill (docs/research/peer-spec.txt) (convention, unverified)
+
+## §28 Dragged items lift, show where they can go, and never get lost
+**Rule:** When an item is picked up, lift it (scale about 1.1, shadow, drawn above everything), highlight valid drop slots and dim invalid ones; on release over a valid slot snap it in with a short settle (about 100 ms), and over an invalid one spring it back to where it came from.
+**Why:** Without a lift the player is unsure the item was grabbed; without highlights they guess where it fits; an item that vanishes or stays where it was dropped is an item lost.
+**Check:** Drag an item over valid, invalid and empty areas and release each time; it snaps or returns, never disappears, and valid targets were marked during the drag by more than colour.
+**Wrong → Right:** An item dropped on an invalid slot stays at the cursor position or disappears → it springs back to its origin slot over about 200 ms with a soft sound.
+**Source:** Practitioner specification supplied with this skill (docs/research/peer-spec.txt); tap-to-select alternative per touch-responsive §15 (values convention, unverified)
+
+## §29 Use three haptic patterns consistently
+**Rule:** Define three haptic patterns and use each for one meaning across the game: a light tick (focus moves, scroll steps), a medium thump (confirm, slot snap), and a sharp double pulse (rejected or locked).
+**Why:** Haptics only carry meaning if the same feeling always means the same thing.
+**Check:** List every haptic call and the pattern it uses; no event uses a pattern outside its meaning, and all are scaled by the haptics setting.
+**Wrong → Right:** The same long buzz for hover, purchase and error → tick, thump and double pulse respectively.
+**Source:** Practitioner specification supplied with this skill (docs/research/peer-spec.txt) (convention, unverified)

@@ -11,6 +11,7 @@ Use when: you place any label, heading, paragraph, counter, timer, score or pric
 - [ ] [value] Digit grouping and decimal marks come from a locale-aware formatter. (typography-numbers §7)
 - [ ] [value] A number and its unit cannot be split across lines. (typography-numbers §8)
 - [ ] [value] Numeric columns are right-aligned with equal decimal places. (typography-numbers §9)
+- [ ] [value] Every number display was tried at 0, 999, 999,999, an abbreviated value (1.2M) and a capped badge (99+). (typography-numbers §5)
 - [ ] [value] The smallest text meets the platform minimum size at default settings. (typography-numbers §15)
 - [ ] [value] Text drawn over gameplay or art has an outline, shadow, plate or scrim. (typography-numbers §17)
 - [ ] [value] Text contrast is at least 4.5:1, or 3:1 for large text, measured on the worst background it can meet. (colour-contrast §2)
