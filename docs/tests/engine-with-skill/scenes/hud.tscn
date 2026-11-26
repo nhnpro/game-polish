@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/safe_area.gd" id="2_safe"]
+[ext_resource type="Script" path="res://scripts/coin_fx.gd" id="3_coins"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Safe" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+
+[node name="Layout" type="VBoxContainer" parent="Safe"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Safe/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SecondRow" type="HBoxContainer" parent="Safe/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="Safe/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HintRow" type="CenterContainer" parent="Safe/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="Safe/Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CoinFx" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_coins")

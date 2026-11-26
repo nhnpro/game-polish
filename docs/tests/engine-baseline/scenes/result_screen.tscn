@@ -1,0 +1,137 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/result_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/stars.gd" id="2"]
+
+[node name="ResultScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+visible = false
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.08, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Subtitle" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "LEVEL 1"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Stars" type="Control" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Stats" type="GridContainer" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="KillsName" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Enemies defeated"
+
+[node name="KillsValue" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5 / 5"
+horizontal_alignment = 2
+
+[node name="TimeName" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Time left"
+
+[node name="TimeValue" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0:12"
+horizontal_alignment = 2
+
+[node name="BonusName" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Time bonus"
+
+[node name="BonusValue" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+6 coins"
+horizontal_alignment = 2
+
+[node name="CoinsName" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Coins in purse"
+
+[node name="CoinsValue" type="Label" parent="Root/Center/Panel/VBox/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ValueLabel"
+text = "56"
+horizontal_alignment = 2
+
+[node name="ContinueButton" type="Button" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PrimaryButton"
+text = "NEXT LEVEL"
+
+[node name="ShopButton" type="Button" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+focus_mode = 0
+text = "VISIT SHOP"

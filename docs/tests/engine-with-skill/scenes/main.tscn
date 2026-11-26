@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/shop_popup.tscn" id="4_shop"]
+[ext_resource type="PackedScene" path="res://scenes/options_popup.tscn" id="5_options"]
+[ext_resource type="PackedScene" path="res://scenes/result_screen.tscn" id="6_result"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_main")
+
+[node name="Arena" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_arena")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hud" parent="HudLayer" instance=ExtResource("3_hud")]
+
+[node name="ModalLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Shop" parent="ModalLayer" instance=ExtResource("4_shop")]
+visible = false
+
+[node name="Options" parent="ModalLayer" instance=ExtResource("5_options")]
+visible = false
+
+[node name="Result" parent="ModalLayer" instance=ExtResource("6_result")]
+visible = false

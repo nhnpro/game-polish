@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin Knight</title>
+<link rel="icon" href="data:,">
+<style>
+/* ============================================================
+   TIN KNIGHT - painted tin toys skirmishing on a workbench.
+   Tokens first. Every colour, radius and spacing value below
+   comes from these scales.
+   ============================================================ */
+:root{
+  /* paper / ink neutrals (warm when light, cooler when dark) */
+  --n0:#FBF3E0; --n1:#F2E6CB; --n2:#E6D6B4; --n3:#D2BE98; --n4:#B09B7A;
+  --n5:#8A775E; --n6:#665748; --n7:#463B35; --n8:#2E2729; --n9:#1D191E;
+  /* enamel orange: the knight, and the one primary action */
+  --o1:#FFD9A8; --o2:#FFA552; --o3:#F07A22; --o4:#D9691E; --o5:#8E3320;
+  /* enamel blue: raiders */
+  --b1:#CFE3EA; --b2:#8FBFD3; --b3:#4A8FB5; --b4:#2B6391; --b5:#1F3F6B;
+  /* red: danger, damage, cannot afford, time nearly out */
+  --r1:#FFD3C4; --r2:#F58A75; --r3:#D9412F; --r4:#A8281F; --r5:#701A22;
+  /* brass: coins and prices, nothing else */
+  --y1:#FFEFA8; --y2:#F7CF52; --y3:#D9A21E; --y4:#9C6E12; --y5:#63430F;
+  /* green: the knight's health */
+  --g1:#DDEFB0; --g2:#A8D46A; --g3:#4E9530; --g4:#3A7A33; --g5:#24502F;
+
+  /* roles */
+  --paper:var(--n0); --paper-2:var(--n1); --bench:var(--n3); --ink:var(--n9);
+  --ink-soft:var(--n7); --line:var(--n9); --tin:var(--n8); --tin-text:var(--n0);
+  --edge:var(--n7);              /* button / plate under-edge, warm dark */
+  --scrim:rgba(29,25,30,.62);    /* n9 */
+  --shadow:rgba(70,59,53,.32);   /* n7 */
+  --bw:2px;                      /* outline weight */
+
+  /* spacing scale */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  /* radius scale (+ fully round) */
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:20px; --r-full:999px;
+  /* elevation: three fixed levels, light from above */
+  --e1:0 2px 0 var(--edge);
+  --e2:0 4px 0 var(--edge);
+  --e3:0 6px 0 var(--edge), 0 14px 28px var(--shadow);
+
+  --f-display:"Avenir Next Condensed","DIN Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif;
+  --f-body:"Avenir Next","Gill Sans","Segoe UI","Roboto","Helvetica Neue",sans-serif;
+  --cap-nudge:.06em;             /* optical: pushes labels down to centre on cap height */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --tap:48px;
+}
+:root[data-contrast="1"]{
+  --n0:#FFFFFF; --n1:#FFFFFF; --n2:#F2EEE6; --n3:#DDD6C8; --n7:#1D191E; --n8:#000000; --n9:#000000;
+  --o3:#FF8A2A; --y2:#FFD84A; --r3:#C4200F; --r2:#FF9C8A;
+  --bw:3px; --scrim:rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{font-size:100%;height:100%;-webkit-text-size-adjust:100%}
+body{height:100%;background:var(--n8);color:var(--ink);font-family:var(--f-body);font-weight:500;
+  overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+svg.defs{position:absolute;width:0;height:0}
+.ic{width:1.125rem;height:1.125rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;display:block}
+symbol *{vector-effect:non-scaling-stroke}
+
+/* ---------- frame: one capped column, inside the safe area ---------- */
+#game{position:relative;height:100%;height:100dvh;max-width:560px;margin:0 auto;
+  display:flex;flex-direction:column;background:var(--n2);overflow:hidden;isolation:isolate}
+
+/* ---------- numbers: fixed-width digit cells in a reserved slot ---------- */
+.num{display:inline-flex;justify-content:flex-end;font-family:var(--f-display);font-weight:700;
+  font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;line-height:1;
+  min-width:calc(var(--cells,1) * .62em + var(--seps,0) * .34em)}
+.num b{display:inline-block;width:.62em;text-align:center;font-weight:inherit}
+.num b.s{width:.34em}
+
+/* ---------- HUD: one stamped tin strip, not three cards (layer 1) ---------- */
+.hud{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;gap:var(--s2) var(--s3);
+  padding:calc(var(--s2) + env(safe-area-inset-top)) calc(var(--s3) + env(safe-area-inset-right)) var(--s2) calc(var(--s3) + env(safe-area-inset-left));
+  background:var(--tin);color:var(--tin-text);border-bottom:var(--bw) solid var(--line);font-size:1.125rem}
+.hud-item{display:flex;align-items:center;gap:var(--s1);flex:none}
+.hud-health{flex:1 1 7rem}
+.hud .ic{width:1.125rem;height:1.125rem}
+.hud-health .ic{color:var(--g2)}
+.hud-coins .ic{color:var(--y2)}
+.bar{position:relative;flex:1 1 auto;min-width:40px;height:16px;border-radius:var(--r-xs);
+  background:var(--n9);box-shadow:inset 0 0 0 2px var(--n5);overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:0 50%;border-radius:0}
+.bar .ghost{background:var(--n0)}
+.bar .fill{background:var(--g3);box-shadow:inset 0 3px 0 var(--g2)}
+/* quarter notches: a shape cue for fill length */
+.bar::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(25% - 1px),var(--n9) 0 25%,transparent 0 calc(50% - 1px),var(--n9) 0 50%,transparent 0 calc(75% - 1px),var(--n9) 0 75%,transparent 0)}
+.hud-health.low .ic{color:var(--r2)}
+.hud-health.low .fill{background:var(--r3);box-shadow:inset 0 3px 0 var(--r2)}
+.hud-health.jolt .bar{animation:jolt 160ms var(--ease-out)}
+.hud-timer{padding:var(--s1) var(--s2);border-radius:var(--r-xs);border:2px solid transparent}
+.hud-timer.low{background:var(--r5);border-color:var(--r2);color:var(--n0)}
+.pulse-once{animation:pulse 300ms var(--ease-out)}
+.pop .ic{animation:pop 140ms var(--ease-out)}
+@keyframes jolt{0%{transform:translateX(-3px)}40%{transform:translateX(2px)}100%{transform:none}}
+@keyframes pulse{0%{transform:scale(1.14)}100%{transform:none}}
+@keyframes pop{0%{transform:scale(1.3)}100%{transform:none}}
+
+.subhud{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  padding:var(--s2) calc(var(--s3) + env(safe-area-inset-right)) var(--s2) calc(var(--s3) + env(safe-area-inset-left));
+  background:var(--n1);border-bottom:var(--bw) solid var(--line)}
+.objective{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s1) var(--s2);min-width:0}
+.lbl{font-family:var(--f-display);font-weight:700;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.objective .num{font-size:1.0625rem}
+.pips{display:flex;gap:var(--s1)}
+.pip{width:14px;height:14px;border-radius:var(--r-xs);border:2px solid var(--line);background:transparent;position:relative}
+.pip.done{background:var(--line)}
+.pip.done::after{content:"";position:absolute;left:2px;top:1px;width:4px;height:6px;border:solid var(--n0);border-width:0 2px 2px 0;transform:rotate(40deg)}
+
+/* ---------- arena (layer 0) ---------- */
+#arena{position:relative;flex:1 1 auto;min-height:96px;z-index:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vignette{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at center,transparent 45%,var(--r3) 118%)}
+
+/* ---------- controls: frequent actions low, under the thumbs' reach ---------- */
+.controls{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--s5);
+  padding:var(--s4) calc(var(--s5) + env(safe-area-inset-right)) calc(var(--s5) + env(safe-area-inset-bottom)) calc(var(--s5) + env(safe-area-inset-left));
+  background:var(--bench);border-top:var(--bw) solid var(--line);
+  background-image:repeating-linear-gradient(90deg,transparent 0 23px,var(--n4) 23px 24px)}
+
+/* ---------- buttons: enamelled tin, lit from above, sink when pressed ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:var(--tap);min-width:var(--tap);padding:calc(var(--s2) + var(--cap-nudge)) var(--s4) var(--s2);
+  font:700 1.0625rem/1.15 var(--f-display);letter-spacing:.04em;color:var(--ink);text-align:center;
+  background:var(--paper);border:var(--bw) solid var(--line);border-radius:var(--r-sm);
+  box-shadow:var(--e2), inset 0 2px 0 rgba(251,243,224,.55);
+  margin-bottom:4px;cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:transform 90ms var(--ease-out)}
+.btn.has-ic{padding-left:var(--s3)}                    /* less padding on the icon side */
+.btn .ic{margin-top:calc(var(--cap-nudge) * -1)}
+.btn-primary{background:var(--o3);box-shadow:var(--e2), inset 0 2px 0 var(--o2)}
+.btn-tertiary{background:transparent;border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:.2em;margin-bottom:0}
+.btn-wide{width:100%}
+@media (hover:hover){
+  .btn:hover{background:var(--paper-2)}
+  .btn-primary:hover{background:var(--o2)}
+  .btn-tertiary:hover{background:var(--n2)}
+}
+.btn:active,.btn.pressed{transform:translateY(3px) scale(.975);box-shadow:0 1px 0 var(--edge), inset 0 2px 0 rgba(29,25,30,.14);background:var(--n2)}
+.btn-primary:active,.btn-primary.pressed{background:var(--o4)}
+.btn-tertiary:active,.btn-tertiary.pressed{transform:scale(.975);box-shadow:none;background:var(--n3)}
+.btn.is-disabled{background:var(--n3);color:var(--n6);border-color:var(--n6);border-style:dashed;box-shadow:none;transform:none;margin-bottom:4px}
+.btn.is-busy{pointer-events:none}
+.btn.is-selected{background:var(--n9);color:var(--n0)}
+.price{display:inline-flex;align-items:center;gap:var(--s1);white-space:nowrap}
+.price .ic{color:var(--y5)}
+
+/* focus: shown whenever keys or a controller are the active device */
+[data-nav]{outline:none}
+#game[data-input="keys"] [data-nav]:focus,#game[data-input="pad"] [data-nav]:focus{
+  outline:3px solid var(--n9);outline-offset:2px;box-shadow:0 0 0 8px var(--y2);z-index:2}
+#game[data-input="keys"] .btn:focus,#game[data-input="pad"] .btn:focus{box-shadow:var(--e2),0 0 0 8px var(--y2)}
+
+.btn-icon{padding:0;width:var(--tap);height:var(--tap)}
+.btn-icon .ic{margin:0;width:1.375rem;height:1.375rem}
+.btn-shop{min-height:60px;min-width:96px}
+.badge{position:absolute;top:calc(var(--s2) * -1);right:calc(var(--s2) * -1);display:none;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:var(--r-full);background:var(--y2);border:2px solid var(--line);color:var(--ink)}
+.badge .ic{width:14px;height:14px;margin:0}
+.btn-shop.can-buy .badge{display:flex}
+.btn-shop.can-buy .badge.pulse-once{animation:pop 200ms var(--ease-out)}
+.key{display:none;font:700 .8125rem/1 var(--f-body);padding:var(--s1) var(--s1);min-width:1.5em;text-align:center;
+  border:2px solid currentColor;border-radius:var(--r-xs)}
+#game[data-input="keys"] .key.k,#game[data-input="pad"] .key.p{display:inline-block}
+
+.btn-attack{flex:none;width:112px;height:auto;min-height:112px;padding:calc(var(--s3) + var(--cap-nudge)) var(--s2) var(--s3);border-radius:var(--r-full);flex-direction:column;gap:var(--s1);
+  background:var(--o3);box-shadow:0 6px 0 var(--edge), inset 0 3px 0 var(--o2);margin-bottom:var(--s2);font-size:1.0625rem;letter-spacing:.08em;text-transform:uppercase}
+.btn-attack .ic{width:2.25rem;height:2.25rem;stroke-width:2.5;margin:0}
+.btn-attack:active,.btn-attack.pressed{transform:translateY(5px) scale(.975);box-shadow:0 1px 0 var(--edge), inset 0 3px 0 rgba(29,25,30,.14);background:var(--o4)}
+@media (hover:hover){.btn-attack:hover{background:var(--o2)}}
+#game[data-input="keys"] .btn-attack:focus,#game[data-input="pad"] .btn-attack:focus{box-shadow:0 6px 0 var(--edge),0 0 0 8px var(--y2)}
+.btn-attack .key{position:absolute;bottom:calc(var(--s1) * -1);right:calc(var(--s1) * -1);background:var(--n0);color:var(--ink)}
+
+/* ---------- fx (layer 2), scrim (layer 3), modal (layer 4) ---------- */
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#scrim{position:absolute;inset:0;z-index:3;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity 180ms linear}
+#scrim.on{opacity:1;pointer-events:auto}
+#modals{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--s3) + env(safe-area-inset-top)) calc(var(--s3) + env(safe-area-inset-right)) calc(var(--s3) + env(safe-area-inset-bottom)) calc(var(--s3) + env(safe-area-inset-left))}
+.modal{display:none;flex-direction:column;width:100%;max-width:400px;max-height:100%;pointer-events:auto;
+  background:var(--paper);border:3px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e3);
+  padding:var(--s3);gap:var(--s3)}
+.modal.open{display:flex;animation:mIn 220ms var(--ease-out) both}
+.modal.closing{display:flex;position:absolute;pointer-events:none;animation:mOut 130ms ease-in both}
+@keyframes mIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes mOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
+.m-title{font:700 1.5rem/1.1 var(--f-display);letter-spacing:.02em;padding-top:var(--s2);text-wrap:balance}
+.m-sub{font-size:.9375rem;line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.m-body{display:flex;flex-direction:column;gap:var(--s3);overflow:auto;min-height:0;padding:var(--s1);margin:calc(var(--s1) * -1);overscroll-behavior:contain}
+.m-actions{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s1)}
+.m-actions.split{gap:var(--s5)}
+.legend{display:none;gap:var(--s4);font-size:.8125rem;color:var(--ink-soft);align-items:center;min-height:1.5rem}
+.legend span{display:inline-flex;align-items:center;gap:var(--s1)}
+#game[data-input="keys"] .legend,#game[data-input="pad"] .legend{display:flex}
+.rule{height:2px;background:var(--line);border-radius:var(--r-full);opacity:.9}
+
+.tips{display:flex;flex-direction:column;gap:var(--s3)}
+.tip{display:flex;gap:var(--s2);align-items:flex-start;font-size:.9375rem;line-height:1.45}
+.tip .ic{margin-top:.15em}
+.tip.t-guard .ic{color:var(--b4)} .tip.t-wind .ic{color:var(--r4)}
+
+/* shop */
+.wallet{display:flex;align-items:center;gap:var(--s1);font-size:1.25rem;padding-top:var(--s2)}
+.wallet .ic{color:var(--y4);width:1.25rem;height:1.25rem}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s3);align-items:start}
+.item-art{width:56px;height:56px;border-radius:var(--r-sm);background:var(--n2);border:var(--bw) solid var(--line);display:grid;place-items:center}
+.item-art .ic{width:2rem;height:2rem}
+.item-art.react{animation:itemPop 320ms var(--ease-out)}
+@keyframes itemPop{0%{transform:scale(1.18) rotate(-6deg)}100%{transform:none}}
+.item-name{font:700 1.1875rem/1.15 var(--f-display);letter-spacing:.02em}
+.item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2);margin-top:var(--s1)}
+.tag{display:inline-flex;align-items:center;gap:var(--s1);font:700 .8125rem/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;
+  padding:var(--s1) var(--s2);border:2px solid var(--line);border-radius:var(--r-xs)}
+.tag .ic{width:.875rem;height:.875rem}
+.tag[hidden]{display:none}
+.lv{display:flex;gap:var(--s1)}
+.lv i{width:16px;height:8px;border:2px solid var(--line);border-radius:var(--r-xs)}
+.lv i.on{background:var(--line)}
+.note{display:flex;gap:var(--s2);align-items:flex-start;font-size:.9375rem;line-height:1.45;min-height:2.9em}
+.note .ic{margin-top:.15em}
+.note.bad{color:var(--r5)} .note.nudge{animation:jolt 200ms var(--ease-out)}
+.note:empty{visibility:hidden}
+.coin-dot{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:var(--r-full);background:var(--y2);border:2px solid var(--line);pointer-events:none;z-index:5}
+
+/* options */
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2);border-radius:var(--r-sm);border:2px solid transparent}
+.opt + .opt{border-top-color:var(--n3);border-top-left-radius:0;border-top-right-radius:0}
+.opt-text{flex:1 1 110px;min-width:0}
+.opt-name{display:block;font:700 1.0625rem/1.2 var(--f-display);letter-spacing:.02em}
+.opt-desc{display:block;font-size:.8125rem;line-height:1.4;color:var(--ink-soft)}
+.opt-ctl{display:flex;align-items:center;gap:var(--s2);margin-left:auto;flex:none}
+.opt-val{font-size:1.0625rem;--cells:4;justify-content:center;flex:none}
+.step{width:var(--tap);height:var(--tap);padding:0;margin-bottom:4px}
+.step .ic{margin:0}
+
+/* result */
+.res-banner{display:flex;align-items:center;gap:var(--s3)}
+.res-ic{width:56px;height:56px;flex:none;border-radius:var(--r-full);border:3px solid var(--line);display:grid;place-items:center;background:var(--o3)}
+.res-ic .ic{width:1.75rem;height:1.75rem}
+.lose .res-ic{background:var(--n3);border-radius:var(--r-sm)}
+.res-title{font:700 1.875rem/1.1 var(--f-display);letter-spacing:.02em;text-wrap:balance}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-top:2px solid var(--n3);
+  transition:opacity 160ms linear}
+.row.hid{opacity:0}
+.row .lbl{font-size:.875rem}
+.row .val{display:inline-flex;align-items:center;gap:var(--s1);font-size:1.375rem}
+.row .val .ic{color:var(--y4);align-self:center}
+.row small{display:block;font-size:.8125rem;color:var(--ink-soft);font-family:var(--f-body);font-weight:500;letter-spacing:0;text-transform:none}
+
+/* reduced motion: opacity only, nothing travels */
+#game[data-reduce="1"] .modal.open{animation:fadeIn 160ms linear both}
+#game[data-reduce="1"] .modal.closing{animation:none;display:none}
+#game[data-reduce="1"] .pulse-once,#game[data-reduce="1"] .pop .ic,#game[data-reduce="1"] .hud-health.jolt .bar,
+#game[data-reduce="1"] .note.nudge,#game[data-reduce="1"] .item-art.react{animation:hl 300ms linear}
+#game[data-reduce="1"] .btn{transition:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes hl{0%{opacity:.35}100%{opacity:1}}
+
+/* short landscape: keep everything, shrink the bench */
+@media (max-height:460px){
+  .controls{padding-top:var(--s2);padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+  .btn-attack{width:88px;min-height:88px;padding-top:var(--s1);padding-bottom:var(--s1)}
+  .btn-attack .ic{width:1.75rem;height:1.75rem}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-heart-low" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/><path d="M12 7.4l-1.6 3.2 3.2 1.8-1.6 3.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 3h4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M19.5 4.5L9 15M6.5 12.5l5 5M8.5 15.5L5 19"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 9h12l1 11H5L6 9z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 8h8M17 8h2M5 16h2M11 16h8"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 6L4 10l4 4"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.3-5.2"/><path d="M19 4v4h-4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6l7-3z"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 4h10M7 20h10M8 4c0 4 8 4 8 8s-8 4-8 8M16 4c0 4-8 4-8 8s8 4 8 8"/></symbol>
+</svg>
+
+<div id="game" data-input="touch">
+  <header class="hud" id="hud">
+    <div class="hud-item hud-health" id="hudHealth" role="img">
+      <svg class="ic" aria-hidden="true"><use id="hpIcon" href="#i-heart"/></svg>
+      <div class="bar"><i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i></div>
+      <span class="num" id="hpNum" style="--cells:3"></span>
+    </div>
+    <div class="hud-item hud-timer" id="hudTimer" role="img">
+      <svg class="ic" aria-hidden="true"><use id="timeIcon" href="#i-clock"/></svg>
+      <span class="num" id="timeNum" style="--cells:4;--seps:1"></span>
+    </div>
+    <div class="hud-item hud-coins" id="hudCoins" role="img">
+      <svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>
+      <span class="num" id="coinNum" style="--cells:4;justify-content:flex-start"></span>
+    </div>
+  </header>
+  <div class="subhud">
+    <div class="objective" id="objective" role="img">
+      <span class="lbl" data-t="raiders"></span>
+      <span class="num" id="raidNum" style="--cells:2;--seps:1"></span>
+      <span class="pips" id="pips"></span>
+    </div>
+    <button class="btn btn-icon" id="btnPause" data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+  </div>
+  <div id="arena"><canvas id="cv"></canvas><div id="vignette"></div></div>
+  <div class="controls">
+    <button class="btn has-ic btn-shop" id="btnShop" data-nav type="button">
+      <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="shop"></span>
+      <span class="key k">S</span><span class="key p">Y</span>
+      <span class="badge" id="shopBadge"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span>
+    </button>
+    <button class="btn btn-attack" id="btnAttack" data-nav type="button">
+      <svg class="ic" aria-hidden="true"><use href="#i-sword"/></svg><span data-t="strike"></span>
+      <span class="key k">Space</span><span class="key p">A</span>
+    </button>
+  </div>
+  <canvas id="fx"></canvas>
+  <div id="scrim"></div>
+  <div id="modals">
+    <!-- start -->
+    <section class="modal" id="mStart" role="dialog" aria-modal="true" aria-labelledby="tStart">
+      <div class="m-head"><div><h1 class="m-title" id="tStart" data-t="title"></h1><p class="lbl" id="startSub"></p></div></div>
+      <div class="m-body">
+        <p class="m-sub" id="startGoal"></p>
+        <div class="rule"></div>
+        <div class="tips">
+          <p class="tip t-guard"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="tipGuard"></span></p>
+          <p class="tip t-wind"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span data-t="tipWind"></span></p>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-primary btn-wide has-ic" id="btnStart" data-nav data-default type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-t="start"></span></button>
+        <button class="btn btn-wide has-ic" id="btnStartOpt" data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span data-t="options"></span></button>
+      </div>
+      <div class="legend"></div>
+    </section>
+    <!-- pause -->
+    <section class="modal" id="mPause" role="dialog" aria-modal="true" aria-labelledby="tPause">
+      <div class="m-head"><div><h1 class="m-title" id="tPause" data-t="paused"></h1><p class="m-sub" data-t="pausedSub"></p></div></div>
+      <div class="m-actions">
+        <button class="btn btn-primary btn-wide has-ic" id="btnResume" data-nav data-default type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-t="resume"></span></button>
+        <button class="btn btn-wide has-ic" id="btnPauseOpt" data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span data-t="options"></span></button>
+      </div>
+      <div class="legend"></div>
+    </section>
+    <!-- options -->
+    <section class="modal" id="mOptions" role="dialog" aria-modal="true" aria-labelledby="tOpt">
+      <div class="m-head"><h1 class="m-title" id="tOpt" data-t="options"></h1>
+        <button class="btn btn-icon" data-close data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="m-body" id="optList"></div>
+      <div class="m-actions">
+        <button class="btn btn-wide has-ic" id="btnOptDone" data-nav data-default type="button"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="done"></span></button>
+        <button class="btn btn-tertiary btn-wide" id="btnOptReset" data-nav type="button"><span data-t="reset"></span></button>
+      </div>
+      <div class="legend"></div>
+    </section>
+    <!-- shop -->
+    <section class="modal" id="mShop" role="dialog" aria-modal="true" aria-labelledby="tShop">
+      <div class="m-head">
+        <div><h1 class="m-title" id="tShop" data-t="shopTitle"></h1><p class="m-sub" id="shopSub"></p></div>
+        <button class="btn btn-icon" data-close data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="m-body">
+        <div class="wallet" id="wallet" role="img"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><span class="num" id="walletNum" style="--cells:4;justify-content:flex-start"></span></div>
+        <div class="rule"></div>
+        <div class="item">
+          <div class="item-art" id="itemArt"><svg class="ic" aria-hidden="true"><use href="#i-sword"/></svg></div>
+          <div>
+            <h2 class="item-name" data-t="whet"></h2>
+            <p class="m-sub" id="itemDesc"></p>
+            <div class="item-meta"><span class="lv" id="itemLv"></span><span class="lbl" id="itemLvText"></span>
+              <span class="tag" id="itemTag" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="maxedTag"></span></span></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-wide" id="btnBuy" data-nav type="button"></button>
+        <p class="note" id="shopNote" role="status"></p>
+      </div>
+      <div class="m-actions split">
+        <button class="btn btn-tertiary btn-wide has-ic" id="btnUndo" data-nav type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span data-t="undo"></span></button>
+        <button class="btn btn-wide" id="btnShopBack" data-nav type="button"><span id="shopBackLbl"></span></button>
+      </div>
+      <div class="legend"></div>
+    </section>
+    <!-- result -->
+    <section class="modal" id="mResult" role="dialog" aria-modal="true" aria-labelledby="tRes">
+      <div class="m-body"><div class="res-banner"><div class="res-ic"><svg class="ic" aria-hidden="true"><use id="resIcon" href="#i-flag"/></svg></div>
+        <div><h1 class="res-title" id="tRes"></h1><p class="m-sub" id="resSub"></p></div></div>
+      <div class="rows" id="resRows"></div></div>
+      <div class="m-actions">
+        <button class="btn btn-primary btn-wide has-ic" id="btnNext" data-nav data-default type="button"><svg class="ic" aria-hidden="true"><use id="nextIcon" href="#i-play"/></svg><span id="nextLbl"></span></button>
+        <button class="btn btn-wide has-ic" id="btnResShop" data-nav type="button"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="visitShop"></span></button>
+      </div>
+      <div class="legend"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const root = $('game'), docEl = document.documentElement;
+const clamp = (v,a,b) => v<a?a:v>b?b:v, lerp = (a,b,t) => a+(b-a)*t, rnd = (a,b) => a+Math.random()*(b-a);
+const easeOut = t => 1-Math.pow(1-clamp(t,0,1),3);
+const css = n => getComputedStyle(docEl).getPropertyValue(n).trim();
+
+/* ============================ strings ============================ */
+const PSEUDO = /[?&]pseudo/.test(location.search);
+const STR = {
+  title:'Tin Knight', startSub:'Level {n} · Workbench skirmish',
+  goal:'Break {k} wind-up raiders before the clock runs out.',
+  tipGuard:'Shield up: hold your swing, or the raider hits back.',
+  tipWind:'Club raised: strike now to stagger the raider.',
+  start:'Start fight', options:'Options', done:'Done', reset:'Reset to defaults',
+  paused:'Paused', pausedSub:'The clock is stopped.', resume:'Resume fight',
+  shop:'Shop', strike:'Strike', raiders:'Raiders', pause:'Pause', close:'Close',
+  shopTitle:'Tinker’s shop', shopSubPlay:'The fight waits while you shop.', shopSubRes:'Spend before the next fight.',
+  whet:'Whetstone', whetDesc:'Blade damage {a} → {b}', whetMax:'Blade damage {a}, the keenest edge.',
+  lvl:'Level {a} of {b}', buy:'Buy', maxed:'Fully sharpened', maxedTag:'Maxed',
+  need:'Need {n} more coins. Raiders drop coins when they break.',
+  bought:'Bought. Blade damage is now {b}.', undo:'Undo purchase', undone:'Refunded {n} coins.',
+  backFight:'Back to the fight', backRes:'Back to results',
+  winTitle:'Level {n} clear', winSub:'The bench is yours.', loseTime:'Time’s up', loseHp:'Knight down', loseSub:'The raiders hold the bench.',
+  rowTime:'Time left', rowRaiders:'Raiders broken', rowCoins:'Coins earned', rowBonus:'includes time bonus +{n}', rowPurse:'Coins in purse',
+  next:'Next level', retry:'Try again', visitShop:'Visit shop',
+  select:'Select', back:'Back', adjust:'Adjust',
+  blocked:'Blocked', stagger:'Stagger',
+  on:'On', off:'Off', less:'Less', more:'More',
+  oSound:'Sound', oSoundD:'Volume of every effect.',
+  oShake:'Screen shake', oShakeD:'How hard hits jolt the view.',
+  oFlash:'Flashes', oFlashD:'Hit flashes and the red damage edge.',
+  oHaptic:'Vibration', oHapticD:'Buzz on heavy hits, where the phone allows.',
+  oReduce:'Reduced motion', oReduceD:'Swaps movement for fades and highlights.',
+  oContrast:'High contrast', oContrastD:'Darker ink, heavier outlines, plain bench.',
+  oText:'Text size', oTextD:'Scales every label and number.',
+  aHealth:'Health {a} of {b}', aTime:'Time left {a}', aCoins:'{a} coins', aRaiders:'Raiders broken {a} of {b}'
+};
+function t(k, v){
+  let s = STR[k] ?? k;
+  if (v) for (const key in v) s = s.replace('{'+key+'}', v[key]);
+  if (PSEUDO) s = s.length <= 20 ? s + ' ' + s : s + ' ' + s.slice(0, Math.ceil(s.length*.3));
+  return s;
+}
+
+/* ============================ settings ============================ */
+const mq = q => { try { return matchMedia(q).matches; } catch(e){ return false; } };
+const DEFAULTS = () => ({sound:75, shake:100, flash:100, haptics:100, reduce:mq('(prefers-reduced-motion: reduce)')?1:0, contrast:mq('(prefers-contrast: more)')?1:0, text:0});
+const TEXT_SCALES = [100,115,130];
+const KEY = 'tin-knight-settings-v1';
+let S = DEFAULTS();
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
+function saveSettings(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+let P = {};  // canvas palette, read from the CSS tokens
+function applySettings(){
+  docEl.dataset.contrast = S.contrast ? '1' : '0';
+  root.dataset.reduce = S.reduce ? '1' : '0';
+  docEl.style.fontSize = TEXT_SCALES[S.text] + '%';
+  for (const n of ['n0','n1','n2','n3','n4','n5','n6','n7','n8','n9','o1','o2','o3','o4','o5','b1','b2','b3','b4','b5','r1','r2','r3','r4','r5','y1','y2','y3','y4','y5','g1','g2','g3','g4','g5']) P[n] = css('--'+n);
+  resize();
+}
+
+/* ============================ audio ============================ */
+let AC = null, master = null, noiseBuf = null;
+const lastPlayed = {};
+function audioInit(){
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.connect(AC.destination);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * .5, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  } catch(e){ AC = null; }
+}
+function gate(name, minGap){ const n = performance.now(); if (n - (lastPlayed[name]||0) < minGap) return false; lastPlayed[name] = n; return true; }
+function tone(f, dur, o={}){
+  if (!AC || !S.sound) return;
+  const t0 = AC.currentTime + (o.at||0), g = AC.createGain(), osc = AC.createOscillator();
+  osc.type = o.type || 'triangle'; osc.frequency.setValueAtTime(f, t0);
+  if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t0+dur);
+  const v = (o.vol ?? .2) * S.sound/100;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0+.005); g.gain.exponentialRampToValueAtTime(.0005, t0+dur);
+  osc.connect(g).connect(master); osc.start(t0); osc.stop(t0+dur+.02);
+}
+function noise(dur, o={}){
+  if (!AC || !S.sound) return;
+  const t0 = AC.currentTime + (o.at||0), src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = noiseBuf; f.type = o.type || 'bandpass'; f.frequency.setValueAtTime(o.f || 1000, t0);
+  if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t0+dur);
+  f.Q.value = o.q ?? 1;
+  const v = (o.vol ?? .2) * S.sound/100;
+  g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.0005, t0+dur);
+  src.connect(f).connect(g).connect(master); src.start(t0, Math.random()*.3, dur+.02);
+}
+const pv = (f, amt=.08) => f * (1 + rnd(-amt, amt));           // pitch variation
+const pick = a => a[(Math.random()*a.length)|0];
+const sfx = {
+  uiDown(){ if (gate('ud',30)) tone(pv(520,.03), .03, {vol:.12, type:'square'}); },
+  uiUp(){ if (gate('uu',30)) tone(pv(760,.03), .04, {vol:.12, type:'square'}); },
+  deny(){ if (gate('dn',120)){ buzz(HAPTIC.refuse); tone(170,.09,{type:'square',vol:.14}); tone(130,.12,{type:'square',vol:.14,at:.1}); } },
+  open(){ tone(420,.06,{vol:.12}); tone(630,.08,{vol:.12,at:.05}); },
+  close(){ tone(560,.05,{vol:.1}); tone(380,.07,{vol:.1,at:.04}); },
+  step(){ if (gate('st',40)){ tone(pv(640,.02),.03,{vol:.1}); buzz(HAPTIC.tick); } },
+  whoosh(){ if (gate('wh',60)){ const v = pick([[500,1700],[620,2100],[440,1500]]); noise(.12,{f:pv(v[0]),to:pv(v[1]),q:1.4,vol:.22}); } },
+  hit(str){ if (!gate('hit',40)) return;
+    noise(.035,{type:'highpass',f:pv(2600),vol:.22+.1*str});                         // transient
+    tone(pv(pick([190,175,205]) - 50*str), .11+.05*str, {type:'sine',to:62,vol:.3+.12*str}); }, // body
+  stagger(){ tone(pv(1320,.03),.2,{type:'triangle',vol:.16}); tone(pv(1980,.03),.24,{type:'sine',vol:.1,at:.03}); },
+  clang(){ if (gate('cl',60)){ tone(pv(1240,.04),.16,{type:'square',vol:.1}); tone(pv(1730,.04),.2,{type:'triangle',vol:.14}); noise(.03,{type:'highpass',f:4000,vol:.12}); } },
+  guard(){ tone(pv(900,.04),.05,{type:'triangle',vol:.1}); },
+  telegraph(){ tone(300,.12,{type:'sawtooth',to:520,vol:.09}); },
+  kill(){ tone(pv(118,.05),.34,{type:'sine',to:38,vol:.45}); noise(.24,{type:'lowpass',f:700,to:160,vol:.3}); noise(.08,{type:'highpass',f:3000,vol:.12,at:.03}); },
+  hurt(){ tone(pv(230,.04),.2,{type:'sawtooth',to:105,vol:.2}); noise(.1,{type:'lowpass',f:900,vol:.26}); },
+  coin(step){ if (gate('co',28)) tone(880*Math.pow(1.0595, Math.min(step,12)), .07, {type:'triangle',vol:.12}); },
+  buy(){ noise(.03,{type:'highpass',f:5000,vol:.14}); tone(660,.08,{vol:.16,at:.02}); tone(990,.16,{vol:.16,at:.09}); },
+  refund(){ tone(700,.07,{vol:.12}); tone(520,.1,{vol:.12,at:.06}); },
+  tick(){ tone(1000,.03,{type:'square',vol:.07}); },
+  heart(){ tone(70,.12,{type:'sine',vol:.22}); tone(60,.14,{type:'sine',vol:.16,at:.16}); },
+  win(){ [523,659,784,1047].forEach((f,i) => tone(f,.22,{vol:.18,at:i*.11})); tone(1047,.5,{type:'sine',vol:.12,at:.44}); },
+  lose(){ tone(330,.22,{type:'sine',vol:.14}); tone(247,.36,{type:'sine',vol:.14,at:.2}); },
+  spawn(){ noise(.1,{f:300,to:900,q:2,vol:.08}); }
+};
+const HAPTIC = {tick:8, thump:22, refuse:[18,40,18]};      // UI: focus moves / confirm / refused. Combat uses longer pulses by tier.
+function buzz(pattern){
+  if (!S.haptics || !navigator.vibrate) return;
+  const k = S.haptics/100; try { navigator.vibrate(Array.isArray(pattern) ? pattern.map((v,i) => i%2 ? v : Math.round(v*k)) : Math.round(pattern*k)); } catch(e){}
+}
+
+/* ============================ numbers ============================ */
+function setNum(el, str){
+  str = String(str); if (el._s === str) return; el._s = str;
+  let h = ''; for (const ch of str) h += /[0-9KM+]/.test(ch) ? '<b>'+ch+'</b>' : '<b class="s">'+ch+'</b>';
+  el.innerHTML = h;
+}
+// one shared formatter: balances round down, costs round up, never wider than 4 cells
+function fmtCoins(n, cost){
+  const r = cost ? Math.ceil : Math.floor;
+  if (n < 10000) return String(r(n));
+  if (n < 1e6) return r(n/1000) + 'K';
+  if (n < 1e7) return (r(n/1e5)/10) + 'M';
+  return r(n/1e6) + 'M';
+}
+const fmtTime = s => { s = Math.max(0, Math.ceil(s)); return String((s/60)|0).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+
+/* ============================ tuning ============================ */
+const T = {
+  RAIDERS:5, LEVEL_TIME:45, MAX_HP:100, LOW_HP:.3, LOW_TIME:10,
+  STARTUP:60, ACTIVE:90, RECOVERY:230, CANCEL_AT:110,     // light swing: 4 frames startup, recovery longer
+  ATTACK_BUFFER:160,                                      // early press is kept this long
+  STAGGER_GRACE:60,                                       // late press still staggers; the raider's blow is checked this late
+  RECOIL:650, COUNTER_WINDUP:400, HURT:250, INVULN:800,   // a blocked swing is answered: 400 ms warning, still above the 340 ms floor
+  FREEZE_HIT:50, FREEZE_STAGGER:90, FREEZE_KILL:130, FREEZE_HURT:100, FREEZE_FINAL:220, SLOWMO:600,
+  TR_HIT:.15, TR_STAGGER:.3, TR_KILL:.45, TR_HURT:.5, TR_FINAL:.65, TR_DECAY:1.3,
+  GHOST_HOLD:400, GHOST_DRAIN:400,
+  COIN_WAIT:250, COIN_STAGGER:45,
+  UPG_COST:[15,25,40], BASE_DMG:10, UPG_DMG:6,
+  RESULT_GUARD:400, COUNT_MS:600
+};
+
+/* ============================ state ============================ */
+const G = {
+  level:1, coins:0, coinsShown:0, upg:0, state:'start',
+  time:T.LEVEL_TIME, hp:T.MAX_HP, hpGhost:T.MAX_HP, ghostHold:0, kills:0, levelCoins:0,
+  p:null, e:null, spawnIn:0, endIn:0, endKind:null, endWhy:null,
+  freeze:0, slow:0, trauma:0, punch:0, clock:0, buf:0, invuln:0, dmgPulse:0,
+  lowHp:false, lowTime:false, lastSec:-1, heartT:0, coinStep:0, lastCoinAt:0, popN:0
+};
+const sparks = [], debris = [], coinsFx = [], popups = [], confetti = [];
+const dmg = () => T.BASE_DMG + T.UPG_DMG * G.upg;
+
+/* ============================ canvas ============================ */
+const cv = $('cv'), cx = cv.getContext('2d'), fx = $('fx'), fxc = fx.getContext('2d');
+let W = 300, H = 300, U = 1, GY = 200, PX = 90, GAP = 110, DPR = 1, FW = 300, FH = 500, arenaTop = 0;
+function resize(){
+  const a = $('arena').getBoundingClientRect(), g = root.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  W = Math.max(50, a.width); H = Math.max(50, a.height); FW = g.width; FH = g.height; arenaTop = a.top - g.top;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  fx.width = Math.round(FW*DPR); fx.height = Math.round(FH*DPR);
+  U = clamp(Math.min(W/340, H/250), .5, 1.7);
+  GY = Math.round(H - Math.max(28*U, H*.2));
+  GAP = Math.min(W*.4, 150*U); PX = W/2 - GAP/2 - 4*U;
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect ? c.roundRect(x,y,w,h,r) : c.rect(x,y,w,h); }
+const smooth = (tm, s) => (Math.sin(tm*.043+s) + Math.sin(tm*.079+s*2.1)*.6 + Math.sin(tm*.131+s*.7)*.3) / 1.9;  // smooth noise, not per-frame random
+
+function newPlayer(){ return {st:'idle', stT:0, hitLanded:false, lunge:0, flash:0, wang:-.5, smear:0, dead:false}; }
+function newEnemy(i){
+  const scale = 1 + .35*(G.level-1);
+  return {i, hp:Math.round((48+20*i)*scale), max:Math.round((48+20*i)*scale), ghost:Math.round((48+20*i)*scale), ghostHold:0,
+    st:'enter', stT:0, dur:700, off:0, offHold:0, enter:1, flash:0, flinch:0, struck:false,
+    dmg:12+2*i+2*(G.level-1), windup:Math.max(400, 540-25*i-15*(G.level-1))};
+}
+const enemyX = e => PX + GAP + e.off + e.enter * W * .6;
+function setEnemy(e, st, dur){ e.st = st; e.stT = 0; e.dur = dur; e.struck = false;
+  if (st === 'guard') sfx.guard(); if (st === 'windup') sfx.telegraph(); }
+function nextEnemyState(e){
+  switch (e.st){
+    case 'enter': case 'recover': case 'stagger': setEnemy(e, 'open', Math.max(700, rnd(1100,1700) - 80*e.i)); break;
+    case 'open': Math.random() < .6 ? setEnemy(e, 'guard', rnd(650,900)) : setEnemy(e, 'windup', e.windup); break;
+    case 'guard': setEnemy(e, 'windup', e.windup); break;
+    case 'windup': setEnemy(e, 'strike', 140); break;
+    case 'strike': setEnemy(e, 'recover', 420); break;
+  }
+}
+
+/* ---------- feedback helpers ---------- */
+function addTrauma(v){ G.trauma = Math.min(1, G.trauma + v); }
+function freeze(ms){ G.freeze = Math.max(G.freeze, ms); }            // longest wins, never the sum
+function spark(x, y, n, dir, col, speed=1){
+  for (let i=0;i<n;i++){ const a = (dir>0 ? 0 : Math.PI) + rnd(-.9,.9), v = rnd(120,380)*U*speed;
+    sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 60*U, life:0, max:rnd(180,360), col, s:rnd(2,4)*U}); }
+}
+function popup(x, y, text, col, big){
+  const slot = G.popN++ % 3;                                         // offset so numbers do not pile up
+  popups.push({x: x + (slot-1)*22*U, y: y - slot*10*U, text, col, big, life:0, max:big ? 900 : 700});
+}
+function dropDebris(x, y, n, cols, dir){
+  for (let i=0;i<n;i++) debris.push({x, y:y-rnd(10,60)*U, vx:dir*rnd(60,340)*U, vy:-rnd(120,420)*U, rot:rnd(0,6), vr:rnd(-9,9),
+    col:pick(cols), kind:(Math.random()*3)|0, s:rnd(5,10)*U, rest:false});
+  while (debris.length > 40) debris.shift();
+}
+function dropCoins(x, y, n){
+  G.coins += n; G.levelCoins += n;                                   // granted first, shown after
+  if (S.reduce){ G.coinsShown = G.coins; flashCounter(); sfx.coin(4); return; }
+  for (let i=0;i<n;i++) coinsFx.push({x, y:arenaTop + y - 30*U, vx:rnd(-140,200)*U, vy:-rnd(220,460)*U, t:0, wait:T.COIN_WAIT + i*T.COIN_STAGGER, phase:0, hx:0, hy:0, ht:0});
+}
+function flashCounter(){ const el = $('hudCoins'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function once(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ============================ combat ============================ */
+function attackPress(){
+  if (G.state !== 'play' || stack.length) return;
+  audioInit();
+  G.buf = T.ATTACK_BUFFER;                                           // stored, then tried every tick
+  tryAttack();
+  const b = $('btnAttack'); b.classList.add('pressed'); clearTimeout(b._pt); b._pt = setTimeout(() => b.classList.remove('pressed'), 110);
+}
+function tryAttack(){
+  const p = G.p; if (!p || p.dead || G.buf <= 0) return;
+  const can = p.st === 'idle' || (p.st === 'recovery' && p.hitLanded && p.stT >= T.CANCEL_AT);
+  if (!can) return;
+  G.buf = 0; p.st = 'startup'; p.stT = 0; p.hitLanded = false;       // pose changes on this tick
+  sfx.whoosh();
+}
+function playerStrike(){
+  const p = G.p, e = G.e; p.smear = 1;
+  if (!e) return;                                                    // whiff: full swing and whoosh, nothing else
+  const reach = GAP * 1.3;                                           // hitbox is longer than the drawn blade
+  if (enemyX(e) - (PX + p.lunge) > reach) return;
+  const hx = enemyX(e) - 22*U, hy = GY - 46*U;
+  if (e.st === 'guard'){                                             // blocked
+    p.st = 'recoil'; p.stT = 0; sfx.clang(); spark(hx - 8*U, hy, 8, -1, P.n0); freeze(40); addTrauma(.1);
+    popup(hx, hy - 50*U, t('blocked'), P.b1, false); setEnemy(e, 'windup', T.COUNTER_WINDUP); return;
+  }
+  p.hitLanded = true;
+  const staggered = e.st === 'windup' || (e.st === 'strike' && !e.struck);
+  let d = dmg(); if (staggered) d = Math.round(d * 1.5);
+  e.hp = Math.max(0, e.hp - d); e.ghostHold = T.GHOST_HOLD; e.flash = 50; e.flinch = 1;
+  const dead = e.hp <= 0;
+  popup(hx, hy - 44*U, String(d), staggered ? P.y1 : P.n0, staggered);
+  if (dead) return killEnemy(e, hx, hy);
+  if (staggered){                                                    // heavy tier: new layers, not just more
+    setEnemy(e, 'stagger', 700); e.off = GAP*.5; e.offHold = 380;
+    sfx.hit(.6); sfx.stagger(); spark(hx, hy, 14, 1, P.y2, 1.2); freeze(T.FREEZE_STAGGER); addTrauma(T.TR_STAGGER);
+    popup(hx, hy - 78*U, t('stagger'), P.y1, false);
+  } else {                                                           // normal tier
+    e.off = Math.max(e.off, GAP*.1); e.offHold = 60;
+    sfx.hit(0); spark(hx, hy, 8, 1, P.o1); freeze(T.FREEZE_HIT); addTrauma(T.TR_HIT);
+  }
+  if (debris.length < 30) dropDebris(hx, GY, 1, [P.b2, P.n5], 1);    // every hit leaves a chip on the bench
+}
+function killEnemy(e, hx, hy){
+  const last = G.kills + 1 >= T.RAIDERS, ex = enemyX(e);
+  G.kills++; G.e = null;
+  sfx.hit(1); sfx.kill(); spark(hx, hy, 18, 1, P.n0, 1.4);
+  dropDebris(ex, GY, 9, [P.b3, P.b4, P.b2, P.n5], 1);
+  dropCoins(ex, GY, 8 + 2*e.i);
+  G.punch = 1; buzz(last ? [60,40,120] : 60);
+  G.corpse = {x:ex};                                                 // held white for the length of the hit-stop
+  for (const d of debris) if (d.rest){ d.rest = false; d.vy = -rnd(90,220)*U; d.vr = rnd(-6,6); }   // the bench jumps
+  if (last){ freeze(T.FREEZE_FINAL); addTrauma(T.TR_FINAL); G.slow = T.SLOWMO; G.state = 'ending'; G.endIn = 750; G.endKind = 'win'; }
+  else { freeze(T.FREEZE_KILL); addTrauma(T.TR_KILL); G.spawnIn = 900; }
+  renderObjective();
+}
+function enemyStrike(e){
+  e.struck = true;
+  const p = G.p, zoneLeft = enemyX(e) - GAP*1.08;                    // the drawn danger strip is exactly this
+  const hurtHalf = 14*U;                                             // hurtbox about 70% of the toy's width
+  if (PX + p.lunge + hurtHalf < zoneLeft || G.invuln > 0) return;
+  G.hp = Math.max(0, G.hp - e.dmg); G.ghostHold = T.GHOST_HOLD; G.invuln = T.INVULN; G.dmgPulse = 1;
+  p.st = 'hurt'; p.stT = 0; p.flash = 60;
+  sfx.hurt(); freeze(T.FREEZE_HURT); addTrauma(T.TR_HURT); buzz(90);
+  spark(PX + 10*U, GY - 44*U, 10, -1, P.r2);
+  once($('hudHealth'), 'jolt');
+  if (G.hp <= 0){
+    p.dead = true; freeze(200); dropDebris(PX, GY, 10, [P.o3, P.o4, P.n5], -1); sfx.kill();
+    G.state = 'ending'; G.endIn = 700; G.endKind = 'lose'; G.endWhy = 'hp';
+  }
+}
+
+/* ============================ update ============================ */
+function update(rdt){
+  G.clock += rdt;
+  // feedback that runs through freezes
+  G.trauma = Math.max(0, G.trauma - T.TR_DECAY * rdt/1000);
+  G.punch = Math.max(0, G.punch - rdt/220);
+  G.dmgPulse = Math.max(0, G.dmgPulse - rdt/260);
+  updateFx(rdt);
+  if (stack.length) return;
+  if (G.p) G.p.flash = Math.max(0, G.p.flash - rdt);
+  if (G.e) G.e.flash = Math.max(0, G.e.flash - rdt);       // white frames last 1-3 frames even inside hit-stop
+  if (G.corpse && G.freeze <= 0) G.corpse = null;
+  if (G.state === 'ending'){ G.endIn -= rdt; if (G.endIn <= 0) showResult(G.endKind, G.endWhy); }
+  if (G.state !== 'play' && G.state !== 'ending') return;
+  if (G.buf > 0){ G.buf -= rdt; tryAttack(); }                       // buffer keeps counting during hit-stop
+  let dt = rdt;
+  if (G.freeze > 0){ G.freeze -= rdt; return; }                      // hit-stop: the fighters hold, everything else runs
+  if (G.slow > 0){ G.slow -= rdt; dt *= .3; }
+
+  if (G.state === 'play'){
+    G.time -= dt/1000;
+    const sec = Math.ceil(G.time);
+    if (sec !== G.lastSec){ G.lastSec = sec; if (sec <= T.LOW_TIME && sec > 0) sfx.tick(); }
+    if (G.time <= 0){ G.time = 0; G.state = 'ending'; G.endIn = 350; G.endKind = 'lose'; G.endWhy = 'time'; }
+  }
+  G.invuln = Math.max(0, G.invuln - dt);
+
+  const p = G.p;
+  if (p && !p.dead){
+    p.stT += dt; p.smear = Math.max(0, p.smear - dt/70);
+    let lt = 0;
+    if (p.st === 'startup'){ lt = -5*U; p.wang = lerp(-.5, -2.3, easeOut(p.stT/T.STARTUP)); if (p.stT >= T.STARTUP){ p.st = 'active'; p.stT = 0; playerStrike(); } }
+    else if (p.st === 'active'){ lt = 18*U; p.wang = lerp(-2.3, .75, easeOut(p.stT/T.ACTIVE)); if (p.stT >= T.ACTIVE){ p.st = 'recovery'; p.stT = 0; } }
+    else if (p.st === 'recovery'){ lt = lerp(18*U, 0, easeOut(p.stT/T.RECOVERY)); p.wang = lerp(.75, -.5, easeOut(p.stT/T.RECOVERY)); if (p.stT >= T.RECOVERY) p.st = 'idle'; }
+    else if (p.st === 'recoil'){ lt = -14*U * (1 - easeOut(p.stT/T.RECOIL)); p.wang = lerp(-1.9, -.5, easeOut(p.stT/T.RECOIL)); if (p.stT >= T.RECOIL) p.st = 'idle'; }
+    else if (p.st === 'hurt'){ lt = -16*U * (1 - easeOut(p.stT/T.HURT)); p.wang = -.2; if (p.stT >= T.HURT) p.st = 'idle'; }
+    else p.wang = -.5;
+    p.lunge = lerp(p.lunge, lt, 1 - Math.exp(-dt/28));
+  }
+
+  const e = G.e;
+  if (e){
+    e.stT += dt; e.flinch = Math.max(0, e.flinch - dt/200);
+    if (e.offHold > 0) e.offHold -= dt; else e.off *= Math.exp(-dt/110);
+    if (e.st === 'enter') e.enter = 1 - easeOut(e.stT/e.dur);
+    if (e.st === 'strike' && !e.struck && e.stT >= T.STAGGER_GRACE) enemyStrike(e);
+    if (e.stT >= e.dur) nextEnemyState(e);
+  } else if (G.state === 'play'){
+    G.spawnIn -= dt; if (G.spawnIn <= 0 && G.kills < T.RAIDERS){ G.e = newEnemy(G.kills); sfx.spawn(); }
+  }
+
+  // delayed ghost chunks
+  if (G.ghostHold > 0) G.ghostHold -= dt; else if (G.hpGhost > G.hp) G.hpGhost = Math.max(G.hp, G.hpGhost - T.MAX_HP * dt/T.GHOST_DRAIN);
+  if (e){ if (e.ghostHold > 0) e.ghostHold -= dt; else if (e.ghost > e.hp) e.ghost = Math.max(e.hp, e.ghost - e.max * dt/T.GHOST_DRAIN); }
+
+  // low-health state: calm and persistent
+  if (G.lowHp && G.state === 'play'){ G.heartT -= dt; if (G.heartT <= 0){ G.heartT = 1000; sfx.heart(); } }
+}
+function updateFx(dt){
+  const s = dt/1000;
+  for (let i=sparks.length-1;i>=0;i--){ const q = sparks[i]; q.life += dt; q.x += q.vx*s; q.y += q.vy*s; q.vy += 900*U*s; q.vx *= .96; if (q.life > q.max) sparks.splice(i,1); }
+  for (const d of debris){ if (d.rest) continue; d.x += d.vx*s; d.y += d.vy*s; d.vy += 1500*U*s; d.rot += d.vr*s;
+    if (d.y > GY + 6*U){ d.y = GY + 6*U; if (Math.abs(d.vy) < 140*U){ d.rest = true; } else { d.vy *= -.38; d.vx *= .6; d.vr *= .5; } }
+    d.x = clamp(d.x, 6, W-6); }
+  for (let i=popups.length-1;i>=0;i--){ const q = popups[i]; q.life += dt; if (q.life > q.max) popups.splice(i,1); }
+  for (let i=confetti.length-1;i>=0;i--){ const q = confetti[i]; q.y += q.vy*s; q.x += Math.sin(q.t += s*3)*30*s; q.rot += q.vr*s; if (q.y > FH + 20) confetti.splice(i,1); }
+  if (coinsFx.length){
+    const hud = $('hudCoins').firstElementChild.getBoundingClientRect(), g = root.getBoundingClientRect();
+    const tx = hud.left - g.left + hud.width/2, ty = hud.top - g.top + hud.height/2, floor = arenaTop + GY + 4*U;
+    for (let i=coinsFx.length-1;i>=0;i--){ const c = coinsFx[i]; c.t += dt;
+      if (c.phase === 0){                                            // burst outward in an arc, bounce, wait
+        c.x += c.vx*s; c.y += c.vy*s; c.vy += 1700*U*s;
+        if (c.y > floor){ c.y = floor; c.vy *= -.45; c.vx *= .7; }
+        c.x = clamp(c.x, 8, FW-8);
+        if (c.t >= 300 + c.wait){ c.phase = 1; c.hx = c.x; c.hy = c.y; c.ht = 0; }
+      } else {                                                       // then home in on the counter
+        c.ht += dt/320; const k = c.ht*c.ht;
+        c.x = lerp(c.hx, tx, k); c.y = lerp(c.hy, ty, k) - Math.sin(Math.min(1,c.ht)*Math.PI)*24*U;
+        if (c.ht >= 1){ coinsFx.splice(i,1); G.coinsShown = Math.min(G.coins, G.coinsShown+1);   // counter reacts on arrival
+          if (G.clock - G.lastCoinAt > 600) G.coinStep = 0; G.lastCoinAt = G.clock; sfx.coin(G.coinStep++); flashCounter(); }
+      }
+    }
+  }
+}
+function settleCoins(){ coinsFx.length = 0; G.coinsShown = G.coins; }
+
+/* ============================ draw ============================ */
+function toy(c, o){
+  const C = o.white ? {body:P.n0, dark:P.n0, trim:P.n0, metal:P.n0, ink:P.n9} : o.col;
+  c.save(); c.translate(o.x, o.y); c.scale(o.face*U*(o.k||1), U*(o.k||1)); c.rotate(o.lean); c.scale(o.sx||1, o.sy||1);
+  c.globalAlpha = o.alpha ?? 1; c.lineWidth = S.contrast ? 4 : 3; c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = C.ink;
+  const f = (col) => { c.fillStyle = col; c.fill(); c.stroke(); };
+  rr(c,-17,-15,13,15,3); f(C.dark); rr(c,4,-15,13,15,3); f(C.dark);                    // feet
+  if (o.key){ c.beginPath(); c.moveTo(-20,-40); c.lineTo(-30,-40); c.stroke(); c.beginPath(); c.arc(-36,-40,7,0,7); f(C.metal); }  // wind-up key
+  if (o.shield && !o.shield.up){ c.beginPath(); c.arc(-10,-38,15,0,7); f(C.metal); }
+  rr(c,-21,-60,42,48,9); f(C.body);                                                    // drum body
+  c.save(); c.beginPath(); c.rect(-21,-34,42,7); c.clip(); rr(c,-21,-60,42,48,9); f(C.trim); c.restore();
+  c.beginPath(); c.moveTo(-14,-54); c.lineTo(6,-54); c.strokeStyle = o.white ? C.ink : P.n0; c.globalAlpha *= .7; c.stroke(); c.globalAlpha = o.alpha ?? 1; c.strokeStyle = C.ink;  // top-lit highlight
+  rr(c,-15,-88,30,29,9); f(C.metal);                                                   // helmet
+  c.beginPath(); c.moveTo(0,-73); c.lineTo(13,-73); c.stroke();                        // visor
+  if (o.plume){ c.beginPath(); c.moveTo(-4,-88); c.quadraticCurveTo(-20,-108,-26,-90); c.quadraticCurveTo(-16,-94,-10,-88); c.closePath(); f(C.body); }
+  if (o.horns){ c.beginPath(); c.moveTo(-12,-86); c.lineTo(-20,-100); c.lineTo(-5,-88); c.closePath(); f(C.trim); c.beginPath(); c.moveTo(12,-86); c.lineTo(20,-100); c.lineTo(5,-88); c.closePath(); f(C.trim); }
+  c.save(); c.translate(8,-46); c.rotate(o.wang);                                      // arm + weapon
+  if (o.club){ rr(c,6,-4,30,8,3); f(C.dark); rr(c,30,-10,22,20,7); f(C.trim); }
+  else { rr(c,10,-3.5,46,7,3); f(P.n0); rr(c,6,-10,6,20,2); f(C.trim); }
+  c.beginPath(); c.arc(4,0,7,0,7); f(C.body);
+  c.restore();
+  if (o.shield && o.shield.up){ c.beginPath(); c.moveTo(18,-70); c.lineTo(40,-62); c.lineTo(40,-36); c.quadraticCurveTo(38,-18,18,-10); c.closePath(); f(C.metal);
+    c.beginPath(); c.moveTo(29,-58); c.lineTo(29,-24); c.stroke(); }
+  c.restore();
+}
+function drawWorld(){
+  const c = cx, now = G.clock;
+  c.setTransform(DPR,0,0,DPR,0,0);
+  c.fillStyle = P.n2; c.fillRect(0,0,W,H);
+  // camera: one trauma value, squared, smooth noise, mostly along the hit, no roll
+  const sh = G.trauma*G.trauma * Math.min(W,H)*.03 * (S.shake/100) * (S.reduce ? 0 : 1);
+  const z = 1 + .02 * G.punch * (S.reduce ? 0 : 1) * (S.shake/100);
+  c.save(); c.translate(W/2, GY); c.scale(z, z); c.translate(-W/2 + smooth(now,1)*sh, -GY + smooth(now,7)*sh*.35);
+  // cutting-mat grid and bench clutter (dropped in high contrast)
+  if (!S.contrast){
+    c.strokeStyle = P.n3; c.lineWidth = 1; c.beginPath();
+    for (let x = (W/2)%(28*U); x < W; x += 28*U){ c.moveTo(x,0); c.lineTo(x,GY); }
+    for (let y = GY; y > 0; y -= 28*U){ c.moveTo(0,y); c.lineTo(W,y); }
+    c.stroke();
+    c.fillStyle = P.n3; c.strokeStyle = P.n4; c.lineWidth = 2;
+    rr(c, W*.06, GY-92*U, 46*U, 92*U, 6*U); c.fill(); c.stroke();                       // thread spool
+    rr(c, W*.04, GY-100*U, 54*U, 12*U, 4*U); c.fill(); c.stroke();
+    rr(c, W*.78, GY-58*U, 58*U, 58*U, 6*U); c.fill(); c.stroke();                       // toy block
+    c.beginPath(); c.arc(W*.78+29*U, GY-29*U, 14*U, 0, 7); c.stroke();
+    // shelf: the raiders still to come wait here, so the goal is also told in the world
+    const sy = GY - 196*U;
+    if (sy > 70*U){
+      const x0 = W*.42, x1 = W - 10*U, waiting = T.RAIDERS - G.kills - (G.e ? 1 : 0), flat = {body:P.n3, dark:P.n3, trim:P.n3, metal:P.n3, ink:P.n4};
+      for (let i=0;i<waiting;i++) toy(c, {x:x1 - 26*U - i*(x1-x0-40*U)/(T.RAIDERS-1), y:sy, face:-1, lean:0, wang:1.2, club:true, horns:true, k:.5, col:flat});
+      c.fillStyle = P.n3; c.strokeStyle = P.n4; c.lineWidth = 2; rr(c, x0, sy, x1-x0, 9*U, 3*U); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(x0+14*U, sy+9*U); c.lineTo(x0+14*U, sy+26*U); c.lineTo(x0+30*U, sy+9*U); c.moveTo(x1-14*U, sy+9*U); c.lineTo(x1-14*U, sy+26*U); c.lineTo(x1-30*U, sy+9*U); c.stroke();
+    }
+  }
+  // ruler: the ground
+  c.fillStyle = P.n3; c.fillRect(-40, GY, W+80, H-GY+40);
+  c.fillStyle = P.n9; c.fillRect(-40, GY, W+80, S.contrast ? 4 : 3);
+  c.strokeStyle = P.n5; c.lineWidth = 2; c.beginPath();
+  for (let i=0, x=8; x < W; x += 14*U, i++){ c.moveTo(x, GY+3); c.lineTo(x, GY + (i%5 ? 8 : 15)*U); }
+  c.stroke();
+  // chips and broken parts stay on the bench
+  for (const d of debris){ c.save(); c.translate(d.x, d.y); c.rotate(d.rot); c.fillStyle = d.col; c.strokeStyle = P.n9; c.lineWidth = 2;
+    if (d.kind === 0){ c.beginPath(); c.arc(0,0,d.s*.6,0,7); c.fill(); c.stroke(); }
+    else if (d.kind === 1){ rr(c,-d.s*.7,-d.s*.4,d.s*1.4,d.s*.8,2); c.fill(); c.stroke(); }
+    else { c.beginPath(); c.moveTo(-d.s*.7,d.s*.5); c.lineTo(0,-d.s*.6); c.lineTo(d.s*.7,d.s*.5); c.closePath(); c.fill(); c.stroke(); }
+    c.restore(); }
+
+  const e = G.e, p = G.p;
+  // telegraph: hatched strip over exactly the area the blow covers, wiping in as the windup runs out
+  if (e && (e.st === 'windup' || (e.st === 'strike' && !e.struck))){
+    const x1 = enemyX(e) - 24*U, x0 = enemyX(e) - GAP*1.08, k = e.st === 'windup' ? clamp(e.stT/e.dur,0,1) : 1, h = 12*U;
+    c.save(); rr(c, x0, GY - h/2 + 2, x1-x0, h, 4); c.clip();
+    c.fillStyle = P.r1; c.fillRect(x0, GY-h, x1-x0, h*2);
+    c.fillStyle = P.r3; c.fillRect(x1 - (x1-x0)*k, GY-h, (x1-x0)*k, h*2);
+    c.strokeStyle = P.r5; c.lineWidth = 2; c.beginPath(); for (let x = x0-h; x < x1; x += 9*U){ c.moveTo(x, GY+h); c.lineTo(x+h*1.4, GY-h); } c.stroke();
+    c.restore(); c.strokeStyle = P.n9; c.lineWidth = 2; rr(c, x0, GY - h/2 + 2, x1-x0, h, 4); c.stroke();
+  }
+  // shadows
+  c.fillStyle = P.n5; c.globalAlpha = .45;
+  if (p && !p.dead){ c.beginPath(); c.ellipse(PX + p.lunge, GY+5*U, 26*U, 5*U, 0, 0, 7); c.fill(); }
+  if (e){ c.beginPath(); c.ellipse(enemyX(e), GY+5*U, 28*U, 5*U, 0, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+
+  // raider
+  if (e){
+    let lean = 0, wang = .5, up = false, jx = 0;
+    if (e.st === 'guard') up = true, wang = .9;
+    else if (e.st === 'windup'){ const k = easeOut(e.stT/160); lean = -.2*k; wang = lerp(.5,-2.5,k); jx = smooth(now*3,3)*1.5*U*(S.reduce?0:1); }
+    else if (e.st === 'strike'){ const k = easeOut(e.stT/70); lean = lerp(-.2,.24,k); wang = lerp(-2.5,.9,k); }
+    else if (e.st === 'recover'){ lean = .2; wang = 1.0; }
+    else if (e.st === 'stagger'){ lean = -.32; wang = -1.2; }
+    lean -= .22*e.flinch;
+    if (G.freeze > 0 && e.flinch > 0 && !S.reduce) jx += smooth(now*6,5) * 4*U * Math.min(1, G.freeze/90);   // only the drawn sprite shakes
+    toy(c, {x:enemyX(e)+jx, y:GY, face:-1, lean, wang, club:true, horns:true, shield:{up}, white:e.flash > 0 && S.flash > 0,
+      col:{body:P.b3, dark:P.b5, trim:P.b2, metal:P.n4, ink:P.n9}});
+    // health over the raider's head: drops at once, ghost drains after
+    const bw = 62*U, bx = enemyX(e) - bw/2, by = GY - 118*U, bh = Math.max(8, 9*U);
+    rr(c, bx, by, bw, bh, 4); c.fillStyle = P.n9; c.fill();
+    c.save(); rr(c, bx+2, by+2, bw-4, bh-4, 2); c.clip();
+    c.fillStyle = P.n0; c.fillRect(bx+2, by+2, (bw-4)*e.ghost/e.max, bh);
+    c.fillStyle = P.b2; c.fillRect(bx+2, by+2, (bw-4)*e.hp/e.max, bh); c.restore();
+    // state cue above the bar: a shape, not only a colour
+    const ix = enemyX(e), iy = by - 16*U, r = 10*U;
+    c.lineWidth = 2.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = P.n9;
+    if (e.st === 'guard'){ c.beginPath(); c.moveTo(ix, iy-r); c.lineTo(ix+r*.8, iy-r*.6); c.lineTo(ix+r*.8, iy); c.quadraticCurveTo(ix+r*.6, iy+r*.8, ix, iy+r); c.quadraticCurveTo(ix-r*.6, iy+r*.8, ix-r*.8, iy); c.lineTo(ix-r*.8, iy-r*.6); c.closePath(); c.fillStyle = P.b1; c.fill(); c.stroke(); }
+    else if (e.st === 'windup'){ c.beginPath(); c.moveTo(ix, iy-r); c.lineTo(ix+r*1.1, iy+r*.9); c.lineTo(ix-r*1.1, iy+r*.9); c.closePath(); c.fillStyle = P.r2; c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(ix, iy-r*.3); c.lineTo(ix, iy+r*.25); c.moveTo(ix, iy+r*.6); c.lineTo(ix, iy+r*.61); c.stroke(); }
+  }
+  if (G.corpse && G.freeze > 0 && S.flash > 0) toy(c, {x:G.corpse.x, y:GY, face:-1, lean:-.3, wang:-1.2, club:true, horns:true, white:true, col:{}});
+  // knight
+  if (p && !p.dead){
+    const lean = p.st === 'startup' ? -.14 : p.st === 'active' ? .2 : p.st === 'hurt' || p.st === 'recoil' ? -.24 : 0;
+    toy(c, {x:PX + p.lunge, y:GY, face:1, lean, wang:p.wang, key:true, plume:true, white:p.flash > 0 && S.flash > 0,
+      alpha: G.invuln > 0 && p.flash <= 0 ? .55 : 1,                                      // steady translucency, no blink
+      col:{body:P.o3, dark:P.o5, trim:P.o1, metal:P.n4, ink:P.n9}});
+    if (p.smear > 0){                                                                    // swing arc, fades in ~4 frames
+      c.save(); c.translate(PX + p.lunge + 8*U, GY - 46*U); c.globalAlpha = p.smear * .8;
+      c.beginPath(); c.arc(0, 0, 58*U, -1.9, Math.min(.75, p.wang + .1)); c.arc(0, 0, 40*U, Math.min(.75, p.wang + .1), -1.5, true); c.closePath();
+      c.fillStyle = P.n0; c.fill(); c.restore();
+    }
+  }
+  // sparks sit around the fighters, small and short
+  for (const q of sparks){ c.globalAlpha = 1 - q.life/q.max; c.fillStyle = q.col; c.strokeStyle = P.n9; c.lineWidth = 1.5; c.beginPath(); c.rect(q.x-q.s/2, q.y-q.s/2, q.s, q.s); c.fill(); c.stroke(); }
+  c.globalAlpha = 1;
+  c.restore();   // end of camera: numbers below do not shake
+  const fs = Math.max(18, 20*U) * TEXT_SCALES[S.text]/100;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  for (const q of popups){
+    const k = q.life/q.max, pop = k < .12 ? lerp(.7, 1.25, k/.12) : k < .22 ? lerp(1.25, 1, (k-.12)/.1) : 1;
+    c.save(); c.translate(clamp(q.x, 30, W-30), Math.max(fs, q.y - easeOut(k)*34*U)); if (!S.reduce) c.scale(pop, pop);
+    c.globalAlpha = k > .7 ? 1 - (k-.7)/.3 : 1;
+    c.font = `700 ${q.big ? fs*1.3 : fs}px ${css('--f-display')}`;
+    c.lineWidth = 5; c.strokeStyle = P.n9; c.strokeText(q.text, 0, 0); c.fillStyle = q.col; c.fillText(q.text, 0, 0); c.restore();
+  }
+  // damage edge and the calm low-health pulse (inside the arena only, never over the HUD)
+  let v = G.dmgPulse * .85;
+  if (G.lowHp && G.state === 'play') v = Math.max(v, S.reduce ? .3 : .22 + .14*Math.sin(now/1000 * Math.PI*2));   // 1 Hz
+  $('vignette').style.opacity = (v * S.flash/100).toFixed(3);
+}
+function drawFx(){
+  const c = fxc; c.setTransform(DPR,0,0,DPR,0,0); c.clearRect(0,0,FW,FH);
+  c.lineWidth = 2; c.strokeStyle = P.n9;
+  for (const q of confetti){ c.save(); c.translate(q.x,q.y); c.rotate(q.rot); c.fillStyle = q.col; c.fillRect(-q.s/2,-q.s/4,q.s,q.s/2); c.strokeRect(-q.s/2,-q.s/4,q.s,q.s/2); c.restore(); }
+  for (const q of coinsFx){ c.beginPath(); c.arc(q.x, q.y, 6*Math.max(1,U*.9), 0, 7); c.fillStyle = P.y2; c.fill(); c.stroke(); c.beginPath(); c.moveTo(q.x, q.y-2.5); c.lineTo(q.x, q.y+2.5); c.stroke(); }
+}
+
+/* ============================ HUD ============================ */
+function renderHud(){
+  const hpK = G.hp / T.MAX_HP;
+  $('hpFill').style.transform = `scaleX(${hpK})`; $('hpGhost').style.transform = `scaleX(${G.hpGhost/T.MAX_HP})`;
+  setNum($('hpNum'), Math.ceil(G.hp)); setNum($('timeNum'), fmtTime(G.time)); setNum($('coinNum'), fmtCoins(G.coinsShown));
+  const low = hpK <= T.LOW_HP && G.hp > 0;
+  if (low !== G.lowHp){ G.lowHp = low; $('hudHealth').classList.toggle('low', low); $('hpIcon').setAttribute('href', low ? '#i-heart-low' : '#i-heart');
+    if (low){ once($('hudHealth'), 'pulse-once'); G.heartT = 0; } }
+  const lowT = G.time <= T.LOW_TIME && G.state !== 'start';
+  if (lowT !== G.lowTime){ G.lowTime = lowT; $('hudTimer').classList.toggle('low', lowT); $('timeIcon').setAttribute('href', lowT ? '#i-alert' : '#i-clock'); if (lowT) once($('hudTimer'), 'pulse-once'); }
+  const can = G.upg < T.UPG_COST.length && G.coins >= T.UPG_COST[G.upg], b = $('btnShop');
+  if (can !== b.classList.contains('can-buy')){ b.classList.toggle('can-buy', can); if (can) once($('shopBadge'), 'pulse-once'); }
+  const sec = Math.ceil(G.time);
+  if (renderHud._sec !== sec || renderHud._hp !== G.hp || renderHud._c !== G.coinsShown){
+    renderHud._sec = sec; renderHud._hp = G.hp; renderHud._c = G.coinsShown;
+    $('hudHealth').setAttribute('aria-label', t('aHealth',{a:Math.ceil(G.hp), b:T.MAX_HP}));
+    $('hudTimer').setAttribute('aria-label', t('aTime',{a:fmtTime(G.time)}));
+    $('hudCoins').setAttribute('aria-label', t('aCoins',{a:G.coinsShown}));
+  }
+}
+function renderObjective(){
+  setNum($('raidNum'), G.kills + '/' + T.RAIDERS);
+  let h = ''; for (let i=0;i<T.RAIDERS;i++) h += `<i class="pip${i < G.kills ? ' done' : ''}"></i>`;
+  $('pips').innerHTML = h; $('objective').setAttribute('aria-label', t('aRaiders',{a:G.kills, b:T.RAIDERS}));
+}
+
+/* ============================ layers, focus, input ============================ */
+const stack = [];                                   // open modal ids; only the top one is shown
+const top = () => stack.length ? $(stack[stack.length-1]) : null;
+const visible = el => !el.hidden && el.offsetParent !== null;
+const navList = () => [...(top() || root).querySelectorAll('[data-nav]')].filter(el => visible(el) && (top() || !el.closest('#modals')));
+function focusEl(el){ if (el) el.focus({preventScroll:false}); }
+function openModal(id, opener){
+  const m = $(id), prev = top();
+  if (prev){ prev._last = document.activeElement; prev.classList.remove('open'); } else m._opener = opener || document.activeElement;
+  if (prev) m._opener = null;
+  stack.push(id); settleCoins();
+  clearTimeout(m._ct); m.classList.remove('closing'); m.classList.add('open');
+  $('scrim').classList.add('on');
+  // grow from the control that opened it
+  if (opener && !S.reduce){ const r = opener.getBoundingClientRect(), b = m.getBoundingClientRect(); m.style.transformOrigin = `${r.left+r.width/2-b.left}px ${r.top+r.height/2-b.top}px`; } else m.style.transformOrigin = '50% 50%';
+  focusEl(m.querySelector('[data-default]:not([hidden])') || navList()[0]);
+  sfx.open();
+}
+function closeModal(){
+  const m = top(); if (!m) return;
+  stack.pop(); m.classList.remove('open'); m.classList.add('closing');           // exit is quicker than entry and never blocks input
+  m._ct = setTimeout(() => m.classList.remove('closing'), 130);
+  sfx.close();
+  const prev = top();
+  if (prev){ prev.classList.add('open'); prev.style.animation = 'none'; requestAnimationFrame(() => prev.style.animation = ''); focusEl(prev._last && visible(prev._last) ? prev._last : navList()[0]); if (prev.id === 'mResult') fillResultPurse(); }
+  else { $('scrim').classList.remove('on'); focusEl(m._opener && visible(m._opener) ? m._opener : $('btnAttack')); last = performance.now(); }
+}
+function setInput(kind){ if (root.dataset.input !== kind){ root.dataset.input = kind; renderLegends(); } }
+function renderLegends(){
+  const pad = root.dataset.input === 'pad';
+  for (const l of document.querySelectorAll('.legend')){
+    const inOpt = l.closest('#mOptions'), root0 = !!l.closest('#mStart');
+    l.innerHTML = `<span><span class="key" style="display:inline-block">${pad ? 'A' : 'Enter'}</span>${t('select')}</span>` +
+      (root0 ? '' : `<span><span class="key" style="display:inline-block">${pad ? 'B' : 'Esc'}</span>${t('back')}</span>`) +
+      (inOpt ? `<span><span class="key" style="display:inline-block">${pad ? 'D-pad' : 'Left'}</span><span class="key" style="display:inline-block">${pad ? 'sideways' : 'Right'}</span>${t('adjust')}</span>` : '');
+  }
+}
+let guardUntil = 0;
+function activate(el){
+  if (!el) return;
+  const now = performance.now();
+  if (now < guardUntil) return;                                         // result banner input guard
+  if (seq.active){ finishSeq(); return; }                               // any press completes the result sequence first
+  if (!el._nolock && el._lock && now - el._lock < 250) return;                         // one press, one action
+  el._lock = now;
+  if (!el.classList.contains('is-disabled') && el !== $('btnAttack')){ sfx.uiUp(); buzz(HAPTIC.thump); }
+  if (el._act) el._act(el);
+}
+function onPress(el, fn){
+  el._act = fn;
+  el.addEventListener('pointerdown', () => { audioInit(); el.classList.contains('is-disabled') ? 0 : sfx.uiDown(); });
+  el.addEventListener('click', ev => { ev.preventDefault(); if (ev.detail === 0) return; activate(el); });   // pointer: fires on release
+}
+function back(){
+  const m = top();
+  if (!m){ if (G.state === 'play') pause(); return; }
+  if (m.id === 'mStart' || m.id === 'mResult') return;                  // root layers: nothing behind them
+  if (seq.active) finishSeq();
+  closeModal();
+}
+function moveFocus(dir){
+  const list = navList(); if (!list.length) return;
+  let i = list.indexOf(document.activeElement);
+  i = i < 0 ? 0 : (i + dir + list.length) % list.length;                // linear lists wrap
+  focusEl(list[i]); list[i].scrollIntoView({block:'nearest'}); sfx.step();
+}
+function navKey(k){
+  const a = document.activeElement, isOpt = a && a.classList.contains('opt');
+  if (k === 'left' || k === 'right'){ if (isOpt){ stepOpt(a, k === 'right' ? 1 : -1); return; } moveFocus(k === 'right' ? 1 : -1); }
+  else moveFocus(k === 'down' ? 1 : -1);                                // up and down always leave a slider row
+}
+addEventListener('keydown', ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const k = ev.key;
+  if (k !== 'Tab') setInput('keys');
+  audioInit();
+  const inPlay = !stack.length && G.state === 'play';
+  if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown'){ ev.preventDefault(); navKey(k.slice(5).toLowerCase()); return; }
+  if (k === ' ' || k === 'Enter' || k === 'j' || k === 'x'){
+    ev.preventDefault(); if (ev.repeat) return;
+    if (inPlay && (k !== 'Enter' || document.activeElement === $('btnAttack') || !navList().includes(document.activeElement))){ attackPress(); return; }
+    if (k === 'j' || k === 'x') return;
+    const el = navList().includes(document.activeElement) ? document.activeElement : null;
+    if (seq.active && performance.now() >= guardUntil){ finishSeq(); return; }
+    if (el){ if (!el.classList.contains('opt')){ el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 110); el.classList.contains('is-disabled') || sfx.uiDown(); } activate(el); }
+    return;
+  }
+  if (k === 'Escape' || k === 'Backspace'){ ev.preventDefault(); if (!ev.repeat) back(); return; }
+  if (ev.repeat) return;
+  if (inPlay && (k === 's' || k === 'S')) openShop($('btnShop'));
+  if (inPlay && (k === 'p' || k === 'P')) pause();
+});
+addEventListener('keyup', ev => { if (ev.key === ' ') ev.preventDefault(); });
+addEventListener('pointerdown', ev => { setInput(ev.pointerType === 'mouse' ? 'mouse' : 'touch'); audioInit(); if (seq.active && performance.now() >= guardUntil && !ev.target.closest('[data-nav]')) finishSeq(); }, true);
+// keep focus inside the top layer
+addEventListener('focusin', ev => { const m = top(); if (m && !m.contains(ev.target)) focusEl(m.querySelector('[data-default]:not([hidden])') || navList()[0]); });
+$('scrim').addEventListener('pointerdown', ev => ev.preventDefault());
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play' && !stack.length) pause(); });
+addEventListener('contextmenu', ev => ev.preventDefault());
+
+// controller: works with no setup; held direction steps once, waits 450 ms, then repeats at 9 per second
+const padPrev = {}, padHold = {};
+function pollPad(now){
+  const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null;
+  for (const g of pads) if (g && g.connected){ gp = g; break; }
+  if (!gp) return;
+  const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), ax = i => gp.axes[i] || 0, DEAD = .55;
+  const st = {a:b(0), b:b(1), y:b(3), start:b(9), up:b(12) || ax(1) < -DEAD, down:b(13) || ax(1) > DEAD, left:b(14) || ax(0) < -DEAD, right:b(15) || ax(0) > DEAD};
+  for (const k in st){
+    const was = padPrev[k]; padPrev[k] = st[k];
+    if (st[k] && !was){ setInput('pad'); padHold[k] = now + 450; padEvent(k); }
+    else if (st[k] && (k === 'up' || k === 'down' || k === 'left' || k === 'right') && now >= padHold[k]){ padHold[k] = now + 110; padEvent(k); }
+  }
+}
+function padEvent(k){
+  audioInit();
+  const inPlay = !stack.length && G.state === 'play';
+  if (k === 'up' || k === 'down' || k === 'left' || k === 'right') return navKey(k);
+  if (k === 'a'){ if (inPlay) return attackPress(); if (seq.active && performance.now() >= guardUntil) return finishSeq();
+    const el = navList().includes(document.activeElement) ? document.activeElement : navList()[0]; if (el && !el.classList.contains('opt')){ el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 110); } return activate(el); }
+  if (k === 'b') return back();
+  if (k === 'y' && inPlay) return openShop($('btnShop'));
+  if (k === 'start'){ if (inPlay) pause(); else if (top() && top().id === 'mPause') closeModal(); }
+}
+
+/* ============================ screens ============================ */
+function pause(){ if (G.state !== 'play' || stack.length) return; openModal('mPause', $('btnPause')); }
+function startLevel(){
+  G.time = T.LEVEL_TIME; G.hp = G.hpGhost = T.MAX_HP; G.kills = 0; G.levelCoins = 0; G.e = null; G.p = newPlayer();
+  G.spawnIn = 500; G.freeze = G.slow = G.trauma = G.invuln = G.buf = G.dmgPulse = 0; G.corpse = null; G.lastSec = -1;
+  sparks.length = debris.length = popups.length = confetti.length = 0; settleCoins();
+  G.state = 'play'; renderObjective();
+  while (stack.length){ const m = top(); stack.pop(); m.classList.remove('open'); }
+  $('scrim').classList.remove('on'); focusEl($('btnAttack')); last = performance.now();
+}
+function fillStart(){ $('startSub').textContent = t('startSub',{n:G.level}); $('startGoal').textContent = t('goal',{k:T.RAIDERS}); }
+
+/* ---- options ---- */
+const OPTS = [
+  {k:'sound', n:'oSound', d:'oSoundD', type:'pct'}, {k:'shake', n:'oShake', d:'oShakeD', type:'pct'},
+  {k:'flash', n:'oFlash', d:'oFlashD', type:'pct'}, {k:'haptics', n:'oHaptic', d:'oHapticD', type:'pct'},
+  {k:'reduce', n:'oReduce', d:'oReduceD', type:'bool'}, {k:'contrast', n:'oContrast', d:'oContrastD', type:'bool'},
+  {k:'text', n:'oText', d:'oTextD', type:'enum'}
+];
+const optText = o => o.type === 'pct' ? S[o.k] + '%' : o.type === 'bool' ? t(S[o.k] ? 'on' : 'off') : TEXT_SCALES[S[o.k]] + '%';
+function buildOptions(){
+  const list = $('optList'); list.innerHTML = '';
+  for (const o of OPTS){
+    const row = document.createElement('div'); row.className = 'opt'; row.tabIndex = 0; row.dataset.nav = ''; row.setAttribute('role','slider'); row._o = o;
+    row.innerHTML = `<div class="opt-text"><span class="opt-name">${t(o.n)}</span><span class="opt-desc">${t(o.d)}</span></div>
+      <div class="opt-ctl"><button class="btn step" type="button" tabindex="-1" aria-label="${t('less')}"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <span class="num opt-val"></span>
+      <button class="btn step" type="button" tabindex="-1" aria-label="${t('more')}"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>`;
+    const [minus, plus] = row.querySelectorAll('.step');
+    onPress(minus, () => stepOpt(row, -1)); onPress(plus, () => stepOpt(row, 1));
+    minus._nolock = plus._nolock = true;
+    list.appendChild(row);
+  }
+  syncOptions();
+}
+function syncOptions(){
+  for (const row of $('optList').children){ const o = row._o, v = row.querySelector('.opt-val');
+    if (o.type === 'bool') { v.textContent = optText(o); v._s = null; } else setNum(v, optText(o));
+    row.setAttribute('aria-label', t(o.n)); row.setAttribute('aria-valuetext', optText(o));
+    const [minus, plus] = row.querySelectorAll('.step'), max = o.type === 'pct' ? 100 : o.type === 'bool' ? 1 : TEXT_SCALES.length-1;
+    minus.classList.toggle('is-disabled', S[o.k] <= 0); plus.classList.toggle('is-disabled', S[o.k] >= max);
+  }
+}
+function stepOpt(row, dir){
+  const o = row._o, max = o.type === 'pct' ? 100 : o.type === 'bool' ? 1 : TEXT_SCALES.length-1, stepv = o.type === 'pct' ? 25 : 1;
+  const nv = clamp(S[o.k] + dir*stepv, 0, max);
+  for (const b of row.querySelectorAll('.step')) b._lock = 0;                         // steppers may repeat
+  if (nv === S[o.k]){ sfx.deny(); return; }
+  S[o.k] = nv; saveSettings(); applySettings(); syncOptions();
+  // preview the change as it is made
+  if (o.k === 'sound') tone(660,.08,{vol:.2}); else sfx.step();
+  if (o.k === 'shake') addTrauma(.5);
+  if (o.k === 'flash') G.dmgPulse = 1;
+  if (o.k === 'haptics') buzz(60);
+}
+
+/* ---- shop ---- */
+let lastBuy = null;                                                                    // undo while the shop stays open
+function openShop(opener){
+  if (stack.includes('mShop')) return;
+  lastBuy = null; $('shopNote').innerHTML = '';
+  const fromRes = stack.includes('mResult');
+  $('shopSub').textContent = t(fromRes ? 'shopSubRes' : 'shopSubPlay'); $('shopBackLbl').textContent = t(fromRes ? 'backRes' : 'backFight');
+  renderShop();
+  openModal('mShop', opener);
+  const can = G.upg < T.UPG_COST.length && G.coins >= T.UPG_COST[G.upg];
+  focusEl(can ? $('btnBuy') : $('btnShopBack'));
+}
+function note(kind, text){
+  $('shopNote').className = 'note' + (kind === 'bad' ? ' bad' : '');
+  $('shopNote').innerHTML = text ? `<svg class="ic" aria-hidden="true"><use href="#${kind === 'bad' ? 'i-lock' : kind === 'undo' ? 'i-undo' : 'i-check'}"/></svg><span>${text}</span>` : '';
+}
+function renderShop(){
+  const maxed = G.upg >= T.UPG_COST.length, cost = maxed ? 0 : T.UPG_COST[G.upg], can = !maxed && G.coins >= cost, buy = $('btnBuy');
+  setNum($('walletNum'), fmtCoins(G.coins)); $('wallet').setAttribute('aria-label', t('aCoins',{a:G.coins}));
+  $('itemDesc').textContent = maxed ? t('whetMax',{a:dmg()}) : t('whetDesc',{a:dmg(), b:dmg()+T.UPG_DMG});
+  let h = ''; for (let i=0;i<T.UPG_COST.length;i++) h += `<i class="${i < G.upg ? 'on' : ''}"></i>`;
+  $('itemLv').innerHTML = h; $('itemLvText').textContent = t('lvl',{a:G.upg, b:T.UPG_COST.length}); $('itemTag').hidden = !maxed;
+  buy.classList.toggle('is-disabled', !can); buy.classList.toggle('btn-primary', can); buy.setAttribute('aria-disabled', String(!can));
+  buy.innerHTML = maxed ? `<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>${t('maxed')}</span>`
+    : `${can ? '' : '<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>'}<span>${t('buy')}</span><span class="price"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><span class="num">${fmtCoins(cost, true)}</span></span>`;
+  buy.classList.toggle('has-ic', maxed || !can);
+  if (!maxed && !can && !lastBuy) note('bad', t('need',{n:cost - G.coins}));
+  $('btnUndo').hidden = !lastBuy;
+}
+function buy(){
+  const maxed = G.upg >= T.UPG_COST.length, cost = maxed ? 0 : T.UPG_COST[G.upg];
+  if (maxed || G.coins < cost){ sfx.deny(); once($('shopNote'), 'nudge'); if (!maxed) note('bad', t('need',{n:cost - G.coins})); return; }
+  const from = G.coins;
+  G.coins -= cost; G.coinsShown = G.coins; G.upg++; lastBuy = {cost};               // granted first, then celebrated
+  sfx.buy();
+  renderShop(); note('ok', t('bought',{b:dmg()})); $('shopNote').scrollIntoView({block:'nearest'});
+  once($('itemArt'), 'react'); countTo($('walletNum'), from, G.coins, 350, v => fmtCoins(v)); flyCoins();
+}
+function undoBuy(){
+  if (!lastBuy) return;
+  const from = G.coins; G.coins += lastBuy.cost; G.coinsShown = G.coins; G.upg--; const n = lastBuy.cost; lastBuy = null;
+  sfx.refund(); renderShop(); note('undo', t('undone',{n})); countTo($('walletNum'), from, G.coins, 350, v => fmtCoins(v));
+  focusEl($('btnBuy'));
+}
+function flyCoins(){                                                                // the cost is seen leaving the purse for the item
+  if (S.reduce || !document.body.animate) return;
+  const m = $('mShop'), a = $('wallet').firstElementChild.getBoundingClientRect(), b = $('itemArt').getBoundingClientRect(), o = m.getBoundingClientRect();
+  for (let i=0;i<4;i++){ const d = document.createElement('i'); d.className = 'coin-dot'; m.appendChild(d);
+    d.animate([{transform:`translate(${a.left-o.left}px,${a.top-o.top}px)`, opacity:1},{transform:`translate(${b.left-o.left+b.width/2-6}px,${b.top-o.top+b.height/2-6}px)`, opacity:.2}],
+      {duration:300, delay:i*45, easing:'cubic-bezier(.2,.8,.2,1)', fill:'both'}).onfinish = () => d.remove(); }
+}
+const counts = new Set();
+function countTo(el, a, b, ms, fmt){                                                // fixed time whatever the amount, exact at the end
+  if (S.reduce){ setNum(el, fmt(b)); return; }
+  const job = {el, a, b, ms, fmt, t0:performance.now()}; for (const j of counts) if (j.el === el) counts.delete(j); counts.add(job);
+}
+function tickCounts(now){ for (const j of counts){ const k = (now - j.t0)/j.ms; if (k >= 1){ setNum(j.el, j.fmt(j.b)); counts.delete(j); } else setNum(j.el, j.fmt(Math.round(lerp(j.a, j.b, easeOut(k))))); } }
+
+/* ---- result ---- */
+const seq = {active:false, timers:[]};
+function showResult(kind, why){
+  const win = kind === 'win'; G.state = 'result';
+  const timeLeft = Math.ceil(G.time), bonus = win ? Math.floor(timeLeft/3) : 0;
+  G.coins += bonus; settleCoins();                                                  // rewards granted before anything animates
+  const earned = G.levelCoins + bonus, m = $('mResult');
+  m.classList.toggle('lose', !win);
+  $('tRes').textContent = win ? t('winTitle',{n:G.level}) : t(why === 'time' ? 'loseTime' : 'loseHp');
+  $('resSub').textContent = t(win ? 'winSub' : 'loseSub');
+  $('resIcon').setAttribute('href', win ? '#i-flag' : why === 'time' ? '#i-hourglass' : '#i-heart-low');
+  $('nextIcon').setAttribute('href', win ? '#i-play' : '#i-retry'); $('nextLbl').textContent = t(win ? 'next' : 'retry');
+  const rows = win
+    ? [[t('rowTime'), `<span class="num" style="--cells:4;--seps:1" data-v="time"></span>`], [t('rowRaiders'), `<span class="num" style="--cells:2;--seps:1" data-v="raid"></span>`],
+       [t('rowCoins') + `<small>${t('rowBonus',{n:bonus})}</small>`, `<svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><span class="num" style="--cells:${('+' + fmtCoins(earned)).length}" data-v="coins"></span>`]]
+    : [[t('rowRaiders'), `<span class="num" style="--cells:2;--seps:1" data-v="raid"></span>`], [t('rowPurse'), `<svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><span class="num" style="--cells:${fmtCoins(G.coins).length}" data-v="purse"></span>`]];
+  $('resRows').innerHTML = rows.map(r => `<div class="row"><span class="lbl">${r[0]}</span><span class="val">${r[1]}</span></div>`).join('');
+  const q = v => m.querySelector(`[data-v="${v}"]`);
+  const finals = () => { if (q('time')) setNum(q('time'), fmtTime(timeLeft)); setNum(q('raid'), G.kills + '/' + T.RAIDERS); if (q('coins')) setNum(q('coins'), '+' + fmtCoins(earned)); if (q('purse')) setNum(q('purse'), fmtCoins(G.coins)); };
+  seq.finals = finals; seq.timers.length = 0; counts.clear();
+  finals();
+  if (win){
+    G.level++;                                                                       // progress is saved before the show
+    sfx.win(); buzz([40,60,40,60,120]);
+    if (!S.reduce){
+      const cols = [P.o3, P.y2, P.n0, P.b2];
+      for (let i=0;i<46;i++) confetti.push({x:rnd(0,FW), y:rnd(-FH*.5,-10), vy:rnd(90,210), vr:rnd(-5,5), rot:rnd(0,6), t:rnd(0,6), s:rnd(8,13), col:pick(cols)});
+      seq.active = true;
+      const els = [...m.querySelectorAll('.row')]; els.forEach(e => e.classList.add('hid'));
+      setNum(q('coins'), '+0');
+      els.forEach((e,i) => seq.timers.push(setTimeout(() => { e.classList.remove('hid'); sfx.step(); if (i === 2) countTo(q('coins'), 0, earned, T.COUNT_MS, v => '+' + fmtCoins(v)); }, 150 + i*220)));
+      seq.timers.push(setTimeout(() => { seq.active = false; }, 150 + 2*220 + T.COUNT_MS));
+    }
+  } else sfx.lose();                                                                 // losing: shorter, softer, straight to Try again
+  openModal('mResult', null);
+  guardUntil = performance.now() + T.RESULT_GUARD;                                   // the blow that ended it cannot press a button
+}
+function finishSeq(){ seq.timers.forEach(clearTimeout); seq.timers.length = 0; counts.clear(); seq.active = false;
+  for (const e of $('mResult').querySelectorAll('.row')) e.classList.remove('hid'); if (seq.finals) seq.finals(); }
+function fillResultPurse(){ const q = $('mResult').querySelector('[data-v="purse"]'); if (q) setNum(q, fmtCoins(G.coins)); }
+
+/* ============================ wiring ============================ */
+for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+$('btnPause').setAttribute('aria-label', t('pause'));
+for (const el of document.querySelectorAll('[data-close]')){ el.setAttribute('aria-label', t('close')); onPress(el, back); }
+onPress($('btnPause'), pause);
+onPress($('btnShop'), el => openShop(el));
+onPress($('btnStart'), startLevel);
+onPress($('btnStartOpt'), el => openModal('mOptions', el));
+onPress($('btnPauseOpt'), el => openModal('mOptions', el));
+onPress($('btnResume'), closeModal);
+onPress($('btnOptDone'), back);
+onPress($('btnOptReset'), () => { const keep = S; S = DEFAULTS(); saveSettings(); applySettings(); syncOptions(); sfx.refund(); void keep; });
+onPress($('btnBuy'), buy);
+onPress($('btnUndo'), undoBuy);
+onPress($('btnShopBack'), back);
+onPress($('btnNext'), startLevel);
+onPress($('btnResShop'), el => openShop(el));
+// the attack is a gameplay verb: it fires on touch-down, not release
+const atk = $('btnAttack'); atk._act = attackPress;
+atk.addEventListener('pointerdown', ev => { ev.preventDefault(); atk.focus(); attackPress(); });
+atk.addEventListener('click', ev => ev.preventDefault());
+
+buildOptions(); applySettings(); renderLegends(); renderObjective(); fillStart();
+G.p = newPlayer();
+new ResizeObserver(resize).observe($('arena')); addEventListener('resize', resize);
+openModal('mStart', null);
+
+let last = performance.now();
+function frame(now){
+  const rdt = Math.min(34, now - last); last = now;
+  pollPad(now); update(rdt); tickCounts(now); renderHud(); drawWorld(); drawFx();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__game = {G, T, S:() => S, stack, attackPress, showResult, startLevel};      // for tests only
+})();
+</script>
+</body>
+</html>

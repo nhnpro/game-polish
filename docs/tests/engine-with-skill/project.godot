@@ -1,0 +1,36 @@
+; Engine configuration file.
+; Cinder Keep - mobile action prototype. Text-only project: no binary assets.
+
+config_version=5
+
+[application]
+
+config/name="Cinder Keep"
+config/description="Portrait action prototype: strike the rime golems before the forge goes cold."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/quit_on_go_back=false
+
+[autoload]
+
+Pal="*res://scripts/palette.gd"
+Settings="*res://scripts/settings.gd"
+Sfx="*res://scripts/sfx.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+common/snap_controls_to_pixels=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.075, 0.063, 0.094, 1)

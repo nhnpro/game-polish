@@ -1,0 +1,25 @@
+Fixed-width digits on changing numbers        pass  pass
+Zero-padded timer                             pass  pass
+Visible focus indicator styled                FAIL  pass
+Pressed state on buttons                      pass  pass
+Default focus set when a screen opens         FAIL  pass
+Modal traps focus or blocks background        FAIL  pass
+Disabled control explains why                 FAIL  pass
+Double-activation guard                       pass  pass
+Safe-area insets                              pass  pass
+Reduced-motion respected                      FAIL  pass
+Shake / flash intensity setting               FAIL  pass
+Hit-stop (freeze on contact)                  FAIL  pass
+Hit flash                                     pass  pass
+Knockback                                     pass  pass
+Impact particles                              FAIL  pass
+Screen shake via decaying value               pass  pass
+Damage number                                 pass  FAIL
+Health bar ghost segment                      FAIL  pass
+Sound on events                               FAIL  pass
+Haptics                                       pass  pass
+Enemy attack telegraphed                      pass  pass
+No emoji used as icons                        FAIL  pass
+Balanced heading lines                        FAIL  pass
+Count-up on totals                            pass  pass
+TOTAL                                         12/24  23/24

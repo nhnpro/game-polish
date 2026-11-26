@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Slime Rush</title>
+<style>
+  :root {
+    --bg: #14121f; --panel: #221f35; --panel2: #2e2a47; --ink: #f3f0ff; --dim: #9d97bd;
+    --hp: #ff4d6d; --coin: #ffc93c; --time: #5ce1e6; --go: #7bd957; --accent: #ff7a3c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; background: #0a0912; color: var(--ink); overflow: hidden;
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
+  }
+  #app {
+    position: fixed; inset: 0; margin: 0 auto; max-width: 480px;
+    background: var(--bg); display: flex; flex-direction: column; overflow: hidden;
+  }
+  /* HUD */
+  #hud {
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+    background: linear-gradient(#1b182b, rgba(27,24,43,.85)); z-index: 2;
+    display: grid; grid-template-columns: 1fr auto auto; gap: 8px 10px; align-items: center;
+  }
+  .hpwrap { min-width: 0; }
+  .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+  .hpbar { height: 16px; border-radius: 8px; background: #3a2030; overflow: hidden; margin-top: 3px; position: relative; border: 2px solid #000; }
+  #hpFill { height: 100%; width: 100%; background: linear-gradient(#ff7a90, var(--hp)); transition: width .15s; }
+  #hpText { position: absolute; inset: 0; font-size: 11px; font-weight: 800; display: grid; place-items: center; text-shadow: 0 1px 0 #000; }
+  .chip {
+    background: var(--panel); border-radius: 12px; padding: 6px 10px; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; border: 2px solid #000;
+  }
+  .chip.coin { color: var(--coin); } .chip.time { color: var(--time); min-width: 76px; justify-content: center; }
+  .chip.low { color: var(--hp); animation: pulse .5s infinite alternate; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--coin); border: 2px solid #b8860b; flex: none; }
+  #progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+  #pips { display: flex; gap: 4px; flex: 1; }
+  .pip { flex: 1; height: 6px; border-radius: 3px; background: var(--panel2); }
+  .pip.on { background: var(--go); }
+  @keyframes pulse { to { transform: scale(1.08); } }
+  @keyframes bump { 50% { transform: scale(1.2); } }
+  .bump { animation: bump .2s; }
+
+  /* Arena */
+  #arena { flex: 1; position: relative; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Controls */
+  #controls {
+    padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: linear-gradient(rgba(27,24,43,.85), #1b182b); z-index: 2;
+  }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+  .btn {
+    background: var(--panel2); border: 2px solid #000; border-radius: 16px; padding: 14px 18px; font-weight: 800; font-size: 16px;
+    box-shadow: 0 4px 0 #000; min-height: 52px;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  .btn.primary { background: var(--go); color: #10250a; }
+  .btn.gold { background: var(--coin); color: #3a2a00; }
+  .btn:disabled { opacity: .45; }
+  #atk {
+    width: 108px; height: 108px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 30%, #ffb07a, var(--accent) 60%, #c94a12);
+    border: 4px solid #000; box-shadow: 0 6px 0 #000; font-weight: 900; font-size: 18px; letter-spacing: .06em; color: #2b0f00;
+  }
+  #atk:active, #atk.down { transform: translateY(5px) scale(.96); box-shadow: 0 1px 0 #000; }
+  #stats { font-size: 12px; color: var(--dim); text-align: center; flex: 1; line-height: 1.5; font-weight: 700; }
+  #stats b { color: var(--ink); }
+
+  /* Overlays */
+  .overlay {
+    position: absolute; inset: 0; z-index: 5; display: none; place-items: center; padding: 20px;
+    background: rgba(8,7,15,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .overlay.show { display: grid; }
+  .card {
+    width: 100%; max-width: 360px; background: var(--panel); border: 3px solid #000; border-radius: 22px; padding: 20px;
+    box-shadow: 0 8px 0 #000; animation: pop .22s cubic-bezier(.3,1.6,.5,1); max-height: 100%; overflow: auto;
+  }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+  .card h2 { margin: 0 0 4px; font-size: 26px; text-align: center; }
+  .card p { margin: 0 0 14px; color: var(--dim); text-align: center; font-size: 14px; font-weight: 600; }
+  .row { display: flex; gap: 10px; margin-top: 14px; } .row .btn { flex: 1; }
+  .item {
+    display: flex; align-items: center; gap: 12px; background: var(--panel2); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+    border: 2px solid #000;
+  }
+  .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 900; flex: none; border: 2px solid #000; }
+  .item .info { flex: 1; min-width: 0; } .item .name { font-weight: 800; font-size: 15px; } .item .desc { font-size: 12px; color: var(--dim); font-weight: 600; }
+  .buy { min-width: 78px; padding: 10px 8px; min-height: 44px; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .wallet { display: flex; justify-content: center; margin-bottom: 14px; }
+  .tally { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; background: var(--panel2); border: 2px solid #000; border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 15px; }
+  .tally span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+  .stars { text-align: center; font-size: 40px; letter-spacing: 6px; margin: 2px 0 10px; color: var(--panel2); }
+  .stars i { font-style: normal; } .stars i.on { color: var(--coin); text-shadow: 0 3px 0 #000; }
+  .win h2 { color: var(--go); } .lose h2 { color: var(--hp); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div class="hpwrap">
+      <div class="label">Health</div>
+      <div class="hpbar"><div id="hpFill"></div><div id="hpText">100 / 100</div></div>
+    </div>
+    <div class="chip coin" id="coinChip"><span class="dot"></span><span id="coins">0</span></div>
+    <div class="chip time" id="timeChip"><span id="time">0:45</span></div>
+    <div id="progress"><span class="label" id="lvlLabel">Level 1</span><div id="pips"></div></div>
+  </div>
+
+  <div id="arena">
+    <canvas id="cv"></canvas>
+
+    <div class="overlay show" id="startOv">
+      <div class="card">
+        <h2>Slime Rush</h2>
+        <p>Defeat every slime before the timer runs out. Spend coins in the shop to hit harder.</p>
+        <div class="row"><button class="btn primary" id="startBtn">Play</button></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="shopOv">
+      <div class="card">
+        <h2>Shop</h2>
+        <p>Game paused</p>
+        <div class="wallet"><div class="chip coin"><span class="dot"></span><span id="shopCoins">0</span></div></div>
+        <div id="items"></div>
+        <div class="row"><button class="btn primary" id="shopClose">Back to fight</button></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="winOv">
+      <div class="card win">
+        <h2>Level Complete!</h2>
+        <div class="stars" id="stars"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></div>
+        <div class="tally">
+          <span>Slimes defeated</span><span id="wKills">0</span>
+          <span>Time left</span><span id="wTime">0s</span>
+          <span>Time bonus</span><span id="wBonus">+0</span>
+          <span>Total coins</span><span id="wCoins">0</span>
+        </div>
+        <div class="row">
+          <button class="btn gold" id="winShop">Shop</button>
+          <button class="btn primary" id="nextBtn">Next level</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="loseOv">
+      <div class="card lose">
+        <h2 id="loseTitle">Defeated</h2>
+        <p id="loseMsg">The slimes got you.</p>
+        <div class="row">
+          <button class="btn gold" id="loseShop">Shop</button>
+          <button class="btn primary" id="retryBtn">Retry level</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button class="btn gold" id="shopBtn">Shop</button>
+    <div id="stats">DMG <b id="sDmg">10</b><br>CRIT <b id="sCrit">10%</b></div>
+    <button id="atk">ATTACK</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0;
+
+  const LEVEL_TIME = 45;
+  const S = {
+    mode: 'start',           // start | play | shop | win | lose
+    level: 1, hp: 100, maxHp: 100, coins: 0,
+    dmgLvl: 0, critLvl: 0, armorLvl: 0,
+    time: LEVEL_TIME, kills: 0, goal: 5,
+    cooldown: 0, lunge: 0, shake: 0, hurt: 0,
+    enemy: null, spawnIn: 0, shopReturn: 'play',
+  };
+  const dmg = () => 10 + S.dmgLvl * 6;
+  const crit = () => 0.10 + S.critLvl * 0.08;
+
+  const SHOP = [
+    { id: 'dmg', name: 'Sharper Blade', icon: '⚔', color: '#ff7a3c',
+      desc: () => `Damage ${dmg()} → ${dmg() + 6}`,
+      cost: () => Math.round(25 * Math.pow(1.5, S.dmgLvl)),
+      buy: () => { S.dmgLvl++; } },
+    { id: 'crit', name: 'Lucky Charm', icon: '✦', color: '#c77dff',
+      desc: () => `Crit chance ${Math.round(crit() * 100)}% → ${Math.round((crit() + .08) * 100)}%`,
+      cost: () => Math.round(35 * Math.pow(1.6, S.critLvl)),
+      max: () => S.critLvl >= 6,
+      buy: () => { S.critLvl++; } },
+    { id: 'armor', name: 'Tough Hide', icon: '⛨', color: '#5ce1e6',
+      desc: () => `Max health ${S.maxHp} → ${S.maxHp + 25}`,
+      cost: () => Math.round(30 * Math.pow(1.5, S.armorLvl)),
+      buy: () => { S.armorLvl++; S.maxHp += 25; S.hp += 25; } },
+    { id: 'heal', name: 'Health Potion', icon: '+', color: '#ff4d6d',
+      desc: () => 'Restore 50 health',
+      cost: () => 15,
+      max: () => S.hp >= S.maxHp,
+      maxLabel: 'Full',
+      buy: () => { S.hp = Math.min(S.maxHp, S.hp + 50); } },
+  ];
+
+  // ---------- effects ----------
+  const parts = [], floats = [];
+  function burst(x, y, color, n) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = 80 + Math.random() * 260;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 80, life: .35 + Math.random() * .35, t: 0, color, r: 3 + Math.random() * 4 });
+    }
+  }
+  function floatText(x, y, text, color, size) {
+    floats.push({ x: x + (Math.random() - .5) * 40, y, text, color, size: size || 22, t: 0 });
+  }
+  function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- layout ----------
+  const px = () => W / 2, py = () => H * 0.76, ex = () => W / 2, ey = () => H * 0.36;
+  function resize() {
+    const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 3);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+
+  // ---------- game flow ----------
+  function spawnEnemy() {
+    const boss = S.kills === S.goal - 1;
+    const hp = Math.round((28 + S.level * 12) * (boss ? 2.2 : 1));
+    S.enemy = {
+      hp, maxHp: hp, boss, t: 0, flash: 0, squash: 0, dead: 0,
+      atkEvery: Math.max(0.9, 1.9 - S.level * 0.08), atkT: 0,
+      power: Math.round((7 + S.level * 2) * (boss ? 1.5 : 1)),
+      hue: (S.level * 47 + S.kills * 23) % 360,
+    };
+    S.enemy.atkT = S.enemy.atkEvery + .4;
+  }
+  function startLevel() {
+    S.goal = 4 + S.level;
+    S.kills = 0; S.time = LEVEL_TIME; S.cooldown = 0; S.spawnIn = 0;
+    S.hp = Math.min(S.maxHp, S.hp);
+    parts.length = 0; floats.length = 0;
+    buildPips(); spawnEnemy(); setMode('play'); syncHud();
+  }
+  function setMode(m) {
+    S.mode = m;
+    $('startOv').classList.toggle('show', m === 'start');
+    $('shopOv').classList.toggle('show', m === 'shop');
+    $('winOv').classList.toggle('show', m === 'win');
+    $('loseOv').classList.toggle('show', m === 'lose');
+    $('atk').disabled = m !== 'play';
+    $('shopBtn').disabled = m !== 'play';
+  }
+  function win() {
+    const left = Math.ceil(S.time), bonus = 10 + left * 2;
+    S.coins += bonus;
+    const stars = 1 + (S.time > LEVEL_TIME * .25 ? 1 : 0) + (S.time > LEVEL_TIME * .5 ? 1 : 0);
+    [...$('stars').children].forEach((el, i) => el.classList.toggle('on', i < stars));
+    $('wKills').textContent = S.kills;
+    $('wTime').textContent = left + 's';
+    $('wBonus').textContent = '+' + bonus;
+    $('wCoins').textContent = S.coins;
+    syncHud(); setMode('win'); vibrate([30, 40, 60]);
+  }
+  function lose(timeUp) {
+    $('loseTitle').textContent = timeUp ? "Time's up" : 'Defeated';
+    $('loseMsg').textContent = timeUp
+      ? `You beat ${S.kills} of ${S.goal} slimes. Buy an upgrade and try again.`
+      : 'The slime knocked you out. Buy an upgrade and try again.';
+    setMode('lose'); vibrate(200);
+  }
+
+  function attack() {
+    if (S.mode !== 'play' || S.cooldown > 0) return;
+    S.cooldown = 0.22; S.lunge = 1;
+    const e = S.enemy;
+    if (!e || e.dead) return;
+    const isCrit = Math.random() < crit();
+    const d = Math.round(dmg() * (isCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+    e.hp -= d; e.flash = 1; e.squash = 1;
+    S.shake = Math.max(S.shake, isCrit ? 10 : 4);
+    burst(ex(), ey(), isCrit ? '#ffc93c' : '#ffffff', isCrit ? 16 : 8);
+    floatText(ex(), ey() - 50, (isCrit ? 'CRIT ' : '') + d, isCrit ? '#ffc93c' : '#ffffff', isCrit ? 30 : 22);
+    vibrate(isCrit ? 25 : 10);
+    if (e.hp <= 0) {
+      e.hp = 0; e.dead = 0.001;
+      const gain = (e.boss ? 20 : 8) + S.level * 2 + Math.floor(Math.random() * 4);
+      S.coins += gain; S.kills++;
+      burst(ex(), ey(), `hsl(${e.hue} 70% 60%)`, 26);
+      floatText(ex(), ey() - 90, '+' + gain + ' coins', '#ffc93c', 22);
+      bump('coinChip'); buildPips();
+      if (S.kills >= S.goal) S.spawnIn = -1; else S.spawnIn = 0.55;
+    }
+    syncHud();
+  }
+
+  function update(dt) {
+    // effects always animate
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.t += dt; p.vy += 700 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.t >= p.life) parts.splice(i, 1);
+    }
+    for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.t += dt; f.y -= 60 * dt; if (f.t > .8) floats.splice(i, 1); }
+    S.shake = Math.max(0, S.shake - 40 * dt);
+    S.lunge = Math.max(0, S.lunge - 6 * dt);
+    S.hurt = Math.max(0, S.hurt - 3 * dt);
+    if (S.mode !== 'play') return;
+
+    S.cooldown = Math.max(0, S.cooldown - dt);
+    S.time -= dt;
+    const e = S.enemy;
+    if (e) {
+      e.t += dt; e.flash = Math.max(0, e.flash - 6 * dt); e.squash = Math.max(0, e.squash - 5 * dt);
+      if (e.dead) {
+        e.dead += dt;
+        if (e.dead > 0.35) {
+          S.enemy = null;
+          if (S.spawnIn < 0) { win(); return; }
+        }
+      } else {
+        e.atkT -= dt;
+        if (e.atkT <= 0) {
+          e.atkT = e.atkEvery;
+          S.hp = Math.max(0, S.hp - e.power); S.hurt = 1; S.shake = Math.max(S.shake, 8);
+          burst(px(), py() - 20, '#ff4d6d', 10);
+          floatText(px(), py() - 70, '-' + e.power, '#ff4d6d', 24);
+          vibrate(40);
+          if (S.hp <= 0) { syncHud(); lose(false); return; }
+        }
+      }
+    } else if (S.spawnIn > 0) {
+      S.spawnIn -= dt;
+      if (S.spawnIn <= 0) spawnEnemy();
+    }
+    if (S.time <= 0) { S.time = 0; syncHud(); lose(true); return; }
+    syncHud();
+  }
+
+  // ---------- HUD ----------
+  let lastHud = '';
+  function syncHud() {
+    const secs = Math.ceil(S.time), key = [S.hp, S.maxHp, S.coins, secs, S.level, dmg(), crit()].join('|');
+    if (key === lastHud) return; lastHud = key;
+    $('hpFill').style.width = (S.hp / S.maxHp * 100) + '%';
+    $('hpText').textContent = Math.ceil(S.hp) + ' / ' + S.maxHp;
+    $('coins').textContent = S.coins;
+    $('time').textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
+    $('timeChip').classList.toggle('low', secs <= 10 && S.mode === 'play');
+    $('lvlLabel').textContent = 'Level ' + S.level;
+    $('sDmg').textContent = dmg();
+    $('sCrit').textContent = Math.round(crit() * 100) + '%';
+  }
+  function buildPips() {
+    let h = '';
+    for (let i = 0; i < S.goal; i++) h += `<div class="pip${i < S.kills ? ' on' : ''}"></div>`;
+    $('pips').innerHTML = h;
+  }
+  function bump(id) { const el = $(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+  // ---------- shop ----------
+  function openShop() {
+    if (S.mode === 'shop' || S.mode === 'start') return;
+    S.shopReturn = S.mode; renderShop(); setMode('shop');
+    $('shopClose').textContent = S.shopReturn === 'play' ? 'Back to fight' : 'Done';
+  }
+  function closeShop() { syncHud(); setMode(S.shopReturn); if (S.shopReturn === 'win') $('wCoins').textContent = S.coins; }
+  function renderShop() {
+    $('shopCoins').textContent = S.coins;
+    $('items').innerHTML = SHOP.map((it, i) => {
+      const maxed = it.max && it.max(), cost = it.cost();
+      return `<div class="item">
+        <div class="icon" style="background:${it.color}">${it.icon}</div>
+        <div class="info"><div class="name">${it.name}</div><div class="desc">${maxed ? (it.maxLabel ? 'Health is full' : 'Maxed out') : it.desc()}</div></div>
+        <button class="btn gold buy" data-i="${i}" ${maxed || S.coins < cost ? 'disabled' : ''}>${maxed ? (it.maxLabel || 'Max') : '<span class="dot"></span>' + cost}</button>
+      </div>`;
+    }).join('');
+  }
+  $('items').addEventListener('click', ev => {
+    const b = ev.target.closest('.buy'); if (!b || b.disabled) return;
+    const it = SHOP[+b.dataset.i], cost = it.cost();
+    if (S.coins < cost || (it.max && it.max())) return;
+    S.coins -= cost; it.buy(); vibrate(15);
+    renderShop(); syncHud();
+  });
+
+  // ---------- drawing ----------
+  function draw(now) {
+    const t = now / 1000;
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+    // background
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2a2350'); g.addColorStop(.55, '#3b2c5c'); g.addColorStop(.56, '#2c4a3a'); g.addColorStop(1, '#1b3328');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // hills
+    ctx.fillStyle = '#322752';
+    ctx.beginPath(); ctx.moveTo(0, H * .56);
+    for (let x = 0; x <= W; x += 20) ctx.lineTo(x, H * .56 - 30 - Math.sin(x * .013 + 1) * 22 - Math.sin(x * .031) * 10);
+    ctx.lineTo(W, H * .56); ctx.fill();
+    // ground stripes
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 2;
+    for (let i = 1; i < 6; i++) { const y = H * .56 + (H * .44) * (i / 6) * (i / 6); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    if (S.shake > 0) ctx.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
+
+    drawEnemy(t);
+    drawPlayer(t);
+
+    for (const p of parts) {
+      ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    for (const f of floats) {
+      ctx.globalAlpha = Math.min(1, (0.8 - f.t) * 4);
+      ctx.font = `900 ${f.size}px ui-rounded, system-ui, sans-serif`;
+      ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    if (S.hurt > 0) {
+      const v = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .7);
+      v.addColorStop(0, 'rgba(255,40,70,0)'); v.addColorStop(1, `rgba(255,40,70,${S.hurt * .5})`);
+      ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function drawEnemy(t) {
+    const e = S.enemy; if (!e) return;
+    const x = ex(), base = ey() + 46;
+    const R = (e.boss ? 62 : 46) * Math.min(1, e.t * 5);
+    const windup = !e.dead && e.atkT < 0.45 ? 1 - e.atkT / 0.45 : 0;
+    const bob = Math.sin(t * 4) * .05;
+    let sx = 1 + bob + e.squash * .25 + windup * .12, sy = 1 - bob - e.squash * .22 + windup * .12;
+    let alpha = 1;
+    if (e.dead) { const k = e.dead / .35; sx *= 1 + k * .6; sy *= 1 - k * .8; alpha = 1 - k; }
+    // shadow
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, base, R * 1.05 * sx, R * .25, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, base + windup * 14); ctx.scale(sx, sy);
+    // body
+    ctx.beginPath();
+    ctx.moveTo(-R, 0); ctx.bezierCurveTo(-R * 1.1, -R * 1.5, R * 1.1, -R * 1.5, R, 0);
+    ctx.quadraticCurveTo(0, R * .25, -R, 0); ctx.closePath();
+    ctx.fillStyle = e.flash > .3 ? '#fff' : `hsl(${windup > 0 ? 0 : e.hue} ${70 + windup * 20}% ${52 + windup * 8}%)`;
+    ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#000'; ctx.stroke();
+    // shine
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-R * .4, -R * .8, R * .16, R * .1, -.6, 0, 7); ctx.fill();
+    // eyes
+    const ew = R * .16;
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(s * R * .32, -R * .5, ew, e.flash > .3 ? ew * .3 : ew * 1.25, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(s * R * .32, -R * .44, ew * .5, 0, 7); ctx.fill();
+    }
+    // brows when angry / boss
+    if (windup > 0 || e.boss) {
+      ctx.lineWidth = 4; ctx.beginPath();
+      ctx.moveTo(-R * .55, -R * .82); ctx.lineTo(-R * .15, -R * .66);
+      ctx.moveTo(R * .55, -R * .82); ctx.lineTo(R * .15, -R * .66); ctx.stroke();
+    }
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -R * .22, R * .16, windup > 0 ? Math.PI : 0, windup > 0 ? 0 : Math.PI); ctx.stroke();
+    ctx.restore();
+    if (e.dead) return;
+    // enemy health bar
+    const bw = Math.min(W * .5, 170), bx = x - bw / 2, by = base - R * 1.45 - 34;
+    ctx.fillStyle = '#000'; roundRect(bx - 3, by - 3, bw + 6, 16, 8); ctx.fill();
+    ctx.fillStyle = '#3a2030'; roundRect(bx, by, bw, 10, 5); ctx.fill();
+    ctx.fillStyle = e.boss ? '#c77dff' : '#7bd957'; roundRect(bx, by, Math.max(0, bw * e.hp / e.maxHp), 10, 5); ctx.fill();
+    ctx.font = '800 12px ui-rounded, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+    ctx.fillText(e.boss ? 'BOSS SLIME' : 'SLIME', x, by - 8);
+    // attack telegraph
+    if (windup > 0) {
+      ctx.font = '900 30px ui-rounded, system-ui, sans-serif'; ctx.fillStyle = '#ff4d6d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 5;
+      ctx.strokeText('!', x + R + 18, base - R); ctx.fillText('!', x + R + 18, base - R);
+    }
+  }
+
+  function drawPlayer(t) {
+    const x = px(), l = Math.sin(Math.min(1, S.lunge) * Math.PI), y = py() - l * Math.min(70, H * .12) + Math.sin(t * 3) * 2;
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, py() + 30, 34, 9, 0, 0, 7); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = '#000';
+    // cape
+    ctx.fillStyle = '#c0304a'; ctx.beginPath(); ctx.moveTo(x - 22, y - 8); ctx.lineTo(x + 22, y - 8); ctx.lineTo(x + 28, y + 30); ctx.lineTo(x - 28, y + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // body
+    ctx.fillStyle = S.hurt > .6 ? '#fff' : '#4d7cff'; roundRect(x - 20, y - 14, 40, 40, 12); ctx.fill(); ctx.stroke();
+    // head (seen from behind)
+    ctx.fillStyle = S.hurt > .6 ? '#fff' : '#ffd6a5'; ctx.beginPath(); ctx.arc(x, y - 30, 19, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#6b3f1d'; ctx.beginPath(); ctx.arc(x, y - 33, 19, Math.PI * .95, Math.PI * 2.05); ctx.fill(); ctx.stroke();
+    // sword
+    ctx.save(); ctx.translate(x + 26, y - 4); ctx.rotate(.5 - l * 1.5);
+    ctx.fillStyle = '#e8ecff'; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-5, -46); ctx.lineTo(0, -56); ctx.lineTo(5, -46); ctx.lineTo(5, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffc93c'; roundRect(-12, -2, 24, 7, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#6b3f1d'; roundRect(-4, 5, 8, 14, 3); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // slash arc
+    if (l > .3) {
+      ctx.strokeStyle = `rgba(255,255,255,${l})`; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(x, y - 30, 70, -Math.PI * .85, -Math.PI * .15); ctx.stroke(); ctx.lineCap = 'butt';
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // ---------- input ----------
+  const atk = $('atk');
+  atk.addEventListener('pointerdown', ev => { ev.preventDefault(); atk.classList.add('down'); attack(); });
+  for (const n of ['pointerup', 'pointerleave', 'pointercancel']) atk.addEventListener(n, () => atk.classList.remove('down'));
+  window.addEventListener('keydown', ev => {
+    if (ev.code === 'Space' || ev.code === 'Enter') { if (S.mode === 'play') { ev.preventDefault(); if (!ev.repeat) attack(); } }
+    else if (ev.code === 'KeyS') { S.mode === 'shop' ? closeShop() : openShop(); }
+    else if (ev.code === 'Escape' && S.mode === 'shop') closeShop();
+  });
+  $('shopBtn').onclick = openShop; $('winShop').onclick = openShop; $('loseShop').onclick = openShop;
+  $('shopClose').onclick = closeShop;
+  $('startBtn').onclick = startLevel;
+  $('nextBtn').onclick = () => { S.level++; S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * .3)); startLevel(); };
+  $('retryBtn').onclick = () => { S.hp = S.maxHp; startLevel(); };
+  document.addEventListener('contextmenu', ev => ev.preventDefault());
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S.mode === 'play') openShop(); });
+
+  // ---------- loop ----------
+  let last = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (!W || !H) resize();
+    update(dt); draw(now);
+    requestAnimationFrame(frame);
+  }
+  resize(); buildPips(); syncHud(); setMode('start');
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
