@@ -163,3 +163,11 @@ Contrast ratios: see colour-contrast. Colour-only state coding: see states. Mini
 **Check:** Confirm every option has a description string. On screen: focus each option; helper text appears.
 **Wrong → Right:** A toggle labelled only "Aim slowdown curve" → the same toggle with a one-line description shown on focus.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114
+
+## §24 Fix access barriers before challenge barriers
+**Rule:** When time is short, first remove barriers to input and perception (remapping, readable text, a second channel for audio or colour cues), then add flexibility to the challenge (slower speed, assists, skip, frequent saves) without removing the challenge for players who want it.
+**Why:** A player who cannot press the button or see the cue never reaches the challenge, so assists are worthless to them. Accessibility here means more ways through, not an easier game for everyone.
+**Check:** List the barriers found; every input and perception barrier is fixed or planned before any challenge assist; each challenge assist is optional and off by default unless the player chooses it at start.
+**Wrong → Right:** An easy mode shipped while the game still needs a held button nobody can remap and colour-only enemy cues → remapping, a hold-to-toggle option and shape cues first, then the assist mode.
+**Source:** https://accessible.games/apx
+

@@ -5,6 +5,7 @@ Every source cited in `reference/`, grouped by file. Labels such as
 
 ## accessibility
 
+- https://accessible.games/apx
 - https://www.w3.org/TR/WCAG22/
 - https://developer.apple.com/design/human-interface-guidelines/accessibility
 - https://vercel.com/design/guidelines
@@ -63,6 +64,8 @@ Every source cited in `reference/`, grouped by file. Labels such as
 
 ## game-feel
 
+- https://web.cs.wpi.edu/~claypool/papers/nav-chi-22/paper-draft.pdf
+- https://developer.nvidia.com/blog/improving-player-performance-with-low-latency-as-evident-from-fps-aim-trainer-experiments/
 - https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3
 - https://www.gamedeveloper.com/programming/feature-programming-responsiveness-
 - https://www.gamedeveloper.com/design/measuring-responsiveness-in-video-games
@@ -108,6 +111,8 @@ Every source cited in `reference/`, grouped by file. Labels such as
 
 ## hud
 
+- https://www.yorku.ca/mack/ec2018.html
+- https://discovery-pp.ucl.ac.uk/1470398/1/chip0179-iacovidesA.pdf
 - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
 - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101
 - https://gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision

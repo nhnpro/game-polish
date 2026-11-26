@@ -24,3 +24,4 @@ Use when: always. These are options and floors every game needs, not extras.
 - [ ] [value] Volume is split by category (master, music, effects, voice). (accessibility §22)
 - [ ] [value] Timers outside gameplay can be extended or switched off. (accessibility §15)
 - [ ] [value] Settings persist between sessions. (accessibility §21)
+- [ ] [value] Input and perception barriers are fixed before challenge assists, and every assist is optional. (accessibility §24)

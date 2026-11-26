@@ -135,3 +135,11 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Check:** Read the settings: a HUD preset or opacity option exists and its preview shows the result before the player confirms.
 **Wrong → Right:** One fixed HUD with no option → 3 presets (default, light, disabled), each shown in a preview.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114
+
+## §20 Choose in-world or overlay per piece of information, and test it
+**Rule:** Decide the display type separately for each value by how the player uses it, not by a blanket "diegetic where possible" rule; when in doubt, put health and status in the overlay, put counts the player reads while aiming (ammo) on the weapon or next to the reticle, and test the choice with a task measure (wrong actions, time to notice).
+**Why:** In a controlled study of shooters, an ammo number on the weapon cut shots fired on an empty clip by about 35% against overlay icons, while health was read better from the overlay than from in-world cues such as blood on the screen, and a guide line or rotating mini-map beat a compass for navigation. The authors found no support for using in-world displays whenever possible. Removing the overlay entirely helped immersion only for some expert players, in small samples.
+**Check:** The display table (§14) gives a reason per value; health and status are not only in-world cues; a value read while aiming sits within the aiming area. On screen: run a short task (play until empty, take damage) and note missed cues.
+**Wrong → Right:** All status moved into the world for immersion, so health is only blood at the screen edge and players miss low health → health bar in the overlay, ammo count on the weapon, blood kept as a second cue.
+**Source:** https://www.yorku.ca/mack/ec2018.html ; https://discovery-pp.ucl.ac.uk/1470398/1/chip0179-iacovidesA.pdf
+

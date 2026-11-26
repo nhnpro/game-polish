@@ -67,6 +67,7 @@ v Colour options change the actual colours rather than applying a screen filter 
 v Volume is split by category (master, music, effects, voice) | accessibility 22
 v Timers outside gameplay can be extended or switched off | accessibility 15
 v Settings persist between sessions | accessibility 21
+v Input and perception barriers are fixed before challenge assists, and every assist is optional | accessibility 24
 
 @ cross-cutting/localisation.md | Localisation | any screen that shows text, even if only one language ships today.
 v Containers are sized for translation growth: 200–300% for strings of 10 characters or fewer, falling to about 130% above 70 | typography-numbers 16

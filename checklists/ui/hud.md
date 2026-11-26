@@ -26,3 +26,4 @@ Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
 - [ ] [value] There is an optional, adjustable background behind on-screen text. (hud §18)
 - [ ] [value] The player can choose a HUD preset or scale. (hud §19)
 - [ ] [value] Low-health flashing stays under 3 flashes per second. (accessibility §4)
+- [ ] [value] Each value has its display type chosen by use: health and status in the overlay, counts read while aiming on the weapon or near the reticle. (hud §20)
