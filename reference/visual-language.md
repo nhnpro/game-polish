@@ -1,0 +1,118 @@
+# Visual language
+
+Making UI belong to the game: art direction and genre, stretchable panels, button anatomy,
+light direction, and item/button states that read at a glance.
+For shadow systems see radius-spacing; for colour meaning and rarity see colour-contrast.
+Much of this area is shipped-game convention with little written source; those rules are tagged.
+
+## §1 Derive the UI from the game world
+**Rule:** Before building, write one sentence naming the UI's fictional substance (for example "carved wood with gilt metal trim") and take the UI's materials, shapes and palette from the game's art.
+**Why:** Web-style rounded cards and a blue primary button over a fantasy game look pasted on, and unattractive UI makes the whole product look cheap. Even an overlay HUD that is not part of the world should match the game's visual style.
+**Check:** The substance sentence exists in the project. Put a UI screenshot beside the key art; shared hues, edge treatment and texture can be pointed to.
+**Wrong → Right:** Flat white cards with thin grey borders over a hand-painted fantasy scene → parchment panels with painted edges using the scene's own browns and golds.
+**Source:** https://gamedeveloper.com/design/user-interface-design-in-video-games ; https://www.pocketgamer.biz/pg-connects-london-the-untapped-artistry-of-ui
+
+## §2 Follow the genre's material vocabulary
+**Rule:** Name three reference games in the same genre and follow that genre's vocabulary unless there is a stated reason to break it.
+**Why:** Genre conventions set what players expect and let them reuse what they learned elsewhere. Typical vocabularies: fantasy role-playing = parchment, carved wood or stone, gilt metal, serif or uncial display type; science fiction = thin lines, angled cuts, translucency, condensed sans; cozy = soft rounded shapes, pastel, hand-drawn line, paper or cloth; horror = minimal, desaturated, distressed type, large empty space; casual match = thick outlines, saturated candy colours, glossy bevels, chunky rounded type.
+**Check:** Three named references are recorded. The UI's materials and type match the genre's list or the deviation is written down.
+**Wrong → Right:** The same dark translucent-glass panels for a cozy farming game and a horror game → pastel paper panels for the first, sparse desaturated UI for the second.
+**Source:** https://www.gameuidatabase.com (synthesis from browsing, no text source, unverified)
+
+## §3 Build panels as stretchable 9-slice art
+**Rule:** Build every resizable panel, frame and button background as a nine-part sprite whose corners never scale, whose edges stretch or tile along one axis only, and whose centre fills.
+**Why:** Stretching a whole image non-uniformly turns round corners oval and makes borders fat on one axis and thin on the other.
+**Check:** Resize a panel to 2 times its width and 0.5 times its height; the corners are identical to the original. On screen: the same panel art at different sizes has the same corner shape and border thickness.
+**Wrong → Right:** One panel image stretched to fit a wide header, giving oval corners and thick side borders → the same art sliced into nine parts, corners unchanged at any size.
+**Source:** https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html (unverified)
+
+## §4 Give game buttons volume
+**Rule:** Build a game button from a base fill, a darker bottom lip, a top highlight, an outline, a drop shadow, a label with its own outline or shadow, and an icon slot.
+**Why:** Volume makes a button read as pressable against a busy scene; a flat rounded rectangle with centred white text reads as web UI.
+**Check:** The button art contains each of these parts (anatomy list is convention, unverified). On screen: in a greyscale thumbnail of the screen the button is still identifiable as a button.
+**Wrong → Right:** Flat single-colour rounded rectangle with white text → button with a lighter top edge, a darker lip along the bottom, an outline and a soft shadow beneath.
+**Source:** https://construct.net/en/tutorials/design-professional-looking-911
+
+## §5 Move the button face down when pressed
+**Rule:** In the pressed state, shift the button face down by the height of its lip, shrink the lip and shadow, and darken the face slightly.
+**Why:** The physical shift is what tells the finger the press landed, especially on touch where there is no hover. An opacity change alone looks like a rendering glitch.
+**Check:** Compare normal and pressed art or values: face offset equals lip height, lip and shadow are smaller, face is darker. The pressed state differs from normal by more than colour.
+**Wrong → Right:** Pressed state that only lowers opacity → face moved down by the full lip height, lip hidden, face slightly darker.
+**Source:** https://thoughtbot.com/blog/how-to-make-really-nice-buttons ; https://cfringerwtcc.itch.io/hexbreaker/devlog/554888/hexbreaker-button-sprite-swaps
+
+## §6 Light every asset from one direction
+**Rule:** Light every bevelled button, frame and icon from the same side, conventionally top or top-left, with shadow at the bottom or bottom-right.
+**Why:** Highlights on different sides make assets look like they came from mismatched packs or separate generation runs.
+**Check:** Lay all buttons, frames and icons on one sheet; every highlight is on the same side and every shadow on the opposite side.
+**Wrong → Right:** Buttons highlighted along the top edge, item frames highlighted along the bottom → all highlighted along the top.
+**Source:** https://www.joshwcomeau.com/css/designing-shadows/ ; https://www.learnui.design/blog/7-rules-for-creating-gorgeous-ui-part-1.html ; cross-asset rule is convention (unverified)
+
+## §7 Reverse the shading on sunken elements
+**Rule:** Shade inset elements (input fields, bar tracks, slots, pressed buttons) opposite to raised ones: dark along the top edge, light along the bottom.
+**Why:** With light from above, a recess is shadowed at its top lip. A slot shaded like a raised button looks like a button and invites a press.
+**Check:** For each inset element, the top inner edge is darker than the bottom inner edge; for each raised element, the reverse.
+**Wrong → Right:** Empty inventory slot with a light top edge and dark bottom edge, reading as a raised tile → dark top inner edge and light bottom edge, reading as a recess.
+**Source:** https://www.learnui.design/blog/7-rules-for-creating-gorgeous-ui-part-1.html
+
+## §8 Make every state readable without colour
+**Rule:** Give every item and button state at least one cue that survives a greyscale screenshot.
+**Why:** A state shown by tint alone is invisible to colour-deficient players and easy to miss for everyone else.
+**Check:** Take a greyscale screenshot of a screen that shows normal, selected, locked, new, equipped, unaffordable and cooling-down items; each state can be named.
+**Wrong → Right:** Selected item marked by a slightly lighter tint → selected item with a frame and a larger scale.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103
+
+## §9 Mark locked items with a lock, not dimming alone
+**Rule:** Show a locked or unavailable item with a lock icon or "Not available" text in addition to dimming.
+**Why:** Greyed-out alone is insufficient: a dimmed item can be read as unfocused, loading or simply dark art, and 30% opacity as the only treatment also makes the item's name unreadable.
+**Check:** Every locked state adds an icon or text; dimmed text still measures at least 3:1 against its background.
+**Wrong → Right:** Locked level tile at 30% opacity → tile dimmed, lock icon on top, name still readable at 3:1 or more.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
+
+## §10 Show unaffordable prices with colour and an icon
+**Rule:** When the player cannot afford something, set the price in the warning colour and add an icon or marker to it.
+**Why:** A buy button that looks the same whether or not the player can pay leads to a refused tap with no explanation.
+**Check:** Set the balance below the price; the price changes colour and gains a non-colour marker. Set it above; both revert.
+**Wrong → Right:** Price shown in the same white whether affordable or not → price in the warning colour with a warning icon when the balance is too low.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; specific treatment is convention (unverified)
+
+## §11 Tag new and equipped items
+**Rule:** Mark new items with a badge, and equipped items with a tick or "E" tag plus a frame.
+**Why:** In a grid of similar icons the player cannot find what just arrived or what is currently worn unless each carries its own marker.
+**Check:** Grant a new item and equip another; in the grid each carries its marker, and the markers differ from each other in shape, not only in colour.
+**Wrong → Right:** Equipped sword shown with a green border only → sword with a frame and an "E" tag in the corner.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; specific treatment is convention (unverified)
+
+## §12 Show cooldowns with a wipe and a number
+**Rule:** Show a cooldown as a radial wipe over the icon together with the remaining seconds.
+**Why:** A number alone must be read; a wipe alone cannot be read precisely. Together the state is seen in peripheral vision and the exact time is there when looked at.
+**Check:** Trigger an ability; its icon shows both a shrinking wipe and a seconds count until ready.
+**Wrong → Right:** Ability icon with only "8" printed on it during cooldown → icon covered by a radial wipe with "8" on top.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; specific treatment is convention (unverified)
+
+## §13 Never size a sliced panel below its borders
+**Rule:** Keep every stretchable panel at least as large as the sum of its two borders on each axis.
+**Why:** Below that size the fixed corner regions overlap or get squashed and the corners deform.
+**Check:** For each sliced element, width ≥ left border + right border and height ≥ top border + bottom border.
+**Wrong → Right:** A panel with 24 px borders used for a 32 px-tall tag, corners crushed → a separate sprite with 12 px borders for small tags, or a tag height of at least 48 px (derived).
+**Source:** https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html (unverified)
+
+## §14 Tile patterned edges instead of stretching them
+**Rule:** Put no detail in a stretchable edge that will smear when stretched; tile patterned edges such as rope, studs or filigree.
+**Why:** A stretched pattern shows elongated, blurred detail that gives away the trick.
+**Check:** Each sliced sprite's edge regions are either uniform along the stretch axis or set to tile. On screen: at the widest panel size no edge detail looks elongated.
+**Wrong → Right:** Rope border stretched to 3 times its length with visibly long strands → rope segment repeated along the edge.
+**Source:** https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html (unverified)
+
+## §15 Make the fixed border cover the whole corner
+**Rule:** Set each slice border at least as large as the corner radius plus any stroke and baked shadow.
+**Why:** If part of the corner curve or shadow falls in the stretchable region, it is stretched and the corner distorts.
+**Check:** In each sliced sprite, the border inset on each side ≥ corner radius + stroke width + shadow extent.
+**Wrong → Right:** Sprite with a 16 px corner radius, 2 px stroke and a slice border of 12 px → slice border of at least 18 px (derived).
+**Source:** Engine practice, no fetched source (unverified)
+
+## §16 Show the same panel art at one scale everywhere
+**Rule:** Display a given panel sprite at the same scale factor wherever it appears, so its corner radius and border thickness are the same on screen.
+**Why:** One panel sprite shown at several scales produces visibly different corner radii and border widths across the UI.
+**Check:** Compare the scale setting of every use of the same panel sprite; identical. On screen: measure the corner radius of the same panel style on two screens; equal.
+**Wrong → Right:** The same frame sprite at scale 1 on the inventory and scale 2 on the shop, corners twice as round → scale 1 on both.
+**Source:** Engine practice, no fetched source (unverified)

@@ -1,0 +1,30 @@
+# Any screen (baseline)
+
+Use when: always. Every screen must pass this before its own checklist.
+
+Also run: the component checklists for what the screen contains, every file in `cross-cutting/`.
+
+- [ ] [value] The screen has exactly one primary action, and it is the most prominent element. (hierarchy-actions §1)
+- [ ] [value] Every screen state is designed: loading, empty, partial, error, offline, and the ideal one. (states §9)
+- [ ] [value] Every interactive element has its full set of states. (states §1)
+- [ ] [value] One element is focused when the screen opens. (focus-navigation §1)
+- [ ] [value] Back closes one layer, and the way back is shown in the same place as on other screens. (menus §7)
+- [ ] [value] The screen says where the player is (title, breadcrumb or highlighted tab). (menus §8)
+- [ ] [value] All content is inside the safe area and anchored, not absolutely positioned. (touch-responsive §4)
+- [ ] [value] The layout was checked at the narrowest and widest target aspect ratios. (touch-responsive §9)
+- [ ] [value] Text meets the platform minimum size. (typography-numbers §15)
+- [ ] [value] Text contrast meets 4.5:1 (3:1 for large text) on its real background. (colour-contrast §1)
+- [ ] [value] No meaning is carried by colour alone. (colour-contrast §3)
+- [ ] [value] Each colour has one meaning across the game. (colour-contrast §6)
+- [ ] [value] Every changing number uses fixed-width digits in a reserved slot. (typography-numbers §1)
+- [ ] [value] Labels fit at translation growth for their length. (typography-numbers §16)
+- [ ] [value] All radii and spacing come from the scales, and nested corners are concentric. (radius-spacing §1)
+- [ ] [value] Spacing shows grouping: tighter inside groups than between them. (radius-spacing §2)
+- [ ] [look] Every element is aligned to something intentional, with few distinct left edges. (optical-alignment §12)
+- [ ] [value] Icons are one family, one style, no emoji. (icons §2)
+- [ ] [value] Every action that can fail ends in a visible result. (states §8)
+- [ ] [value] Destructive or irreversible actions have a confirm or an undo. (hierarchy-actions §5)
+- [ ] [value] Feedback to any press starts within 100 ms and no animation blocks input. (motion-feedback §2)
+- [ ] [value] The UI is derived from the game's world and genre. (visual-language §1)
+- [ ] [look] Squint test passes: importance order is visible with the screen blurred. (hierarchy-actions §12)
+- [ ] [value] Design for zero, maximum-length and overflow values was checked. (states §19)

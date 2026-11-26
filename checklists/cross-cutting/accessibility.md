@@ -1,0 +1,26 @@
+# Accessibility
+
+Use when: always. These are options and floors every game needs, not extras.
+
+- [ ] [value] No information is carried by colour alone. (colour-contrast §3)
+- [ ] [value] Text contrast is at least 4.5:1, or 3:1 for large text. (colour-contrast §1)
+- [ ] [value] Two-sided colour coding defaults to orange against blue, not red against green. (colour-contrast §4)
+- [ ] [value] Nothing flashes more than 3 times per second over a large area. (accessibility §4)
+- [ ] [value] A reduced-motion option exists and replaces motion with another cue instead of removing feedback. (accessibility §1)
+- [ ] [value] Screen shake, camera bob, blur, flash and full-screen effects each have a slider down to zero. (accessibility §2)
+- [ ] [value] Haptics have an on/off switch and an intensity slider. (accessibility §3)
+- [ ] [value] Critical cues reach the player through more than one sense. (accessibility §11)
+- [ ] [value] Accessibility settings are reachable before gameplay starts. (accessibility §6)
+- [ ] [value] Subtitles are on, or offered, before the first spoken line. (accessibility §7)
+- [ ] [value] Subtitle lines are short (at most 40 characters, 2 lines), with speaker labels. (accessibility §8)
+- [ ] [value] Subtitle size and background opacity are adjustable. (accessibility §9)
+- [ ] [value] Controls can be fully remapped. (accessibility §12)
+- [ ] [value] Every hold has a toggle alternative. (accessibility §13)
+- [ ] [value] Hold-to-confirm has a press alternative. (hierarchy-actions §8)
+- [ ] [value] The UI needs only single, separate presses. (accessibility §14)
+- [ ] [value] Text scales to 200% without clipping or overlap. (accessibility §17)
+- [ ] [value] A high-contrast mode exists. (accessibility §20)
+- [ ] [value] Colour options change the actual colours rather than applying a screen filter. (accessibility §16)
+- [ ] [value] Volume is split by category (master, music, effects, voice). (accessibility §22)
+- [ ] [value] Timers outside gameplay can be extended or switched off. (accessibility §15)
+- [ ] [value] Settings persist between sessions. (accessibility §21)

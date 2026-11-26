@@ -1,0 +1,25 @@
+# Colour choices
+
+Use when: always, before picking any colour and again at the end.
+
+- [ ] [value] The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it. (colour-contrast §14)
+- [ ] [value] A colour-meaning table exists (for example gold = premium currency, red = danger) with no exceptions on any screen. (colour-contrast §6)
+- [ ] [value] Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours. (colour-contrast §7)
+- [ ] [value] The highest saturation is reserved for interactive and reward elements. (colour-contrast §7)
+- [ ] [value] Body text contrast is at least 4.5:1 and large text at least 3:1. (colour-contrast §1)
+- [ ] [value] Contrast was measured on the worst real background, after opacity and scrims. (colour-contrast §2)
+- [ ] [value] Meaningful icons and control edges have at least 3:1 contrast. (colour-contrast §11)
+- [ ] [value] No meaning is carried by colour alone; each has a shape, icon, pattern or text cue. (colour-contrast §3)
+- [ ] [value] Two-sided coding uses orange against blue with a lightness difference, not red against green. (colour-contrast §4)
+- [ ] [value] Rarity follows the established order (grey, white, green, blue, purple, orange or gold) plus a second cue. (colour-contrast §5)
+- [ ] [value] Disabled and inactive text still reaches 3:1 and has a second cue. (colour-contrast §8)
+- [ ] [value] State contrast rises from rest to hover or focus to pressed. (colour-contrast §10)
+- [ ] [value] Neutrals are tinted toward the game's main hue; no large surface is pure black or pure white. (colour-contrast §12)
+- [ ] [value] Secondary text on a coloured surface is a tint of that surface, not neutral grey. (colour-contrast §13)
+- [ ] [value] Glow, gradient and blur are each tied to one or two meanings, not used as decoration. (colour-contrast §9)
+- [ ] [value] Colour ramps shift hue as lightness changes (darker toward cool, lighter toward warm). (colour-contrast §16)
+- [ ] [look] A greyscale screenshot keeps the hierarchy and every state readable. (colour-contrast §15)
+- [ ] [value] Shadows and borders are tinted toward the surface colour. (radius-spacing §13)
+- [ ] [value] The accent is not the default indigo or a purple-to-blue gradient. (slop-tells §6)
+- [ ] [look] The palette comes from the game's world and genre, not from a generic app theme. (visual-language §2)
+- [ ] [value] A high-contrast mode and real colour options exist. (accessibility §16)

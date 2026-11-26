@@ -1,0 +1,26 @@
+# Anti-slop pass
+
+Use when: always, last. This is the check for the recognisable marks of machine-made UI.
+
+- [ ] [value] A design direction was written down before building: the world, the materials, the palette roles, the type roles. (slop-tells §1)
+- [ ] [look] The screen could not pass as a business dashboard or a generic app. (slop-tells §3)
+- [ ] [value] No emoji or text symbols stand in for icons. (slop-tells §2)
+- [ ] [value] The accent is not the default indigo or a purple-to-blue gradient. (slop-tells §6)
+- [ ] [value] Fonts were chosen for this game, not left at the default. (slop-tells §7)
+- [ ] [value] No placeholder defaults remain: sample names, lorem text, default sprites, default sliders. (slop-tells §5)
+- [ ] [value] Not everything is in a card. (slop-tells §8)
+- [ ] [value] No uniform grid of three or more identical cards without a reason. (slop-tells §9)
+- [ ] [value] Less than about 70% of the text is centred. (slop-tells §10)
+- [ ] [value] Spacing, radius and size vary by meaning: more than two distinct spacing values are in use. (slop-tells §11)
+- [ ] [value] Rounded rectangle plus generic shadow is not applied to every element. (slop-tells §12)
+- [ ] [value] It is not dark mode with neon glow by default. (slop-tells §13)
+- [ ] [value] No gradient-filled headings or numbers. (slop-tells §14)
+- [ ] [value] Blurred glass is used on fewer than three surfaces. (slop-tells §15)
+- [ ] [value] No stretched sprites or unsliced panels. (slop-tells §16)
+- [ ] [value] No generated image is used as final UI art without clean-up. (slop-tells §17)
+- [ ] [value] No one-sided accent stripe on cards. (slop-tells §20)
+- [ ] [value] Stats are not laid out as a row of big-number cards. (slop-tells §21)
+- [ ] [value] Backgrounds are not pure black or pure white. (slop-tells §23)
+- [ ] [look] The result is not the replacement default either (ivory background, oversized serif, one italic word). (slop-tells §24)
+- [ ] [value] Copy is specific to the game; no generic or repeated lines. (slop-tells §26)
+- [ ] [look] Squint test: the most important thing on the screen is the first thing seen. (hierarchy-actions §12)

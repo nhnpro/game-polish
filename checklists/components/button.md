@@ -1,0 +1,27 @@
+# Button
+
+Use when: you add or restyle any button, tab or pressable tile.
+
+- [ ] [value] The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px. (optical-alignment §1)
+- [ ] [value] With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side. (optical-alignment §5)
+- [ ] [value] A triangle, arrow or chevron inside the button is centred by its centroid, shifted toward its point, not by its bounding box. (optical-alignment §6)
+- [ ] [value] The button has all seven states defined: rest, hover, pressed, focused, selected, disabled, loading. (states §1)
+- [ ] [look] Focused, selected and pressed look different from each other and from rest. (states §2)
+- [ ] [value] No state is shown by colour alone; selected and disabled each have a second cue. (states §3)
+- [ ] [value] A disabled button shows why it is disabled and what unlocks it. (states §4)
+- [ ] [value] A loading button keeps its label and its width. (states §7)
+- [ ] [value] The pressed look appears on touch-down or button-down, and the action fires on release. (touch-responsive §6)
+- [ ] [value] Feedback to a press begins within 100 ms. (motion-feedback §3)
+- [ ] [value] Press scale is small (about 0.97) and the press animation can be interrupted. (motion-feedback §9)
+- [ ] [value] The face moves down or darkens when pressed, so the button reads as a physical object. (visual-language §5)
+- [ ] [look] The button has volume (base, edge, highlight, shadow) in the game's style, not a flat default rectangle. (visual-language §4)
+- [ ] [value] The hit area meets the platform minimum and is larger than the visible shape where the shape is small. (touch-responsive §2)
+- [ ] [value] Neighbouring targets have dead space between them. (touch-responsive §3)
+- [ ] [value] The button cannot fire twice from a double press. (hierarchy-actions §9)
+- [ ] [value] Its level (primary, secondary, tertiary) is shown by fill, and the view has only one primary. (hierarchy-actions §2)
+- [ ] [value] A destructive button is not styled as the primary action and sits apart from the safe one. (hierarchy-actions §4)
+- [ ] [value] The label's width is budgeted for translation growth (up to 200–300% for labels of 10 characters or fewer). (typography-numbers §16)
+- [ ] [value] The focus indicator is visible on the button, thick and high-contrast. (focus-navigation §3)
+- [ ] [value] Press, release and disabled-press each have a sound, and a haptic where the device supports it. (motion-feedback §14)
+- [ ] [value] Text and background on every state meet the contrast ratio, including disabled at 3:1. (colour-contrast §8)
+- [ ] [value] A price on a buy button is on the button itself, with the currency icon. (mobile-patterns §20)

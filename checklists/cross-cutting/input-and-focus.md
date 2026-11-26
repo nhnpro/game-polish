@@ -1,0 +1,27 @@
+# Input and focus
+
+Use when: always, for any screen a player can operate. Covers mouse, touch, keyboard and controller.
+
+- [ ] [value] Every screen opens with one element already focused. (focus-navigation §1)
+- [ ] [value] A focus indicator is visible at all times when a non-pointer device is active. (focus-navigation §2)
+- [ ] [value] The focus indicator is at least 2 px thick with at least 3:1 contrast against what it replaces. (focus-navigation §3)
+- [ ] [value] Every screen can be fully operated with digital input alone (d-pad or arrow keys, confirm, back). (focus-navigation §8)
+- [ ] [value] Navigation links are set explicitly wherever the layout is not a simple grid, and every element is reachable. (focus-navigation §9)
+- [ ] [value] Focus order follows the visual order. (focus-navigation §16)
+- [ ] [value] When the focused element disappears, focus moves to a defined neighbour, never to nothing. (focus-navigation §4)
+- [ ] [value] A modal takes focus, keeps it inside, and blocks input to what is behind. (focus-navigation §5)
+- [ ] [value] Closing a modal returns focus to the element that opened it. (focus-navigation §6)
+- [ ] [value] A destructive dialog opens with focus on the safe option. (focus-navigation §7)
+- [ ] [value] Linear lists wrap; grids do not. (focus-navigation §12)
+- [ ] [value] Confirm, back, tab-switch and page mappings are identical on every screen. (focus-navigation §19)
+- [ ] [value] Back closes exactly one layer. (menus §6)
+- [ ] [value] The button legend sits in the same place on every screen. (focus-navigation §20)
+- [ ] [value] Prompts and glyphs switch live when the player changes input device. (focus-navigation §21)
+- [ ] [value] Menus are not driven by a stick-moved cursor. (focus-navigation §25)
+- [ ] [value] Mouse and controller input at the same time does not break focus. (focus-navigation §26)
+- [ ] [value] The controller works with no configuration. (focus-navigation §28)
+- [ ] [value] Text entry works with a controller. (focus-navigation §29)
+- [ ] [value] Navigation is rebuilt when the layout changes (item added, removed, hidden). (focus-navigation §17)
+- [ ] [value] The press that opened a screen cannot also activate something on it. (hierarchy-actions §10)
+- [ ] [value] Input arriving during a transition is kept, not dropped. (motion-feedback §10)
+- [ ] [value] Crossing the screen takes about six presses at most. (menus §16)

@@ -1,0 +1,175 @@
+@ cross-cutting/input-and-focus.md | Input and focus | always, for any screen a player can operate. Covers mouse, touch, keyboard and controller.
+v Every screen opens with one element already focused | focus-navigation 1
+v A focus indicator is visible at all times when a non-pointer device is active | focus-navigation 2
+v The focus indicator is at least 2 px thick with at least 3:1 contrast against what it replaces | focus-navigation 3
+v Every screen can be fully operated with digital input alone (d-pad or arrow keys, confirm, back) | focus-navigation 8
+v Navigation links are set explicitly wherever the layout is not a simple grid, and every element is reachable | focus-navigation 9
+v Focus order follows the visual order | focus-navigation 16
+v When the focused element disappears, focus moves to a defined neighbour, never to nothing | focus-navigation 4
+v A modal takes focus, keeps it inside, and blocks input to what is behind | focus-navigation 5
+v Closing a modal returns focus to the element that opened it | focus-navigation 6
+v A destructive dialog opens with focus on the safe option | focus-navigation 7
+v Linear lists wrap; grids do not | focus-navigation 12
+v Confirm, back, tab-switch and page mappings are identical on every screen | focus-navigation 19
+v Back closes exactly one layer | menus 6
+v The button legend sits in the same place on every screen | focus-navigation 20
+v Prompts and glyphs switch live when the player changes input device | focus-navigation 21
+v Menus are not driven by a stick-moved cursor | focus-navigation 25
+v Mouse and controller input at the same time does not break focus | focus-navigation 26
+v The controller works with no configuration | focus-navigation 28
+v Text entry works with a controller | focus-navigation 29
+v Navigation is rebuilt when the layout changes (item added, removed, hidden) | focus-navigation 17
+v The press that opened a screen cannot also activate something on it | hierarchy-actions 10
+v Input arriving during a transition is kept, not dropped | motion-feedback 10
+v Crossing the screen takes about six presses at most | menus 16
+
+@ cross-cutting/responsive.md | Screen sizes and safe areas | always, for any screen. Declare the target devices first.
+v Interactive content stays inside the platform safe area (notch, cutout, rounded corners, home indicator) | touch-responsive 4
+v Controls stay out of system gesture zones at the screen edges | touch-responsive 5
+v The layout holds across the aspect-ratio range of the target devices, checked at the narrowest and the widest | touch-responsive 9
+v On ultrawide, the HUD is capped to a central width instead of pinned to the far edges | touch-responsive 10
+v On TV, text and controls stay inside the title-safe area (about 5% in from each edge) | touch-responsive 11
+v TV screens use 10-foot sizing and lower density | touch-responsive 12
+v Handheld PC layouts are checked at 1280x800 | touch-responsive 13
+v Elements are anchored to edges, corners or centre, not placed at absolute coordinates | hud 5
+v Touch targets meet the platform minimum size | touch-responsive 1
+v Frequent actions sit low on a handheld screen; status and rare actions sit high | touch-responsive 14
+v Nothing critical sits where the thumbs rest during play | hud 10
+v A UI scale option exists and every layout survives its largest setting | touch-responsive 17
+v Layout survives rotation, window resize and split-screen | touch-responsive 18
+v Defaults (scale, input prompts, language) come from the device | touch-responsive 20
+v The smallest text meets the minimum for each target platform | typography-numbers 15
+v Stretchable panels are sliced, so they resize without distorting corners | visual-language 3
+v Nothing depends on hover | touch-responsive 8
+v Every gesture has a single-tap alternative | touch-responsive 15
+
+@ cross-cutting/accessibility.md | Accessibility | always. These are options and floors every game needs, not extras.
+v No information is carried by colour alone | colour-contrast 3
+v Text contrast is at least 4.5:1, or 3:1 for large text | colour-contrast 1
+v Two-sided colour coding defaults to orange against blue, not red against green | colour-contrast 4
+v Nothing flashes more than 3 times per second over a large area | accessibility 4
+v A reduced-motion option exists and replaces motion with another cue instead of removing feedback | accessibility 1
+v Screen shake, camera bob, blur, flash and full-screen effects each have a slider down to zero | accessibility 2
+v Haptics have an on/off switch and an intensity slider | accessibility 3
+v Critical cues reach the player through more than one sense | accessibility 11
+v Accessibility settings are reachable before gameplay starts | accessibility 6
+v Subtitles are on, or offered, before the first spoken line | accessibility 7
+v Subtitle lines are short (at most 40 characters, 2 lines), with speaker labels | accessibility 8
+v Subtitle size and background opacity are adjustable | accessibility 9
+v Controls can be fully remapped | accessibility 12
+v Every hold has a toggle alternative | accessibility 13
+v Hold-to-confirm has a press alternative | hierarchy-actions 8
+v The UI needs only single, separate presses | accessibility 14
+v Text scales to 200% without clipping or overlap | accessibility 17
+v A high-contrast mode exists | accessibility 20
+v Colour options change the actual colours rather than applying a screen filter | accessibility 16
+v Volume is split by category (master, music, effects, voice) | accessibility 22
+v Timers outside gameplay can be extended or switched off | accessibility 15
+v Settings persist between sessions | accessibility 21
+
+@ cross-cutting/localisation.md | Localisation | any screen that shows text, even if only one language ships today.
+v Containers are sized for translation growth: 200–300% for strings of 10 characters or fewer, falling to about 130% above 70 | typography-numbers 16
+v No text is baked into images | typography-numbers 19
+v Every shipped language has glyphs, with fallback fonts matched in weight and height | typography-numbers 20
+v Stacked marks (Vietnamese capitals, Thai tone marks) are not clipped, and those scripts get a line height of about 1.4–1.5 | typography-numbers 21
+v Chinese and Japanese line-break rules are on, and Korean breaks only at spaces | typography-numbers 29
+v Game text blocks are at most 80 glyphs per line, or 40 for Chinese, Japanese and Korean | typography-numbers 23
+v Numbers, dates and currency are formatted by a locale-aware formatter | typography-numbers 7
+v A number and its unit stay on one line, with the symbol placed by the locale | typography-numbers 8
+v Each text element has an overflow policy, and truncation never hides the distinguishing end of a string | typography-numbers 22
+v Automatic shrinking is not used to absorb long translations across sibling labels | typography-numbers 18
+v Right-to-left locales mirror the layout and the navigation directions | touch-responsive 19
+v Optical centring is re-checked with each shipped font, including fallbacks | optical-alignment 14
+v Subtitles keep their length limit in every language | accessibility 8
+v Text scales to 200% in the longest language without clipping | accessibility 17
+v Confirm copy names the object and the consequence, so it survives translation without a vague "Are you sure?" | hierarchy-actions 7
+
+@ cross-cutting/motion-timing.md | Motion and timing | anything on a UI screen moves, fades, counts or plays a sound.
+v Durations follow the type table: about 100 ms for press feedback, 200–300 ms for dialogs and panels, 500 ms as the ceiling | motion-feedback 1
+v Every animation can be interrupted, and none blocks input | motion-feedback 2
+v Every input gets visible or audible feedback within 100 ms | motion-feedback 3
+v Nothing animates in from zero scale; entrances start at about 0.93 or larger with opacity | motion-feedback 4
+v Entrances and responses to input use ease-out | motion-feedback 5
+v Exits are faster than entrances | motion-feedback 6
+v High-frequency actions (typing, list scrolling, rapid tab switching) are not animated | motion-feedback 7
+v Popovers and menus grow from the control that opened them | motion-feedback 8
+v Stagger is brief and plays once, not on every revisit | motion-feedback 11
+v Only position, scale, rotation and opacity are animated | motion-feedback 12
+v Overshoot is small, squash preserves volume, and one thing moves at a time | motion-feedback 18
+v Each class of UI event has its own sound and, where supported, haptic | motion-feedback 14
+v Repeated sounds are rate-limited and varied | motion-feedback 15
+v A sound lands on the frame of visual contact | motion-feedback 16
+v Feedback strength follows the importance of the event | motion-feedback 17
+v Motion never hides state or moves a target the player is about to press | motion-feedback 23
+v At most one idle loop animates per screen | motion-feedback 24
+v The screen does not change by itself while the player is reading or aiming at it | states 20
+v The loading indicator is delayed (150–300 ms), then held (300–500 ms), so it never flashes | states 13
+v With reduced motion on, each animation has a non-moving replacement | accessibility 1
+
+@ cross-cutting/anti-slop.md | Anti-slop pass | always, last. This is the check for the recognisable marks of machine-made UI.
+v A design direction was written down before building: the world, the materials, the palette roles, the type roles | slop-tells 1
+l The screen could not pass as a business dashboard or a generic app | slop-tells 3
+v No emoji or text symbols stand in for icons | slop-tells 2
+v The accent is not the default indigo or a purple-to-blue gradient | slop-tells 6
+v Fonts were chosen for this game, not left at the default | slop-tells 7
+v No placeholder defaults remain: sample names, lorem text, default sprites, default sliders | slop-tells 5
+v Not everything is in a card | slop-tells 8
+v No uniform grid of three or more identical cards without a reason | slop-tells 9
+v Less than about 70% of the text is centred | slop-tells 10
+v Spacing, radius and size vary by meaning: more than two distinct spacing values are in use | slop-tells 11
+v Rounded rectangle plus generic shadow is not applied to every element | slop-tells 12
+v It is not dark mode with neon glow by default | slop-tells 13
+v No gradient-filled headings or numbers | slop-tells 14
+v Blurred glass is used on fewer than three surfaces | slop-tells 15
+v No stretched sprites or unsliced panels | slop-tells 16
+v No generated image is used as final UI art without clean-up | slop-tells 17
+v No one-sided accent stripe on cards | slop-tells 20
+v Stats are not laid out as a row of big-number cards | slop-tells 21
+v Backgrounds are not pure black or pure white | slop-tells 23
+l The result is not the replacement default either (ivory background, oversized serif, one italic word) | slop-tells 24
+v Copy is specific to the game; no generic or repeated lines | slop-tells 26
+l Squint test: the most important thing on the screen is the first thing seen | hierarchy-actions 12
+
+@ cross-cutting/no-overlap.md | No overlap, no clipping | always, for any screen. Overlap shows up at the extremes, so each check is run there.
+v No two sibling elements' rectangles intersect, unless the overlap is drawn on purpose | layout-overlap 1
+v The overlap check was repeated at the narrowest and widest target aspect ratios | layout-overlap 2
+v The overlap check was repeated at 200% text and the largest UI scale | layout-overlap 3
+v The overlap check was repeated with every short string doubled in length | layout-overlap 4
+v Containers are sized from their content, and neighbours are positioned relative to them, not at fixed coordinates | layout-overlap 5
+v Hit areas of neighbouring controls do not intersect, including invisible padding | layout-overlap 6
+v No text is drawn outside its container or cut off by it | layout-overlap 7
+v Stacked marks and descenders are not clipped by tight line boxes | typography-numbers 21
+v Changing numbers have a reserved width, so growth does not push into a neighbour | typography-numbers 2
+v UI layers have a declared order, and each element names its layer | layout-overlap 8
+v Tooltips and popovers stay fully on screen and do not cover their trigger | layout-overlap 9
+v Nothing covers the focused element | layout-overlap 10
+v Only one modal shows at a time; the rest queue | layout-overlap 11
+v Toasts and notices stack in a reserved region away from controls | layout-overlap 12
+v World-anchored labels and damage numbers are offset so they do not pile up, and off-screen markers clamp to the edge | layout-overlap 13
+v Particles, glows and full-screen effects do not cover text or controls the player must read | layout-overlap 14
+v Nothing sits under a notch, cutout, home indicator or rounded corner | touch-responsive 4
+v On touch devices nothing critical sits under the thumbs | hud 10
+v The HUD does not cover the character, the reticle or incoming threats | hud 4
+
+@ cross-cutting/colour.md | Colour choices | always, before picking any colour and again at the end.
+v The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it | colour-contrast 14
+v A colour-meaning table exists (for example gold = premium currency, red = danger) with no exceptions on any screen | colour-contrast 6
+v Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours | colour-contrast 7
+v The highest saturation is reserved for interactive and reward elements | colour-contrast 7
+v Body text contrast is at least 4.5:1 and large text at least 3:1 | colour-contrast 1
+v Contrast was measured on the worst real background, after opacity and scrims | colour-contrast 2
+v Meaningful icons and control edges have at least 3:1 contrast | colour-contrast 11
+v No meaning is carried by colour alone; each has a shape, icon, pattern or text cue | colour-contrast 3
+v Two-sided coding uses orange against blue with a lightness difference, not red against green | colour-contrast 4
+v Rarity follows the established order (grey, white, green, blue, purple, orange or gold) plus a second cue | colour-contrast 5
+v Disabled and inactive text still reaches 3:1 and has a second cue | colour-contrast 8
+v State contrast rises from rest to hover or focus to pressed | colour-contrast 10
+v Neutrals are tinted toward the game's main hue; no large surface is pure black or pure white | colour-contrast 12
+v Secondary text on a coloured surface is a tint of that surface, not neutral grey | colour-contrast 13
+v Glow, gradient and blur are each tied to one or two meanings, not used as decoration | colour-contrast 9
+v Colour ramps shift hue as lightness changes (darker toward cool, lighter toward warm) | colour-contrast 16
+l A greyscale screenshot keeps the hierarchy and every state readable | colour-contrast 15
+v Shadows and borders are tinted toward the surface colour | radius-spacing 13
+v The accent is not the default indigo or a purple-to-blue gradient | slop-tells 6
+l The palette comes from the game's world and genre, not from a generic app theme | visual-language 2
+v A high-contrast mode and real colour options exist | accessibility 16
