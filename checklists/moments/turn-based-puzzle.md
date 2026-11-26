@@ -17,7 +17,7 @@ Also run: any-moment. Items are in time order.
 - [ ] [value] The profile is information-first: clarity of what happened outranks impact. (game-feel §24)
 - [ ] [value] Pitch rises one step per chain link, with a cap. (game-feel §17)
 - [ ] [value] Every move responds on the next tick. (game-feel §1)
-- [ ] [value] No resolution sequence longer than about 1 s is unskippable. (game-feel §8)
+- [ ] [value] No resolution sequence longer than about 1 s is unskippable (tuning start). (game-feel §8)
 
 ## Hold back when
 - The player is thinking: no idle animation or sound that nags.

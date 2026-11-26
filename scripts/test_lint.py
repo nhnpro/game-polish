@@ -105,6 +105,26 @@ class LintTest(unittest.TestCase):
         f = clean(); f["SKILL.md"] = "---\ndescription: x\n---\n"
         self.assertCode(f, "FRONTMATTER")
 
+    def test_same_rule_tagged_differently_across_files(self):
+        f = clean(); f["checklists/moments/hit.md"] = f["checklists/moments/hit.md"].replace("## Hold back when", "- [ ] [look] Digits hold still. (numbers §1)\n\n## Hold back when")
+        self.assertCode(f, "TAG-MISMATCH")
+
+    def test_two_aspects_of_one_rule_in_one_file_pass(self):
+        f = clean(); f["checklists/components/text.md"] += "- [ ] [look] Digits hold still on screen. (numbers §1)\n"
+        self.assertEqual(run(f)[0], 0, run(f)[1])
+
+    def test_tuning_number_loses_label(self):
+        f = clean()
+        f["reference/numbers.md"] += "\n## §2 Freeze\n**Rule:** Freeze 2–4 f (tuning start, unverified).\n**Why:** x.\n**Check:** x.\n**Wrong → Right:** x.\n**Source:** x\n"
+        f["checklists/moments/hit.md"] = f["checklists/moments/hit.md"].replace("## Hold back when", "- [ ] [value] Freeze for 2–4 frames. (numbers §2)\n\n## Hold back when")
+        self.assertCode(f, "TUNING-LABEL")
+
+    def test_tuning_number_with_label_passes(self):
+        f = clean()
+        f["reference/numbers.md"] += "\n## §2 Freeze\n**Rule:** Freeze 2–4 f (tuning start, unverified).\n**Why:** x.\n**Check:** x.\n**Wrong → Right:** x.\n**Source:** x\n"
+        f["checklists/moments/hit.md"] = f["checklists/moments/hit.md"].replace("## Hold back when", "- [ ] [value] Freeze for 2–4 frames (tuning start). (numbers §2)\n\n## Hold back when")
+        self.assertEqual(run(f)[0], 0, run(f)[1])
+
 
 if __name__ == "__main__":
     unittest.main()

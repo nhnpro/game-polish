@@ -40,8 +40,8 @@ For outline/plate treatments of text over gameplay see typography-numbers.
 **Source:** https://en.wikipedia.org/wiki/Loot_(video_games) ; https://www.gamespot.com/articles/how-color-coded-loot-conquered-gaming/1100-6473027/ ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103
 
 ## §6 Give each colour one meaning
-**Rule:** Write a colour-meaning table for the game (for example gold = premium currency, green = positive or affordable, red = danger or unaffordable) and allow no exceptions on any screen.
-**Why:** If green means "confirm" in one menu and "uncommon" in another, players cannot learn what a colour signals.
+**Rule:** Write a colour-meaning table for the game (for example gold = premium currency, blue = positive or affordable, orange = danger or unaffordable) and keep each colour to its meaning within each context; where one colour must serve two contexts (rarity frames and currency icons), list the collision in the table and separate the contexts by shape or placement.
+**Why:** If green means "confirm" in one menu and "uncommon" in another, players cannot learn what a colour signals. Conventions such as the rarity ladder (§5) reuse common colours, so the table records those collisions instead of pretending they do not exist.
 **Check:** The table exists; every use of a semantic colour in the build matches its entry. Colour names in code describe function (danger, reward), not appearance.
 **Wrong → Right:** Accent colours picked per screen, red used for both "sale" and "cannot afford" → red reserved for danger and unaffordable, sales marked with the reward colour.
 **Source:** https://abratabia.com/game-ui-design/game-ui-mistakes.php ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md

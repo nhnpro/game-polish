@@ -88,7 +88,7 @@ Per-event feedback stacks live in moments-combat, moments-movement and moments-r
 **Source:** https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/ ; https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3
 
 ## §13 Telegraph every enemy attack with a reactable window
-**Rule:** Build each enemy attack as anticipation pose → attack signal → active → end pose → return, with signal plus active at least 340 ms unless the attack does trivial damage, and a punish window of at least 170 ms afterwards.
+**Rule:** Build each enemy attack as anticipation pose → attack signal → active → end pose → return, with signal plus active at least 340 ms unless the attack does trivial damage, and a punish window of at least 170 ms afterwards (values measured in one game, Dark Souls 3; tuning start for others, unverified).
 **Why:** The human floor for perceive-think-act is about 240 ms; an attack faster than that cannot be reacted to, so damage feels unfair. If the player takes damage it must feel like their mistake.
 **Check:** Make a table of every enemy attack with its wind-up in ms; none falls below 340 ms signal plus active unless damage is trivial; no enemy deals damage on contact or on the first frame of its attack state. On screen: a new player can dodge each attack on reaction after seeing it once or twice.
 **Wrong → Right:** The enemy deals damage on the first frame of its attack state → Dark Souls 3 values: signal + attack ≥ 340 ms (longer for unfamiliar moves), hitbox active 2–4 f, bait end pose ≥ 240 ms, window of opportunity ≥ 170 ms.

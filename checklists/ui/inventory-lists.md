@@ -13,7 +13,7 @@ Also run: any-screen, controls, icon, panel-card.
 - [ ] [value] Rarity follows the established colour order with a second cue. (colour-contrast §5)
 - [ ] [value] Locked items show a lock, not dimming alone. (visual-language §9)
 - [ ] [value] New and equipped items are tagged. (visual-language §11)
-- [ ] [value] Item icons read by silhouette at the cell size. (icons §4)
+- [ ] [look] Item icons read by silhouette at the cell size. (icons §4)
 - [ ] [value] Stack counts use fixed-width digits and are anchored in the cell corner. (typography-numbers §2)
 - [ ] [value] An empty inventory or empty filter result says why and offers a next action. (states §10)
 - [ ] [value] A skill tree shows links, four node states, cost and prerequisite. (menus §14)

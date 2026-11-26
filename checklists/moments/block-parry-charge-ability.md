@@ -6,8 +6,8 @@ Also run: any-moment, and hit-landed for the impact. Skip the sections the game 
 
 - [ ] [value] A blocked hit has shorter hit-stop than a clean hit, a distinct metallic clank with sparks, and reduced knockback. (moments-combat §38)
 - [ ] [value] A guard meter, if present, chips and shakes on a blocked hit. (moments-combat §38)
-- [ ] [value] A timed parry has a learnable window of about 6–12 frames. (moments-combat §39)
-- [ ] [value] A successful parry gets top-tier feedback: a freeze of 8–15 frames or brief slow-motion, a bright contact flash, a unique ring, strong rumble. (moments-combat §39)
+- [ ] [value] A timed parry has a learnable window of about 6–12 frames (tuning start). (moments-combat §39)
+- [ ] [value] A successful parry gets top-tier feedback: a freeze of 8–15 frames or brief slow-motion, a bright contact flash, a unique ring, strong rumble (tuning start). (moments-combat §39)
 - [ ] [value] A guard break has its own crunch, flash and long stagger, distinct from block and parry. (moments-combat §40)
 - [ ] [value] Starting a charge gives a cue on the press. (moments-combat §41)
 - [ ] [value] Charge progress shows as growing glow or converging particles, a rising tone and increasing shake. (moments-combat §41)
@@ -18,7 +18,7 @@ Also run: any-moment, and hit-landed for the impact. Skip the sections the game 
 - [ ] [value] The area indicator matches the true hit area exactly. (moments-combat §44)
 - [ ] [value] Routine abilities are visually quiet; lingering embers and smoke fade without covering gameplay. (moments-combat §44)
 - [ ] [value] Cooldown progress shows as a sweep or fill with a number. (moments-combat §45)
-- [ ] [value] Readiness is marked by an icon flash and pop (1.1–1.2 times over 150–250 ms), a quiet chime and a cue on the character. (moments-combat §45)
+- [ ] [value] Readiness is marked by an icon flash and pop (1.1–1.2 times over 150–250 ms), a quiet chime and a cue on the character (tuning start). (moments-combat §45)
 - [ ] [value] A press during cooldown gets a dull click and an icon shake, and is buffered if the cooldown is nearly done. (moments-combat §45)
 
 ## Hold back when

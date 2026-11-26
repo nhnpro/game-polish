@@ -2,7 +2,7 @@
 v The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px | optical-alignment 1
 v With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side | optical-alignment 5
 v A triangle, arrow or chevron inside the button is centred by its centroid, shifted toward its point, not by its bounding box | optical-alignment 6
-v The button has all seven states defined: rest, hover, pressed, focused, selected, disabled, loading | states 1
+v The button has every state that applies on the declared devices (rest, hover, pressed, focused, selected, disabled, loading), and each one left out is named with a reason | states 1
 l Focused, selected and pressed look different from each other and from rest | states 2
 v No state is shown by colour alone; selected and disabled each have a second cue | states 3
 v A disabled button shows why it is disabled and what unlocks it | states 4
@@ -33,7 +33,8 @@ v Abbreviated balances round down and abbreviated costs round up | typography-nu
 v Digit grouping and decimal marks come from a locale-aware formatter | typography-numbers 7
 v A number and its unit cannot be split across lines | typography-numbers 8
 v Numeric columns are right-aligned with equal decimal places | typography-numbers 9
-v Every number display was tried at 0, 999, 999,999, an abbreviated value (1.2M) and a capped badge (99+) | typography-numbers 5
+v Every number display was tried at 0, 999, 999,999 and its largest value, and fits its reserved slot | typography-numbers 2
+v Abbreviated values (1.2M) and capped badges (99+) go through the shared formatter | typography-numbers 5
 v The smallest text meets the platform minimum size at default settings | typography-numbers 15
 v Text drawn over gameplay or art has an outline, shadow, plate or scrim | typography-numbers 17
 v Text contrast is at least 4.5:1, or 3:1 for large text, measured on the worst background it can meet | colour-contrast 2

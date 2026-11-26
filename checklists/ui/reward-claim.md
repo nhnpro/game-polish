@@ -10,7 +10,7 @@ Also run: any-screen, button, motion-timing.
 - [ ] [value] Rewards fly from their source to the live counter, and the counter updates when they land. (motion-feedback §20)
 - [ ] [value] Count-ups take a fixed short time whatever the amount. (motion-feedback §19)
 - [ ] [value] Feedback strength follows the reward's importance; small rewards get small feedback. (motion-feedback §17)
-- [ ] [value] Sounds land on the frame of visual contact. (motion-feedback §16)
+- [ ] [look] Sounds land on the frame of visual contact. (motion-feedback §16)
 - [ ] [value] Repeated pickup sounds are rate-limited and varied. (motion-feedback §15)
 - [ ] [value] The claim button cannot fire twice. (hierarchy-actions §9)
 - [ ] [value] A daily reward shows the whole cycle, not only today. (mobile-patterns §22)

@@ -10,7 +10,7 @@ Also run: any-screen, popup-dialog.
 - [ ] [value] No ratings, permissions or purchases appear during onboarding. (mobile-patterns §10)
 - [ ] [value] No starter offer appears before the player understands the game. (mobile-patterns §11)
 - [ ] [value] Only one popup shows at a time. (mobile-patterns §4)
-- [ ] [value] Hint text is at most 2 short lines and meets the minimum size. (typography-numbers §15)
+- [ ] [value] Hint text meets the minimum text size. (typography-numbers §15)
 - [ ] [value] Hint text has a plate or scrim over gameplay. (typography-numbers §17)
 - [ ] [value] Prompts show the glyph for the active input device and current bindings. (focus-navigation §22)
 - [ ] [value] A highlight does not rely on colour alone, and its pulse stays under 3 flashes per second. (accessibility §4)

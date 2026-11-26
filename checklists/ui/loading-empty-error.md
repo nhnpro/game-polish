@@ -7,7 +7,7 @@ Also run: any-screen.
 - [ ] [value] Every screen state is designed before the ideal one. (states §9)
 - [ ] [value] There are three kinds of empty (first use, no results, cleared), each with its own next action. (states §10)
 - [ ] [value] The empty message never shows while loading. (states §11)
-- [ ] [value] The loading indicator matches the wait: none under about 1 s, spinner for short waits, progress for long ones. (states §12)
+- [ ] [value] The loading indicator matches the wait: nothing under 0.1 s, only the delayed indicator from 0.1 to 1 s, spinner or skeleton from 1 to 10 s, progress over 10 s. (states §12)
 - [ ] [value] The loading indicator is delayed 150–300 ms, then held 300–500 ms. (states §13)
 - [ ] [value] Skeletons mirror the final layout. (states §14)
 - [ ] [value] Errors say what happened, why, and how to fix it, with a recovery action. (states §15)

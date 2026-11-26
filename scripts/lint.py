@@ -15,6 +15,8 @@ def main(root):
     read = lambda p: open(p, encoding="utf-8").read().split("\n")
 
     refs = {}  # stem -> set of section numbers
+    tuning = set()  # (stem, n) whose rule text carries "tuning start"
+    tags = {}  # (stem, n) -> {tag: first location}
     for p in sorted(glob.glob(os.path.join(root, "reference", "*.md"))):
         lines = read(p)
         stem = os.path.splitext(os.path.basename(p))[0]
@@ -22,6 +24,10 @@ def main(root):
         starts = [i for i, l in enumerate(lines) if SECTION.match(l)]
         for k, i in enumerate(starts):
             refs[stem].add(SECTION.match(lines[i]).group(1))
+            body = "\n".join(lines[i:starts[k + 1] if k + 1 < len(starts) else len(lines)])
+            rule = next((l for l in body.split("\n") if l.startswith("**Rule:**")), "")
+            if "tuning start" in rule:
+                tuning.add((stem, SECTION.match(lines[i]).group(1)))
             body = "\n".join(lines[i:starts[k + 1] if k + 1 < len(starts) else len(lines)])
             for f in FIELDS:
                 if f not in body:
@@ -40,6 +46,14 @@ def main(root):
                 err(p, i + 1, "ITEM-FORMAT", "want '- [ ] [value|look] <statement>. (<stem> §<n>)'")
             elif m.group(3) not in refs.get(m.group(2), ()):
                 err(p, i + 1, "DEAD-REF", f"no reference/{m.group(2)}.md §{m.group(3)}")
+            else:
+                key = (m.group(2), m.group(3))
+                seen = tags.setdefault(key, {})
+                seen.setdefault(m.group(1), f"{os.path.relpath(p, root)}:{i + 1}")
+                if len(seen) > 1 and len({v.split(":")[0] for v in seen.values()}) > 1:
+                    err(p, i + 1, "TAG-MISMATCH", f"{key[0]} §{key[1]} is tagged {sorted(seen)} ({', '.join(seen.values())})")
+                if key in tuning and re.search(r"\d", l.split("(" + key[0])[0]) and "tuning start" not in l:
+                    err(p, i + 1, "TUNING-LABEL", f"number from a tuning-start rule ({key[0]} §{key[1]}) needs '(tuning start)'")
         if not MIN_ITEMS <= count <= MAX_ITEMS:
             err(p, 1, "SIZE", f"{count} items, want {MIN_ITEMS}-{MAX_ITEMS}")
         if os.sep + "moments" + os.sep in p:

@@ -19,6 +19,6 @@ Also run: any-screen, panel-card, button.
 - [ ] [value] A confirm cannot be submitted twice. (hierarchy-actions §9)
 - [ ] [value] Back closes the dialog and nothing else. (menus §6)
 - [ ] [value] The frame's inner corners are concentric with the outer. (radius-spacing §1)
-- [ ] [value] A 2–3 line message breaks into near-equal lines. (typography-numbers §27)
+- [ ] [look] A 2–3 line message breaks into near-equal lines. (typography-numbers §27)
 - [ ] [value] The scrim behind the dialog keeps the dialog text at full contrast. (colour-contrast §2)
 - [ ] [value] An error dialog says what happened, why, and how to fix it, with a recovery action. (states §15)

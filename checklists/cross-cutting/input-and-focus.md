@@ -1,6 +1,6 @@
 # Input and focus
 
-Use when: always, for any screen a player can operate. Covers mouse, touch, keyboard and controller.
+Use when: always, for any screen a player can operate. Covers mouse, touch, keyboard and controller; focus and d-pad items are not applicable when the targets are touch-only.
 
 - [ ] [value] Every screen opens with one element already focused. (focus-navigation §1)
 - [ ] [value] A focus indicator is visible at all times when a non-pointer device is active. (focus-navigation §2)

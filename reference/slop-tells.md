@@ -33,14 +33,14 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Source:** https://construct.net/en/tutorials/design-professional-looking-911 ; checklist item is practitioner convention (unverified)
 
 ## §5 Replace placeholder defaults
-**Rule:** Remove every placeholder before calling a screen done: filler text, the engine's default grey buttons, the engine's default font, untinted default white sprites and uniform 100% opaque black panels.
+**Rule:** Remove every placeholder before calling a screen done: filler text, the engine's default grey buttons, the engine's default font, untinted default white sprites and uniform 100% opaque black panels (threshold is a convention, unverified).
 **Why:** Each of these says nobody looked at the screen after it first worked.
 **Check:** Search for "Lorem ipsum" and the default font name; inspect for default control art, plain white sprites and fully opaque pure black panels.
 **Wrong → Right:** Pause menu in the default font on a 100% opaque black rectangle with default grey buttons → the game's fonts, a tinted panel in the game's material and styled buttons.
 **Source:** Practitioner checklist, no fetched source (unverified)
 
 ## §6 Do not use the default indigo accent or purple-to-blue gradient
-**Rule:** Do not use indigo or violet accents in the range of #6366f1, #8b5cf6 and #7c3aed, or a gradient from purple (#7c3aed range) to blue (#3b82f6 range), unless the game's art direction calls for them.
+**Rule:** Do not use indigo or violet accents in the range of #6366f1, #8b5cf6 and #7c3aed, or a gradient from purple (#7c3aed range) to blue (#3b82f6 range), unless the game's art direction calls for them (threshold is a convention, unverified).
 **Why:** One catalogue calls this the number one tell of generated UI.
 **Check:** Search colour values for these hex ranges and for purple-to-blue gradients; any hit must be justified by the stated direction.
 **Wrong → Right:** #6366f1 buttons on a desert survival game → an accent taken from the game's palette.
@@ -54,42 +54,42 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md
 
 ## §8 Do not wrap everything in cards
-**Rule:** Keep card-like containers to 6 or fewer in a screen's main area and never place a card inside a card.
+**Rule:** Keep card-like containers to 6 or fewer in a screen's main area and never place a card inside a card (threshold is a convention, unverified).
 **Why:** "Cards everywhere" is ranked the second most common tell; nested boxes add borders that carry no information.
 **Check:** Count card-like containers in the main area (more than 6 fails) and cards inside cards (any fails). See radius-spacing §9.
 **Wrong → Right:** Eight bordered cards inside a bordered panel → one panel with content grouped by spacing and dividers.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md
 
 ## §9 Break identical grids
-**Rule:** Where 3 or more sibling tiles would have the same size and near-identical structure, vary size, span or emphasis so the most important one is visibly different.
+**Rule:** Where 3 or more sibling tiles would have the same size and near-identical structure, vary size, span or emphasis so the most important one is visibly different (threshold is a convention, unverified).
 **Why:** Three identical icon-heading-sentence cards in a row is a stock generated layout and gives the eye no entry point.
 **Check:** Count same-size siblings with the same internal structure (3 or more fails) and icon-above-heading blocks repeated 3 or more times.
 **Wrong → Right:** Three equal shop offers, each icon above title above text → the featured offer at double width with larger art, two smaller offers beside it.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md
 
 ## §10 Do not centre everything
-**Rule:** Keep centred alignment to short isolated text; a screen with more than 70% of its headings and paragraphs centred across more than 4 elements fails.
+**Rule:** Keep centred alignment to short isolated text; a screen with more than 70% of its headings and paragraphs centred across more than 4 elements fails (detector threshold, convention, unverified).
 **Why:** Everything centred and perfectly symmetrical is a default, not a layout; multi-line centred text is also harder to read.
 **Check:** Count centred headings and paragraphs against the total (see typography-numbers §26).
 **Wrong → Right:** Title, five-line description, stats and footer all centred → title centred, description and stats start-aligned.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
 
 ## §11 Vary spacing, radius and size by meaning
-**Rule:** Do not use one padding, one radius and one tile height for everything; a screen with 2 or fewer unique spacing values across more than 6 non-zero spacings fails.
+**Rule:** Do not use one padding, one radius and one tile height for everything; a screen with 2 or fewer unique spacing values across more than 6 non-zero spacings fails (threshold is a convention, unverified).
 **Why:** Uniform everything flattens the hierarchy: nothing is grouped and nothing is emphasised.
 **Check:** List unique spacing values on the screen (see radius-spacing §2 and §4).
 **Wrong → Right:** 16 px between every element → small gaps inside groups, larger gaps between groups, from one scale.
 **Source:** https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c ; https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
 
 ## §12 Do not put a rounded rectangle with a generic shadow on everything
-**Rule:** Do not style more than 4 elements on a screen as a rounded rectangle (radius 8–20 px at 1x scale) with the same generic shadow; use the game's panel art and a defined elevation scale.
+**Rule:** Do not style more than 4 elements on a screen as a rounded rectangle (radius 8–20 px at 1x scale) with the same generic shadow; use the game's panel art and a defined elevation scale (threshold is a convention, unverified).
 **Why:** The same soft box repeated everywhere is a default component style, not a design.
 **Check:** Count elements with a radius of 8–20 px plus a shadow; more than 4 fails (see radius-spacing §11).
 **Wrong → Right:** Every panel, tile and button a 12 px-radius box with the same shadow → framed panels in the game's material, shadow only on floating layers.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
 
 ## §13 Do not default to dark mode with neon glow
-**Rule:** Do not use a dark background with glowing cyan or neon accents unless the stated direction calls for it; then keep to at most 2 saturated glowing shadows and 3 neon accents.
+**Rule:** Do not use a dark background with glowing cyan or neon accents unless the stated direction calls for it; then keep to at most 2 saturated glowing shadows and 3 neon accents (threshold is a convention, unverified).
 **Why:** Dark with glow is the generated default for anything described as a game or as technical, used for every genre alike.
 **Check:** On a dark screen (background channels ≤ 45), count saturated glowing shadows (more than 2 fails) and neon accents with a channel above 200 and saturation above 0.6 (more than 3 fails). See colour-contrast §9.
 **Wrong → Right:** Cozy puzzle game on near-black panels with cyan glow on every border → palette from the game's art, glow kept for one meaning.
@@ -103,7 +103,7 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
 
 ## §15 Do not use blurred glass everywhere
-**Rule:** Keep translucent background-blur surfaces to fewer than 3 per screen, and only where the direction calls for glass.
+**Rule:** Keep translucent background-blur surfaces to fewer than 3 per screen, and only where the direction calls for glass (threshold is a convention, unverified).
 **Why:** Three or more blurred-glass panels is the "glass everywhere" default applied without regard to genre.
 **Check:** Count surfaces that blur what is behind them; 3 or more fails.
 **Wrong → Right:** HUD, inventory, tooltip and dialog all as frosted glass in a fantasy game → opaque panels in the game's material.
@@ -138,21 +138,21 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103
 
 ## §20 Do not use one-sided accent stripes
-**Rule:** Do not mark panels, rows or callouts with a thick coloured stripe along one side only (one side 3 px or more with the other sides under 2 px, at 1x scale) on more than 2 elements.
+**Rule:** Do not mark panels, rows or callouts with a thick coloured stripe along one side only (one side 3 px or more with the other sides under 2 px, at 1x scale) on more than 2 elements (threshold is a convention, unverified).
 **Why:** The left-edge accent stripe is a stock generated decoration listed by three separate catalogues.
 **Check:** Count elements whose border is ≥ 3 px on one side and < 2 px on the others; more than 2 fails.
 **Wrong → Right:** Every quest row with a 4 px coloured left stripe → quest type shown by an icon, rows separated by spacing.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md ; https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c
 
 ## §21 Do not lay out stats as rows of big-number cards
-**Rule:** Do not present stats as 2 or more identical "large number over small label" cards or add decorative trend lines; set stats in an aligned table or list with one emphasised value.
+**Rule:** Do not present stats as 2 or more identical "large number over small label" cards or add decorative trend lines; set stats in an aligned table or list with one emphasised value (threshold is a convention, unverified).
 **Why:** The hero-metric card row is a dashboard default that gives every number the same weight.
 **Check:** Count large numeric display elements with the same big-number-small-label structure; 2 or more fails. No chart or trend line is purely decorative.
 **Wrong → Right:** Results screen with four equal cards, each a huge number over a tiny label → the score large, other stats in a right-aligned table below.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
 
 ## §22 Do not use monospace type for atmosphere
-**Rule:** Keep monospaced type to content that needs it (codes, aligned data) or to a direction that calls for it; more than 2 non-code monospaced elements on a screen fails.
+**Rule:** Keep monospaced type to content that needs it (codes, aligned data) or to a direction that calls for it; more than 2 non-code monospaced elements on a screen fails (threshold is a convention, unverified).
 **Why:** Monospace sprinkled over labels for a "technical" feel is a generated default.
 **Check:** Count monospaced text elements that are not codes or aligned data.
 **Wrong → Right:** Section labels, buttons and tooltips in monospace → monospace on the lobby code only.
@@ -180,14 +180,14 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Source:** https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md
 
 ## §26 Cut generic and repeated copy
-**Rule:** Write specific labels and remove repetition: a heading and the line under it must not share more than 40% of their words longer than 3 letters, and the same button label must not appear 3 or more times on a screen.
+**Rule:** Write specific labels and remove repetition: a heading and the line under it must not share more than 40% of their words longer than 3 letters, and the same button label must not appear 3 or more times on a screen (threshold is a convention, unverified).
 **Why:** Generated copy over-writes and repeats itself; one catalogue notes that cutting 30% of the copy often improves a screen.
 **Check:** Compare each heading with the text that follows it; count repeated button labels.
 **Wrong → Right:** Heading "Daily Rewards" over "Claim your daily rewards every day" → heading "Daily Rewards" over "Day 3 of 7: 200 gold".
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md ; https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c
 
 ## §27 Do not put grey text on coloured panels
-**Rule:** Replace neutral grey text on coloured surfaces with a tint of the surface hue or translucent white or black; more than 2 instances on a screen fails.
+**Rule:** Replace neutral grey text on coloured surfaces with a tint of the surface hue or translucent white or black; more than 2 instances on a screen fails (threshold is a convention, unverified).
 **Why:** Grey on colour looks muddy and is a catalogued tell.
 **Check:** Find text with channels between 80 and 180 and a spread under 15 on a coloured ancestor (see colour-contrast §13).
 **Wrong → Right:** Grey subtitle on a green panel → pale green subtitle.

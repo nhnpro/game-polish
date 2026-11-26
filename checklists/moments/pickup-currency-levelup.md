@@ -6,7 +6,7 @@ Also run: any-moment, and reward-claim for the screen that follows. Items are in
 
 - [ ] [value] Pickups idle with a bob or glint and are pulled to the player inside a radius. (moments-reward §1)
 - [ ] [value] Collecting plays a pop: a quick scale-up and vanish with a small burst. (moments-reward §2)
-- [ ] [value] Each pickup in a chain plays a blip one pitch step higher (1 semitone is ×1.06), with a cap. (moments-reward §3)
+- [ ] [value] Each pickup in a chain plays a blip one pitch step higher (1 semitone is ×1.06), with a cap (tuning start). (moments-reward §3)
 - [ ] [value] The counter reacts when the pickup arrives, not when it was collected. (moments-reward §4)
 - [ ] [value] Currency bursts outward from the source first, then homes in on the counter. (moments-reward §5)
 - [ ] [value] Arrivals are staggered, each with a tick that rises in pitch. (moments-reward §6)

@@ -80,7 +80,7 @@ Gameplay-moment feel (attack, hit, damage): see game-feel. Reduced motion and in
 **Wrong → Right:** 100 ms x 30 items = 3 s cascade with input blocked → 30 ms x 10 items = 300 ms, remaining items appear with the last, input live throughout.
 **Source:** Motion-guideline convention, source not fetched in the research (unverified)
 
-## §12 Animate only position, scale, rotation and opacity
+## §12 Do not animate sizes that layout depends on
 **Rule:** Animate properties that do not trigger layout (position offset, scale, rotation, opacity) and drive them from events; do not animate sizes that a layout container reads, and do not run always-on animations on idle UI.
 **Why:** Animating layout-driving sizes recomputes the layout of the whole container every frame, which shows up as stutter and neighbours jittering.
 **Check:** Find tweens on width, height or layout sizes inside layout containers, and animation components running while a menu is idle. On screen: profile an idle menu; no layout rebuilds occur.

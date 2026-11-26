@@ -9,7 +9,7 @@ Use when: always, for anything that loads, saves, calls a server, changes scene 
 - [ ] [value] A busy control keeps its label and width and shows a busy mark. (states §7)
 - [ ] [value] Purchases, claims and submits cannot fire twice. (hierarchy-actions §9)
 - [ ] [value] Heavy work runs off the main loop or in slices, so drawing and input never stop. (responsiveness §5)
-- [ ] [look] The loading animation keeps moving for the whole of every load, with no frozen frame. (responsiveness §5)
+- [ ] [look] The loading animation keeps moving for the whole of every load, with no frozen frame. (responsiveness §6)
 - [ ] [value] A full-screen load has motion, forward-only progress and a line saying what is happening. (responsiveness §6)
 - [ ] [value] Any wait that can exceed 10 s has a cancel or a way back. (responsiveness §7)
 - [ ] [value] Every network wait has a timeout that ends in an error with a retry. (responsiveness §7)

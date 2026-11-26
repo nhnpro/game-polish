@@ -221,7 +221,7 @@ Numbers marked "(tuning start, unverified)" have no located source: start there 
 **Source:** https://80.lv/articles/dead-cells-hidden-tricks-that-make-the-game-feel-fair ; exit cue and mercy mechanics (unverified)
 
 ## §32 Death — freeze, burst and sting
-**Rule:** On the killing blow hold a freeze or slow-motion of 150–500 ms (tuning start, unverified), then break the character apart or ragdoll it with a shake and rumble, duck or cut the music and play a distinct death sound.
+**Rule:** On the blow that kills the player, hold a freeze or slow-motion of 150–500 ms (tuning start, unverified), then break the character apart or ragdoll it with a shake and rumble, duck or cut the music and play a distinct death sound.
 **Why:** Shows the player exactly what killed them and marks the end of the attempt. A character that simply disappears leaves the player unsure what happened.
 **Check:** The death handler triggers freeze, a death visual, shake, rumble and audio change, all scaled by player settings. On screen: the cause of death is identifiable from the frozen frame.
 **Wrong → Right:** The character vanishes and the level reloads → a 150–500 ms hold (tuning start, unverified), a burst, and a death sound; Celeste zeroes speed, shakes the level and plays a Light/Medium rumble.

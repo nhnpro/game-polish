@@ -1,4 +1,4 @@
-@ cross-cutting/input-and-focus.md | Input and focus | always, for any screen a player can operate. Covers mouse, touch, keyboard and controller.
+@ cross-cutting/input-and-focus.md | Input and focus | always, for any screen a player can operate. Covers mouse, touch, keyboard and controller; focus and d-pad items are not applicable when the targets are touch-only.
 v Every screen opens with one element already focused | focus-navigation 1
 v A focus indicator is visible at all times when a non-pointer device is active | focus-navigation 2
 v The focus indicator is at least 2 px thick with at least 3:1 contrast against what it replaces | focus-navigation 3
@@ -85,7 +85,7 @@ v Text scales to 200% in the longest language without clipping | accessibility 1
 v Confirm copy names the object and the consequence, so it survives translation without a vague "Are you sure?" | hierarchy-actions 7
 
 @ cross-cutting/motion-timing.md | Motion and timing | anything on a UI screen moves, fades, counts or plays a sound.
-v Durations follow the type table: about 100 ms for press feedback, 200–300 ms for dialogs and panels, 500 ms as the ceiling | motion-feedback 1
+v Durations follow the type table: about 100 ms for press feedback, 200–300 ms for dialogs and panels, 500 ms as the ceiling for menus (celebrations and count-ups excepted) | motion-feedback 1
 v Every animation can be interrupted, and none blocks input | motion-feedback 2
 v Every input gets visible or audible feedback within 100 ms | motion-feedback 3
 v Nothing animates in from zero scale; entrances start at about 0.93 or larger with opacity | motion-feedback 4
@@ -94,7 +94,7 @@ v Exits are faster than entrances | motion-feedback 6
 v High-frequency actions (typing, list scrolling, rapid tab switching) are not animated | motion-feedback 7
 v Popovers and menus grow from the control that opened them | motion-feedback 8
 v Stagger is brief and plays once, not on every revisit | motion-feedback 11
-v Only position, scale, rotation and opacity are animated | motion-feedback 12
+v No size that a layout container reads is animated, and idle UI runs no always-on animation | motion-feedback 12
 v Every transition has a stated duration, easing, property and interrupt behaviour | motion-feedback 27
 v UI animation and timers run on real time, so menus work during pause and hit-stop | motion-feedback 26
 v Game state changes on the action frame; counters and flying rewards only present it | motion-feedback 25
@@ -102,7 +102,7 @@ v Overshoot is small, squash preserves volume, and one thing moves at a time | m
 v Each class of UI event has its own sound and, where supported, haptic | motion-feedback 14
 v Haptics use three consistent patterns: tick, thump, double pulse | motion-feedback 29
 v Repeated sounds are rate-limited and varied | motion-feedback 15
-v A sound lands on the frame of visual contact | motion-feedback 16
+l A sound lands on the frame of visual contact | motion-feedback 16
 v Feedback strength follows the importance of the event | motion-feedback 17
 v Motion never hides state or moves a target the player is about to press | motion-feedback 23
 v At most one idle loop animates per screen | motion-feedback 24
@@ -119,12 +119,12 @@ v Fonts were chosen for this game, not left at the default | slop-tells 7
 v No placeholder defaults remain: sample names, lorem text, default sprites, default sliders | slop-tells 5
 v Not everything is in a card | slop-tells 8
 v No uniform grid of three or more identical cards without a reason | slop-tells 9
-v Less than about 70% of the text is centred | slop-tells 10
-v Spacing, radius and size vary by meaning: more than two distinct spacing values are in use | slop-tells 11
+v Less than about 70% of the text is centred (convention) | slop-tells 10
+v Spacing, radius and size vary by meaning: more than two distinct spacing values are in use (convention) | slop-tells 11
 v Rounded rectangle plus generic shadow is not applied to every element | slop-tells 12
 v It is not dark mode with neon glow by default | slop-tells 13
 v No gradient-filled headings or numbers | slop-tells 14
-v Blurred glass is used on fewer than three surfaces | slop-tells 15
+v Blurred glass is used on fewer than three surfaces (convention) | slop-tells 15
 v No stretched sprites or unsliced panels | slop-tells 16
 v No generated image is used as final UI art without clean-up | slop-tells 17
 v No one-sided accent stripe on cards | slop-tells 20
@@ -157,7 +157,7 @@ v The HUD does not cover the character, the reticle or incoming threats | hud 4
 
 @ cross-cutting/colour.md | Colour choices | always, before picking any colour and again at the end.
 v The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it | colour-contrast 14
-v A colour-meaning table exists (for example gold = premium currency, red = danger) with no exceptions on any screen | colour-contrast 6
+v A colour-meaning table exists (for example gold = premium currency, orange = danger), and every collision between contexts is listed with how it is kept apart | colour-contrast 6
 v Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours | colour-contrast 7
 v The highest saturation is reserved for interactive and reward elements | colour-contrast 7
 v Body text contrast is at least 4.5:1 and large text at least 3:1 | colour-contrast 1
@@ -176,7 +176,7 @@ l A greyscale screenshot keeps the hierarchy and every state readable | colour-c
 v Shadows and borders are tinted toward the surface colour | radius-spacing 13
 v The accent is not the default indigo or a purple-to-blue gradient | slop-tells 6
 l The palette comes from the game's world and genre, not from a generic app theme | visual-language 2
-v A high-contrast mode and real colour options exist | accessibility 16
+v Colour options change the actual colours rather than filtering the screen | accessibility 16
 
 @ cross-cutting/never-stuck.md | Never feels stuck | always, for anything that loads, saves, calls a server, changes scene or does heavy work. A still screen with no explanation makes players press again and again.
 v Every press is acknowledged within 100 ms, even when its result is slow | responsiveness 1
@@ -186,7 +186,7 @@ v A control whose action is in flight ignores further presses | responsiveness 4
 v A busy control keeps its label and width and shows a busy mark | states 7
 v Purchases, claims and submits cannot fire twice | hierarchy-actions 9
 v Heavy work runs off the main loop or in slices, so drawing and input never stop | responsiveness 5
-l The loading animation keeps moving for the whole of every load, with no frozen frame | responsiveness 5
+l The loading animation keeps moving for the whole of every load, with no frozen frame | responsiveness 6
 v A full-screen load has motion, forward-only progress and a line saying what is happening | responsiveness 6
 v Any wait that can exceed 10 s has a cancel or a way back | responsiveness 7
 v Every network wait has a timeout that ends in an error with a retry | responsiveness 7

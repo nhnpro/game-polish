@@ -3,7 +3,7 @@
 Use when: always, before picking any colour and again at the end.
 
 - [ ] [value] The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it. (colour-contrast §14)
-- [ ] [value] A colour-meaning table exists (for example gold = premium currency, red = danger) with no exceptions on any screen. (colour-contrast §6)
+- [ ] [value] A colour-meaning table exists (for example gold = premium currency, orange = danger), and every collision between contexts is listed with how it is kept apart. (colour-contrast §6)
 - [ ] [value] Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours. (colour-contrast §7)
 - [ ] [value] The highest saturation is reserved for interactive and reward elements. (colour-contrast §7)
 - [ ] [value] Body text contrast is at least 4.5:1 and large text at least 3:1. (colour-contrast §1)
@@ -22,4 +22,4 @@ Use when: always, before picking any colour and again at the end.
 - [ ] [value] Shadows and borders are tinted toward the surface colour. (radius-spacing §13)
 - [ ] [value] The accent is not the default indigo or a purple-to-blue gradient. (slop-tells §6)
 - [ ] [look] The palette comes from the game's world and genre, not from a generic app theme. (visual-language §2)
-- [ ] [value] A high-contrast mode and real colour options exist. (accessibility §16)
+- [ ] [value] Colour options change the actual colours rather than filtering the screen. (accessibility §16)

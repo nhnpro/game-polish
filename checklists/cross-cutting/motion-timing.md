@@ -2,7 +2,7 @@
 
 Use when: anything on a UI screen moves, fades, counts or plays a sound.
 
-- [ ] [value] Durations follow the type table: about 100 ms for press feedback, 200–300 ms for dialogs and panels, 500 ms as the ceiling. (motion-feedback §1)
+- [ ] [value] Durations follow the type table: about 100 ms for press feedback, 200–300 ms for dialogs and panels, 500 ms as the ceiling for menus (celebrations and count-ups excepted). (motion-feedback §1)
 - [ ] [value] Every animation can be interrupted, and none blocks input. (motion-feedback §2)
 - [ ] [value] Every input gets visible or audible feedback within 100 ms. (motion-feedback §3)
 - [ ] [value] Nothing animates in from zero scale; entrances start at about 0.93 or larger with opacity. (motion-feedback §4)
@@ -11,7 +11,7 @@ Use when: anything on a UI screen moves, fades, counts or plays a sound.
 - [ ] [value] High-frequency actions (typing, list scrolling, rapid tab switching) are not animated. (motion-feedback §7)
 - [ ] [value] Popovers and menus grow from the control that opened them. (motion-feedback §8)
 - [ ] [value] Stagger is brief and plays once, not on every revisit. (motion-feedback §11)
-- [ ] [value] Only position, scale, rotation and opacity are animated. (motion-feedback §12)
+- [ ] [value] No size that a layout container reads is animated, and idle UI runs no always-on animation. (motion-feedback §12)
 - [ ] [value] Every transition has a stated duration, easing, property and interrupt behaviour. (motion-feedback §27)
 - [ ] [value] UI animation and timers run on real time, so menus work during pause and hit-stop. (motion-feedback §26)
 - [ ] [value] Game state changes on the action frame; counters and flying rewards only present it. (motion-feedback §25)
@@ -19,7 +19,7 @@ Use when: anything on a UI screen moves, fades, counts or plays a sound.
 - [ ] [value] Each class of UI event has its own sound and, where supported, haptic. (motion-feedback §14)
 - [ ] [value] Haptics use three consistent patterns: tick, thump, double pulse. (motion-feedback §29)
 - [ ] [value] Repeated sounds are rate-limited and varied. (motion-feedback §15)
-- [ ] [value] A sound lands on the frame of visual contact. (motion-feedback §16)
+- [ ] [look] A sound lands on the frame of visual contact. (motion-feedback §16)
 - [ ] [value] Feedback strength follows the importance of the event. (motion-feedback §17)
 - [ ] [value] Motion never hides state or moves a target the player is about to press. (motion-feedback §23)
 - [ ] [value] At most one idle loop animates per screen. (motion-feedback §24)

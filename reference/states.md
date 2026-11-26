@@ -3,8 +3,8 @@
 Element states (default, hover, pressed, focused, selected, disabled, loading, result) and screen states (loading, empty, partial, error, offline, too much data).
 Contrast of disabled text: see colour-contrast. Press timing on touch: see touch-responsive. Focus indicator: see focus-navigation.
 
-## §1 Every interactive element has all seven states
-**Rule:** Define a visibly different default, hover, pressed, focused, selected, disabled and loading state for every type of interactive element.
+## §1 Every interactive element has every state that applies to it
+**Rule:** For every type of interactive element, define a visibly different look for each state that applies to it on the declared input devices — from default, hover, pressed, focused, selected, disabled and loading — and name each state left out with its reason (no hover on touch-only builds, no selected state on a one-shot button).
 **Why:** Each state answers a different question (can I act, am I acting, is it chosen, did it work). A control with only default and hover gives a controller or touch player nothing: focus is invisible and presses feel dead.
 **Check:** List every button, tab, slot, toggle and list-row type; for each, find the style values for all 7 states and confirm no two are identical (most often the focused/selected colour equals the default colour). On screen: step through each state and screenshot it.
 **Wrong → Right:** A button style with 2 states (default, hover), focused colour equal to default colour → the same button with 7 distinct states, each reachable in a debug view.
