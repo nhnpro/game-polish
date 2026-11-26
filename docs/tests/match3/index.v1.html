@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sea-Glass Cove</title>
+<meta name="theme-color" content="#0b2a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* ===== Tokens ===================================================== */
+:root{
+  /* Tide: neutral water/slate ramp (cool when dark, warmer/greener when light) */
+  --tide-950:#061b20; --tide-900:#0b2a30; --tide-850:#0f343b; --tide-800:#133f47; --tide-700:#1a525b;
+  --tide-600:#236873; --tide-500:#2f828c; --tide-400:#55a3a6; --tide-300:#86c2bf; --tide-200:#b6dcd4; --tide-100:#dcefe8; --tide-50:#eef8f3;
+  /* Sand: panels */
+  --sand-50:#fcf6ea; --sand-100:#f5e8cf; --sand-200:#ebd6ae; --sand-300:#dcbd86; --sand-500:#b18850; --sand-600:#8f6a39; --sand-700:#6f4f26; --sand-900:#432c10;
+  /* Ink on sand (text) */
+  --ink:#14313a; --ink-soft:#5e4520;   /* secondary text on sand = darkened sand hue */
+  /* Coral: the primary action, nothing else */
+  --coral-300:#f6a07f; --coral-500:#c4471e; --coral-600:#a93b17; --coral-700:#8a3012; --coral-edge:#6e240b;
+  /* Brass gold: earned rewards only (coins, stars) */
+  --gold-300:#ffd978; --gold-400:#f3b833; --gold-600:#c98b12; --gold-800:#7a520a;
+  /* Kelp blue: selection, focus, current position */
+  --kelp-200:#bfe6ff; --kelp-300:#8fd3ff; --kelp-500:#3b93cf; --kelp-700:#1e5f8c;
+  /* Rose: warning / shortfall (always with an icon and words) */
+  --rose-300:#ffb0bf; --rose-500:#e0476b; --rose-700:#9e2141;
+
+  --display:"Fredoka","Trebuchet MS","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+
+  /* Scales */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-xs:6px; --r-s:10px; --r-m:16px; --r-l:24px; --r-pill:999px;
+
+  /* Elevation (tinted toward tide, light from above) */
+  --e1:0 2px 0 rgba(6,27,32,.35);
+  --e2:0 4px 0 rgba(6,27,32,.35), 0 8px 16px -6px rgba(6,27,32,.45);
+  --e3:0 10px 28px -8px rgba(6,27,32,.6);
+
+  --focus:#8fd3ff;
+  --ui-scale:1;
+  font-size:calc(16px * var(--ui-scale));
+}
+:root[data-contrast="high"]{
+  --tide-900:#03151a; --tide-850:#05191e; --tide-800:#072128; --tide-300:#cfeee8; --tide-200:#e8f7f3;
+  --sand-100:#fffaf0; --sand-50:#ffffff; --ink:#001017; --ink-soft:#3b2600; --focus:#ffffff;
+  --coral-500:#b83a12; --coral-600:#9c2f0c;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(120% 70% at 50% -10%, #1d5560 0%, var(--tide-900) 55%, var(--tide-950) 100%) fixed, var(--tide-900);
+  color:var(--tide-50); font:500 1rem/1.45 var(--body);
+  overflow:hidden; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+  font-variant-numeric:lining-nums;
+}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-touch-callout:none}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+svg.i.fill{fill:currentColor}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== App frame: content inset by safe area, background edge to edge ===== */
+#app{
+  position:fixed; inset:0;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  display:grid; grid-template-rows:1fr auto;
+}
+#stage{position:relative; width:100%; max-width:max(520px, min(760px, calc(100dvh - 240px))); margin:0 auto; min-height:0; height:100%}
+.screen:not(#s-game){max-width:520px;margin:0 auto}
+.screen{position:absolute; inset:0; display:flex; flex-direction:column; min-height:0; overflow-y:auto; overflow-x:hidden;
+  padding:var(--s3) var(--s4) var(--s4)}
+.screen:not(.on){display:none}
+
+/* Focus: dark gap + light ring, works on water and on sand */
+:focus{outline:none}
+.kbd :focus, .pad :focus{outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--tide-950), var(--sh,0 0 0 0 transparent)}
+
+/* ===== Buttons ===== */
+.btn{
+  --face:var(--sand-100); --edge:var(--sand-500); --txt:var(--ink);
+  --sh:0 4px 0 var(--edge), 0 8px 14px -6px rgba(6,27,32,.5);
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:var(--s2);
+  min-height:52px; min-width:52px; padding:0 var(--s5) 0 var(--s4);
+  border-radius:var(--r-m); background:linear-gradient(var(--face),var(--face)) padding-box;
+  color:var(--txt); font:600 1.125rem/1 var(--display); letter-spacing:.01em;
+  box-shadow:var(--sh); transform:translateY(0);
+  transition:transform 90ms ease-out, box-shadow 90ms ease-out, filter 120ms ease-out;
+  text-align:center;
+}
+.btn::before{content:"";position:absolute;inset:3px 3px auto 3px;height:40%;border-radius:calc(var(--r-m) - 3px) calc(var(--r-m) - 3px) var(--r-xs) var(--r-xs);background:rgba(255,255,255,.22);pointer-events:none}
+.btn .lbl{padding-top:.08em} /* Fredoka sits low: nudge to centre cap height */
+.btn.primary{--face:var(--coral-500); --edge:var(--coral-edge); --txt:#fff; font-size:1.3rem; min-height:58px; text-shadow:0 1px 0 rgba(90,25,5,.55)}
+.btn.secondary{--face:var(--sand-100); --edge:var(--sand-500); --txt:var(--ink)}
+.btn.tertiary{--face:var(--tide-800); --edge:var(--tide-950); --txt:var(--tide-100); --sh:0 3px 0 var(--edge)}
+.btn.tertiary::before{background:rgba(255,255,255,.07)}
+.btn.icon{padding:0; width:52px}
+.btn.icon.tertiary{width:52px}
+@media (hover:hover){ .btn:hover{filter:brightness(1.07)} }
+.btn:active, .btn.pressing{transform:translateY(3px); --sh:0 1px 0 var(--edge), 0 3px 6px -4px rgba(6,27,32,.5); filter:brightness(.94)}
+.btn[aria-disabled="true"]{--face:var(--tide-700); --edge:var(--tide-950); --txt:var(--tide-200); text-shadow:none}
+.btn[aria-disabled="true"]::before{opacity:.25}
+.btn[aria-pressed="true"]{--face:var(--kelp-200); --edge:var(--kelp-700); --txt:var(--ink)}
+.btn.wide{width:100%}
+.coinmark{width:22px;height:22px;flex:none}
+
+/* ===== Top bar (same place on every screen) ===== */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);min-height:56px;margin-bottom:var(--s3)}
+.topbar > :first-child{flex:none}
+.topbar .coinpill{margin-left:auto}
+.topbar h1,.topbar > span{flex:1 1 0;margin:0;font:600 1.5rem/1.1 var(--display);color:var(--tide-50);overflow-wrap:break-word;hyphens:auto;text-wrap:balance;min-width:min(7ch,100%)}
+.coinpill{display:inline-flex;align-items:center;gap:var(--s2);height:40px;padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-pill);
+  background:var(--tide-950);box-shadow:inset 0 0 0 2px var(--tide-700);font:600 1.125rem/1 var(--display);color:var(--gold-300)}
+.coinpill .amt{min-width:4.2ch;text-align:right;padding-top:.08em}
+.coinpill.bump{animation:bump 260ms ease-out}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ===== Splash ===== */
+#s-splash{justify-content:center;align-items:stretch;gap:var(--s5);padding-bottom:var(--s6)}
+.title-block{display:grid;justify-items:center;gap:var(--s3);margin-top:auto}
+.title-gems{display:flex;gap:var(--s2)}
+.title-gems svg{width:44px;height:44px}
+.title-gems svg:nth-child(odd){transform:translateY(6px)}
+.logo{margin:0;font:700 clamp(2.6rem,12vw,3.6rem)/.95 var(--display);text-align:center;color:var(--sand-100);
+  text-shadow:0 3px 0 var(--sand-600),0 6px 0 var(--tide-950);letter-spacing:.005em;text-wrap:balance}
+.logo small{display:block;font-size:.42em;letter-spacing:.14em;color:var(--tide-200);text-shadow:none;margin-top:var(--s2);font-weight:600}
+.tagline{text-wrap:balance;margin:0;color:var(--tide-200);text-align:center;max-width:30ch;justify-self:center;font-size:1.05rem}
+.menu{display:grid;gap:var(--s4);width:min(100%,320px);justify-self:center;margin:auto auto 0}
+.savenote{display:flex;gap:var(--s2);align-items:flex-start;color:var(--rose-300);font-size:.95rem;max-width:34ch;margin:0 auto}
+
+/* ===== Map ===== */
+.chips{display:flex;gap:var(--s3);margin-bottom:var(--s3)}
+.chips .btn{flex:1;min-height:48px;font-size:1rem;padding:0 var(--s3)}
+.chips .badge{min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:var(--r-pill);background:var(--ink);color:var(--sand-50);font:700 .9rem/1.6em var(--body);display:inline-block}
+.mapwrap{flex:1;min-height:0;overflow:auto;position:relative;border-radius:var(--r-l);
+  background:radial-gradient(90% 60% at 30% 20%, rgba(255,255,255,.06), transparent 70%), linear-gradient(180deg,var(--tide-800),var(--tide-850));
+  box-shadow:inset 0 0 0 2px rgba(134,194,191,.12)}
+.map{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4) var(--s3);padding:var(--s5) var(--s4)}
+.map svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:relative;justify-self:center;display:grid;justify-items:center;gap:var(--s1);width:84px;padding:var(--s1) 0 var(--s2);border-radius:var(--r-l)}
+.node .disc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 1.5rem/1 var(--display);
+  background:var(--sand-100);color:var(--ink);box-shadow:0 4px 0 var(--sand-500),0 8px 12px -6px rgba(6,27,32,.6);transition:transform 90ms ease-out}
+.node .disc span{padding-top:.08em}
+.node:active .disc{transform:translateY(3px)}
+.node .stars{display:flex;gap:2px;height:18px}
+.node .stars svg{width:18px;height:18px}
+.star-on{color:var(--gold-400)} .star-off{color:var(--tide-400)}
+.node.locked .disc{background:var(--tide-700);color:var(--tide-200);box-shadow:0 4px 0 var(--tide-950)}
+.node.current .disc{background:var(--coral-500);color:#fff;box-shadow:0 4px 0 var(--coral-edge),0 8px 12px -6px rgba(6,27,32,.6)}
+.node.current .tag{color:var(--coral-300)}
+.node .tag{font:700 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--kelp-200);height:18px;display:flex;align-items:center}
+.node.sel .disc{outline:3px solid var(--kelp-300);outline-offset:4px}
+.mapdetail{margin-top:var(--s3);display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s4);align-items:center;
+  background:var(--sand-100);color:var(--ink);border-radius:var(--r-l);padding:var(--s4);box-shadow:var(--e2)}
+.mapdetail h2{margin:0;font:600 1.35rem/1.1 var(--display)}
+.mapdetail p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.mapdetail .facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-weight:700;color:var(--ink);font-size:.95rem}
+.mapdetail .btn{grid-row:1 / span 2;grid-column:2}
+.mapdetail .lockline{display:flex;gap:var(--s2);align-items:center;color:var(--ink-soft);font-weight:700}
+
+/* ===== Gameplay ===== */
+#s-game{padding-top:var(--s2);gap:var(--s3)}
+.hud{display:grid;grid-template-columns:52px 1fr auto;gap:var(--s3);align-items:center}
+.hud .mid{min-width:0;display:grid;gap:2px}
+.hud .lvl{font:600 1.25rem/1.1 var(--display);color:var(--tide-50);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .slot{height:1.35rem;font:700 .95rem/1.35rem var(--body);color:var(--kelp-200);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .slot.chain{color:var(--gold-300)}
+.moves{display:grid;justify-items:center;min-width:76px;padding:var(--s1) var(--s3) var(--s2);border-radius:var(--r-m);background:var(--sand-100);color:var(--ink);box-shadow:var(--e1)}
+.moves .k{font:800 .72rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:4px;align-items:center}
+.moves .k svg{width:14px;height:14px;stroke-width:2.5}
+.moves .v{font:700 2rem/1 var(--display);min-width:2ch;text-align:center}
+.moves.low{background:#ffe3e8;box-shadow:0 0 0 3px var(--rose-500)}
+.moves.low .k{color:var(--rose-700)}
+.moves.pop{animation:bump 300ms ease-out}
+.scorebar{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);align-items:end}
+.scorebar .lab{font:800 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--tide-200)}
+.scorebar .val{font:600 1.2rem/1 var(--display);color:var(--tide-50);text-align:right}
+.scorebar .val small{font:700 .85rem/1 var(--body);color:var(--tide-200)}
+.bar{grid-column:1 / -1;position:relative;height:18px;border-radius:var(--r-pill);background:var(--tide-950);box-shadow:inset 0 0 0 2px var(--tide-700)}
+.bar .fill{position:absolute;left:3px;top:3px;bottom:3px;width:0;border-radius:var(--r-pill);background:linear-gradient(180deg,#ffe7a3,var(--gold-400) 60%,var(--gold-600));transition:width 260ms ease-out;max-width:calc(100% - 6px)}
+.bar .tick{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
+.bar .tick svg{width:22px;height:22px;stroke:var(--tide-200);stroke-width:1.8;fill:var(--tide-900)}
+.bar .tick.got svg{stroke:var(--gold-800);fill:var(--gold-300)}
+.bar .tick.pop{animation:bump 320ms ease-out}
+
+.boardwrap{flex:1;min-height:0;container-type:size;display:grid;place-items:center;position:relative}
+.board{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;border-radius:var(--r-l);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.05),transparent 40%),
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,.035) 0 25%, transparent 0 50%) 0 0/25% 25%,
+    #29474d;
+  box-shadow:inset 0 0 0 3px #1b363c, inset 0 6px 16px rgba(0,0,0,.25), var(--e2);
+  touch-action:none; overflow:hidden; --p:2.2%}
+.board .clip{position:absolute;inset:var(--p);overflow:hidden;border-radius:calc(var(--r-l) - 6px)}
+.gem{position:absolute;left:calc(var(--c) * 12.5%);top:calc(var(--r) * 12.5%);width:12.5%;height:12.5%;will-change:transform}
+.gem .gi{position:absolute;inset:6%;transition:transform 110ms ease-out}
+.gem .gi svg{width:100%;height:100%;display:block;overflow:visible}
+.gem.sel .gi{transform:scale(1.13) translateY(-3%)}
+.gem.sel::after{content:"";position:absolute;inset:1px;border-radius:26%;box-shadow:inset 0 0 0 3px var(--kelp-300), inset 0 0 0 5px rgba(6,27,32,.75)}
+.gem.nb::before{content:"";position:absolute;inset:4%;border-radius:26%;border:2px dashed var(--kelp-200);opacity:.85}
+@media (hover:hover){ .board:not(.busy) .gem:hover .gi{transform:scale(1.06)} .board:not(.busy) .gem.sel:hover .gi{transform:scale(1.13) translateY(-3%)} }
+.cursor{position:absolute;left:calc(var(--c) * 12.5%);top:calc(var(--r) * 12.5%);width:12.5%;height:12.5%;pointer-events:none;z-index:5;display:none}
+.cursor::after{content:"";position:absolute;inset:1%;border-radius:24%;border:3px solid #fff;box-shadow:0 0 0 2px var(--tide-950), inset 0 0 0 2px var(--tide-950)}
+.kbd .board:focus .cursor, .pad .board:focus .cursor{display:block}
+.board.targeting{cursor:crosshair}
+.board.targeting .cursor::after{border-style:dashed;border-color:var(--gold-300)}
+.board .fx{position:absolute;inset:var(--p);pointer-events:none;z-index:6}
+.beam{position:absolute;background:linear-gradient(90deg,transparent,rgba(255,250,220,.95),transparent);border-radius:var(--r-pill)}
+.beam.v{background:linear-gradient(180deg,transparent,rgba(255,250,220,.95),transparent)}
+.spark{position:absolute;width:3%;height:3%;border-radius:50%}
+.float{position:absolute;font:700 1.1rem/1 var(--display);color:#fff;text-shadow:0 2px 0 var(--tide-950),0 0 6px var(--tide-950);transform:translate(-50%,-50%);white-space:nowrap}
+.boardnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:rgba(6,27,32,.88);color:#fff;font:600 1.15rem/1.2 var(--display);z-index:7;pointer-events:none;text-align:center;max-width:80%}
+
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);container-type:inline-size}
+.boost{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:var(--s2) var(--s1);
+  border-radius:var(--r-m);background:var(--sand-100);color:var(--ink);box-shadow:var(--sh);
+  --sh:0 4px 0 var(--sand-500),0 8px 12px -6px rgba(6,27,32,.5);transition:transform 90ms ease-out,box-shadow 90ms ease-out}
+.boost .nm{font:700 min(.9rem,5.2cqw)/1.1 var(--body);text-align:center;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.boost .why{text-align:center;max-width:100%}
+.boost svg.i{width:28px;height:28px}
+.boost .cnt{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;padding:0 6px;border-radius:var(--r-pill);
+  background:var(--kelp-700);color:#fff;font:700 .95rem/28px var(--body);text-align:center;box-shadow:0 0 0 3px var(--tide-900)}
+.boost.empty{background:var(--tide-700);color:var(--tide-100);--sh:0 4px 0 var(--tide-950)}
+.boost.empty .cnt{background:var(--tide-950);color:var(--tide-200)}
+.boost .why{font:700 min(.75rem,4.4cqw)/1 var(--body);color:var(--tide-200);letter-spacing:.04em}
+.boost:active{transform:translateY(3px);--sh:0 1px 0 var(--sand-500)}
+.boost.empty:active{--sh:0 1px 0 var(--tide-950)}
+.boost[aria-pressed="true"]{background:var(--kelp-200);--sh:0 4px 0 var(--kelp-700)}
+@media (hover:hover){ .boost:hover{filter:brightness(1.06)} }
+.boost.got{animation:bump 300ms ease-out}
+
+/* Landscape phones: board left, HUD + tray right */
+@media (orientation:landscape) and (max-height:560px){
+  #stage{max-width:none}
+  #s-game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto auto 1fr auto;column-gap:var(--s4);row-gap:var(--s2);padding-top:var(--s3)}
+  #s-game .hud{grid-column:2;grid-row:1}
+  #s-game .scorebar{grid-column:2;grid-row:2}
+  #s-game .boardwrap{grid-column:1;grid-row:1 / -1}
+  #s-game .tray{grid-column:2;grid-row:4}
+  .screen:not(#s-game){max-width:720px;margin:0 auto}
+  #s-splash{flex-direction:row;align-items:center}
+  #s-splash .title-block{margin:auto}
+  #s-splash .menu{margin:auto}
+  .map{grid-template-columns:repeat(6,1fr)}
+}
+
+/* ===== Lists: inventory + shop ===== */
+.scroll{flex:1;min-height:0;overflow:auto;margin:0 calc(var(--s2) * -1);padding:var(--s2)}
+.invgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:var(--s3)}
+.cell{position:relative;display:grid;justify-items:center;gap:var(--s1);padding:var(--s4) var(--s2) var(--s3);border-radius:var(--r-m);
+  background:var(--sand-100);color:var(--ink);box-shadow:var(--sh);--sh:0 4px 0 var(--sand-500)}
+.cell .art{width:56px;height:56px;border-radius:var(--r-s);display:grid;place-items:center}
+.cell .art svg.i{width:34px;height:34px}
+.cell .nm{font:700 .95rem/1.15 var(--body);text-align:center}
+.cell .cnt{position:absolute;top:var(--s2);right:var(--s2);font:700 1rem/1 var(--display);min-width:2.6ch;text-align:right}
+.cell.none{background:var(--tide-800);color:var(--tide-100);--sh:0 4px 0 var(--tide-950)}
+.cell.none .tagnone{font:800 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--tide-200)}
+.cell.sel{box-shadow:0 0 0 3px var(--tide-900),0 0 0 6px var(--kelp-300),var(--sh)}
+.art.h{background:#f7d9c4;color:#8a3c17} .art.s{background:#d4eadf;color:#1f5e47} .art.m{background:#d8e4f7;color:#24497d}
+.cell.none .art{background:var(--tide-700);color:var(--tide-200)}
+.detail{margin-top:var(--s4);background:var(--sand-100);color:var(--ink);border-radius:var(--r-l);padding:var(--s4);display:grid;gap:var(--s2);box-shadow:var(--e2)}
+.detail h2{margin:0;font:600 1.3rem/1.1 var(--display);display:flex;justify-content:space-between;gap:var(--s3)}
+.detail p{margin:0;color:var(--ink-soft);max-width:60ch}
+.detail .how{display:flex;gap:var(--s2);align-items:flex-start;color:var(--ink);font-weight:700}
+.detail .how svg{margin-top:1px}
+.emptystate{display:grid;justify-items:center;text-align:center;gap:var(--s3);padding:var(--s6) var(--s4);margin:auto 0}
+.emptystate .ill{width:96px;height:96px;border-radius:50%;background:var(--tide-800);display:grid;place-items:center;color:var(--tide-300)}
+.emptystate .ill svg{width:48px;height:48px;stroke-width:1.6}
+.emptystate h2{margin:0;font:600 1.5rem/1.15 var(--display)}
+.emptystate p{margin:0;color:var(--tide-200);max-width:32ch;text-wrap:pretty}
+.emptystate .acts{display:grid;gap:var(--s3);width:min(100%,300px);margin-top:var(--s2)}
+
+.shoplist{display:grid;gap:var(--s4)}
+.offer{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"art info" "buy buy";gap:var(--s3) var(--s4);align-items:center;
+  padding:var(--s4);border-radius:var(--r-l);background:var(--sand-100);color:var(--ink);box-shadow:var(--e2)}
+.offer .art{grid-area:art;width:64px;height:64px;border-radius:var(--r-m);display:grid;place-items:center}
+.offer .art svg.i{width:38px;height:38px}
+.offer .info{grid-area:info;min-width:0}
+.offer h2{margin:0;font:600 1.25rem/1.15 var(--display)}
+.offer p{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+.offer .own{display:inline-flex;align-items:center;gap:4px;margin-top:var(--s1);font:800 .8rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--kelp-700)}
+.offer .own svg{width:16px;height:16px}
+.offer .buyrow{grid-area:buy;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.offer .buy{min-width:132px;flex:none}
+.offer .buy .price{min-width:2.6ch;text-align:right}
+.offer .short{display:flex;align-items:center;gap:6px;color:var(--rose-700);font-weight:800;font-size:.95rem;flex:1;min-width:12ch}
+.offer.bought .art{animation:bump 320ms ease-out}
+.shophint{margin:var(--s4) 0 0;color:var(--tide-200);font-size:.95rem;display:flex;gap:var(--s2);align-items:flex-start}
+
+/* ===== Results ===== */
+.result{justify-content:flex-start}
+.result .hero{display:grid;justify-items:center;gap:var(--s3);margin:var(--s4) 0 var(--s5);text-align:center}
+.result .badge{width:104px;height:104px;border-radius:50%;display:grid;place-items:center}
+.result .badge svg.i{width:56px;height:56px;stroke-width:1.8}
+#s-win .badge{background:var(--gold-400);color:var(--gold-800);box-shadow:0 6px 0 var(--gold-600),0 0 0 8px rgba(243,184,51,.18)}
+#s-fail .badge{background:var(--tide-700);color:var(--tide-100);box-shadow:0 6px 0 var(--tide-950)}
+.result h1{margin:0;font:600 2.1rem/1.05 var(--display);text-wrap:balance;max-width:14ch}
+.result .sub{margin:0;color:var(--tide-200);font-size:1.05rem;max-width:30ch;text-wrap:balance}
+.bigstars{display:flex;gap:var(--s3);justify-content:center;align-items:flex-end;height:64px}
+.bigstars svg{width:52px;height:52px;stroke:var(--tide-950);stroke-width:1.2}
+.bigstars svg:nth-child(2){width:62px;height:62px}
+.bigstars .off{color:var(--tide-700)} .bigstars .on{color:var(--gold-400)}
+.tally{display:grid;grid-template-columns:auto auto;justify-content:center;gap:var(--s2) var(--s5);margin:0 auto var(--s5);padding:var(--s4) var(--s5);
+  background:var(--tide-850);border-radius:var(--r-l);font-size:1.05rem;box-shadow:inset 0 0 0 2px var(--tide-700)}
+.tally dt{color:var(--tide-200);font-weight:700}
+.tally dd{margin:0;text-align:right;font:600 1.25rem/1.2 var(--display);color:var(--tide-50);min-width:6ch}
+.tally dd.coins{color:var(--gold-300);display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.tally .rec{grid-column:1 / -1;text-align:center;color:var(--kelp-200);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;min-height:1.2em}
+.result .acts{display:grid;gap:var(--s3);width:min(100%,340px);margin:auto auto 0}
+.result .acts .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.saveerr{display:flex;gap:var(--s2);align-items:center;justify-content:center;flex-wrap:wrap;color:var(--rose-300);font-weight:700;margin:0 0 var(--s3)}
+
+/* ===== Dialogs ===== */
+#scrim{position:fixed;inset:0;background:rgba(4,18,22,.72);z-index:40;opacity:0;pointer-events:none;transition:opacity 180ms ease-out}
+#scrim.on{opacity:1;pointer-events:auto}
+.dlg{position:fixed;left:50%;top:50%;z-index:41;width:min(calc(100vw - 32px),420px);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:auto;transform:translate(-50%,-50%);background:var(--sand-100);color:var(--ink);border-radius:var(--r-l);padding:var(--s5) var(--s4) var(--s4);box-shadow:var(--e3)}
+.dlg:not(.on){display:none}
+.dlg h2{margin:0 0 var(--s2);font:600 1.5rem/1.1 var(--display);text-wrap:balance}
+.dlg p{margin:0 0 var(--s4);color:var(--ink-soft);text-wrap:pretty}
+.dlg .stack{display:grid;gap:var(--s3)}
+.dlg .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.dlg .btn.tertiary{--face:var(--sand-200); --edge:var(--sand-500); --txt:var(--ink)}
+.dlg .btn.danger{--face:var(--sand-50); --edge:var(--rose-700); --txt:var(--rose-700); box-shadow:var(--sh), inset 0 0 0 2px var(--rose-500)}
+.dlg .btn.danger:active{box-shadow:var(--sh), inset 0 0 0 2px var(--rose-500)}
+.dlghead{display:grid;grid-template-columns:1fr 52px;align-items:start;gap:var(--s3);margin-bottom:var(--s3)}
+.dlghead h2{margin:var(--s2) 0 0}
+.set{display:grid;gap:var(--s4)}
+.row{display:grid;gap:var(--s1)}
+.row .top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3)}
+.row label,.row .lab{font:700 1rem/1.2 var(--body);color:var(--ink)}
+.row .desc{font-size:.88rem;color:var(--ink-soft);line-height:1.35}
+.row .val{font:600 1rem/1 var(--display);min-width:4.5ch;text-align:right}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;touch-action:pan-y}
+.range::-webkit-slider-runnable-track{height:10px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--kelp-500) var(--pct,50%),var(--sand-300) var(--pct,50%))}
+.range::-moz-range-track{height:10px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--kelp-500) var(--pct,50%),var(--sand-300) var(--pct,50%))}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--kelp-700);box-shadow:0 2px 0 rgba(6,27,32,.35)}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--kelp-700)}
+.kbd .range:focus, .pad .range:focus{outline-offset:2px;border-radius:var(--r-s)}
+.toggle{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-pill);background:var(--sand-200);font:700 .95rem/1 var(--body);color:var(--ink)}
+.toggle .knob{width:44px;height:26px;border-radius:var(--r-pill);background:var(--sand-500);position:relative;transition:background 120ms ease-out}
+.toggle .knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform 120ms ease-out}
+.toggle[aria-checked="true"] .knob{background:var(--kelp-700)}
+.toggle[aria-checked="true"] .knob::after{transform:translateX(18px)}
+.toggle .st{min-width:2.6ch}
+.seg{display:flex;gap:var(--s2);flex-wrap:wrap}
+.seg button{min-height:44px;min-width:56px;padding:0 var(--s3);border-radius:var(--r-s);background:var(--sand-200);color:var(--ink);font:700 .95rem/1 var(--body);display:inline-flex;align-items:center;gap:4px}
+.seg button[aria-checked="true"]{background:var(--kelp-700);color:#fff}
+.seg button svg{width:16px;height:16px;stroke-width:3}
+
+/* ===== Overlays ===== */
+#toasts{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:60;display:grid;gap:var(--s2);width:min(calc(100vw - 32px),420px);pointer-events:none}
+.toast{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--tide-950);color:var(--tide-50);
+  box-shadow:inset 0 0 0 2px var(--tide-600),var(--e3);font-weight:700;line-height:1.3}
+.toast.warn{box-shadow:inset 0 0 0 2px var(--rose-500),var(--e3)}
+.toast.warn svg{color:var(--rose-300)}
+.toast.good svg{color:var(--gold-300)}
+.toast .undo{pointer-events:auto;margin-left:auto;align-self:center;min-height:40px;padding:0 var(--s3);border-radius:var(--r-s);background:var(--sand-100);color:var(--ink);font:700 .95rem/1 var(--body)}
+#fxlayer{position:fixed;inset:0;pointer-events:none;z-index:55}
+.flycoin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px}
+.confetti{position:absolute;width:10px;height:14px;border-radius:3px}
+#flash{position:fixed;inset:0;background:#fff7e0;opacity:0;pointer-events:none;z-index:50}
+
+#legend{display:none;justify-content:center;gap:var(--s2) var(--s4);flex-wrap:wrap;padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom,0px));
+  background:var(--tide-950);color:var(--tide-100);font:700 .9rem/1.2 var(--body);border-top:2px solid var(--tide-800)}
+.kbd #legend,.pad #legend{display:flex}
+#legend .k{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#legend kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;border-radius:var(--r-xs);background:var(--tide-100);color:var(--tide-950);font:700 .85rem/1 var(--body);box-shadow:0 2px 0 var(--tide-400)}
+#legend kbd.round{border-radius:50%;min-width:26px;padding:0}
+
+@media (orientation:landscape) and (max-height:560px){
+  .result{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:var(--s5);align-content:start}
+  .result .topbar{grid-column:1 / -1;margin-bottom:0}
+  .result .hero{grid-column:1;margin:0 0 var(--s3)}
+  .result .tally,.result .saveerr{grid-column:1;margin-bottom:0}
+  .result .acts{grid-column:2;grid-row:2 / span 3;margin:0;align-self:center}
+  .result .badge{width:64px;height:64px} .result .badge svg.i{width:36px;height:36px}
+  .result h1{font-size:1.6rem} .bigstars{height:48px} .bigstars svg{width:40px;height:40px} .bigstars svg:nth-child(2){width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){ .btn,.boost,.gem .gi,.node .disc{transition:none} }
+.rm .btn,.rm .boost,.rm .gem .gi{transition:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4.5v4h4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.5L5.5 4.5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0a2.7 2.7 0 0 0 5.4 0a2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.2 5.7.82-4.13 4.03.98 5.69L12 16.66l-5.1 2.68.98-5.69L3.75 9.62l5.7-.82z"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M13.5 4.5l6 6-2.5 2.5-6-6z"/><path d="M12.2 8.8L4.6 16.4a1.6 1.6 0 0 0 0 2.3l.7.7a1.6 1.6 0 0 0 2.3 0l7.6-7.6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4"/><path d="M4 20L20 4"/><path d="M20 16v4h-4"/><path d="M14.5 14.5L20 20"/><path d="M4 4l5 5"/></symbol>
+    <symbol id="i-moves" viewBox="0 0 24 24"><path d="M7 4L3.5 7.5 7 11"/><path d="M3.5 7.5H17"/><path d="M17 13l3.5 3.5L17 20"/><path d="M20.5 16.5H7"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c2.2 0 2.2-2 4.5-2S9.8 9 12 9s2.2-2 4.5-2S18.8 9 21 9"/><path d="M3 15c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.2-2 4.5-2 2.3 2 4.5 2"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.2"/><path d="M12 16.3v.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.3"/><path d="M12 7.7v.01"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f3b833" stroke="#7a520a" stroke-width="1.6"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#c98b12" stroke-width="1.6"/><path d="M8.2 8.6a5 5 0 0 1 3-1.8" stroke="#fff3c4" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/></symbol>
+    <symbol id="i-dpad" viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <div id="stage">
+
+    <!-- SPLASH -->
+    <section class="screen" id="s-splash" aria-label="Title">
+      <div class="title-block">
+        <div class="title-gems" id="titleGems" aria-hidden="true"></div>
+        <h1 class="logo">Sea-Glass Cove<small>A TIDE-POOL MATCH-THREE</small></h1>
+        <p class="tagline">Swap the pebbles the sea left behind. Line up three or more before the tide turns.</p>
+      </div>
+      <div class="menu" data-wrap>
+        <button class="btn primary wide" id="b-play" data-focus><svg class="i fill"><use href="#i-play"/></svg><span class="lbl">Play</span></button>
+        <button class="btn secondary wide" id="b-settings1"><svg class="i"><use href="#i-sliders"/></svg><span class="lbl">Settings</span></button>
+        <p class="savenote" id="saveNote" hidden><svg class="i"><use href="#i-alert"/></svg><span>This browser won’t let the game save. You can play, but progress lasts only until you close the tab.</span></p>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="screen" id="s-map" aria-label="Level map">
+      <header class="topbar">
+        <button class="btn icon tertiary" data-back aria-label="Back to title"><svg class="i"><use href="#i-back"/></svg></button>
+        <h1>The Cove</h1>
+        <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
+      </header>
+      <div class="chips">
+        <button class="btn secondary" id="b-inv"><svg class="i"><use href="#i-bag"/></svg><span class="lbl">Bag</span><span class="badge num" id="bagCount">0</span></button>
+        <button class="btn secondary" id="b-shop"><svg class="i"><use href="#i-shop"/></svg><span class="lbl">Shop</span></button>
+      </div>
+      <div class="mapwrap"><div class="map" id="map"></div></div>
+      <div class="mapdetail" id="mapDetail"></div>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="s-game" aria-label="Level">
+      <div class="hud">
+        <button class="btn icon tertiary" id="b-pause" aria-label="Pause"><svg class="i"><use href="#i-pause"/></svg></button>
+        <div class="mid"><div class="lvl" id="hudLevel">Level 1</div><div class="slot" id="hudSlot" aria-live="polite"></div></div>
+        <div class="moves" id="hudMoves"><span class="k"><svg class="i"><use href="#i-moves"/></svg><span id="movesLabel">Moves</span></span><span class="v num" id="movesVal">20</span></div>
+      </div>
+      <div class="scorebar">
+        <span class="lab">Score</span><span class="val num"><span id="scoreVal">0</span> <small>/ <span id="goalVal">0</span></small></span>
+        <div class="bar" id="bar"><div class="fill" id="barFill"></div></div>
+      </div>
+      <div class="boardwrap">
+        <div class="board" id="board" tabindex="0" role="grid" aria-label="Board, 8 by 8. Arrow keys move, Enter picks a pebble, then an arrow swaps it.">
+          <div class="clip" id="clip"><div class="cursor" id="cursor"></div></div>
+          <div class="fx" id="fx"></div>
+        </div>
+      </div>
+      <div class="tray" id="tray">
+        <button class="boost" data-b="hammer"><span class="cnt num">0</span><svg class="i"><use href="#i-hammer"/></svg><span class="nm">Hammer</span><span class="why"></span></button>
+        <button class="boost" data-b="shuffle"><span class="cnt num">0</span><svg class="i"><use href="#i-shuffle"/></svg><span class="nm">Shuffle</span><span class="why"></span></button>
+        <button class="boost" data-b="moves"><span class="cnt num">0</span><svg class="i"><use href="#i-moves"/></svg><span class="nm">+5 Moves</span><span class="why"></span></button>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="screen" id="s-inv" aria-label="Booster bag">
+      <header class="topbar">
+        <button class="btn icon tertiary" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+        <h1>Booster Bag</h1>
+        <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
+      </header>
+      <div class="scroll" id="invBody"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="screen" id="s-shop" aria-label="Shop">
+      <header class="topbar">
+        <button class="btn icon tertiary" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+        <h1>Tide Shop</h1>
+        <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
+      </header>
+      <div class="scroll"><div class="shoplist" id="shopList" data-wrap></div>
+        <p class="shophint"><svg class="i"><use href="#i-info"/></svg><span>Coins come from clearing levels. Each star adds 10 coins, and a first clear adds 20 more.</span></p></div>
+    </section>
+
+    <!-- WIN -->
+    <section class="screen result" id="s-win" aria-label="Level complete">
+      <header class="topbar">
+        <button class="btn icon tertiary" data-back aria-label="Back to map"><svg class="i"><use href="#i-map"/></svg></button>
+        <span></span>
+        <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
+      </header>
+      <div class="hero">
+        <div class="bigstars" id="winStars" aria-label="Stars"></div>
+        <h1 id="winTitle">Level 1 cleared</h1>
+      </div>
+      <dl class="tally">
+        <dt>Score</dt><dd class="num" id="winScore">0</dd>
+        <dt>Coins</dt><dd class="num coins"><span>+</span><span id="winCoins">0</span><svg class="coinmark" id="winCoinIcon"><use href="#i-coin"/></svg></dd>
+        <div class="rec" id="winRec"></div>
+      </dl>
+      <p class="saveerr" id="winSaveErr" hidden><svg class="i"><use href="#i-alert"/></svg><span>Couldn’t save to this browser.</span><button class="btn tertiary" id="b-resave" style="min-height:44px">Save again</button></p>
+      <div class="acts">
+        <button class="btn primary wide" id="b-next" data-focus><span class="lbl">Next level</span><svg class="i fill"><use href="#i-play"/></svg></button>
+        <div class="row">
+          <button class="btn secondary" id="b-replay"><svg class="i"><use href="#i-retry"/></svg><span class="lbl">Replay</span></button>
+          <button class="btn tertiary" id="b-winmap"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Map</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIL -->
+    <section class="screen result" id="s-fail" aria-label="Level failed">
+      <header class="topbar">
+        <button class="btn icon tertiary" data-back aria-label="Back to map"><svg class="i"><use href="#i-map"/></svg></button>
+        <span></span>
+        <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
+      </header>
+      <div class="hero">
+        <div class="badge"><svg class="i"><use href="#i-wave"/></svg></div>
+        <h1 id="failTitle">Out of moves</h1>
+        <p class="sub" id="failSub"></p>
+      </div>
+      <div class="acts">
+        <button class="btn primary wide" id="b-retry" data-focus><svg class="i"><use href="#i-retry"/></svg><span class="lbl">Try again</span></button>
+        <button class="btn secondary wide" id="b-continue"><svg class="i"><use href="#i-moves"/></svg><span class="lbl" id="continueLbl">Use +5 Moves</span></button>
+        <button class="btn tertiary wide" id="b-failmap"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Map</span></button>
+      </div>
+    </section>
+  </div>
+  <div id="legend" aria-hidden="true"></div>
+</div>
+
+<div id="scrim"></div>
+
+<div class="dlg" id="d-pause" role="dialog" aria-modal="true" aria-labelledby="pauseH">
+  <h2 id="pauseH">Paused</h2>
+  <p id="pauseSub">Level 1 · nothing is lost while you’re here.</p>
+  <div class="stack" data-wrap>
+    <button class="btn primary wide" id="b-resume" data-focus><svg class="i fill"><use href="#i-play"/></svg><span class="lbl">Resume</span></button>
+    <button class="btn secondary wide" id="b-settings2"><svg class="i"><use href="#i-sliders"/></svg><span class="lbl">Settings</span></button>
+    <button class="btn secondary wide" id="b-restart"><svg class="i"><use href="#i-retry"/></svg><span class="lbl">Restart level</span></button>
+    <button class="btn tertiary wide" id="b-quit" style="margin-top:var(--s3)"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Quit to map</span></button>
+  </div>
+</div>
+
+<div class="dlg" id="d-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confH" aria-describedby="confP">
+  <h2 id="confH">Quit level?</h2>
+  <p id="confP"></p>
+  <div class="split">
+    <button class="btn danger" id="b-confyes"><span class="lbl" id="confYes">Quit</span></button>
+    <button class="btn primary" id="b-confno" data-focus><span class="lbl">Keep playing</span></button>
+  </div>
+</div>
+
+<div class="dlg" id="d-settings" role="dialog" aria-modal="true" aria-labelledby="setH">
+  <div class="dlghead"><h2 id="setH">Settings</h2><button class="btn icon tertiary" data-close aria-label="Close settings"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="set" id="setList" data-wrap></div>
+  <div class="split" style="margin-top:var(--s5)">
+    <button class="btn tertiary" id="b-reset"><span class="lbl">Reset all</span></button>
+    <button class="btn primary" id="b-setdone" data-focus><span class="lbl">Done</span></button>
+  </div>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="fxlayer"></div>
+<div id="flash"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   Data
+   ================================================================ */
+const LEVELS = [
+  {moves:20, goal:2500, colors:5}, {moves:20, goal:3000, colors:5}, {moves:18, goal:2800, colors:5},
+  {moves:22, goal:2400, colors:6}, {moves:20, goal:2500, colors:6}, {moves:18, goal:3600, colors:5},
+  {moves:24, goal:3000, colors:6}, {moves:16, goal:3200, colors:5}, {moves:22, goal:3300, colors:6},
+  {moves:20, goal:3000, colors:6}, {moves:15, goal:3600, colors:5}, {moves:25, goal:3700, colors:6},
+];
+const STAR_MULT = [1, 1.35, 1.7];
+const BOOSTERS = {
+  hammer: {name:"Hammer", icon:"i-hammer", art:"h", price:70, key:"1",
+    desc:"Smash any single pebble. Doesn’t use a move, and sets off line and prism pebbles it hits."},
+  shuffle:{name:"Shuffle", icon:"i-shuffle", art:"s", price:40, key:"2",
+    desc:"Wash the board and lay every pebble down in a new place. Special pebbles keep their powers."},
+  moves:  {name:"+5 Moves", icon:"i-moves", art:"m", price:90, key:"3",
+    desc:"Five extra swaps for this level. Can also be used from the Out of moves screen."},
+};
+const GEM_COL = [
+  {base:"#e4544e", hi:"#ffb3a6", lo:"#9e2a25"},  // coral red, round
+  {base:"#f0a92e", hi:"#ffe29a", lo:"#a8650a"},  // amber, square
+  {base:"#45b86a", hi:"#b8f0c2", lo:"#1f6e3a"},  // kelp green, triangle
+  {base:"#3f8fe0", hi:"#b9dcff", lo:"#1d4f8c"},  // sea blue, diamond
+  {base:"#9a6ae0", hi:"#dcc8ff", lo:"#56309a"},  // urchin purple, hexagon
+  {base:"#e7eef0", hi:"#ffffff", lo:"#8aa0a6"},  // pearl, drop
+];
+const GEM_NAMES = ["red round","amber square","green triangle","blue diamond","purple hexagon","pearl drop"];
+const DEFAULT_SETTINGS = {sfx:70, ui:60, haptics:true, hapticAmt:70, shake:60, flash:60, reduced:null, speed:"normal", contrast:false, text:100};
+
+/* ================================================================
+   Persistence (works without storage)
+   ================================================================ */
+const KEY = "seaglass-cove-v1";
+let storageOK = true;
+const S = { coins:60, inv:{hammer:0, shuffle:0, moves:0}, stars:[], best:[], settings:{...DEFAULT_SETTINGS} };
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const d = JSON.parse(raw); Object.assign(S, d); S.settings = {...DEFAULT_SETTINGS, ...(d.settings||{})}; S.inv = {hammer:0,shuffle:0,moves:0, ...(d.inv||{})}; }
+    localStorage.setItem(KEY+"-probe","1"); localStorage.removeItem(KEY+"-probe");
+  }catch(e){ storageOK = false; }
+}
+function localStorageHasSettings(){ try{ const r = localStorage.getItem(KEY); return !!(r && JSON.parse(r).settings); }catch(e){ return false; } }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; return true; }
+  catch(e){ storageOK = false; return false; }
+}
+
+/* ================================================================
+   Helpers
+   ================================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const nf = new Intl.NumberFormat(navigator.language || "en");
+function fmt(n){ // one shared formatter; balances abbreviate (rounded down) from 100k
+  if(n >= 1e6) return nf.format(Math.floor(n/1e5)/10) + "M";
+  if(n >= 1e5) return nf.format(Math.floor(n/100)/10) + "K";
+  return nf.format(n);
+}
+const rnd = n => Math.floor(Math.random()*n);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const icon = (id, cls="") => `<svg class="i ${cls}"><use href="#${id}"/></svg>`;
+const coinSvg = `<svg class="coinmark"><use href="#i-coin"/></svg>`;
+function reduced(){ return S.settings.reduced === null ? matchMedia("(prefers-reduced-motion: reduce)").matches : S.settings.reduced; }
+function anim(el, frames, opts){ try{ return el.animate(frames, opts).finished.catch(()=>{}); }catch(e){ return Promise.resolve(); } }
+
+/* ================================================================
+   Audio (WebAudio synth; two buses: effects + interface)
+   ================================================================ */
+const AU = { ctx:null, sfx:null, ui:null, last:{} };
+function audioInit(){
+  if(AU.ctx) { if(AU.ctx.state === "suspended") AU.ctx.resume(); return; }
+  try{
+    const C = window.AudioContext || window.webkitAudioContext; if(!C) return;
+    AU.ctx = new C(); AU.sfx = AU.ctx.createGain(); AU.ui = AU.ctx.createGain();
+    AU.sfx.connect(AU.ctx.destination); AU.ui.connect(AU.ctx.destination); applyVolumes();
+  }catch(e){ AU.ctx = null; }
+}
+function applyVolumes(){ if(!AU.ctx) return; AU.sfx.gain.value = (S.settings.sfx/100)**1.5 * .9; AU.ui.gain.value = (S.settings.ui/100)**1.5 * .7; }
+function tone(bus, f, dur=.12, type="sine", vol=.3, f2=null, delay=0){
+  if(!AU.ctx) return;
+  const t = AU.ctx.currentTime + delay, o = AU.ctx.createOscillator(), g = AU.ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t+dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.008); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(bus === "ui" ? AU.ui : AU.sfx); o.start(t); o.stop(t+dur+.02);
+}
+function limited(name, ms){ const n = performance.now(); if(AU.last[name] && n - AU.last[name] < ms) return true; AU.last[name] = n; return false; }
+const vary = () => 1 + (Math.random()*0.06 - 0.03);
+const SFX = {
+  tick(){ if(limited("tick",45)) return; tone("ui", 880*vary(), .05, "triangle", .12); },
+  press(){ tone("ui", 520*vary(), .06, "triangle", .18); },
+  denied(){ tone("ui", 220, .09, "square", .08); tone("ui", 196, .12, "square", .07, null, .09); },
+  open(){ tone("ui", 600, .09, "sine", .14, 820); },
+  close(){ tone("ui", 700, .07, "sine", .1, 480); },
+  pick(){ tone("sfx", 740*vary(), .07, "triangle", .2); },
+  swap(){ tone("sfx", 420*vary(), .09, "sine", .2, 560); },
+  nope(){ tone("sfx", 180*vary(), .16, "triangle", .25, 140); },
+  clear(chain, n){ if(limited("clear",60)) return; const st = Math.min(chain-1, 8); const f = 523.25*Math.pow(1.0595, st*2)*vary();
+    tone("sfx", f, .16, "sine", .26); tone("sfx", f*1.5, .12, "triangle", .08, null, .02); },
+  special(){ tone("sfx", 300, .32, "sawtooth", .12, 1200); tone("sfx", 900, .25, "sine", .14, 1800, .04); },
+  create(){ tone("sfx", 660, .1, "sine", .18); tone("sfx", 990, .14, "sine", .16, null, .08); },
+  hammer(){ tone("sfx", 140, .18, "square", .16, 60); tone("sfx", 1200, .06, "triangle", .1); },
+  shuffle(){ for(let i=0;i<6;i++) tone("sfx", 300+rnd(500), .06, "triangle", .07, null, i*.04); },
+  plusMoves(){ tone("sfx", 523, .1, "sine", .2); tone("sfx", 784, .16, "sine", .2, null, .09); },
+  coin(i=0){ tone("sfx", 1046*Math.pow(1.0595, Math.min(i,10)), .08, "square", .06); tone("sfx", 1568*Math.pow(1.0595, Math.min(i,10)), .12, "sine", .07, null, .03); },
+  buy(){ tone("ui", 880, .07, "triangle", .16); tone("ui", 1320, .14, "sine", .16, null, .06); },
+  goal(){ [659,784,988].forEach((f,i)=>tone("sfx", f, .2, "sine", .18, null, i*.07)); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>tone("sfx", f, .32, "triangle", .2, null, i*.09)); tone("sfx", 1046, .6, "sine", .12, null, .5); },
+  lose(){ tone("sfx", 392, .26, "sine", .18); tone("sfx", 330, .38, "sine", .16, null, .2); },
+  star(i){ tone("sfx", [784, 988, 1175][i], .22, "triangle", .2); },
+};
+/* Haptics: three patterns, one meaning each, scaled by setting */
+const HAP = {
+  go(p){ if(!S.settings.haptics || !navigator.vibrate) return; const k = S.settings.hapticAmt/100; if(k <= 0) return;
+    try{ navigator.vibrate(p.map((v,i)=> i%2 ? v : Math.max(1, Math.round(v*k)))); }catch(e){} },
+  tick(){ HAP.go([8]); },           // focus / pick / step
+  thump(){ HAP.go([28]); },         // confirm: match, buy, booster
+  double(){ HAP.go([18,50,18]); },  // rejected / locked
+};
+
+/* ================================================================
+   Input modality, click guard, gamepad
+   ================================================================ */
+let lastDownT = 0;
+function setModality(m){ document.body.classList.toggle("kbd", m === "kbd"); document.body.classList.toggle("pad", m === "pad"); updateLegend(); }
+addEventListener("pointerdown", e => { lastDownT = performance.now(); audioInit(); if(document.body.classList.contains("kbd")||document.body.classList.contains("pad")) setModality("pointer"); }, true);
+// A press that began before a layer opened cannot activate anything on that layer.
+addEventListener("click", e => {
+  const layer = e.target.closest(".screen, .dlg");
+  if(layer && layer._openedAt && lastDownT < layer._openedAt){ e.stopPropagation(); e.preventDefault(); }
+}, true);
+
+/* ================================================================
+   Screens and dialogs
+   ================================================================ */
+let current = null;
+const navStack = [];
+const screenHooks = {};
+function show(id, {push=true, focus=null, back=null}={}){
+  const next = document.getElementById(id);
+  const prev = current;
+  if(prev && prev !== next){
+    if(push) navStack.push(prev.id);
+    prev._last = prev.contains(document.activeElement) ? document.activeElement : prev._last;
+    prev.inert = true;
+    if(!reduced()) anim(prev, [{opacity:1},{opacity:0}], {duration:150, easing:"ease-in"}).then(()=>{ if(current !== prev) prev.classList.remove("on"); });
+    else prev.classList.remove("on");
+  }
+  current = next;
+  next.classList.add("on"); next.inert = false; next._openedAt = performance.now();
+  next.getAnimations().forEach(a=>a.cancel());
+  if(screenHooks[id]) screenHooks[id]();
+  if(!reduced()) anim(next, [{opacity:0, transform:"translateY(12px)"},{opacity:1, transform:"none"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
+  else anim(next, [{opacity:0},{opacity:1}], {duration:120});
+  const f = focus || (next._last && next.contains(next._last) && !next._last.closest("[hidden]") ? next._last : null) || $("[data-focus]:not([hidden])", next) || firstFocusable(next);
+  if(f) f.focus({preventScroll:true});
+  updateLegend();
+}
+function goBack(){
+  const id = navStack.pop();
+  if(id) show(id, {push:false});
+}
+const dlgStack = [];
+function openDlg(id, opener){
+  const d = document.getElementById(id);
+  if(dlgStack.length){ const top = dlgStack[dlgStack.length-1]; top.el.classList.remove("on"); top.el._last = document.activeElement; }
+  dlgStack.push({el:d, opener: opener || document.activeElement});
+  $("#stage").inert = true; $("#scrim").classList.add("on");
+  d.classList.add("on"); d._openedAt = performance.now();
+  if(!reduced()) anim(d, [{opacity:0, transform:"translate(-50%,-50%) scale(.94)"},{opacity:1, transform:"translate(-50%,-50%) scale(1)"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
+  SFX.open();
+  const f = $("[data-focus]", d) || firstFocusable(d); if(f) f.focus({preventScroll:true});
+  updateLegend();
+}
+function closeDlg(){
+  const top = dlgStack.pop(); if(!top) return;
+  const el = top.el;
+  if(!reduced()) anim(el, [{opacity:1},{opacity:0, transform:"translate(-50%,-50%) scale(.97)"}], {duration:140, easing:"ease-in"}).then(()=>{ if(!dlgStack.some(x=>x.el===el)) el.classList.remove("on"); });
+  else el.classList.remove("on");
+  SFX.close();
+  if(dlgStack.length){
+    const under = dlgStack[dlgStack.length-1].el; under.classList.add("on"); under._openedAt = performance.now();
+    (under._last && under.contains(under._last) ? under._last : firstFocusable(under))?.focus({preventScroll:true});
+  } else {
+    $("#stage").inert = false; $("#scrim").classList.remove("on");
+    if(top.opener && document.contains(top.opener)) top.opener.focus({preventScroll:true});
+    if(top.el.id === "d-pause") G.paused = false;
+  }
+  updateLegend();
+}
+function closeAllDlg(){ while(dlgStack.length){ const t = dlgStack.pop(); t.el.classList.remove("on"); } $("#stage").inert = false; $("#scrim").classList.remove("on"); G.paused = false; }
+function activeLayer(){ return dlgStack.length ? dlgStack[dlgStack.length-1].el : current; }
+
+/* ================================================================
+   Focus navigation (arrow keys / d-pad), spatial
+   ================================================================ */
+function focusables(root){
+  return $$("button, input, .board, [data-nav]", root).filter(el => !el.disabled && el.getClientRects().length && !el.closest("[hidden]") && getComputedStyle(el).visibility !== "hidden");
+}
+function firstFocusable(root){ return focusables(root)[0]; }
+function moveFocus(dir){
+  const layer = activeLayer(); if(!layer) return false;
+  const a = document.activeElement;
+  if(!layer.contains(a) || a === document.body){ const f = $("[data-focus]", layer) || firstFocusable(layer); f?.focus(); return true; }
+  const els = focusables(layer); const ra = a.getBoundingClientRect();
+  const ac = {x: ra.left + ra.width/2, y: ra.top + ra.height/2};
+  let best = null, bs = Infinity;
+  for(const el of els){
+    if(el === a || a.contains(el)) continue;
+    const r = el.getBoundingClientRect(); const c = {x: r.left + r.width/2, y: r.top + r.height/2};
+    let main, cross;
+    if(dir === "up"){ if(r.bottom > ra.top + 2 && c.y >= ac.y - 4) continue; main = ac.y - c.y; cross = Math.abs(c.x - ac.x); }
+    if(dir === "down"){ if(r.top < ra.bottom - 2 && c.y <= ac.y + 4) continue; main = c.y - ac.y; cross = Math.abs(c.x - ac.x); }
+    if(dir === "left"){ if(r.right > ra.left + 2 && c.x >= ac.x - 4) continue; main = ac.x - c.x; cross = Math.abs(c.y - ac.y); }
+    if(dir === "right"){ if(r.left < ra.right - 2 && c.x <= ac.x + 4) continue; main = c.x - ac.x; cross = Math.abs(c.y - ac.y); }
+    if(main <= 0) continue;
+    const s = main + cross * 2.2;
+    if(s < bs){ bs = s; best = el; }
+  }
+  if(!best){
+    const wrap = a.closest("[data-wrap]");
+    if(wrap && (dir === "up" || dir === "down")){
+      const list = focusables(wrap); best = dir === "down" ? list[0] : list[list.length-1];
+      if(best === a) best = null;
+    }
+  }
+  if(best){ best.focus({preventScroll:true}); best.scrollIntoView({block:"nearest", inline:"nearest"}); SFX.tick(); HAP.tick(); return true; }
+  return false;
+}
+
+/* Key handling: one action map for keyboard and gamepad */
+const KEYMAP = {ArrowUp:"up", KeyW:"up", ArrowDown:"down", KeyS:"down", ArrowLeft:"left", KeyA:"left", ArrowRight:"right", KeyD:"right",
+  Enter:"confirm", Space:"confirm", Escape:"back", Backspace:"back", Digit1:"b1", Digit2:"b2", Digit3:"b3", KeyP:"pause"};
+addEventListener("keydown", e => {
+  const act = KEYMAP[e.code]; if(!act) return;
+  if(e.repeat && act === "confirm"){ e.preventDefault(); return; }
+  audioInit();
+  if(!document.body.classList.contains("kbd")) setModality("kbd");
+  lastDownT = performance.now();
+  const a = document.activeElement;
+  const isRange = a && a.type === "range";
+  if(isRange && (act === "left" || act === "right")) return; // native slider step
+  if(handleAction(act, e)) e.preventDefault();
+});
+function handleAction(act, e){
+  const a = document.activeElement;
+  if(act === "back"){ return doBack(); }
+  if(current?.id === "s-game" && !dlgStack.length){
+    if(act === "pause"){ openPause(); return true; }
+    if(act === "b1" || act === "b2" || act === "b3"){ useBooster(["hammer","shuffle","moves"][+act[1]-1], $(`.boost[data-b="${["hammer","shuffle","moves"][+act[1]-1]}"]`)); return true; }
+    if(a === BOARD.el){ return boardKey(act); }
+  }
+  if(current?.classList.contains("result") && resultSkip) resultSkip();
+  if(["up","down","left","right"].includes(act)) return moveFocus(act);
+  if(act === "confirm"){
+    if(e && e.type === "keydown"){ if(a && a.tagName === "BUTTON"){ a.classList.add("pressing"); setTimeout(()=>a.classList.remove("pressing"), 100); } return false; } // native activation
+    if(a && a.click){ lastDownT = performance.now(); a.classList.add("pressing"); setTimeout(()=>a.classList.remove("pressing"), 100); a.click(); return true; }
+  }
+  return false;
+}
+function doBack(){
+  if(dlgStack.length){ closeDlg(); return true; }
+  if(!current) return false;
+  if(current.id === "s-game"){
+    if(G.targeting){ setTargeting(null); return true; }
+    if(BOARD.sel != null){ selectCell(null); return true; }
+    openPause(); return true;
+  }
+  if(current.classList.contains("result") && resultSkip){ resultSkip(); }
+  const b = $("[data-back]", current);
+  if(b){ b.click(); return true; }
+  return false;
+}
+
+/* Gamepad: standard mapping, works without setup */
+const PAD = {held:{}, next:{}};
+function padLoop(){
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for(const p of pads){
+    if(!p) continue;
+    const ax = p.axes || [];
+    const st = {
+      up: p.buttons[12]?.pressed || ax[1] < -.55, down: p.buttons[13]?.pressed || ax[1] > .55,
+      left: p.buttons[14]?.pressed || ax[0] < -.55, right: p.buttons[15]?.pressed || ax[0] > .55,
+      confirm: p.buttons[0]?.pressed, back: p.buttons[1]?.pressed, pause: p.buttons[9]?.pressed,
+      b1: p.buttons[2]?.pressed, b2: p.buttons[3]?.pressed, b3: p.buttons[5]?.pressed,
+    };
+    const now = performance.now();
+    for(const k in st){
+      if(st[k]){
+        const rep = ["up","down","left","right"].includes(k);
+        if(!PAD.held[k]){ PAD.held[k] = true; PAD.next[k] = now + 380; fire(k); }
+        else if(rep && now >= PAD.next[k]){ PAD.next[k] = now + 130; fire(k); }
+      } else PAD.held[k] = false;
+    }
+    break;
+  }
+  requestAnimationFrame(padLoop);
+  function fire(k){ lastDownT = performance.now(); audioInit(); if(!document.body.classList.contains("pad")) setModality("pad"); handleAction(k, null); }
+}
+addEventListener("gamepadconnected", () => { showToast("Controller connected. D-pad moves, A picks, B goes back.", "good", "i-check"); });
+
+/* Legend: same place on every screen, glyphs follow the device */
+function updateLegend(){
+  const L = $("#legend"); if(!L) return;
+  const pad = document.body.classList.contains("pad");
+  const K = (k, round) => `<kbd class="${round?"round":""}">${k}</kbd>`;
+  const A = r => `<kbd><svg class="i" style="width:16px;height:16px;stroke-width:2.6;transform:rotate(${r}deg)"><use href="#i-arrow"/></svg></kbd>`;
+  const mv = pad ? `<kbd><svg class="i" style="width:18px;height:18px"><use href="#i-dpad"/></svg></kbd>` : A(-90)+A(90)+A(0)+A(180);
+  const ok = pad ? K("A", true) : K("Enter");
+  const bk = pad ? K("B", true) : K("Esc");
+  let items;
+  const inBoard = current?.id === "s-game" && !dlgStack.length;
+  if(inBoard) items = [[mv,"Move"],[ok,"Pick / swap"],[pad ? K("X",true)+K("Y",true)+K("RB") : K("1")+K("2")+K("3"),"Boosters"],[bk,"Pause"]];
+  else items = [[mv,"Move"],[ok,"Select"],[bk, dlgStack.length ? "Close" : "Back"]];
+  if(!inBoard && current?.id === "s-splash" && !dlgStack.length) items.pop();
+  L.innerHTML = items.map(([k,t]) => `<span class="k">${k}<span>${t}</span></span>`).join("");
+}
+
+/* ================================================================
+   Toasts (reserved region, max 2, non-blocking)
+   ================================================================ */
+function showToast(text, kind="", ic="i-info", undo=null, ms=2600){
+  const box = $("#toasts");
+  while(box.children.length >= 2) box.firstChild.remove();
+  const t = document.createElement("div"); t.className = "toast " + kind;
+  t.innerHTML = icon(ic) + `<span>${text}</span>`;
+  if(undo){ const b = document.createElement("button"); b.className = "undo"; b.textContent = "Undo"; b.onclick = () => { undo(); t.remove(); }; t.appendChild(b); ms = 5000; }
+  box.appendChild(t);
+  if(!reduced()) anim(t, [{opacity:0, transform:"translateY(-8px)"},{opacity:1, transform:"none"}], {duration:180, easing:"ease-out"});
+  setTimeout(()=>{ anim(t, [{opacity:1},{opacity:0}], {duration:150}).then(()=>t.remove()); }, ms);
+}
+
+/* ================================================================
+   Coins display (shared on every screen, same place)
+   ================================================================ */
+let shownCoins = 0;
+function renderCoins(animate=false, from=null){
+  const pills = $$(".coinpill .amt");
+  if(!animate || reduced()){ shownCoins = S.coins; pills.forEach(p => p.textContent = fmt(S.coins)); return; }
+  countTo(pills, from ?? shownCoins, S.coins, 450); shownCoins = S.coins;
+}
+function countTo(els, a, b, ms, done){
+  const t0 = performance.now(); els = [].concat(els);
+  let stopped = false;
+  function f(t){
+    if(stopped) return;
+    const k = Math.min(1, (t - t0)/ms), e = 1 - Math.pow(1-k, 3);
+    const v = Math.round(a + (b-a)*e); els.forEach(el => el.textContent = fmt(v));
+    if(k < 1) requestAnimationFrame(f); else { els.forEach(el => el.textContent = fmt(b)); done && done(); }
+  }
+  requestAnimationFrame(f);
+  return () => { stopped = true; els.forEach(el => el.textContent = fmt(b)); done && done(); };
+}
+function bumpPill(){ $$(".coinpill").forEach(p => { p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); }); }
+
+/* ================================================================
+   Gem art
+   ================================================================ */
+function gemSVG(c, special){
+  if(c === 6){ // prism (made by 5 in a row)
+    return `<svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="url(#pz)" stroke="#2c4a52" stroke-width="3"/>
+      <path d="M50 14L59 41 86 50 59 59 50 86 41 59 14 50 41 41z" fill="none" stroke="#2c4a52" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="50" cy="31" r="5" fill="#e4544e"/><circle cx="69" cy="50" r="5" fill="#3f8fe0"/><circle cx="50" cy="69" r="5" fill="#45b86a"/><circle cx="31" cy="50" r="5" fill="#f0a92e"/>
+      <ellipse cx="36" cy="28" rx="10" ry="6" fill="#fff" opacity=".9" transform="rotate(-30 36 28)"/></svg>`;
+  }
+  const k = GEM_COL[c], g = "g"+c;
+  const shapes = [
+    `<circle cx="50" cy="50" r="38"/>`,
+    `<rect x="16" y="16" width="68" height="68" rx="14"/>`,
+    `<path d="M50 9 Q54 9 56 13 L92 80 Q94 86 88 87 L12 87 Q6 86 8 80 L44 13 Q46 9 50 9z"/>`,
+    `<path d="M50 6 Q53 6 55 9 L91 46 Q94 50 91 54 L55 91 Q53 94 50 94 Q47 94 45 91 L9 54 Q6 50 9 46 L45 9 Q47 6 50 6z"/>`,
+    `<path d="M50 8 L86 29 L86 71 L50 92 L14 71 L14 29 Z" stroke-linejoin="round"/>`,
+    `<path d="M50 8 C66 30 82 46 82 62 A32 32 0 0 1 18 62 C18 46 34 30 50 8z"/>`,
+  ];
+  const hl = [
+    `<ellipse cx="38" cy="34" rx="13" ry="8" transform="rotate(-30 38 34)"/>`,
+    `<rect x="24" y="23" width="26" height="11" rx="5.5"/>`,
+    `<ellipse cx="42" cy="42" rx="6" ry="12" transform="rotate(28 42 42)"/>`,
+    `<ellipse cx="36" cy="36" rx="12" ry="6" transform="rotate(-45 36 36)"/>`,
+    `<ellipse cx="36" cy="32" rx="12" ry="6" transform="rotate(-30 36 32)"/>`,
+    `<ellipse cx="38" cy="52" rx="6" ry="11" transform="rotate(20 38 52)"/>`,
+  ];
+  let sp = "";
+  if(special === "h") sp = `<g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".95"><path d="M24 40h52M24 60h52"/></g><g fill="#fff"><path d="M6 50l12-9v18z"/><path d="M94 50l-12-9v18z"/></g>`;
+  if(special === "v") sp = `<g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".95"><path d="M40 24v52M60 24v52"/></g><g fill="#fff"><path d="M50 6l-9 12h18z"/><path d="M50 94l-9-12h18z"/></g>`;
+  return `<svg viewBox="0 0 100 100">
+    <g transform="translate(0 4)" fill="rgba(6,27,32,.35)">${shapes[c]}</g>
+    <g fill="url(#${g})" stroke="${k.lo}" stroke-width="3">${shapes[c]}</g>
+    <g fill="#fff" opacity=".6">${hl[c]}</g>${sp}
+</svg>`;
+}
+
+/* ================================================================
+   Board model (pure)
+   ================================================================ */
+const N = 8;
+let gemId = 1;
+const idx = (r,c) => r*N + c;
+const rc = i => [Math.floor(i/N), i%N];
+function mkGem(c, s=null){ return {id:gemId++, c, s, el:null}; }
+function findRuns(g){
+  const runs = [];
+  for(let r=0;r<N;r++){ let c=0; while(c<N){ const v = g[idx(r,c)]?.c; let e=c+1; if(v!=null && v<6){ while(e<N && g[idx(r,e)]?.c === v) e++; if(e-c>=3) runs.push({dir:"h", cells:[...Array(e-c)].map((_,k)=>idx(r,c+k)), c:v}); } c=e; } }
+  for(let c=0;c<N;c++){ let r=0; while(r<N){ const v = g[idx(r,c)]?.c; let e=r+1; if(v!=null && v<6){ while(e<N && g[idx(e,c)]?.c === v) e++; if(e-r>=3) runs.push({dir:"v", cells:[...Array(e-r)].map((_,k)=>idx(r+k,c)), c:v}); } r=e; } }
+  return runs;
+}
+function mostCommonColor(g){ const n = Array(6).fill(0); g.forEach(x => { if(x && x.c < 6) n[x.c]++; }); let b=0; n.forEach((v,i)=>{ if(v>n[b]) b=i; }); return b; }
+/* Expand a set of cleared cells through special pebbles. Returns activations in order. */
+function expand(g, set, protect=new Set()){
+  const acts = []; const queue = [...set]; const done = new Set();
+  while(queue.length){
+    const i = queue.shift(); if(done.has(i)) continue; done.add(i);
+    const gm = g[i]; if(!gm || !gm.s || protect.has(i)) continue;
+    const [r,c] = rc(i); let cells = [];
+    if(gm.s === "h") cells = [...Array(N)].map((_,k)=>idx(r,k));
+    if(gm.s === "v") cells = [...Array(N)].map((_,k)=>idx(k,c));
+    if(gm.s === "p"){ const col = mostCommonColor(g); cells = g.map((x,j)=> x && x.c === col ? j : -1).filter(j=>j>=0); }
+    acts.push({i, s:gm.s, cells});
+    for(const j of cells){ if(!set.has(j)){ set.add(j); queue.push(j); } }
+  }
+  return acts;
+}
+function planStep(g, hint){
+  const runs = findRuns(g); if(!runs.length) return null;
+  const clear = new Set(), creations = []; const used = new Set();
+  for(const run of runs){
+    run.cells.forEach(i => clear.add(i));
+    const len = run.cells.length; if(len < 4) continue;
+    let pos = hint && hint.find(h => run.cells.includes(h));
+    if(pos == null) pos = run.cells[Math.floor((len-1)/2)];
+    if(used.has(pos) || g[pos].s){ pos = run.cells.find(i => !used.has(i) && !g[i].s); if(pos == null) continue; }
+    used.add(pos);
+    creations.push({i:pos, c: len >= 5 ? 6 : run.c, s: len >= 5 ? "p" : run.dir});
+  }
+  const protect = new Set(creations.map(x=>x.i));
+  creations.forEach(x => clear.delete(x.i));
+  const acts = expand(g, clear);
+  // a creation cell swept by another blast still becomes its special
+  creations.forEach(x => clear.delete(x.i));
+  return {clear, creations, acts, runs};
+}
+function gravity(g, colors){
+  const falls = [], spawns = [];
+  for(let c=0;c<N;c++){
+    let w = N-1;
+    for(let r=N-1;r>=0;r--){ const gm = g[idx(r,c)]; if(gm){ if(w !== r){ g[idx(w,c)] = gm; g[idx(r,c)] = null; falls.push({gm, from:r, to:w, c}); } w--; } }
+    const missing = w+1;
+    for(let r=w;r>=0;r--){ const gm = mkGem(rnd(colors)); g[idx(r,c)] = gm; spawns.push({gm, from: r - missing, to:r, c}); }
+  }
+  return {falls, spawns};
+}
+function wouldMatchAt(g, i){
+  const [r,c] = rc(i); const v = g[i]?.c; if(v==null || v>=6) return false;
+  let n=1; for(let k=c-1;k>=0 && g[idx(r,k)]?.c===v;k--) n++; for(let k=c+1;k<N && g[idx(r,k)]?.c===v;k++) n++; if(n>=3) return true;
+  n=1; for(let k=r-1;k>=0 && g[idx(k,c)]?.c===v;k--) n++; for(let k=r+1;k<N && g[idx(k,c)]?.c===v;k++) n++; return n>=3;
+}
+function findMove(g){
+  for(let i=0;i<N*N;i++){
+    const [r,c] = rc(i);
+    for(const j of [c<N-1 ? i+1 : -1, r<N-1 ? i+N : -1]){
+      if(j<0) continue; const a = g[i], b = g[j]; if(!a || !b) continue;
+      if(a.s === "p" || b.s === "p") return [i,j];
+      if(a.s && b.s) return [i,j];
+      g[i] = b; g[j] = a; const ok = wouldMatchAt(g, i) || wouldMatchAt(g, j); g[i] = a; g[j] = b;
+      if(ok) return [i,j];
+    }
+  }
+  return null;
+}
+function freshGrid(colors){
+  for(let tries=0; tries<200; tries++){
+    const g = Array(N*N).fill(null);
+    for(let i=0;i<N*N;i++){
+      let c, guard=0; do{ c = rnd(colors); g[i] = mkGem(c); guard++; } while(wouldMatchAt(g,i) && guard < 30);
+    }
+    if(!findRuns(g).length && findMove(g)) return g;
+  }
+  return Array(N*N).fill(0).map((_,i)=>mkGem(i % colors));
+}
+function shuffleGrid(g){
+  const gems = g.filter(Boolean);
+  for(let t=0;t<300;t++){
+    for(let i=gems.length-1;i>0;i--){ const j = rnd(i+1); [gems[i],gems[j]] = [gems[j],gems[i]]; }
+    gems.forEach((gm,i)=> g[i] = gm);
+    if(!findRuns(g).length && findMove(g)) return true;
+  }
+  return !!findMove(g);
+}
+
+/* ================================================================
+   Game state + board view
+   ================================================================ */
+const G = { level:0, moves:0, score:0, goal:0, grid:null, busy:false, ff:false, targeting:null, paused:false, over:false, queued:null, goalHit:false, chain:0, colors:5 };
+const BOARD = { el:null, clip:null, fx:null, sel:null, cur:{r:3,c:3}, drag:null };
+function thresholds(){ return STAR_MULT.map(m => Math.round(G.goal*m/50)*50); }
+function speed(){
+  if(reduced()) return .5;
+  let k = S.settings.speed === "fast" ? .6 : 1;
+  if(G.ff) k *= .4; if(G.chain > 3) k *= .7;
+  return k;
+}
+function placeGem(gm, r, c){
+  if(!gm.el){
+    const d = document.createElement("div"); d.className = "gem"; d.dataset.id = gm.id;
+    d.innerHTML = `<div class="gi">${gemSVG(gm.c, gm.s)}</div>`;
+    gm.el = d; BOARD.clip.appendChild(d);
+  }
+  gm.el.style.setProperty("--r", r); gm.el.style.setProperty("--c", c);
+  gm.el.setAttribute("aria-label", gm.c === 6 ? "prism pebble" : GEM_NAMES[gm.c] + (gm.s ? " line pebble" : ""));
+}
+function renderBoard(){
+  $$(".gem", BOARD.clip).forEach(e => e.remove());
+  G.grid.forEach((gm,i) => { gm.el = null; const [r,c] = rc(i); placeGem(gm, r, c); });
+  moveCursor();
+}
+function moveCursor(){ const cu = $("#cursor"); cu.style.setProperty("--r", BOARD.cur.r); cu.style.setProperty("--c", BOARD.cur.c); }
+function renderHud(pop){
+  $("#hudLevel").textContent = `Level ${G.level+1}`;
+  $("#movesVal").textContent = G.moves;
+  const low = G.moves <= 5;
+  const mv = $("#hudMoves");
+  if(low && !mv.classList.contains("low") && G.moves > 0 && !G.over){ mv.classList.add("low"); $("#movesLabel").textContent = "Last"; pulse(mv, "pop"); showToast(`${G.moves} moves left`, "warn", "i-alert", null, 1600); }
+  if(!low){ mv.classList.remove("low"); $("#movesLabel").textContent = "Moves"; }
+  if(pop) pulse(mv, "pop");
+  $("#scoreVal").textContent = nf.format(G.score);
+  $("#goalVal").textContent = nf.format(G.goal);
+  const th = thresholds(), max = th[2];
+  $("#barFill").style.width = `calc(${Math.min(1, G.score/max)*100}% - ${Math.min(1,G.score/max)*6}px)`;
+  $$("#bar .tick").forEach((t,k) => {
+    const got = G.score >= th[k];
+    if(got && !t.classList.contains("got")){ t.classList.add("got"); pulse(t, "pop"); if(k === 0 && !G.goalHit){ G.goalHit = true; SFX.goal(); setSlot("Goal reached — keep going for stars", "chain", 2000); } else if(k>0) SFX.star(k); }
+    t.querySelector("svg").classList.toggle("fill", got);
+  });
+  renderTray();
+}
+function pulse(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+let slotTimer = 0;
+function setSlot(text, cls="", ms=0){
+  const s = $("#hudSlot"); s.textContent = text; s.className = "slot " + cls;
+  clearTimeout(slotTimer); if(ms) slotTimer = setTimeout(()=>{ if(!G.targeting) { s.textContent = ""; s.className = "slot"; } }, ms);
+}
+function renderTray(){
+  $$(".boost").forEach(b => {
+    const k = b.dataset.b, n = S.inv[k];
+    b.querySelector(".cnt").textContent = n > 99 ? "99+" : n;
+    b.classList.toggle("empty", n === 0);
+    b.querySelector(".why").textContent = n === 0 ? "None left" : "";
+    b.setAttribute("aria-label", `${BOOSTERS[k].name}, ${n} owned${n===0 ? ", buy more in the Shop" : ""}`);
+    b.setAttribute("aria-pressed", G.targeting === k ? "true" : "false");
+  });
+}
+
+function startLevel(i, keepScreen){
+  const L = LEVELS[i];
+  G.level = i; G.moves = L.moves; G.score = 0; G.goal = L.goal; G.colors = L.colors; G.busy = false; G.ff = false; G.targeting = null; G.over = false; G.queued = null; G.goalHit = false; G.chain = 0; G.paused = false;
+  G.grid = freshGrid(L.colors);
+  BOARD.sel = null; BOARD.cur = {r:3, c:3};
+  const bar = $("#bar"); $$(".tick", bar).forEach(t=>t.remove());
+  const th = thresholds();
+  th.forEach(v => { const t = document.createElement("div"); t.className = "tick"; t.style.left = `calc(3px + (100% - 6px) * ${v/th[2]})`; t.innerHTML = `<svg class="i"><use href="#i-star"/></svg>`; if(v === th[2]) t.style.left = "calc(100% - 12px)"; bar.appendChild(t); });
+  $("#hudMoves").classList.remove("low");
+  setSlot("");
+  if(current?.id !== "s-game") show("s-game", {push:false, focus:BOARD.el});
+  renderBoard(); renderHud();
+  BOARD.el.focus({preventScroll:true});
+  if(i === 0 && !(S.best[0] > 0)) setSlot("Line up 3 to score", "", 4000);
+}
+
+/* ---------- selection & input ---------- */
+function selectCell(i){
+  $$(".gem.sel, .gem.nb", BOARD.clip).forEach(e => e.classList.remove("sel","nb"));
+  BOARD.sel = i;
+  if(i == null) return;
+  const gm = G.grid[i]; if(!gm) { BOARD.sel = null; return; }
+  gm.el.classList.add("sel");
+  const [r,c] = rc(i);
+  [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([rr,cc]) => { if(rr>=0&&rr<N&&cc>=0&&cc<N) G.grid[idx(rr,cc)]?.el?.classList.add("nb"); });
+  SFX.pick(); HAP.tick();
+}
+function cellFromEvent(e){
+  const r = BOARD.clip.getBoundingClientRect();
+  const x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+  if(x<0||y<0||x>=1||y>=1) return null;
+  return idx(Math.floor(y*N), Math.floor(x*N));
+}
+function adjacent(a,b){ const [r1,c1] = rc(a), [r2,c2] = rc(b); return Math.abs(r1-r2)+Math.abs(c1-c2) === 1; }
+
+function onBoardDown(e){
+  if(G.over || G.paused) return;
+  const i = cellFromEvent(e); if(i == null) return;
+  BOARD.el.focus({preventScroll:true});
+  const [r,c] = rc(i); BOARD.cur = {r,c}; moveCursor();
+  if(G.busy){ G.ff = true; BOARD.drag = {i, x:e.clientX, y:e.clientY, busy:true}; BOARD.el.setPointerCapture?.(e.pointerId); return; }
+  if(G.targeting){ applyHammer(i); return; }
+  BOARD.drag = {i, x:e.clientX, y:e.clientY, moved:false};
+  BOARD.el.setPointerCapture?.(e.pointerId);
+  const was = BOARD.sel === i;
+  if(BOARD.sel == null) selectCell(i);
+  BOARD.drag.wasSel = was;
+}
+function onBoardMove(e){
+  const d = BOARD.drag; if(!d || d.moved) return;
+  const cell = BOARD.clip.getBoundingClientRect().width / N;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if(Math.hypot(dx,dy) < cell*0.33) return;
+  d.moved = true;
+  const [r,c] = rc(d.i); let rr=r, cc=c;
+  if(Math.abs(dx) > Math.abs(dy)) cc += Math.sign(dx); else rr += Math.sign(dy);
+  if(rr<0||rr>=N||cc<0||cc>=N){ return; }
+  const j = idx(rr,cc);
+  if(d.busy){ G.queued = [d.i, j]; setSlot("Move queued", "", 900); SFX.tick(); return; }
+  selectCell(null); trySwap(d.i, j);
+}
+function onBoardUp(e){
+  const d = BOARD.drag; BOARD.drag = null; if(!d || d.moved || d.busy) return;
+  const i = d.i;
+  if(BOARD.sel == null){ return; }
+  if(BOARD.sel === i){ if(d.wasSel) selectCell(null); else {/* just selected on down */} return; }
+  if(adjacent(BOARD.sel, i)){ const a = BOARD.sel; selectCell(null); trySwap(a, i); }
+  else selectCell(i);
+}
+function boardKey(act){
+  if(G.over || G.paused) return true;
+  const {r,c} = BOARD.cur;
+  const d = {up:[-1,0], down:[1,0], left:[0,-1], right:[0,1]}[act];
+  if(d){
+    const rr = r + d[0], cc = c + d[1];
+    if(BOARD.sel != null && !G.targeting){
+      if(rr<0||rr>=N||cc<0||cc>=N){ SFX.denied(); return true; }
+      const a = BOARD.sel; selectCell(null); BOARD.cur = {r:rr, c:cc}; moveCursor();
+      if(G.busy){ G.queued = [a, idx(rr,cc)]; G.ff = true; setSlot("Move queued", "", 900); return true; }
+      trySwap(a, idx(rr,cc)); return true;
+    }
+    if(rr<0||rr>=N||cc<0||cc>=N){ return moveFocus(act); }
+    BOARD.cur = {r:rr, c:cc}; moveCursor(); SFX.tick(); return true;
+  }
+  if(act === "confirm"){
+    const i = idx(r,c);
+    if(G.busy){ G.ff = true; return true; }
+    if(G.targeting){ applyHammer(i); return true; }
+    if(BOARD.sel === i) selectCell(null); else if(BOARD.sel != null && adjacent(BOARD.sel, i)){ const a = BOARD.sel; selectCell(null); trySwap(a, i); } else selectCell(i);
+    return true;
+  }
+  return false;
+}
+
+/* ---------- swap + resolve (presentation follows state) ---------- */
+async function trySwap(a, b){
+  if(G.busy || G.over || !adjacent(a,b)) return;
+  const g = G.grid, A = g[a], B = g[b]; if(!A || !B) return;
+  G.busy = true; BOARD.el.classList.add("busy");
+  const [ra,ca] = rc(a), [rb,cb] = rc(b);
+  // test validity on the model first
+  g[a] = B; g[b] = A;
+  const special = (A.s === "p" || B.s === "p") || (A.s && B.s);
+  const valid = special || findRuns(g).length > 0;
+  if(!valid){
+    g[a] = A; g[b] = B;
+    SFX.swap();
+    const dx = cb-ca, dy = rb-ra, t = 120*speed();
+    await Promise.all([
+      anim(A.el, [{transform:"none"},{transform:`translate(${dx*55}%,${dy*55}%)`},{transform:"none"}], {duration:t*2, easing:"ease-in-out"}),
+      anim(B.el, [{transform:"none"},{transform:`translate(${-dx*55}%,${-dy*55}%)`},{transform:"none"}], {duration:t*2, easing:"ease-in-out"}),
+    ]);
+    SFX.nope(); HAP.double();
+    if(!reduced()) anim(A.el.firstChild, [{transform:"translateX(0)"},{transform:"translateX(-7%)"},{transform:"translateX(6%)"},{transform:"translateX(-4%)"},{transform:"translateX(0)"}], {duration:200, easing:"ease-out"});
+    setSlot("No line there — the swap needs 3 in a row", "", 1600);
+    G.busy = false; BOARD.el.classList.remove("busy");
+    BOARD.cur = {r:ra, c:ca}; moveCursor();
+    return;
+  }
+  // commit: state changes now
+  G.moves--; renderHud();
+  placeGem(A, rb, cb); placeGem(B, ra, ca);
+  SFX.swap(); HAP.thump();
+  const t = 150*speed();
+  await Promise.all([
+    anim(A.el, [{transform:`translate(${(ca-cb)*100}%,${(ra-rb)*100}%)`},{transform:"none"}], {duration:t, easing:"cubic-bezier(.3,1.4,.5,1)"}),
+    anim(B.el, [{transform:`translate(${(cb-ca)*100}%,${(rb-ra)*100}%)`},{transform:"none"}], {duration:t, easing:"cubic-bezier(.3,1.4,.5,1)"}),
+  ]);
+  G.chain = 0;
+  if(special){
+    const clear = new Set([a, b]); let acts = [];
+    if(A.s === "p" && B.s === "p"){ g.forEach((x,i)=> clear.add(i)); }
+    else if(A.s === "p" || B.s === "p"){
+      const P = A.s === "p" ? A : B, O = P === A ? B : A; const pi = P === A ? b : a; const col = O.c;
+      g.forEach((x,i)=>{ if(x && x.c === col) clear.add(i); });
+      P.s = null; // the prism is spent on its colour
+      acts.push({i:pi, s:"p", cells:[...clear]});
+    } else { // two line pebbles: cross at the target
+      const [r,c] = rc(b); for(let k=0;k<N;k++){ clear.add(idx(r,k)); clear.add(idx(k,c)); }
+      acts.push({i:b, s:"h", cells:[]},{i:b, s:"v", cells:[]});
+      A.s = null; B.s = null;
+    }
+    acts = acts.concat(expand(g, clear));
+    G.chain = 1;
+    await playClear({clear, creations:[], acts}, b);
+    await settleAndCascade(null);
+  } else {
+    await settleAndCascade([a,b]);
+  }
+}
+async function settleAndCascade(hint){
+  G.busy = true; BOARD.el.classList.add("busy");
+  let step;
+  while((step = planStep(G.grid, hint))){
+    G.chain++;
+    await playClear(step, hint ? hint[1] : null);
+    hint = null;
+  }
+  if(!findMove(G.grid)){
+    note("No swaps left — washing the board");
+    await wait(500*speed()); shuffleGrid(G.grid); await playShuffle();
+  }
+  G.busy = false; G.ff = false; G.chain = 0; BOARD.el.classList.remove("busy");
+  if(G.chain === 0 && $("#hudSlot").classList.contains("chain") && !G.goalHit) setSlot("");
+  checkEnd();
+  if(!G.over && G.queued){ const [a,b] = G.queued; G.queued = null; if(G.grid[a] && G.grid[b] && adjacent(a,b)) trySwap(a,b); }
+}
+async function playClear(step, origin){
+  const g = G.grid, sp = speed();
+  const {clear, creations, acts} = step;
+  // score: 20 per pebble, times the chain step; bonus for making specials
+  const gained = clear.size * 20 * G.chain + creations.reduce((s,x)=> s + (x.s === "p" ? 200 : 100), 0);
+  G.score += gained;
+  if(G.chain >= 2) { setSlot(`Chain ×${G.chain}`, "chain", 1400); }
+  SFX.clear(G.chain, clear.size);
+  if(G.chain === 1) HAP.thump(); else HAP.tick();
+  // activations: beams, flash, shake
+  if(acts.length){
+    SFX.special(); HAP.thump(); addTrauma(Math.min(.7, .35 + acts.length*.12), acts.length === 1 ? acts[0].s : null);
+    for(const a of acts) beam(a);
+    flashBoard(.35);
+  }
+  // staggered pop, ordered by distance from the origin
+  const o = origin != null ? rc(origin) : [3.5,3.5];
+  const list = [...clear].filter(i => g[i]).sort((x,y)=>{ const [r1,c1]=rc(x),[r2,c2]=rc(y); return Math.hypot(r1-o[0],c1-o[1]) - Math.hypot(r2-o[0],c2-o[1]); });
+  const stagger = Math.min(35, 260/Math.max(1,list.length)) * sp;
+  const pops = list.map((i,k) => {
+    const gm = g[i]; g[i] = null;
+    const el = gm.el; const [r,c] = rc(i);
+    if(k < 24 && !reduced()) sparks(r, c, gm.c, G.chain >= 2 ? 6 : 4, k*stagger);
+    return anim(el, reduced() ? [{opacity:1},{opacity:0}] : [{transform:"scale(1)", opacity:1},{transform:"scale(1.22)", opacity:1, offset:.4},{transform:"scale(.6)", opacity:0}],
+      {duration:170*sp, delay:k*stagger, easing:"ease-out", fill:"forwards"}).then(()=> el.remove());
+  });
+  // score float
+  if(list.length){ const [r,c] = rc(list[0]); floatText(`+${nf.format(gained)}`, r, c); }
+  renderHud();
+  await Promise.all(pops);
+  // creations
+  for(const cr of creations){
+    const old = g[cr.i]; if(old && old.el) old.el.remove();
+    const gm = mkGem(cr.c, cr.s); g[cr.i] = gm; const [r,c] = rc(cr.i); placeGem(gm, r, c);
+    SFX.create();
+    await anim(gm.el, reduced() ? [{opacity:0},{opacity:1}] : [{transform:"scale(.7)", opacity:0},{transform:"scale(1.15)", opacity:1, offset:.6},{transform:"scale(1)"}], {duration:220*sp, easing:"ease-out"});
+  }
+  // gravity
+  const {falls, spawns} = gravity(g, G.colors);
+  const all = falls.concat(spawns);
+  for(const f of all) placeGem(f.gm, f.to, f.c);
+  await Promise.all(all.map(f => {
+    const rows = f.to - f.from;
+    const t = Math.min(320, 90 + rows*45) * sp;
+    if(reduced()) return f.from < 0 ? anim(f.gm.el, [{opacity:0},{opacity:1}], {duration:140}) : Promise.resolve();
+    return anim(f.gm.el, [
+      {transform:`translateY(${-rows*100}%)`, easing:"cubic-bezier(.5,0,.9,.6)"},
+      {transform:"translateY(0)", offset:.78, easing:"ease-out"},
+      {transform:"translateY(-7%)", offset:.89, easing:"ease-in"},
+      {transform:"translateY(0)"}], {duration:t*1.3, delay:(f.c%2)*12*sp});
+  }));
+  await wait(40*sp);
+}
+function note(text){
+  const n = document.createElement("div"); n.className = "boardnote"; n.textContent = text; BOARD.el.appendChild(n);
+  anim(n, [{opacity:0},{opacity:1}], {duration:160});
+  setTimeout(()=> anim(n, [{opacity:1},{opacity:0}], {duration:150}).then(()=>n.remove()), 1300);
+}
+async function playShuffle(){
+  SFX.shuffle();
+  const sp = speed();
+  const olds = new Map(); $$(".gem", BOARD.clip).forEach(el => olds.set(el, [+el.style.getPropertyValue("--r"), +el.style.getPropertyValue("--c")]));
+  G.grid.forEach((gm,i)=>{ const [r,c] = rc(i); placeGem(gm, r, c); });
+  await Promise.all(G.grid.map((gm,i) => {
+    const [r,c] = rc(i), [or,oc] = olds.get(gm.el) || [r,c];
+    if(reduced()) return anim(gm.el, [{opacity:.2},{opacity:1}], {duration:200});
+    return anim(gm.el, [{transform:`translate(${(oc-c)*100}%,${(or-r)*100}%) scale(.85)`},{transform:"none"}], {duration:380*sp, easing:"cubic-bezier(.2,.8,.2,1.1)", delay: rnd(80)});
+  }));
+}
+
+/* ---------- effects ---------- */
+function sparks(r, c, col, n, delay){
+  const fx = BOARD.fx; const colr = col === 6 ? "#fff" : GEM_COL[col].hi;
+  for(let k=0;k<n;k++){
+    const s = document.createElement("div"); s.className = "spark"; s.style.background = colr;
+    s.style.left = `${(c+.5)*12.5 - 1.5}%`; s.style.top = `${(r+.5)*12.5 - 1.5}%`;
+    fx.appendChild(s);
+    const a = Math.random()*Math.PI*2, d = 120 + Math.random()*160;
+    anim(s, [{transform:"translate(0,0) scale(1)", opacity:1},{transform:`translate(${Math.cos(a)*d}%,${Math.sin(a)*d}%) scale(.3)`, opacity:0}], {duration:420, delay, easing:"cubic-bezier(.1,.7,.3,1)"}).then(()=>s.remove());
+  }
+}
+function beam(a){
+  const k = S.settings.flash/100; if(reduced() && k === 0) return;
+  const [r,c] = rc(a.i);
+  const mk = (h) => { const b = document.createElement("div"); b.className = "beam" + (h ? "" : " v");
+    if(h){ b.style.left = "0"; b.style.right = "0"; b.style.top = `${r*12.5 + 3.5}%`; b.style.height = "5.5%"; }
+    else { b.style.top = "0"; b.style.bottom = "0"; b.style.left = `${c*12.5 + 3.5}%`; b.style.width = "5.5%"; }
+    BOARD.fx.appendChild(b);
+    anim(b, [{opacity:0, transform: h?"scaleX(.2)":"scaleY(.2)"},{opacity:.4 + .6*k, transform:"none", offset:.3},{opacity:0}], {duration:380, easing:"ease-out"}).then(()=>b.remove());
+  };
+  if(a.s === "h") mk(true); else if(a.s === "v") mk(false);
+  else { mk(true); mk(false); }
+}
+let lastFlash = 0;
+function flashBoard(strength){ // never more than ~2 per second
+  const k = S.settings.flash/100 * strength; if(k <= 0) return;
+  const n = performance.now(); if(n - lastFlash < 450) return; lastFlash = n;
+  const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;background:#fff7e0;pointer-events:none;border-radius:inherit;z-index:4";
+  BOARD.fx.appendChild(f);
+  anim(f, [{opacity:k},{opacity:0}], {duration:260, easing:"ease-out"}).then(()=>f.remove());
+}
+function floatText(t, r, c){
+  const f = document.createElement("div"); f.className = "float num"; f.textContent = t;
+  f.style.left = `${(c+.5)*12.5}%`; f.style.top = `${(r+.5)*12.5}%`; BOARD.fx.appendChild(f);
+  anim(f, reduced() ? [{opacity:1},{opacity:0}] : [{opacity:0, transform:"translate(-50%,-30%)"},{opacity:1, transform:"translate(-50%,-80%)", offset:.25},{opacity:0, transform:"translate(-50%,-160%)"}], {duration:800, easing:"ease-out"}).then(()=>f.remove());
+}
+/* Camera shake: one decaying trauma value, applied squared, smooth noise, board only (HUD never shakes) */
+const SHAKE = {t:0, last:0, dx:1, dy:1};
+function addTrauma(v, dir){ if(reduced()) return; SHAKE.t = Math.min(1, SHAKE.t + v); SHAKE.dx = dir === "v" ? .35 : 1; SHAKE.dy = dir === "h" ? .35 : 1; }
+function shakeLoop(now){
+  const dt = Math.min(.05, (now - SHAKE.last)/1000 || 0); SHAKE.last = now;
+  SHAKE.t = Math.max(0, SHAKE.t - .9*dt);
+  const amt = SHAKE.t*SHAKE.t * (S.settings.shake/100);
+  if(BOARD.el){
+    if(amt > .001){
+      const s = now/1000; const nx = Math.sin(s*37.1) * Math.sin(s*12.3 + 1.7), ny = Math.sin(s*31.7 + .5) * Math.sin(s*9.1);
+      BOARD.el.style.transform = `translate(${nx*amt*10*SHAKE.dx}px, ${ny*amt*8*SHAKE.dy}px) rotate(${nx*amt*.4}deg)`;
+    } else if(BOARD.el.style.transform) BOARD.el.style.transform = "";
+  }
+  requestAnimationFrame(shakeLoop);
+}
+
+/* ---------- boosters ---------- */
+function setTargeting(k){
+  G.targeting = k;
+  BOARD.el.classList.toggle("targeting", !!k);
+  if(k) setSlot("Pick a pebble to smash · Esc cancels"); else setSlot("");
+  renderTray();
+}
+function useBooster(k, btn){
+  if(G.over) return;
+  if(S.inv[k] <= 0){
+    SFX.denied(); HAP.double();
+    if(btn && !reduced()) anim(btn, [{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}], {duration:200});
+    showToast(`No ${BOOSTERS[k].name} left. Buy more in the Shop, on the map screen.`, "warn", "i-lock");
+    return;
+  }
+  SFX.press();
+  if(k === "hammer"){ setTargeting(G.targeting === "hammer" ? null : "hammer"); if(G.targeting) BOARD.el.focus({preventScroll:true}); return; }
+  if(k === "moves"){
+    S.inv.moves--; G.moves += 5; save(); SFX.plusMoves(); HAP.thump();
+    renderHud(true); floatHud("+5"); return;
+  }
+  if(k === "shuffle"){
+    if(G.busy){ showToast("Shuffling as soon as the pebbles settle", "", "i-info", null, 1400); const go = () => { if(G.busy) return setTimeout(go, 100); useBooster("shuffle"); }; setTimeout(go, 100); return; }
+    S.inv.shuffle--; save(); HAP.thump(); renderTray(); selectCell(null);
+    G.busy = true; shuffleGrid(G.grid); playShuffle().then(()=>{ G.busy = false; settleAndCascade(null); });
+  }
+}
+function floatHud(t){
+  const r = $("#hudMoves").getBoundingClientRect();
+  const f = document.createElement("div"); f.className = "float num"; f.textContent = t; f.style.position = "fixed";
+  f.style.left = r.left + r.width/2 + "px"; f.style.top = r.bottom + 10 + "px"; f.style.color = "#fff";
+  $("#fxlayer").appendChild(f);
+  anim(f, [{opacity:0, transform:"translate(-50%,0)"},{opacity:1, transform:"translate(-50%,-30%)", offset:.3},{opacity:0, transform:"translate(-50%,-90%)"}], {duration:800, easing:"ease-out"}).then(()=>f.remove());
+}
+async function applyHammer(i){
+  if(G.busy || !G.grid[i] || S.inv.hammer <= 0) return;
+  S.inv.hammer--; save(); setTargeting(null);
+  G.busy = true; BOARD.el.classList.add("busy");
+  SFX.hammer(); HAP.thump(); addTrauma(.45);
+  const gm = G.grid[i];
+  if(!reduced()) await anim(gm.el.firstChild, [{transform:"scale(1)"},{transform:"scale(.82) rotate(-8deg)"},{transform:"scale(1.05)"}], {duration:160*speed(), easing:"ease-out"});
+  const clear = new Set([i]); const acts = expand(G.grid, clear);
+  G.chain = 1;
+  await playClear({clear, creations:[], acts}, i);
+  await settleAndCascade(null);
+}
+
+/* ---------- end of level ---------- */
+let pendingEnd = null;
+function checkEnd(){
+  if(G.over || G.moves > 0 || G.busy) return;
+  G.over = true; selectCell(null); setTargeting(null);
+  if(G.score >= G.goal) winSequence(); else failSequence();
+}
+async function winSequence(){
+  // grant first, celebrate after
+  const L = G.level, stars = thresholds().filter(v => G.score >= v).length;
+  const first = !(S.stars[L] > 0);
+  const coins = 20 + stars*10 + (first ? 20 : 0);
+  const prevBest = S.best[L] || 0;
+  S.stars[L] = Math.max(S.stars[L] || 0, stars); S.best[L] = Math.max(prevBest, G.score);
+  const coinsBefore = S.coins; S.coins += coins;
+  const saved = save();
+  const result = {L, stars, coins, coinsBefore, score:G.score, record: prevBest > 0 && G.score > prevBest, first, saved};
+  // decisive beat: brief freeze, flash, confetti, fanfare (top tier, only here)
+  SFX.win(); HAP.thump();
+  flashScreen(.5); confetti(); ripple();
+  let skipped = false; const skip = () => { skipped = true; };
+  addEventListener("pointerdown", skip, {once:true}); addEventListener("keydown", skip, {once:true});
+  note("Level cleared!");
+  for(let t=0; t<900 && !skipped; t+=50) await wait(50);
+  removeEventListener("pointerdown", skip); removeEventListener("keydown", skip);
+  showWin(result);
+}
+async function failSequence(){
+  SFX.lose();
+  note("Out of moves");
+  await wait(reduced() ? 300 : 650);
+  showFail();
+}
+function flashScreen(strength){
+  const k = S.settings.flash/100*strength; if(k <= 0) return;
+  anim($("#flash"), [{opacity:k},{opacity:0}], {duration:420, easing:"ease-out"});
+}
+function ripple(){ // the solved board answers: a wave of pebbles lifts out from the centre
+  if(reduced()) return;
+  G.grid.forEach((gm,i) => { if(!gm || !gm.el) return; const [r,c] = rc(i);
+    anim(gm.el.firstChild, [{transform:"scale(1)"},{transform:"scale(1.14) translateY(-6%)"},{transform:"scale(1)"}], {duration:260, delay:Math.hypot(r-3.5,c-3.5)*45, easing:"ease-out"}); });
+}
+function confetti(){
+  if(reduced()) return;
+  const r = BOARD.el.getBoundingClientRect(); const L = $("#fxlayer");
+  for(let k=0;k<40;k++){
+    const c = document.createElement("div"); c.className = "confetti"; c.style.background = GEM_COL[k%6].base;
+    c.style.left = r.left + r.width/2 + "px"; c.style.top = r.top + r.height*.45 + "px"; L.appendChild(c);
+    const a = -Math.PI/2 + (Math.random()-.5)*2.2, v = 140 + Math.random()*220;
+    anim(c, [{transform:"translate(0,0) rotate(0)", opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v + 260}px) rotate(${rnd(720)-360}deg)`, opacity:0}], {duration:1100 + rnd(400), easing:"cubic-bezier(.15,.6,.4,1)"}).then(()=>c.remove());
+  }
+}
+
+/* ---------- result screens ---------- */
+let resultSkip = null;
+function showWin(res){
+  const scr = $("#s-win");
+  $("#winTitle").textContent = `Level ${res.L+1} cleared`;
+  const nextOK = res.L + 1 < LEVELS.length;
+  $("#b-next .lbl").textContent = nextOK ? "Next level" : "Back to the map";
+  const starsBox = $("#winStars");
+  starsBox.innerHTML = [0,1,2].map(k => `<svg class="i off"><use href="#i-star"/></svg>`).join("");
+  starsBox.setAttribute("aria-label", `${res.stars} of 3 stars`);
+  $("#winScore").textContent = "0"; $("#winCoins").textContent = "0"; $("#winRec").textContent = "";
+  $("#winSaveErr").hidden = res.saved;
+  shownCoins = res.coinsBefore; $$(".coinpill .amt").forEach(p => p.textContent = fmt(res.coinsBefore));
+  navStack.length = 0; navStack.push("s-map");
+  show("s-win", {push:false});
+  // beats: stars one by one, then score count, then coins fly to the counter
+  const timers = []; let stopCount = null; let done = false;
+  const starEls = $$("svg", starsBox);
+  const setStar = (k) => { starEls[k].classList.replace("off","on"); starEls[k].classList.add("fill"); };
+  const finish = () => {
+    if(done) return; done = true; timers.forEach(clearTimeout); stopCount && stopCount();
+    for(let k=0;k<res.stars;k++) setStar(k);
+    $("#winScore").textContent = nf.format(res.score); $("#winCoins").textContent = nf.format(res.coins);
+    $("#winRec").textContent = recText(res);
+    renderCoins(); resultSkip = null;
+  };
+  resultSkip = finish;
+  const sp = reduced() ? 0 : 1;
+  for(let k=0;k<res.stars;k++) timers.push(setTimeout(()=>{ setStar(k); SFX.star(k); if(sp) anim(starEls[k], [{transform:"scale(.8)"},{transform:"scale(1.15)"},{transform:"scale(1)"}], {duration:260, easing:"ease-out"}); }, 250 + k*260));
+  timers.push(setTimeout(()=>{ stopCount = countTo($("#winScore"), 0, res.score, 600); }, 250 + res.stars*260));
+  timers.push(setTimeout(()=>{
+    $("#winCoins").textContent = nf.format(res.coins);
+    $("#winRec").textContent = recText(res);
+    flyCoins($("#winCoinIcon"), $(".coinpill", scr), 6, () => { renderCoins(true, res.coinsBefore); bumpPill(); });
+    timers.push(setTimeout(()=>{ done = true; resultSkip = null; renderCoins(); }, 1100));
+  }, 250 + res.stars*260 + 650));
+  scr._res = res;
+}
+function recText(res){ return res.record ? "New best score" : res.first ? "First clear · +20 bonus coins" : `Best ${nf.format(S.best[res.L])}`; }
+function flyCoins(fromEl, toEl, n, onFirst){
+  const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const ax = a.left + a.width/2, ay = a.top + a.height/2, bx = b.left + 22, by = b.top + b.height/2;
+  if(reduced()){ onFirst && onFirst(); SFX.coin(0); return; }
+  for(let k=0;k<n;k++){
+    const c = document.createElementNS("http://www.w3.org/2000/svg","svg"); c.setAttribute("class","flycoin"); c.innerHTML = `<use href="#i-coin"/>`;
+    c.style.left = ax + "px"; c.style.top = ay + "px"; $("#fxlayer").appendChild(c);
+    const ox = (Math.random()-.5)*90, oy = -30 - Math.random()*50;
+    anim(c, [{transform:"translate(0,0) scale(.9)"},{transform:`translate(${ox}px,${oy}px) scale(1.1)`, offset:.35, easing:"ease-in"},{transform:`translate(${bx-ax}px,${by-ay}px) scale(.8)`}], {duration:620, delay:k*70, easing:"ease-out"})
+      .then(()=>{ c.remove(); SFX.coin(k); if(k===0) onFirst && onFirst(); else bumpPill(); });
+  }
+}
+function showFail(){
+  const short = G.goal - G.score;
+  $("#failTitle").textContent = "Out of moves";
+  $("#failSub").textContent = `${nf.format(G.score)} of ${nf.format(G.goal)} points — ${nf.format(short)} short. Your boosters are still in the bag.`;
+  const n = S.inv.moves;
+  const cont = $("#b-continue"); cont.hidden = n <= 0;
+  $("#continueLbl").textContent = `Use +5 Moves (${n} in bag)`;
+  renderCoins();
+  show("s-fail", {push:false});
+  resultSkip = null;
+}
+
+/* ================================================================
+   Map
+   ================================================================ */
+let mapSel = 0;
+function unlocked(i){ return i === 0 || (S.stars[i-1] || 0) > 0; }
+function currentLevel(){ for(let i=0;i<LEVELS.length;i++) if(!(S.stars[i] > 0)) return unlocked(i) ? i : i-1; return LEVELS.length-1; }
+function renderMap(){
+  const m = $("#map"); m.innerHTML = "";
+  const cols = matchMedia("(orientation:landscape) and (max-height:560px)").matches ? 6 : 3;
+  const cur = currentLevel();
+  const order = []; // snake layout
+  for(let i=0;i<LEVELS.length;i++){ const row = Math.floor(i/cols), k = i%cols; order.push({i, row, col: row%2 ? cols-1-k : k}); }
+  order.forEach(({i,row,col}) => {
+    const st = S.stars[i] || 0, open = unlocked(i);
+    const b = document.createElement("button"); b.className = "node" + (open ? "" : " locked") + (i === cur && !(st>0) ? " current" : "");
+    b.style.gridRow = row+1; b.style.gridColumn = col+1; b.dataset.l = i;
+    b.innerHTML = `<span class="disc">${open ? `<span class="num">${i+1}</span>` : icon("i-lock")}</span>` +
+      (open && st > 0 ? `<span class="stars">${[0,1,2].map(k=>`<svg class="i ${k<st?"fill star-on":"star-off"}"><use href="#i-star"/></svg>`).join("")}</span>`
+       : `<span class="tag">${open ? "Next" : ""}</span>`);
+    b.setAttribute("aria-label", `Level ${i+1}, ${open ? (st ? st+" of 3 stars" : "not played yet") : "locked"}`);
+    b.addEventListener("focus", ()=>{ mapSel = i; renderDetail(); });
+    b.addEventListener("click", ()=>{ if(mapSel === i && unlocked(i) && b._armed) { SFX.press(); startLevel(i); } else { mapSel = i; renderDetail(); b.focus(); } b._armed = true; });
+    b.addEventListener("blur", ()=>{ b._armed = false; });
+    m.appendChild(b);
+  });
+  // path behind nodes
+  requestAnimationFrame(()=>{
+    const r0 = m.getBoundingClientRect();
+    const pts = $$(".node", m).sort((a,b)=>a.dataset.l-b.dataset.l).map(n => { const r = n.querySelector(".disc").getBoundingClientRect(); return [r.left - r0.left + r.width/2, r.top - r0.top + r.height/2]; });
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","path");
+    svg.innerHTML = `<path d="M${pts.map(p=>p.join(" ")).join(" L")}" fill="none" stroke="#86c2bf" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>`;
+    m.prepend(svg);
+  });
+  $("#bagCount").textContent = Object.values(S.inv).reduce((a,b)=>a+b,0);
+}
+function renderDetail(){
+  const i = mapSel, L = LEVELS[i], st = S.stars[i] || 0, open = unlocked(i);
+  $$(".node").forEach(n => n.classList.toggle("sel", +n.dataset.l === i));
+  const d = $("#mapDetail");
+  d.innerHTML = `<div><h2>Level ${i+1}</h2>` +
+    (open ? `<div class="facts num"><span>Goal ${nf.format(L.goal)}</span><span>${L.moves} moves</span>${S.best[i] ? `<span>Best ${nf.format(S.best[i])}</span>` : ""}</div>`
+          : `<div class="lockline">${icon("i-lock")}<span>Clear level ${i} to open</span></div>`) +
+    `</div>` +
+    `<button class="btn ${open ? "primary" : ""}" id="b-start" ${open ? "" : 'aria-disabled="true"'}>${open ? icon("i-play","fill") + `<span class="lbl">${st ? "Replay" : "Play"}</span>` : icon("i-lock") + `<span class="lbl">Locked</span>`}</button>` +
+    `<p>${open ? (st ? `${st} of 3 stars. Stars at ${thresholdText(i)}.` : `Reach ${nf.format(L.goal)} points in ${L.moves} swaps.`) : "Levels open in order along the shore."}</p>`;
+  $("#b-start").onclick = () => { if(!unlocked(i)){ SFX.denied(); HAP.double(); showToast(`Level ${i+1} opens when you clear level ${i}.`, "warn", "i-lock"); return; } SFX.press(); startLevel(i); };
+}
+function thresholdText(i){ const g = LEVELS[i].goal; return STAR_MULT.map(m => nf.format(Math.round(g*m/50)*50)).join(", "); }
+
+/* ================================================================
+   Inventory
+   ================================================================ */
+let invSel = "hammer";
+function renderInv(){
+  const body = $("#invBody"); const total = Object.values(S.inv).reduce((a,b)=>a+b,0);
+  if(total === 0){
+    body.innerHTML = `<div class="emptystate"><div class="ill">${icon("i-bag")}</div><h2>Your bag is empty</h2>
+      <p>Boosters help when a level gets tight. Clear levels to earn coins, then spend them in the Shop.</p>
+      <div class="acts"><button class="btn primary wide" id="b-inv2shop" data-focus>${icon("i-shop")}<span class="lbl">Open the Shop</span></button>
+      <button class="btn tertiary wide" id="b-inv2play">${icon("i-play","fill")}<span class="lbl">Play level ${currentLevel()+1}</span></button></div></div>`;
+    $("#b-inv2shop").onclick = () => { SFX.press(); show("s-shop"); };
+    $("#b-inv2play").onclick = () => { SFX.press(); startLevel(currentLevel()); };
+    return;
+  }
+  body.innerHTML = `<div class="invgrid">` + Object.entries(BOOSTERS).map(([k,b]) => {
+    const n = S.inv[k];
+    return `<button class="cell ${n ? "" : "none"}" data-k="${k}" aria-label="${b.name}, ${n} owned">
+      <span class="cnt num">${n > 99 ? "99+" : "×" + n}</span>
+      <span class="art ${b.art}">${icon(b.icon)}</span><span class="nm">${b.name}</span>${n ? "" : `<span class="tagnone">None</span>`}</button>`;
+  }).join("") + `</div><div class="detail" id="invDetail"></div>`;
+  $$(".cell", body).forEach(c => {
+    c.addEventListener("focus", () => { invSel = c.dataset.k; renderInvDetail(); });
+    c.addEventListener("click", () => { invSel = c.dataset.k; renderInvDetail(); SFX.tick(); });
+  });
+  const f = $(`.cell[data-k="${invSel}"]`, body) || $(".cell", body); f.setAttribute("data-focus", "");
+  invSel = f.dataset.k; renderInvDetail();
+}
+function renderInvDetail(){
+  const b = BOOSTERS[invSel], n = S.inv[invSel];
+  $$(".cell").forEach(c => c.classList.toggle("sel", c.dataset.k === invSel));
+  $("#invDetail").innerHTML = `<h2><span>${b.name}</span><span class="num">${n} in bag</span></h2><p>${b.desc}</p>
+    <div class="how">${icon("i-info")}<span>${n ? `Use it during a level from the tray under the board, or press ${b.key}.` : `You have none. ${b.name} costs ${b.price} coins in the Shop.`}</span></div>
+    <button class="btn primary" id="b-inv2shop2">${icon("i-shop")}<span class="lbl">${n ? "Get more in the Shop" : "Buy in the Shop"}</span></button>`;
+  $("#b-inv2shop2").onclick = () => { SFX.press(); show("s-shop"); };
+}
+
+/* ================================================================
+   Shop
+   ================================================================ */
+let buyBusy = false;
+function renderShop(){
+  const list = $("#shopList");
+  list.innerHTML = Object.entries(BOOSTERS).map(([k,b]) => {
+    const can = S.coins >= b.price, short = b.price - S.coins;
+    return `<div class="offer" data-k="${k}">
+      <span class="art ${b.art}">${icon(b.icon)}</span>
+      <div class="info"><h2>${b.name}</h2><p>${b.desc}</p><span class="own">${icon("i-bag")}<span class="num">${S.inv[k]} in bag</span></span></div>
+      <div class="buyrow">
+        <button class="btn ${can ? "primary" : ""} buy" data-k="${k}" ${can ? "" : 'aria-disabled="true"'} aria-label="Buy ${b.name} for ${b.price} coins${can ? "" : `, you need ${short} more`}">
+          ${can ? "" : icon("i-lock")}<span class="lbl">Buy</span>${coinSvg}<span class="price num lbl">${nf.format(b.price)}</span></button>
+        ${can ? "" : `<span class="short">${icon("i-alert")}<span>Need <span class="num">${nf.format(short)}</span> more coins</span></span>`}
+      </div></div>`;
+  }).join("");
+  $$(".buy", list).forEach(btn => btn.onclick = () => buy(btn.dataset.k, btn));
+}
+function buy(k, btn){
+  if(buyBusy) return;
+  const b = BOOSTERS[k];
+  if(S.coins < b.price){
+    SFX.denied(); HAP.double();
+    if(!reduced()) anim(btn, [{transform:"translateX(0)"},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}], {duration:200});
+    showToast(`You need ${b.price - S.coins} more coins for a ${b.name}. Clear levels to earn them — three stars pay most.`, "warn", "i-alert", null, 3400);
+    return;
+  }
+  buyBusy = true;
+  const before = S.coins; S.coins -= b.price; S.inv[k]++;   // state changes on the press
+  const ok = save();
+  SFX.buy(); HAP.thump();
+  renderCoins(true, before);
+  const offerK = k;
+  renderShop();
+  const off = $(`.offer[data-k="${offerK}"]`); off.classList.add("bought");
+  const nb = $(`.buy[data-k="${offerK}"]`, off); nb && nb.focus({preventScroll:true});
+  if(!nb || nb.getAttribute("aria-disabled")) { const any = $(".buy:not([aria-disabled])") || $(".buy"); any && any.focus({preventScroll:true}); }
+  showToast(`${b.name} added to your bag (${S.inv[k]} now).` + (ok ? "" : " Not saved — this browser blocks storage."), ok ? "good" : "warn", ok ? "i-check" : "i-alert", null, 2200);
+  setTimeout(()=> buyBusy = false, 350);
+}
+
+/* ================================================================
+   Settings
+   ================================================================ */
+function renderSettings(){
+  const s = S.settings;
+  const R = (key, label, desc) => `<div class="row"><div class="top"><label for="set-${key}">${label}</label><span class="val num" id="v-${key}">${s[key]}%</span></div>
+     <span class="desc">${desc}</span><input class="range" id="set-${key}" type="range" min="0" max="100" step="10" value="${s[key]}" style="--pct:${s[key]}%"></div>`;
+  const T = (key, label, desc, on) => `<div class="row"><div class="top"><span class="lab" id="l-${key}">${label}</span>
+     <button class="toggle" role="switch" aria-labelledby="l-${key}" aria-checked="${on}" data-t="${key}"><span class="knob"></span><span class="st">${on ? "On" : "Off"}</span></button></div><span class="desc">${desc}</span></div>`;
+  const SEG = (key, label, desc, opts) => `<div class="row"><span class="lab">${label}</span><div class="seg" role="radiogroup" aria-label="${label}">` +
+     opts.map(([v,t]) => `<button role="radio" aria-checked="${s[key] == v}" data-s="${key}" data-v="${v}">${s[key] == v ? icon("i-check") : ""}${t}</button>`).join("") + `</div><span class="desc">${desc}</span></div>`;
+  $("#setList").innerHTML =
+    R("sfx", "Game sounds", "Pebbles, chains, stars and fanfares.") +
+    R("ui", "Menu sounds", "Clicks, ticks and purchase chimes.") +
+    T("haptics", "Vibration", navigator.vibrate ? "Short buzzes on matches and refusals." : "Short buzzes on matches. This device can’t vibrate.", s.haptics) +
+    R("hapticAmt", "Vibration strength", "How strong each buzz is.") +
+    R("shake", "Board shake", "Shake when line and prism pebbles go off. 0% turns it off.") +
+    R("flash", "Flashes", "Brightness of beams and the win flash. 0% turns them off.") +
+    T("reduced", "Reduce motion", "Pebbles fade instead of sliding and falling; no confetti.", reduced()) +
+    SEG("speed", "Animation speed", "How fast clears and falls play out.", [["normal","Normal"],["fast","Fast"]]) +
+    T("contrast", "High contrast", "Darker water, brighter panels and white focus rings.", s.contrast) +
+    SEG("text", "Text size", "Makes all words and numbers bigger.", [[100,"100%"],[125,"125%"],[150,"150%"],[200,"200%"]]);
+  $$("#setList .range").forEach(r => r.addEventListener("input", () => {
+    const k = r.id.slice(4); s[k] = +r.value; r.style.setProperty("--pct", r.value + "%"); $("#v-"+k).textContent = r.value + "%";
+    applySettings(); save();
+    if(k === "sfx"){ if(!limited("prev",120)) SFX.clear(1,3); } else if(k === "ui") { if(!limited("prev",120)) SFX.press(); }
+    else if(k === "hapticAmt") HAP.thump(); else if(k === "shake"){ addTrauma(.5); } else if(k === "flash") flashScreen(.4);
+  }));
+  $$("#setList .toggle").forEach(t => t.onclick = () => {
+    const k = t.dataset.t; const v = t.getAttribute("aria-checked") !== "true";
+    s[k] = v; t.setAttribute("aria-checked", v); t.querySelector(".st").textContent = v ? "On" : "Off"; SFX.press(); if(k==="haptics" && v) HAP.thump();
+    applySettings(); save();
+  });
+  $$("#setList .seg button").forEach(b => b.onclick = () => {
+    const k = b.dataset.s; s[k] = k === "text" ? +b.dataset.v : b.dataset.v; SFX.press();
+    applySettings(); save();
+    const id = b.dataset.s + b.dataset.v; renderSettings(); $(`#setList [data-s="${k}"][data-v="${b.dataset.v}"]`).focus({preventScroll:true});
+  });
+}
+function applySettings(){
+  const s = S.settings;
+  document.documentElement.style.setProperty("--ui-scale", s.text/100);
+  document.documentElement.dataset.contrast = s.contrast ? "high" : "";
+  document.body.classList.toggle("rm", reduced());
+  applyVolumes();
+}
+function resetSettings(){
+  const before = {...S.settings};
+  S.settings = {...DEFAULT_SETTINGS}; applySettings(); save(); renderSettings();
+  $("#b-setdone").focus();
+  showToast("Settings back to defaults.", "", "i-check", () => { S.settings = before; applySettings(); save(); renderSettings(); });
+}
+
+/* ================================================================
+   Wiring
+   ================================================================ */
+function openPause(){
+  if(G.over) return;
+  G.paused = true; setTargeting(null);
+  $("#pauseSub").textContent = `Level ${G.level+1} · ${G.moves} moves left. Nothing changes while you’re here.`;
+  openDlg("d-pause", $("#b-pause"));
+}
+let confirmAction = null;
+function askConfirm({title, body, yes, onYes}){
+  $("#confH").textContent = title; $("#confP").textContent = body; $("#confYes").textContent = yes;
+  confirmAction = onYes; openDlg("d-confirm");
+}
+function init(){
+  load();
+  if(!storageOK || !localStorageHasSettings()) { if(matchMedia("(pointer:fine) and (min-width:1024px)").matches) S.settings.text = 125; }
+  BOARD.el = $("#board"); BOARD.clip = $("#clip"); BOARD.fx = $("#fx");
+  applySettings();
+  // gem gradients, defined once in the sprite
+  $("svg defs").insertAdjacentHTML("beforeend", GEM_COL.map((k,c)=>`<linearGradient id="g${c}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.hi}"/><stop offset=".45" stop-color="${k.base}"/><stop offset="1" stop-color="${k.lo}"/></linearGradient>`).join("") +
+    `<radialGradient id="pz" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#dff3f6"/><stop offset="1" stop-color="#6e8f98"/></radialGradient>`);
+  // title pebbles
+  $("#titleGems").innerHTML = [0,1,2,3,4,5].map(c => gemSVG(c)).join("");
+  // screen hooks
+  screenHooks["s-map"] = () => { renderCoins(); renderMap(); mapSel = (navStack.length && $("#s-map")._last) ? mapSel : currentLevel(); renderDetail(); const n = $(`.node[data-l="${mapSel}"]`); $("#s-map")._last = n; };
+  screenHooks["s-inv"] = () => { renderCoins(); renderInv(); $("#s-inv")._last = null; };
+  screenHooks["s-shop"] = () => { renderCoins(); renderShop(); const f = $(".buy:not([aria-disabled])") || $("#s-shop [data-back]"); $("#s-shop")._last = f; };
+  screenHooks["s-splash"] = () => { $("#saveNote").hidden = storageOK; };
+  // nav
+  $("#b-play").onclick = () => { SFX.press(); show("s-map"); };
+  $("#b-settings1").onclick = (e) => { SFX.press(); renderSettings(); openDlg("d-settings", e.currentTarget); };
+  $("#b-settings2").onclick = (e) => { SFX.press(); renderSettings(); openDlg("d-settings", e.currentTarget); };
+  $("#b-inv").onclick = () => { SFX.press(); show("s-inv"); };
+  $("#b-shop").onclick = () => { SFX.press(); show("s-shop"); };
+  $$("[data-back]").forEach(b => b.onclick = () => {
+    SFX.close();
+    const sid = b.closest(".screen").id;
+    if(sid === "s-win" || sid === "s-fail"){ if(resultSkip) resultSkip(); navStack.length = 0; navStack.push("s-splash"); show("s-map", {push:false}); return; }
+    goBack();
+  });
+  $$("[data-close]").forEach(b => b.onclick = () => closeDlg());
+  $("#b-pause").onclick = () => { SFX.press(); openPause(); };
+  $("#b-resume").onclick = () => closeDlg();
+  $("#b-restart").onclick = () => askConfirm({title:`Restart level ${G.level+1}?`, body:`This attempt’s ${nf.format(G.score)} points and ${LEVELS[G.level].moves - G.moves} used moves are lost. Boosters you used stay used.`, yes:"Restart", onYes:() => { closeAllDlg(); startLevel(G.level); }});
+  $("#b-quit").onclick = () => askConfirm({title:`Quit level ${G.level+1}?`, body:`You’ll go back to the map and this attempt’s ${nf.format(G.score)} points are lost. Boosters you didn’t use stay in your bag.`, yes:"Quit level", onYes:() => { closeAllDlg(); G.over = true; navStack.length = 0; navStack.push("s-splash"); show("s-map", {push:false}); }});
+  let confBusy = false;
+  $("#b-confyes").onclick = () => { if(confBusy) return; confBusy = true; setTimeout(()=>confBusy=false, 400); const f = confirmAction; confirmAction = null; f && f(); };
+  $("#b-confno").onclick = () => closeDlg();
+  $("#b-setdone").onclick = () => closeDlg();
+  $("#b-reset").onclick = () => resetSettings();
+  $$(".boost").forEach(b => b.onclick = () => useBooster(b.dataset.b, b));
+  $("#b-next").onclick = () => { if(resultSkip) resultSkip(); const res = $("#s-win")._res; SFX.press(); if(res.L + 1 < LEVELS.length) startLevel(res.L+1); else { navStack.length = 0; navStack.push("s-splash"); show("s-map",{push:false}); } };
+  $("#b-replay").onclick = () => { if(resultSkip) resultSkip(); SFX.press(); startLevel($("#s-win")._res.L); };
+  $("#b-winmap").onclick = () => { if(resultSkip) resultSkip(); SFX.press(); navStack.length = 0; navStack.push("s-splash"); show("s-map",{push:false}); };
+  $("#b-retry").onclick = () => { SFX.press(); startLevel(G.level); };
+  $("#b-failmap").onclick = () => { SFX.press(); navStack.length = 0; navStack.push("s-splash"); show("s-map",{push:false}); };
+  $("#b-continue").onclick = () => {
+    if(S.inv.moves <= 0) return;
+    S.inv.moves--; save(); G.moves += 5; G.over = false; SFX.plusMoves(); HAP.thump();
+    show("s-game", {push:false, focus:BOARD.el}); renderHud(true); floatHud("+5");
+  };
+  $("#b-resave").onclick = () => { const ok = save(); $("#winSaveErr").hidden = ok; showToast(ok ? "Progress saved." : "Still can’t save — this browser blocks storage. Your progress lasts until the tab closes.", ok ? "good" : "warn", ok ? "i-check" : "i-alert"); };
+  // result screens: any press completes the sequence
+  $$(".result").forEach(s => s.addEventListener("pointerdown", () => { if(resultSkip) resultSkip(); }));
+  // board input
+  BOARD.el.addEventListener("pointerdown", onBoardDown);
+  BOARD.el.addEventListener("pointermove", onBoardMove);
+  BOARD.el.addEventListener("pointerup", onBoardUp);
+  BOARD.el.addEventListener("pointercancel", () => BOARD.drag = null);
+  BOARD.el.addEventListener("contextmenu", e => e.preventDefault());
+  // window
+  addEventListener("resize", () => { if(current?.id === "s-map") renderMap(), renderDetail(); });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", applySettings);
+  document.addEventListener("visibilitychange", () => { if(document.hidden && current?.id === "s-game" && !dlgStack.length && !G.over) openPause(); });
+  // focus memory per screen
+  document.addEventListener("focusin", e => { const s = e.target.closest(".screen"); if(s) s._last = e.target; });
+  renderCoins();
+  show("s-splash", {push:false});
+  if(!storageOK) $("#saveNote").hidden = false;
+  requestAnimationFrame(shakeLoop); requestAnimationFrame(padLoop);
+}
+
+/* Balance helper for tuning (not used in play): plays random valid swaps on the pure model */
+window.__sim = function(level, runs=50){
+  const L = LEVELS[level]; const out = [];
+  for(let n=0;n<runs;n++){
+    const g = freshGrid(L.colors); let score = 0;
+    for(let m=0;m<L.moves;m++){
+      const opts = []; for(let i=0;i<64;i++){ for(const j of [i%8<7?i+1:-1, i<56?i+8:-1]){ if(j<0) continue; [g[i],g[j]]=[g[j],g[i]]; if(findRuns(g).length) opts.push([i,j]); [g[i],g[j]]=[g[j],g[i]]; } }
+      if(!opts.length){ shuffleGrid(g); continue; }
+      const [a,b] = opts[rnd(opts.length)]; [g[a],g[b]]=[g[b],g[a]];
+      let chain = 0, hint=[a,b], st;
+      while((st = planStep(g, hint))){ chain++; score += st.clear.size*20*chain + st.creations.reduce((s,x)=>s+(x.s==="p"?200:100),0);
+        st.clear.forEach(i=> g[i]=null); st.creations.forEach(x=> g[x.i] = mkGem(x.c, x.s)); gravity(g, L.colors); hint = null; }
+    }
+    out.push(score);
+  }
+  out.sort((a,b)=>a-b); return {median: out[Math.floor(runs/2)], p25: out[Math.floor(runs*.25)], p75: out[Math.floor(runs*.75)]};
+};
+init();
+</script>
+</body>
+</html>
