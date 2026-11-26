@@ -167,11 +167,4 @@ those are sensible places to begin, especially for game feel, where
 published sources are mostly qualitative. Treat them as starting
 values to tune by playing, and keep the label when you quote them.
 
-## Files
-
-- `checklists/` — pass/fail lists: `ui/`, `components/`, `moments/`,
-  `cross-cutting/`.
-- `reference/` — the rules behind the items: why, how to check, wrong
-  and right, source.
-- `examples/` — wrong and right side by side, to open in a browser.
-- `sources.md` — every source cited.
+Examples are in `examples/`; all sources are in `sources.md`.
