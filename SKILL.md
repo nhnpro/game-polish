@@ -127,8 +127,8 @@ The failures people notice first. The checklists catch the rest.
    §1–§3)
 3. **Nothing overlaps, clips or runs off screen**, at the narrowest and
    widest screen, the largest text size and the longest language.
-   Containers grow with content and neighbours move. (layout-overlap
-   §1–§5)
+   Containers grow with content; nothing pressable moves on its own.
+   (layout-overlap §1–§5, §15)
 4. **Nested corners are concentric.** Inner radius = outer radius −
    gap. Radii and spacing come from a short scale. (radius-spacing §1,
    §4, §5)

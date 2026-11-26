@@ -85,9 +85,9 @@ typography-numbers.
 **Source:** https://www.pocketgamer.biz/pgc-digital-how-to-enhance-the-first-time-user-experience (unverified)
 
 ## §12 Transient messages have their own lane
-**Rule:** Give toasts, pickup notices and system messages a reserved region where they stack in order, away from controls and from the centre of play.
+**Rule:** Give toasts, pickup notices and system messages a reserved region where they stack in order, away from controls, from text the player is reading and from the centre of play, on a background opaque enough that the text under it never shows through.
 **Why:** A message that appears over a button or over the action blocks a press or hides a threat at the moment it matters.
-**Check:** Fire several notices in a row during play and on a busy menu; they stack inside their region and cover no control.
+**Check:** Fire several notices in a row during play and on a busy menu (a shop list scrolled to the top is the usual failure); they stack inside their region and cover no control and no heading or body text.
 **Wrong → Right:** An achievement banner sliding in over the pause button → banners appear in a top-centre lane inside the safe area, below the status bar, stacking downward up to a set count.
 **Source:** No source located in the research (convention, unverified)
 
@@ -104,3 +104,10 @@ typography-numbers.
 **Check:** Trigger the largest effect on each screen and confirm every label and control under it stays readable.
 **Wrong → Right:** A level-up burst that covers the new stat values for a second → the burst plays behind the panel, or the values appear after it clears.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117 (unverified for this placement)
+
+## §15 Nothing pressable moves on its own
+**Rule:** Content that appears or disappears without the player asking — an input legend that switches with the input device, a banner, a late font or image, a counter that grows — overlays reserved space or a fixed slot and never moves an element the player can press. Resolve every press against the layout the player saw when they pressed, so a press that changes the input mode is hit-tested before the layout changes.
+**Why:** When a target moves between seeing it and pressing it, the press lands on its neighbour: a different gem, a buy button instead of back. The web measures this as layout shift because it is one of the most common causes of mis-taps.
+**Check:** Record the position of every pressable element, switch input device (touch → keyboard → mouse → controller), trigger each banner and legend, and load with slow fonts; no position changes. Press a target as the first action after switching input; the target pressed is the one under the pointer.
+**Wrong → Right:** A key legend that appears under the board on the first key press and pushes the board up 39 px, so the next mouse click selects the gem one row above → the legend sits in a reserved strip, or overlays the bottom edge, and the board never moves.
+**Source:** https://web.dev/articles/cls

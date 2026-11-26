@@ -142,3 +142,10 @@ Contrast of disabled text: see colour-contrast. Press timing on touch: see touch
 **Check:** Search for timers that advance or close screens; each must be removed, player-controlled or preceded by a notice. On screen: wait on every reward, tutorial and results screen; none advances while the player may be reading.
 **Wrong → Right:** Reward screen that auto-advances on a timer → reward screen that stays until the player presses continue.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114
+
+## §21 Sentences about the player's state are built from the state
+**Rule:** Any line that states what the player has, owes or has left ("your boosters are still in the bag", "3 lives left", "you can afford this") is generated from current values, has wording for zero, one and many, and is never fixed copy.
+**Why:** Fixed copy is true for the case the writer imagined and false at the edges, usually zero. A screen that tells the player something false about their own inventory makes them distrust every other number on it.
+**Check:** List every sentence that mentions the player's items, currency, lives, moves or progress. Set each underlying value to 0, 1 and many, open the screen, and read the sentence; each reads true.
+**Wrong → Right:** An out-of-moves screen that always says "Your boosters are still in the bag" while the bag is empty → "You have 2 boosters left: try a Shuffle" when there are some, and "Boosters are in the shop" when there are none.
+**Source:** No source located in the research (convention, unverified)

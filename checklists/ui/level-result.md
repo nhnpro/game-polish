@@ -19,3 +19,4 @@ Also run: any-screen, reward-claim, button.
 - [ ] [value] Rewards are granted before the animation. (mobile-patterns §21)
 - [ ] [value] If saving or submitting the score fails, the screen says so and offers retry. (states §15)
 - [ ] [value] No ratings prompt or permission request appears here in the first sessions. (mobile-patterns §10)
+- [ ] [value] Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many. (states §21)

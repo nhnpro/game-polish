@@ -25,3 +25,4 @@ Use when: always, for any screen a player can operate. Covers mouse, touch, keyb
 - [ ] [value] The press that opened a screen cannot also activate something on it. (hierarchy-actions §10)
 - [ ] [value] Input arriving during a transition is kept, not dropped. (motion-feedback §10)
 - [ ] [value] Crossing the screen takes about six presses at most. (menus §16)
+- [ ] [value] Switching between touch, mouse, keyboard and controller moves no pressable element, and the first press after a switch hits the target under it. (layout-overlap §15)

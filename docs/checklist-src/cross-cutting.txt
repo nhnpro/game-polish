@@ -22,6 +22,7 @@ v Navigation is rebuilt when the layout changes (item added, removed, hidden) | 
 v The press that opened a screen cannot also activate something on it | hierarchy-actions 10
 v Input arriving during a transition is kept, not dropped | motion-feedback 10
 v Crossing the screen takes about six presses at most | menus 16
+v Switching between touch, mouse, keyboard and controller moves no pressable element, and the first press after a switch hits the target under it | layout-overlap 15
 
 @ cross-cutting/responsive.md | Screen sizes and safe areas | always, for any screen. Declare the target devices first.
 v Interactive content stays inside the platform safe area (notch, cutout, rounded corners, home indicator) | touch-responsive 4
@@ -149,6 +150,8 @@ v Tooltips and popovers stay fully on screen and do not cover their trigger | la
 v Nothing covers the focused element | layout-overlap 10
 v Only one modal shows at a time; the rest queue | layout-overlap 11
 v Toasts and notices stack in a reserved region away from controls | layout-overlap 12
+l Toasts cover no heading or body text the player is reading, and nothing shows through their background | layout-overlap 12
+v Nothing a player can press moves when a legend, banner, late font or image appears or disappears | layout-overlap 15
 v World-anchored labels and damage numbers are offset so they do not pile up, and off-screen markers clamp to the edge | layout-overlap 13
 v Particles, glows and full-screen effects do not cover text or controls the player must read | layout-overlap 14
 v Nothing sits under a notch, cutout, home indicator or rounded corner | touch-responsive 4

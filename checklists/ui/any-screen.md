@@ -30,3 +30,4 @@ Also run: the component checklists for what the screen contains, every file in `
 - [ ] [look] Squint test passes: importance order is visible with the screen blurred. (hierarchy-actions §12)
 - [ ] [value] Design for zero, maximum-length and overflow values was checked. (states §19)
 - [ ] [value] No elements overlap or clip, checked at the extreme aspect ratios, largest text scale and longest strings. (layout-overlap §1)
+- [ ] [value] Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many. (states §21)
