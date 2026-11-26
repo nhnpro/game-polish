@@ -165,8 +165,6 @@ the checklists catch the rest.
 
 Every number in `reference/` comes from a cited source. Those labelled
 "(convention, unverified)" or "(tuning start, unverified)" are places
-to begin, especially for game feel, where published sources are mostly
-qualitative. Tune them by playing, and keep the label when you quote
-them.
-
-Examples are in `examples/`; all sources are in `sources.md`.
+to begin, especially for game feel. Tune them by playing, and keep the
+label when you quote them. Examples are in `examples/`; all sources
+are in `sources.md`.
