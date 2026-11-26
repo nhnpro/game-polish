@@ -151,9 +151,9 @@ td.n,th.n{text-align:right;padding-right:0}
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">487</b>sourced rules</span>
+    <span><b id="c-rules">492</b>sourced rules</span>
     <span><b id="c-lists">38</b>checklists by case</span>
-    <span><b id="c-items">695</b>pass/fail items</span>
+    <span><b id="c-items">708</b>pass/fail items</span>
   </div>
 </header>
 
@@ -299,6 +299,28 @@ td.n,th.n{text-align:right;padding-right:0}
 </section>
 </div>
 
+<script>
+window.__RESULTS={
+ lede:"Four fresh agents got the same brief: a mobile action prototype with a HUD, an attack button, a shop popup and a level-complete screen. Two had the skill, two did not; one pair built for the web, the other as a text-based engine project. The same 24 checks were run on all four.",
+ cols:["Check","Web, no skill","Web, skill","Engine, no skill","Engine, skill"],
+ rows:[
+  ["Fixed-width digits on changing numbers","pass","pass","fail","pass"],
+  ["Visible focus, default focus set","fail","pass","fail","pass"],
+  ["Modal blocks the screen behind it","fail","pass","pass","pass"],
+  ["Disabled button says why","fail","pass","fail","pass"],
+  ["Double-press guard","pass","pass","fail","pass"],
+  ["Reduced motion respected","fail","pass","fail","pass"],
+  ["Shake and flash settings","fail","pass","fail","pass"],
+  ["Hit-stop on contact","fail","pass","fail","pass"],
+  ["Impact particles","fail","pass","fail","pass"],
+  ["Health bar ghost chunk","fail","pass","pass","pass"],
+  ["Sound on events","fail","pass","fail","pass"],
+  ["No emoji used as icons","fail","pass","n/a","n/a"],
+  ["All 24 checks","12 / 24","24 / 24","9 / 24","24 / 24"]
+ ],
+ note:"A check passes when the technique is present in the code; every miss left by the scanner was then confirmed by hand. Both agents with the skill also fixed problems they found in their own audit (6 in the engine build, 18 on the web), and reported everything they could not see on screen as 'not verified — needs a human look' instead of passing it."
+};
+</script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

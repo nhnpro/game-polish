@@ -130,6 +130,8 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 canvas{width:100%;height:auto;display:block;border-radius:var(--r-m);background:var(--g-sky)}
 .layers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;font-size:.875rem}
 .layers label{display:flex;align-items:center;gap:8px}
+.prog{width:180px;max-width:100%;height:8px;border-radius:4px;background:var(--g-panel);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--g-gold);border-radius:4px}
 /* workflow */
 .flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
 @media (max-width:760px){ .flow4{grid-template-columns:1fr 1fr} }
@@ -153,9 +155,9 @@ td.n,th.n{text-align:right;padding-right:0}
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">487</b>sourced rules</span>
+    <span><b id="c-rules">492</b>sourced rules</span>
     <span><b id="c-lists">38</b>checklists by case</span>
-    <span><b id="c-items">695</b>pass/fail items</span>
+    <span><b id="c-items">708</b>pass/fail items</span>
   </div>
 </header>
 
@@ -194,6 +196,16 @@ td.n,th.n{text-align:right;padding-right:0}
     <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixed-width, reserved slot</span><div class="stage"><div class="stack"><span class="pill tab" id="t-b">00:07.11</span><span class="pill tab"><i class="coin"></i><span class="slot" id="k-b">1,111</span></span></div></div></div>
   </div>
   <div class="controls"><button class="btn" id="dig-toggle" type="button">Pause</button><span class="note">The right timer is also zero-padded, and the coin icon never shifts.</span></div>
+</section>
+
+<section class="exhibit" id="stuck">
+  <header><span class="ref">cross-cutting/never-stuck · responsiveness §1, §4, §6</span><h2>The player never feels stuck</h2>
+    <p>Both buttons start the same two-second load. Press each one and notice how many times you press the left one before something happens.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Silent wait</span><div class="stage"><div class="stack"><button class="gbtn" type="button" id="sk-a" style="transition:none;filter:none;transform:none">Start level</button><span class="note mono" id="sk-a-note">not started</span></div></div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Acknowledged, busy, progress</span><div class="stage"><div class="stack"><button class="gbtn" type="button" id="sk-b">Start level</button><div class="prog" aria-hidden="true"><i id="sk-bar"></i></div><span class="note mono" id="sk-b-note">not started</span></div></div></div>
+  </div>
+  <p class="note">The left button counts every press and, as real code often does, starts the load again for each one. The right button answers within 100 ms, ignores repeat presses while busy, keeps its width, and shows forward-only progress with a line saying what is happening.</p>
 </section>
 
 <section class="exhibit" id="overlap">
@@ -292,6 +304,28 @@ td.n,th.n{text-align:right;padding-right:0}
 </div>
 
 <script>
+window.__RESULTS={
+ lede:"Four fresh agents got the same brief: a mobile action prototype with a HUD, an attack button, a shop popup and a level-complete screen. Two had the skill, two did not; one pair built for the web, the other as a text-based engine project. The same 24 checks were run on all four.",
+ cols:["Check","Web, no skill","Web, skill","Engine, no skill","Engine, skill"],
+ rows:[
+  ["Fixed-width digits on changing numbers","pass","pass","fail","pass"],
+  ["Visible focus, default focus set","fail","pass","fail","pass"],
+  ["Modal blocks the screen behind it","fail","pass","pass","pass"],
+  ["Disabled button says why","fail","pass","fail","pass"],
+  ["Double-press guard","pass","pass","fail","pass"],
+  ["Reduced motion respected","fail","pass","fail","pass"],
+  ["Shake and flash settings","fail","pass","fail","pass"],
+  ["Hit-stop on contact","fail","pass","fail","pass"],
+  ["Impact particles","fail","pass","fail","pass"],
+  ["Health bar ghost chunk","fail","pass","pass","pass"],
+  ["Sound on events","fail","pass","fail","pass"],
+  ["No emoji used as icons","fail","pass","n/a","n/a"],
+  ["All 24 checks","12 / 24","24 / 24","9 / 24","24 / 24"]
+ ],
+ note:"A check passes when the technique is present in the code; every miss left by the scanner was then confirmed by hand. Both agents with the skill also fixed problems they found in their own audit (6 in the engine build, 18 on the web), and reported everything they could not see on screen as 'not verified — needs a human look' instead of passing it."
+};
+</script>
+<script>
 (function(){
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -316,6 +350,14 @@ function digits(now){
 requestAnimationFrame(digits);
 const dt=$('#dig-toggle'); dt.textContent=run?'Pause':'Play';
 dt.addEventListener('click',()=>{run=!run; dt.textContent=run?'Pause':'Play'});
+
+/* never stuck */
+(function(){ const a=$('#sk-a'), an=$('#sk-a-note'), b=$('#sk-b'), bn=$('#sk-b-note'), bar=$('#sk-bar'); let presses=0, loads=0, timer;
+  a.addEventListener('click',()=>{ presses++; loads++; clearTimeout(timer); timer=setTimeout(()=>{ an.textContent='loaded after '+presses+(presses>1?' presses, started '+loads+' times':' press'); presses=0; loads=0; },2000); });
+  let busy=false; b.addEventListener('click',()=>{ if(busy) return; busy=true; const w=b.offsetWidth; b.style.width=w+'px'; b.innerHTML='<span class="spin"></span>Loading'; b.setAttribute('aria-busy','true');
+    const t0=performance.now(); const steps=['Reading the map','Placing enemies','Warming up']; (function tick(now){ const k=Math.min(1,(now-t0)/2000); bar.style.width=(k*100)+'%'; bn.textContent=k<1?steps[Math.min(2,Math.floor(k*3))]+' '+String(Math.round(k*100)).padStart(3,'\u2007')+'%':'loaded after 1 press';
+      if(k<1) requestAnimationFrame(tick); else { busy=false; b.textContent='Start level'; b.removeAttribute('aria-busy'); setTimeout(()=>{ if(!busy) bar.style.width='0' },1200); } })(t0); });
+})();
 
 /* overlap */
 let hc=1250;
