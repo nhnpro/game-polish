@@ -138,6 +138,7 @@ Every source cited in `reference/`, grouped by file. Labels such as
 
 ## layout-overlap
 
+- https://web.dev/articles/cls
 - https://developer.apple.com/design/human-interface-guidelines/designing-for-games
 - https://partner.steamgames.com/doc/steamdeck/compat
 - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101
