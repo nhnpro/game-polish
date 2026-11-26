@@ -28,3 +28,4 @@ Also run: the component checklists for what the screen contains, every file in `
 - [ ] [value] The UI is derived from the game's world and genre. (visual-language §1)
 - [ ] [look] Squint test passes: importance order is visible with the screen blurred. (hierarchy-actions §12)
 - [ ] [value] Design for zero, maximum-length and overflow values was checked. (states §19)
+- [ ] [value] No elements overlap or clip, checked at the extreme aspect ratios, largest text scale and longest strings. (layout-overlap §1)

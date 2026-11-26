@@ -24,6 +24,7 @@ v Feedback to any press starts within 100 ms and no animation blocks input | mot
 v The UI is derived from the game's world and genre | visual-language 1
 l Squint test passes: importance order is visible with the screen blurred | hierarchy-actions 12
 v Design for zero, maximum-length and overflow values was checked | states 19
+v No elements overlap or clip, checked at the extreme aspect ratios, largest text scale and longest strings | layout-overlap 1
 
 @ ui/hud.md | HUD | you build anything shown during play.
 + Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
