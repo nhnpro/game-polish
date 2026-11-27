@@ -119,3 +119,14 @@ bar Shop · Bag · Map (raised centre) · Tasks · Settings; tasks tab marks
 the current tab by shape and edge, not colour alone. Open: the game top
 bar is 236 px with slack under the tip line; goals beside Moves would
 give the board about 40 px on short phones.
+
+## Fifth build: violet villain-lair restyle, compact HUD (2026-11-27)
+
+Restyled to the style family of the Match Villains case studies with an
+original theme ("Grumble Keep"); style values written as custom properties
+(visual-language §19). Owner asked mid-pass for a compact top bar; added
+hud §22. Judged by hand at 390 × 744 touch: top bar 122 px (was 236),
+board 374 px; one green act-now element on map, start popup and game;
+red only on close; pieces differ by shape. Open: goal shown twice on the
+game screen (goal chip and "0 / 2,500"); Tasks tab badge still gold while
+counts are meant to be white; green button label 2.1:1 without its outline.

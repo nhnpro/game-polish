@@ -864,3 +864,148 @@ Checklists run: ui/any-screen, ui/menus (tab bar as hub menu), ui/hud, ui/invent
 3. **Desktop mouse users no longer see keyboard hints** until they press a key. §22 requires this, but pass 3 showed them by default.
 4. **Tab labels stop growing at 14.4px**, the way platform tab bars do, so five fit at 320px with 200% text. The labels are not enlarged for those players, though aria-labels carry the names.
 5. **Game top bar height.** At 236px it is about a third of a 744px screen, because it holds the 2-line message lane and the goals row. Moving goals beside Moves would give the board about 40px more on short phones.
+
+---
+
+## Pass 5: visual restyle, "Grumble Keep" (villain-lair family)
+
+Backups: `index.v4.html`, `audit.v4.md`. Screenshots: `shots/v5/` (390×744 and 320×568 touch, 1440×900 mouse and keyboard, 844×390 landscape, greyscale game, map and start).
+
+### Declare
+
+- **Cases:** title, map, bag, shop, tasks, settings, level-start popup, game HUD and board, pause, continue offer, win, lose. Components: button, icon, panel-card, controls, text-and-numbers, bar-meter-timer.
+- **Direction:** Baron Grumble's keep, a cartoon villain's lair where you spoil his schemes by matching the trinkets he hoards. The material is deep violet stone with gold-trimmed chrome. Pieces are chunky glossy toys. Feel: "a cheeky heist in a purple castle, loud but tidy."
+- **Names:** the game is "Grumble Keep", the map is "The Keep", the shop is "Black Market". Boot copy reads "Unlocking the keep…". Pieces are called trinkets. The storage key `seaglass-cove-v1` and task id `pebbles` are kept for save compatibility.
+- **Style values** (CSS header + `:root` tokens):
+  - Light comes from the top. A raised element has a lighter top, a gold rim and a dark lip. A sunken element has a dark inset top and no rim.
+  - Outer line 2px. Rim 4px, or 2px on tiles under 48px. Highlight 2px. Radii 6/14/26/pill.
+  - Panel padding 12px (inner 14, tiles 6). Text 14.4/18/28px at weight 700/900; the logotype is the one exception.
+- **Colour:**
+
+  | Colour | Means |
+  |---|---|
+  | Violet `#1a0b3d`→`#2a1160` world; cards `#6339bf`; inner panels `#411c8d` | Surface only |
+  | Gold rim (`#fff2b0`/`#ffcf3a`/`#f39a12`/`#c76506`) | Chrome only: a line, never a status |
+  | Gold fill | Earned: coins, stars, score fill, claimable badge |
+  | Green `#3cc81c` | Act now. At most one per screen. |
+  | Red | Close button and alerts only: low moves, shortfall, danger text. Never on count badges. |
+  | Sky `#8fe8ff` | Focus, selection, current tab or node, "on" |
+  | White disc with dark digits | A count |
+  | Lilac "+" disc | Get more. Deliberately not gold, which resolves the earned-vs-get-more ambiguity. |
+
+- **Pieces:** each colour has its own silhouette, so the board reads in greyscale. Red bomb (round with a cap), orange crate (square), ice shard (triangle), blue diamond, pink rune (hexagon), white ghost. There is no green or purple piece, so neither competes with the button or the world.
+  - Each piece is built the same way: a base, one lo-tone shadow (the shape at 0.86 scale, offset), one highlight, and a closed dark outline.
+- **Type:** a heavy rounded system stack: ui-rounded → SF Pro Rounded → Arial Rounded MT Bold → Varela Round → Nunito → Trebuchet MS. Display text gets an 8-direction dark outline plus a drop shadow. There is no web font fetch.
+- **Compact HUD (owner request):**
+  - Row 1: [Pause 48] · [small level label above the goal tiles, one row] · [Moves plaque, the largest number].
+  - Row 2: a slim score bar (Score | bar with star ticks | value / goal).
+  - The message lane left the bar. It is now a toast pinned over the board's top edge (pointer-events none). Keyboard hints auto-hide after 5s.
+
+### Board size before and after (measured, `#board` width; top bar = `.gamebar` height)
+
+| Viewport | v4 top bar | v4 board | v5 top bar | v5 board |
+|---|---|---|---|---|
+| 390×744 | 236 | 358 | 122 | 374 |
+| 320×568 | 228 | 223 | 113 | 304 |
+| 320×568, level 4 (two collect goals) | - | - | 113 (was 162 before the narrow container rule) | 304 |
+| 844×390 landscape | - | - | side panel | 366 |
+| 1440×900 | - | - | 122 | 637 |
+
+Hub top bars: 67px at 390, 320 and 1440 (320 was 81px because "Black Market" wrapped; the hub title now steps down to 18px under 360px wide).
+
+### What changed
+
+- **Whole stylesheet replaced.** Tokens are at the top and used everywhere.
+- **Rim construction:** padding-box face plus a border-box gold gradient, with box-shadow for the outer line, hard drop, inner highlight and lip.
+- **Buttons:** green primary, violet secondary, dark violet tertiary, and grey hatched disabled with a grey rim. Close is a red disc.
+- **Shop:** Buy changed from primary to secondary, so the shop shows zero greens.
+- **Tasks:** only the first claimable Claim is green.
+- **Tab bar:** the current tab is a sunken socket with a sky ring. Home is a gold-rimmed disc. Labels use the body face, capped at 14.4px, with an outline clip margin.
+- **Count badges:** white disc, lilac "+" for zero, sky check when done, gold when claimable.
+- **Moves plaque:** light plaque with dark digits, plus a red ring when moves are low.
+- **Board:** lavender checker with a gold rim.
+- **Map nodes:** gold-rimmed discs. The current node is a white disc with a sky ring. Locked nodes are sunken with a grey rim.
+- **New painted SVG art:** hammer, die (shuffle), hourglass (+5 moves), Baron Grumble crest (title), repainted coin. A new hourglass icon replaces the wave on the fail badge.
+- **Level-start dialog:** Play is sticky at the bottom of the scroll on short phones.
+- **Removed:** the Google Fonts links. The page makes no external requests.
+
+### Checklist results
+
+**colour**
+- Palette with one meaning per colour: pass. See the table above.
+- Green budget: pass. Counted on every screen by script: title 1, map 1, bag 1, shop 0, tasks 1, settings 1, start 1, game 0, continue 1, lose 1, win 1, at all three sizes.
+- Second cue beside every colour: pass.
+  - Low moves adds a red ring, the label changes to "Last", a toast reads "Only N moves left", and a sound plays.
+  - Locked nodes show a lock glyph.
+  - Done badges show a check.
+  - Pieces are told apart by shape. Greyscale shots `grey-390x744-game.png` and `-map.png` read fully.
+- Text contrast:
+  - Body text on violet: pass.
+  - Dark digits on white badges and the Moves plaque: pass.
+  - White label on the green face, without its outline: about 2.1:1, fail on a strict reading. With the 8-direction dark outline the glyph edge sits on near-black. See open questions.
+
+**anti-slop**
+- The game has a declared direction and its own names and art: pass.
+- No generic app gradients or glass: pass.
+- One family of rim, lip and radius: pass.
+
+**button**
+- All states present (rest, hover, pressed, focus with a sky ring, disabled with a reason line such as "Need 10 more coins", busy guard): pass. Code and shots `320x568-shop.png`, `1440x900-kbd-*`.
+- Labels centred on cap height: pass. Measured on Play and Settings: caps sit 17.8px from the face top and the baseline 16.8px from the face bottom (15.8/14.8 on Settings), a 1px skew with the 4px lip excluded. The earlier `.08em` nudge was removed.
+
+**icon**
+- One line family drawn in SVG, with painted art for boosters: pass.
+- No emoji: pass.
+- Stroke weight: partly fails. Line icons drawn through `<use>` scale their stroke with size, and `vector-effect` does not apply through `<use>`. Large stars were corrected to stroke 1.3.
+
+**panel-card**
+- Cards opaque with the same rim everywhere: pass.
+- Nested radii concentric (outer 26 / inner 14 with 12 padding): pass.
+- Dim overlay reaches all edges: pass. See `*-start.png` and `*-kbd-pause.png`.
+
+**hud**
+- Moves is the largest number: pass.
+- Fixed-width digits: pass.
+- Nothing in the HUD overlaps: pass. Scripted rect test on goals, count badges, Moves, Pause, label, bar and value at 320 L4, 390 L7, 844×390 L1/L4 and 1440 L4: zero overlaps.
+- Dark bar surface with gold edge line and separators: pass.
+- Top bar within 120px at 390×744: 122px. Two pixels over; accepted as "about 120".
+
+**any-screen**
+- No horizontal scroll at 320, 390 or 1440: pass.
+- No page errors: pass.
+- Tray clears the home indicator through safe-area padding: pass in code; not tested on a device.
+- Settings live in the tab bar, not among the boosters: pass.
+- No label below 14.4px: pass.
+
+**Screen checklists (menus, settings, popup-dialog, shop-purchase, inventory-lists, reward-claim, level-result)**
+- Flows, guards, focus order and default focus are unchanged from pass 4.
+- Re-checked by playing real moves on touch at 390 and 320, and with the mouse at 1440: start → game → continue → give up → lose → retry → win → next.
+- Keyboard: map focus lands on the current node; the start dialog focuses Play; pause focuses Resume; the board cursor shows a sky ring. Result: pass.
+- Tab labels fit at 320 with 100% and 200% text: pass after the fix (Settings measured 58/58).
+- Win screen: stars, a tally card with Score, Goals, Coins and Gift, and one green Next level: pass.
+
+### Fixed during this pass
+
+- The dialog close button was violet; fixed by raising its selector's specificity.
+- The score-goal check icon rendered filled; the fill now applies only to `.fill`.
+- The win stars' outline was too thick.
+- The fail badge still used the wave icon.
+- HUD count badges overlapped the level label; the old `.hudgoals` rule was removed.
+- The toast overflowed at 320; it now has a max-height and shorter copy.
+- The hub bar wrapped at 320.
+- Two collect goals wrapped at 320; the narrow container rule fixes it. The same rule applies inside the 300px landscape column.
+- "Settings" was truncated in the tab bar at 320.
+
+### Not verified (needs a human look)
+
+- Real-device font. Chromium on this Mac resolved Arial Rounded MT Bold or Nunito. On Android without either, the stack falls to system-ui, which is not rounded.
+- Motion and feel of the restyled pieces in clears, cascades and specials. Only still frames were inspected.
+- Sound and haptics are unchanged and were not re-checked.
+- Safe-area behaviour on a notched device.
+
+### Open questions
+
+1. **Green button label contrast.** It is about 2.1:1 face-to-fill, about 4.5:1 or better counting the dark outline as the glyph edge. Should the skill count text outlines toward contrast? If not, the green needs to darken to roughly `#2a9a10`, which loses the "bright" brief.
+2. **One primary in a shop of many Buys.** I made every Buy secondary and let the price carry the call. An alternative is to make the single affordable item primary.
+3. **Three text sizes vs logotype and HUD numerals.** The Moves digits and the logotype sit outside the 14.4/18/28 ramp. I treated them as display exceptions.
+4. **Top bar at 122px, not 120.** Trimming 2px more means a 16px score bar or a smaller Moves plaque.
