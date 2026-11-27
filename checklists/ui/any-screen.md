@@ -5,6 +5,8 @@ Use when: always. Every screen must pass this before its own checklist.
 Also run: the component checklists for what the screen contains, every file in `cross-cutting/`.
 
 - [ ] [value] The screen has exactly one primary action, and it is the most prominent element. (hierarchy-actions §1)
+- [ ] [look] Top bar, main view and bottom bar are different surfaces with a separator line between each. (visual-language §17)
+- [ ] [look] Lists of three or more rows and blocks of label-value pairs have dividers or alternating fills. (visual-language §17)
 - [ ] [value] Every screen state is designed: loading, empty, partial, error, offline, and the ideal one. (states §9)
 - [ ] [value] Every interactive element has every state that applies on the declared devices. (states §1)
 - [ ] [value] One element is focused when the screen opens. (focus-navigation §1)

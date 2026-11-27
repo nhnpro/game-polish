@@ -116,3 +116,10 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Compare the scale setting of every use of the same panel sprite; identical. On screen: measure the corner radius of the same panel style on two screens; equal.
 **Wrong → Right:** The same frame sprite at scale 1 on the inventory and scale 2 on the shop, corners twice as round → scale 1 on both.
 **Source:** Engine practice, no fetched source (unverified)
+
+## §17 Bars and the main view are different surfaces, divided by a line
+**Rule:** Give the top bar and bottom bar a surface that differs from the main view (a darker or lighter fill, at least a clear value step) and mark each boundary with a separator: a 1–2 px line or a hard edge shadow. Inside panels, divide rows, label-value pairs and HUD sections with thin lines or alternating fills instead of relying on spacing alone.
+**Why:** When the bar and the content share one background, the eye cannot tell where navigation ends and play begins, and grouped values read as one run of text. A line costs a pixel and makes the structure readable at a glance.
+**Check:** In a greyscale screenshot, the top bar, main view and bottom bar are three visibly different bands with a line or edge between each. Every list with three or more rows and every block of two or more label-value pairs has row dividers or alternating fills.
+**Wrong → Right:** HUD, board area and tray all on the same teal gradient → a darker top bar with a light hairline under it, the board area on the lighter gradient, a darker bottom bar with a hairline above it; result tally rows split by hairlines.
+**Source:** https://m3.material.io/components/divider/overview ; https://developer.apple.com/design/human-interface-guidelines/layout (convention)

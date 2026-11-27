@@ -1,6 +1,8 @@
 @ ui/any-screen.md | Any screen (baseline) | always. Every screen must pass this before its own checklist.
 + Also run: the component checklists for what the screen contains, every file in `cross-cutting/`.
 v The screen has exactly one primary action, and it is the most prominent element | hierarchy-actions 1
+l Top bar, main view and bottom bar are different surfaces with a separator line between each | visual-language 17
+l Lists of three or more rows and blocks of label-value pairs have dividers or alternating fills | visual-language 17
 v Every screen state is designed: loading, empty, partial, error, offline, and the ideal one | states 9
 v Every interactive element has every state that applies on the declared devices | states 1
 v One element is focused when the screen opens | focus-navigation 1
@@ -67,6 +69,7 @@ v Each screen says where the player is | menus 8
 v The menu wraps from last item to first | focus-navigation 12
 v Returning to the menu restores the last focused item | focus-navigation 13
 v The button legend sits in one constant place and matches the active device | focus-navigation 20
+v The main menu or hub uses a bottom tab bar of 3 to 5 icon-plus-label destinations, core loop in the centre | mobile-patterns 2
 v The gap between menu items is about 2 times the text height | radius-spacing 15
 l The title and menu use the game's display face and materials | visual-language 2
 v Menu text meets the platform minimum size and contrast over the background art | typography-numbers 17

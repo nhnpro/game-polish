@@ -142,3 +142,17 @@ Minimum text sizes per platform: see typography-numbers. Controller navigation a
 **Check:** Confirm first-launch defaults read the system settings where the platform exposes them. On screen: turn system captions on, then do a fresh launch; subtitles are on.
 **Wrong → Right:** System settings ignored, subtitles off on first launch → subtitles default to on when system captions are on.
 **Source:** https://developer.apple.com/design/human-interface-guidelines/designing-for-games ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102 ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104
+
+## §21 Bars hold the edges; the main view takes everything between
+**Rule:** Pin the top bar to the top edge and the bottom bar (tab bar, action tray) to the bottom edge, inside the safe area, and give the main view (board, map, list) all the height between them, growing its content to fill it. No empty band appears above, between or below them at any screen height, including inside an embedding frame or a browser with its own chrome.
+**Why:** The main view is what the player came for. A board sized for one height and parked at the top leaves a dead band under it on taller or framed screens, pushes the controls up out of thumb reach, and makes the screen look unfinished; a fixed bar that scrolls away hides navigation exactly when it is needed.
+**Check:** Open each screen at the target heights and in a shorter frame (for example 390 × 844 and 390 × 664): the top bar touches the top safe edge, the bottom bar touches the bottom safe edge, the main view fills the space between with no band of background wider than the normal gap, and the board or map grows when the height grows.
+**Wrong → Right:** Board and tray sized from the viewport width and stacked from the top, leaving 160 px of empty background at the bottom of a phone → top bar pinned top, tray or tab bar pinned bottom, the board sized to the remaining height and centred in it.
+**Source:** https://developer.apple.com/design/human-interface-guidelines/layout ; https://m3.material.io/foundations/layout/understanding-layout/overview (convention)
+
+## §22 Space for an unused input device costs nothing
+**Rule:** Do not reserve layout space for hints, legends or controls of an input device the player is not using. On a touch-first screen, keyboard or controller hints appear only once that device is used, and then inside an existing bar or over a non-interactive area, so they neither leave a blank strip nor move anything pressable.
+**Why:** Reserving a strip "so nothing moves later" trades a rare layout shift for a permanent dead band on every phone. Placing the hints inside a bar keeps both promises.
+**Check:** On a touch device, measure each screen: no blank strip exists for key or pad hints. Press a key: the hints appear inside the bottom bar or over empty space, and no button changes position (compare positions before and after).
+**Wrong → Right:** An invisible 90 px legend strip kept under every phone screen → no strip on touch; on the first key press the hints replace the tab labels inside the bottom bar.
+**Source:** No source located in the research (convention, unverified); observed in docs/tests/match3 on a phone; see layout-overlap §15 and focus-navigation §20

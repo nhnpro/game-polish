@@ -157,8 +157,8 @@ The failures people notice first. The checklists catch the rest.
 12. **Text fits its place.** Platform minimum size, budget for
     translation growth, an overflow policy for every label, headings
     broken into even lines. (typography-numbers §15, §16, §22, §27)
-13. **It fits the device.** Safe areas, aspect-ratio range, touch
-    targets at the platform minimum. (touch-responsive §1, §4, §9)
+13. **It fits the device.** Bars pinned to edges, main view fills the
+    rest, safe areas, platform touch size. (touch-responsive §1, §4, §21)
 14. **It looks like this game.** State a direction first; a list of
     things to avoid is not a design. (slop-tells §1, visual-language
     §1)

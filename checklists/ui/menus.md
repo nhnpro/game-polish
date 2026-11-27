@@ -14,6 +14,7 @@ Also run: any-screen, button, input-and-focus.
 - [ ] [value] The menu wraps from last item to first. (focus-navigation §12)
 - [ ] [value] Returning to the menu restores the last focused item. (focus-navigation §13)
 - [ ] [value] The button legend sits in one constant place and matches the active device. (focus-navigation §20)
+- [ ] [value] The main menu or hub uses a bottom tab bar of 3 to 5 icon-plus-label destinations, core loop in the centre. (mobile-patterns §2)
 - [ ] [value] The gap between menu items is about 2 times the text height. (radius-spacing §15)
 - [ ] [look] The title and menu use the game's display face and materials. (visual-language §2)
 - [ ] [value] Menu text meets the platform minimum size and contrast over the background art. (typography-numbers §17)
