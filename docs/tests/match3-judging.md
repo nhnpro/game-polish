@@ -100,3 +100,22 @@ closing loses the run.
 
 Files: `match3/index.v2.html` + `audit.v2.md` (second build),
 `match3/index.html` + `audit.md` (third build, with my two fixes).
+
+## Fourth build: phone layout (2026-11-27)
+
+The owner tested build three on an iPhone and found a dead band under
+the board and level card, hub buttons far from the thumb, no dividing
+lines, and bars on the same surface as the content. Cause: an invisible
+key-legend strip reserved on touch, plus a board sized without filling
+the leftover height; the bottom-tab-bar rule (mobile-patterns §2) had
+no checklist item, so no audit ever met it. Added touch-responsive §21,
+§22, visual-language §17 and checklist items for §2.
+
+A fresh agent reworked the layout, testing with touch emulation. Judged
+by hand at 390 × 744 with touch: top bar at the top edge, tray at 732
+of 744 (safe padding), board 358 px (was 324) with no blank band; map
+has a dark top bar with a hairline, lighter main view, and a bottom tab
+bar Shop · Bag · Map (raised centre) · Tasks · Settings; tasks tab marks
+the current tab by shape and edge, not colour alone. Open: the game top
+bar is 236 px with slack under the tip line; goals beside Moves would
+give the board about 40 px on short phones.

@@ -722,3 +722,145 @@ Layout at large text and long strings:
 6. **Continue price.** It rises 60 / 120 / 180 coins within one try of a level.
 7. **Back on the continue offer.** The first Back focuses Give up and the second gives up. A literal "Back closes the dialog" would lose the run in one press.
 8. **Still open from the previous audit †:** controller remapping, the gesture-zone margin, fractional icon positions.
+
+---
+
+## Pass 4: bars pinned, main view fills, bottom tab bar, separators (owner report from an iPhone in a framed viewer)
+
+Backups of the previous build: `index.v3.html` and `audit.v3.md`. Screenshots for this pass are in `shots/v4/`. The `before-*` files show the build before this pass.
+
+### 1. Declare
+
+```
+Cases: every hub screen (map, bag, shop, tasks), the game screen (HUD, board, tray), win/fail, title. New: a bottom tab bar
+  (components/controls, ui/menus), bar and main-view surfaces, separators, input hints with no reserved space.
+Direction: unchanged. The tide pool at dusk: sand panels, sea-glass pebbles, coral used only for the primary action, kelp for
+  selection, gold for rewards. New surface roles: the bars are the dark shore (#07212a) and the main view is the lit pool
+  (a tide-700 to tide-850 gradient). A 1px sea-glass hairline (tide-300 at 30%) marks every bar edge.
+Targets: phones in portrait 320x568 to 430x932, including a framed viewer (390x744, 390x664); landscape phones (844x390);
+  desktop 1440x900 with mouse and keyboard; controller through the existing standard mapping.
+Per screen: hubs: primary = Play on the level card (map), Buy (shop), Claim (tasks), Open the Shop (empty bag). Back = top-left
+  button or Esc/B, the tab bar on every hub. Game: primary = the board, back = Pause.
+Per element (tab): rest, hover (fine pointer only), pressed (icon drops 2px), focused (inset 3px ring), current (kelp pill
+  plus a lit top edge; the centre tab becomes a kelp disc). Not disabled: every tab always leads somewhere.
+Per transition: switching tabs is a cut (0ms), because it is a high-frequency action. Other screen changes keep 150ms out and
+  220ms in. An interrupted switch cancels the running fade.
+Colour: no new hues. Kelp = current tab and focus, gold = claimable badge, tide-100 = count badge, coral is not used in the bar.
+```
+
+### 2. What changed
+
+- **Frame:** `#app` is now `[stage | tab bar]`. Every screen is `top bar | .main | bottom bar`. Bars paint edge to edge, with their content inset by the safe area (`--st/--sb/--sl/--sr`). A `.band` padding trick centres content in a per-screen width `--cw` (520px hubs, 720px landscape, game `min(760, max(520, 100dvh-240))`), so backgrounds stay full-bleed on desktop.
+- **Key legend strip removed (§22):** nothing is laid out for hints any more. Once a key or pad is used:
+  - Hubs: the hints are drawn over the tab bar's label row (`#tabhint`). They hide while focus is inside the tab bar, so the labels come back.
+  - Game: key caps sit on the three boosters and Pause (absolute overlays). Move/Pick/Pause hints show in the HUD message lane when it is idle.
+  - Title, results and dialogs: a floating pill (`#legend`, pointer-events none). `placeLegend()` tries the bottom, then the top, and hides it if both would touch anything pressable.
+- **Game:** the HUD and score bar now form the top bar. The board's main view is the lit pool, and the tray sits in a pinned bottom bar. The board is sized `min(100cqw, 100cqh)` of the remaining area and centred. Short phones (≤700px tall) get tighter padding. In landscape the right column (HUD over tray) is the bar and the board's pool takes the left.
+- **Tab bar (mobile-patterns §2):** Shop · Bag · **Map** (centre, raised sand disc) · Tasks · Settings. It is one shared element, placed identically on every hub screen.
+  - Tabs are siblings: switching resets the back stack to title > map. Back from Bag/Shop/Tasks goes to the map and focuses the tab you came from.
+  - Arrow keys reach the bar from the screen above. Left/right stay inside the bar and wrap.
+  - The bar is inert under dialogs.
+  - The bag badge hides at 0 and updates on the shop screen when you buy.
+- **Separators (visual-language §17):**
+  - Hairlines on both bar edges, plus a soft edge shadow.
+  - Vertical dividers between tabs, between Pause and the level name in the HUD, and between task text and its action.
+  - A rule between the HUD status row and the score.
+  - Result tally rows ruled edge to edge (the column gap was removed so the rules don't break).
+  - Rules between map facts ("Goal 2,500 | 20 moves") and on the start dialog facts, above the level card's sentence, above shop buy rows, above the bag detail's "how to use" line, and between settings rows.
+- **Map:** the old chips row is gone. The map panel fills the main view and is top-anchored, so the level card's height never shifts the nodes. In landscape the level card sits beside the map instead of under it. The map keeps a minimum of one row of levels (at 200% text the main view scrolls).
+- **Lists:** the bag, shop and task lists scroll right up to both bar edges.
+
+### 3. Measurements (touch context: hasTouch, isMobile, DPR 3; desktop with a mouse)
+
+At 390×744 (iPhone minus the viewer bar):
+
+| | Before | After |
+|---|---|---|
+| Blank band under the tray (game) | 94px (78px reserved legend + 16px padding) | 0: tray bar bottom = 744 |
+| Blank band under the level card (map) | 94px | 0: tab bar bottom = 744 |
+| Board | 324×324 (40.5px cells), height-limited | 358×358 (44.75px cells), width-limited, centred in a 403px pool (22px above and below) |
+| Main view | stacked from the top | game 236→638; hubs 69→669 |
+
+All target sizes (top bar top / main / bottom bar bottom, board):
+
+| Size | Hub top bar | Hub main | Tab bar | Game top bar | Game main | Tray bar | Board |
+|---|---|---|---|---|---|---|---|
+| 390×744 | 0–69 | 69–669 | 669–744 | 0–236 | 236–638 | 638–744 | 358 |
+| 390×664 | 0–69 | 69–589 | 589–664 | 0–228 | 228–562 | 562–664 | 319 |
+| 320×568 | 0–69/70 | 69–493 | 493–568 | 0–228 | 228–466 | 466–568 | 223 (was 216) |
+| 430×832 | 0–69 | 69–757 | 757–832 | 0–236 | 236–726 | 726–832 | 398 |
+| 844×390 | 0–69 | 69–329 | 329–390 | right column 0–239 | left 0–390 | right column 285–390 | 366 |
+| 1440×900 mouse | 0–69 | 69–825 | 825–900 | 0–236 | 236–794 | 794–900 | 535 |
+
+- No horizontal scroll at any size. No page errors.
+- **Input switch:** pressable positions were recorded on the game screen before and after the first key press at every size: 0 moved. On the 1440 map (mouse → keyboard): 0 moved. In the level-start dialog (keyboard → mouse): Play did not move.
+
+### 4. Audit
+
+Checklists run: ui/any-screen, ui/menus (tab bar as hub menu), ui/hud, ui/inventory-lists (map), components/controls (tab bar), components/panel-card, cross-cutting/responsive, no-overlap, input-and-focus, colour, never-stuck, motion-timing, localisation, anti-slop. Only the items this pass touches are listed. Everything else stands as in pass 3.
+
+**ui/any-screen**
+- pass [look] Bars and main view are different surfaces with a line between. Greyscale (`shots/v4/grey-390x744-*.png`): bars L≈28, main L≈45–60, a hairline at each edge.
+- pass [look] Lists and label-value blocks have dividers: tally rows, settings rows, map facts, shop buy rows. Task and shop cards are separate panels.
+- pass [value] Where the player is: the current tab is marked (aria-current, kelp pill, lit edge) and the title sits in the top bar.
+- pass [value] Back in the same place: the top-left back button on every hub, and Esc/B. Back from a tab returns to the map with focus on that tab (tested: s-shop → s-map, focus `b-shop`).
+- pass [value] Safe area: bars pad by `env(safe-area-inset-*)`, and backgrounds bleed into the insets.
+- pass [value] Checked at narrowest and widest: 320×568 to 1440×900, plus 844×390.
+- pass [value] Text minimum: tab labels are 14.4px, the same as the game's smallest body text, and capped there so five fit at 320px.
+- pass [value] Contrast: tab labels tide-200 on #07212a ≈ 11:1; the current label is white; hint keys are tide-950 on tide-100.
+
+**responsive / touch-responsive**
+- pass §21 Bars pinned, main fills: see the table. The board grows with height (319 → 358 → 398) and centres in its pool.
+- pass §22 No reserved strip: the `#legend` strip is gone. Hints only overlay a bar label row, the HUD lane or empty space, and are hidden where they would touch a control.
+- pass §14 / mobile-patterns §2 Frequent hub navigation is in the bottom tab bar, within thumb reach. The core loop (Map) is the raised centre. Same order on all four hubs.
+- pass §1 Tab targets ≥ 57×64px at 320px wide.
+- pass [value] 200% text, 320×568:
+  - Hub main views scroll between pinned bars.
+  - Tab labels fit after capping.
+  - The game screen scrolls by 291px (the board keeps 206px). At 390×844 at 200% it scrolls by 35px, down from 104px in pass 3.
+
+**no-overlap**
+- pass §15 Nothing pressable moves on input switch (measured above). The hint pill and the tab hints are `pointer-events:none`, so a press resolves to the control under it.
+- fixed: the map nodes shifted 1–4px when the selected level's card changed height (with `align-content:space-evenly`). The map is now top-anchored.
+- fixed: the hint pill was squeezed to half the viewport (`left:50%` shrink-to-fit) and wrapped to 86px. It is now `left/right:16px; width:fit-content; margin:auto`.
+- fixed: the tab hint strip overflowed by 3px at 320px. Gaps were tightened; it now fits exactly at 320.
+- fixed: the tab hints and the dialog pill showed together. Now only one hint set shows at a time.
+- fixed: at 200% text the map panel collapsed to 0 height. It now has a minimum of one row and the main view scrolls.
+- fixed: at 200% text on 320px the game bars overflowed and clipped. The game screen now scrolls.
+
+**input-and-focus / controls / menus**
+- pass Focus reaches the tab bar from the content above, with arrow keys or the d-pad.
+- fixed: left from the first tab jumped to the top-left back button. Left/right are now confined to the bar.
+- fixed: the tab bar did not wrap. It now wraps (Settings → Shop, tested).
+- fixed: the focus ring on a tab was clipped by the screen edge. It is now drawn inset (`outline-offset:-4px`).
+- pass The bar is inert under dialogs (tested with the Settings tab). Closing the dialog returns focus to `b-settings3`.
+- pass The selected tab has a second cue (pill and lit edge, plus the disc for Map). The label weight doesn't change.
+- fixed (motion-timing §7, controls): tab switching faded like a screen change. It is now a cut (`show(..., {instant:true})`), with exactly one `.screen.on` after a rapid switch.
+- pass Prompts switch live: key caps read 1/2/3/P on keyboard and X/Y/RB/Start on a pad. The tab hints use the remapped keys.
+- partial: "The button legend sits in one constant place" (focus-navigation §20). There is one place per screen family (tab bar label row, HUD lane, floating pill), not one place for the whole game. That is what §22 asks for. See open question 2.
+
+**hud**
+- pass HUD sections are divided (vertical rule after Pause, horizontal rule above Score). Counters are unchanged (tabular, reserved).
+- pass Key caps on the boosters sit in the corner opposite the count badge, so the two never collide.
+
+**colour / anti-slop**
+- pass No new hues. Coral stays only on primary buttons. Kelp is used for the current tab. Neutrals are tide-tinted, never black.
+- pass [look] The bars read as dark shore and the pool as lit water, not a dashboard. The centre disc reuses the map's level-disc art.
+
+**never-stuck / localisation**
+- pass Tab presses answer at once: it is a cut, and SFX.press plays.
+- pass Overflow policy: tab labels are nowrap with an ellipsis as a last resort. At 320px at 100% and 200% none truncate (measured `scrollWidth ≤ clientWidth`).
+
+### 5. Not verified (needs a human)
+- A real iPhone inside the owner's viewer: safe-area insets with a notch and home indicator, and whether the viewer's own bar overlaps `env(safe-area-inset-top)`. Playwright reports 0 insets.
+- [look] Whether the 14px raised Map disc above the bar edge reads as "centre tab" or as a stray overlap on the owner's device.
+- [look] The hairline weight on a real 3x panel (1 CSS px = 3 device px). It may want 0.5px.
+- A controller pass for the tab bar: the code path is shared with the keyboard, but no physical pad was used.
+- Mouse and controller used at the same time (input-and-focus §26).
+
+### 6. Open questions
+1. **Fifth tab.** The tab bar holds Shop · Bag · Map · Tasks · Settings. Settings opens a dialog rather than a destination; it was added so Map can sit in the centre of an odd count, and because the hubs had no way to reach Settings. Alternatives: four tabs with Map off-centre, or a gear in the top bar and a different fifth destination later.
+2. **Hint location varies by screen.** On hubs the key hints replace the tab labels until focus enters the bar. On the board they live in the message lane, after the first tutorial line clears. On title, results and dialogs they float, and are hidden on phone-portrait results where both spots would cover a button. Is that acceptable, or should keyboard hints be dropped on touch devices entirely?
+3. **Desktop mouse users no longer see keyboard hints** until they press a key. §22 requires this, but pass 3 showed them by default.
+4. **Tab labels stop growing at 14.4px**, the way platform tab bars do, so five fit at 320px with 200% text. The labels are not enlarged for those players, though aria-labels carry the names.
+5. **Game top bar height.** At 236px it is about a third of a 744px screen, because it holds the 2-line message lane and the goals row. Moving goals beside Moves would give the board about 40px more on short phones.

@@ -14,7 +14,7 @@ Not covered here: touch target sizes, safe-area values, digit styling and reward
 ## §2 Bottom tab bar with the core loop in the centre
 **Rule:** Use a bottom tab bar of 3 to 5 destinations (convention, unverified), each an icon plus a label, with the core loop tab (Home, Battle, Play) in the centre and emphasised, and a tab order that never changes.
 **Why:** Players carry this model from one game to the next. A hidden menu or a row of equal text tabs makes them hunt for the play screen.
-**Check:** Count the tabs and read their order on every screen: 3 to 5, same order, current tab clearly raised or enlarged, centre tab is the core loop.
+**Check:** Count the tabs and read their order on every screen: 3 to 5, same order, current tab clearly raised or enlarged, centre tab is the core loop. With an even number of destinations, add a real one (Settings, Profile) rather than a dummy, or accept the core loop off-centre and enlarge it. Tab labels stop growing at the game's smallest text size and stay on one line.
 **Wrong → Right:** A hidden side menu, or 7 equal-weight text tabs → 5 icon-plus-label tabs, the centre one larger and leading to play.
 **Source:** https://www.gameuidatabase.com (unverified; convention observed in reference screenshots)
 

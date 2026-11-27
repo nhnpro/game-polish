@@ -41,6 +41,10 @@
   --e3:0 10px 28px -8px rgba(6,27,32,.6);
 
   --focus:#8fd3ff;
+  /* Surfaces: bars are the dark shore, the main view is the lit pool between them */
+  --bar-bg:#07212a; --bar-line:rgba(134,194,191,.30); --row-line:rgba(134,194,191,.18); --sand-line:rgba(111,79,38,.22);
+  --main-bg:radial-gradient(130% 70% at 50% 0%, #1f5c66 0%, var(--tide-800) 50%, var(--tide-850) 100%);
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
   --ui-scale:1;
   font-size:calc(16px * var(--ui-scale));
 }
@@ -66,17 +70,19 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ===== App frame: content inset by safe area, background edge to edge ===== */
+/* ===== App frame: top bar pinned top, bottom bar pinned bottom, the main view takes every pixel between =====
+   Bars paint edge to edge (into the safe areas); their content is inset by the safe area.
+   Content width per screen: --cw. A band centres its content in that width with the padding trick, so backgrounds stay full-bleed. */
 #app{
   position:fixed; inset:0;
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-  display:grid; grid-template-rows:1fr auto; grid-template-columns:minmax(0,1fr); /* a long label can never widen the frame past the screen */
+  display:grid; grid-template-rows:minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); /* a long label can never widen the frame past the screen */
 }
-#stage{position:relative; width:100%; max-width:max(520px, min(760px, calc(100dvh - 240px))); margin:0 auto; min-height:0; height:100%}
-.screen:not(#s-game){max-width:520px;margin:0 auto}
-.screen{position:absolute; inset:0; display:flex; flex-direction:column; min-height:0; overflow-y:auto; overflow-x:hidden;
-  padding:var(--s3) var(--s4) var(--s4)}
+#stage{position:relative; width:100%; min-height:0; height:100%}
+.screen{position:absolute; inset:0; display:flex; flex-direction:column; min-height:0; overflow:hidden; --cw:520px}
+#s-game{--cw:min(760px, max(520px, calc(100dvh - 240px)))}
 .screen:not(.on){display:none}
+.band{padding-left:max(calc(var(--s4) + var(--sl)), calc((100% - var(--cw)) / 2)); padding-right:max(calc(var(--s4) + var(--sr)), calc((100% - var(--cw)) / 2))}
+.main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; background:var(--main-bg); padding-top:var(--s3); padding-bottom:var(--s3); overflow-x:hidden; overflow-y:auto}
 
 /* Focus: dark gap + light ring, works on water and on sand */
 :focus{outline:none}
@@ -117,8 +123,10 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .coinmark{width:22px;height:22px;flex:none}
 
 /* ===== Top bar (same place on every screen) ===== */
-.topbar,.chips,.resetline,.hud,.scorebar,.tray{flex-shrink:0}
-.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);min-height:56px;margin-bottom:var(--s3)}
+.topbar,.bottombar,.resetline,.hud,.scorebar,.tray{flex-shrink:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);min-height:calc(68px + var(--st));padding-top:calc(var(--s2) + var(--st));padding-bottom:var(--s2);
+  background:var(--bar-bg);border-bottom:1px solid var(--bar-line);position:relative;z-index:1;box-shadow:0 6px 10px -8px rgba(0,0,0,.55)}
+.bottombar{background:var(--bar-bg);border-top:1px solid var(--bar-line);padding-top:var(--s3);padding-bottom:calc(var(--s3) + var(--sb));position:relative;z-index:1;box-shadow:0 -6px 10px -8px rgba(0,0,0,.55);--ring:var(--bar-bg)}
 .topbar > :first-child{flex:none}
 .topbar .coinpill{margin-left:auto}
 .topbar h1,.topbar > span{flex:1 1 0;margin:0;font:600 1.5rem/1.1 var(--display);color:var(--tide-50);overflow-wrap:break-word;hyphens:auto;text-wrap:balance;min-width:min(7ch,100%)}
@@ -129,7 +137,7 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 
 /* ===== Splash ===== */
-#s-splash{justify-content:center;align-items:stretch;gap:var(--s5);padding-bottom:var(--s6)}
+#s-splash{justify-content:center;align-items:stretch;gap:var(--s5);padding-top:calc(var(--s3) + var(--st));padding-bottom:calc(var(--s6) + var(--sb));overflow-y:auto}
 .title-block{display:grid;justify-items:center;gap:var(--s3);margin-top:auto}
 .title-gems{display:flex;gap:var(--s2)}
 .title-gems svg{width:44px;height:44px}
@@ -142,13 +150,42 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .savenote{display:flex;gap:var(--s2);align-items:flex-start;color:var(--rose-300);font-size:.95rem;max-width:46ch;margin:0 auto}
 
 /* ===== Map ===== */
-.chips{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s3)}
-.chips .btn{flex:1 1 auto;min-height:48px;font-size:1rem;padding:0 var(--s3)}
-.chips .badge{min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:var(--r-pill);background:var(--ink);color:var(--sand-50);font:700 .9rem/1.6em var(--body);display:inline-block}
-.mapwrap{flex:1;min-height:0;overflow:auto;position:relative;border-radius:var(--r-l);
-  background:radial-gradient(90% 60% at 30% 20%, rgba(255,255,255,.06), transparent 70%), linear-gradient(180deg,var(--tide-800),var(--tide-850));
-  box-shadow:inset 0 0 0 2px rgba(134,194,191,.12)}
-.map{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4) var(--s3);padding:var(--s5) var(--s4)}
+/* ===== Bottom tab bar (hub screens: map, bag, shop, tasks) ===== */
+#tabbar{display:none;position:relative;z-index:2;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;
+  background:var(--bar-bg);border-top:1px solid var(--bar-line);box-shadow:0 -6px 10px -8px rgba(0,0,0,.55);padding-bottom:var(--sb);--cw:520px}
+#tabbar.band{padding-left:max(calc(var(--s1) + var(--sl)), calc((100% - var(--cw)) / 2)); padding-right:max(calc(var(--s1) + var(--sr)), calc((100% - var(--cw)) / 2))}
+body.hub #tabbar{display:grid}
+.tab{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:64px;padding:var(--s2) 2px;color:var(--tide-200);font:700 min(.9rem, 14.4px)/1.15 var(--body);letter-spacing:.01em} /* like platform tab bars, labels stop growing at 14.4px so five always fit at 320px */
+.tab + .tab{box-shadow:-1px 0 0 0 var(--row-line)} /* vertical dividers between tabs, inset by the bar's own padding */
+.tab .ti{position:relative;display:grid;place-items:center;width:44px;height:32px;border-radius:var(--r-pill);transition:background 120ms ease-out}
+.tab .ti svg.i{width:26px;height:26px}
+.tab .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab[aria-current="page"]{color:#fff}
+.tab[aria-current="page"] .ti{background:var(--kelp-700);box-shadow:inset 0 0 0 2px var(--kelp-300)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--kelp-300)} /* second cue: a lit edge on the current tab */
+.tab:active .ti{transform:translateY(2px)}
+.kbd .tab:focus, .pad .tab:focus{outline-offset:-4px;border-radius:var(--r-m)} /* ring drawn inside the bar so the screen edge never clips it */
+@media (hover:hover){ .tab:hover .ti{background:rgba(134,194,191,.16)} .tab[aria-current="page"]:hover .ti{background:var(--kelp-700)} }
+/* centre tab = the core loop: a raised sand disc, like the map's level discs */
+.tab.home .ti{width:52px;height:52px;margin-top:-14px;border-radius:50%;background:var(--sand-100);color:var(--ink);box-shadow:0 4px 0 var(--sand-500),0 0 0 4px var(--bar-bg)}
+.tab.home[aria-current="page"] .ti{background:var(--kelp-700);color:#fff;box-shadow:0 4px 0 var(--tide-950),0 0 0 4px var(--bar-bg),inset 0 0 0 3px var(--kelp-300)}
+.tab.home[aria-current="page"]::before{display:none}
+.tab.home .ti svg.i{width:28px;height:28px}
+.tab .badge{position:absolute;top:-6px;left:calc(50% + 6px);min-width:min(1.5rem,24px);height:min(1.5rem,24px);padding:0 .3em;border-radius:var(--r-pill);background:var(--tide-100);color:var(--ink);font:700 min(.9rem,15px)/min(1.5rem,24px) var(--body);text-align:center;box-shadow:0 0 0 2px var(--bar-bg)}
+.tab .badge.claim{background:var(--gold-400);color:var(--ink)}
+/* keyboard / controller hints: drawn over the label row only, never laid out, so nothing moves */
+#tabhint{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 4px);height:24px;display:none;align-items:center;justify-content:center;gap:var(--s1) var(--s2);
+  background:var(--bar-bg);color:var(--tide-100);font:700 .9rem/1 var(--body);pointer-events:none;white-space:nowrap;overflow:hidden}
+.kbd:not(.hintpill) #tabbar:not(:focus-within) #tabhint, .pad:not(.hintpill) #tabbar:not(:focus-within) #tabhint{display:flex} /* one hint set at a time: a dialog's pill wins */
+.hintset .k{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hintset kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:var(--r-xs);background:var(--tide-100);color:var(--tide-950);font:700 .8rem/1 var(--body);box-shadow:0 2px 0 var(--tide-400)}
+.hintset kbd.round{border-radius:50%;min-width:22px;padding:0}
+.hintset kbd svg.i{width:14px!important;height:14px!important}
+
+.mapwrap{flex:1;min-height:7.5rem;overflow:auto;position:relative;border-radius:var(--r-l);
+  background:radial-gradient(90% 60% at 30% 20%, rgba(255,255,255,.05), transparent 70%), rgba(6,27,32,.28);
+  box-shadow:inset 0 0 0 1px var(--row-line), inset 0 4px 10px rgba(0,0,0,.18)}
+.map{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:var(--s4) var(--s3);padding:var(--s5) var(--s4)} /* top-anchored: the level card's height never shifts the nodes */
 .map svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .node{position:relative;justify-self:center;display:grid;justify-items:center;gap:var(--s1);width:5.25rem;max-width:100%;padding:var(--s1) 0 var(--s2);border-radius:var(--r-l)}
 .node .disc{width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;font:700 1.5rem/1 var(--display);
@@ -163,18 +200,32 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .node.current .tag{color:var(--kelp-200)}
 .node .tag{font:700 .9rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--kelp-200);height:1.125rem;display:flex;align-items:center}
 .node.sel .disc{outline:3px solid var(--kelp-300);outline-offset:4px}
-.mapdetail{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center;
+.mapdetail{flex:none;margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center;
   background:var(--sand-100);color:var(--ink);border-radius:var(--r-l);padding:var(--s4);box-shadow:var(--e2)}
 .mapdetail h2{margin:0;font:600 1.35rem/1.1 var(--display)}
 .mapdetail p{margin:0;color:var(--ink-soft);font-size:.95rem;text-wrap:pretty}
-.mapdetail .facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-weight:700;color:var(--ink);font-size:.95rem}
+.mapdetail .facts{display:flex;flex-wrap:wrap;gap:var(--s1) 0;font-weight:700;color:var(--ink);font-size:.95rem}
+.facts > span + span{border-left:1px solid var(--sand-line);margin-left:var(--s3);padding-left:var(--s3)} /* label-value facts split by thin rules */
+.mapdetail p{border-top:1px solid var(--sand-line);padding-top:var(--s3)}
 .mapdetail > div{flex:1 1 11rem;min-width:0}
 .mapdetail .btn{flex:1 0 auto;max-width:100%}
 .mapdetail p{flex:1 1 100%}
 .mapdetail .lockline{display:flex;gap:var(--s2);align-items:center;color:var(--ink-soft);font-weight:700}
 
 /* ===== Gameplay ===== */
-#s-game{padding-top:var(--s2);gap:var(--s3)}
+.gamebar{display:grid;gap:var(--s2);align-content:start}
+.gamebar .scorebar{border-top:1px solid var(--row-line);padding-top:var(--s2)} /* HUD sections: status row | score */
+.hud .mid{border-left:1px solid var(--row-line);padding-left:var(--s3);align-self:stretch;align-content:center}
+.boardmain{padding-top:var(--s3);padding-bottom:var(--s3);overflow:visible;min-height:calc(min(62vw,240px) + 2 * var(--s3))}
+#s-game{overflow-y:auto} /* only at very large text on short phones does the whole game screen scroll; the board never drops below its minimum */
+@media (max-height:700px) and (orientation:portrait){ /* short phones: every spare pixel goes to the board */
+  .boardmain{padding-top:var(--s2);padding-bottom:var(--s2)} #s-game .bottombar{padding-bottom:calc(var(--s2) + var(--sb))} .gamebar{gap:var(--s1);padding-bottom:var(--s1)} }
+.keycap{position:absolute;display:none;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:var(--r-xs);background:var(--tide-100);color:var(--tide-950);font:700 .8rem/1 var(--body);box-shadow:0 2px 0 var(--tide-400);pointer-events:none;z-index:2}
+.kbd .keycap:not(:empty), .pad .keycap:not(:empty){display:inline-grid}
+.boost .keycap{top:-8px;left:-6px}
+#b-pause .keycap{bottom:-8px;right:-8px}
+.hud .slot.hint{color:var(--tide-200);font-weight:700}
+.hud .slot.hint .hintset{display:flex;flex-wrap:wrap;gap:2px var(--s3)}
 .hud{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:var(--s3);align-items:center}
 .hud .mid{min-width:0;display:grid;gap:2px}
 .hud .lvl{font:600 1.25rem/1.1 var(--display);color:var(--tide-50);overflow-wrap:break-word}
@@ -254,13 +305,17 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 
 /* Landscape phones: board left, HUD + tray right */
 @media (orientation:landscape) and (max-height:560px){
-  #stage{max-width:none}
-  #s-game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto auto 1fr auto;column-gap:var(--s4);row-gap:var(--s2);padding-top:var(--s3)}
-  #s-game .hud{grid-column:2;grid-row:1}
-  #s-game .scorebar{grid-column:2;grid-row:2}
-  #s-game .boardwrap{grid-column:1;grid-row:1 / -1}
-  #s-game .tray{grid-column:2;grid-row:4}
-  .screen:not(#s-game){max-width:720px;margin:0 auto}
+  /* the right column is the bar: HUD pinned top, tray pinned bottom, the board's pool takes the rest */
+  #s-game.on{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bar-bg)}
+  #s-game .gamebar{grid-column:2;grid-row:1;border-bottom:0;box-shadow:none;padding:calc(var(--s3) + var(--st)) max(var(--s4), var(--sr)) var(--s2) var(--s4)}
+  #s-game .boardmain{grid-column:1;grid-row:1 / -1;padding:calc(var(--s3) + var(--st)) var(--s4) calc(var(--s3) + var(--sb)) max(var(--s4), var(--sl));border-right:1px solid var(--bar-line)}
+  #s-game .bottombar{grid-column:2;grid-row:3;border-top:0;box-shadow:none;padding:var(--s3) max(var(--s4), var(--sr)) calc(var(--s3) + var(--sb)) var(--s4)}
+  .screen, #tabbar{--cw:720px}
+  .tab{min-height:56px;grid-auto-flow:column;justify-content:center;align-items:center;gap:var(--s2)}
+  #s-map .main{flex-direction:row;align-items:stretch;gap:var(--s3)}  /* the map keeps the full height; the level card sits beside it */
+  #s-map .mapdetail{margin-top:0;flex:0 0 min(280px,40%);flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;overflow:auto}
+  #s-map .mapdetail > *{flex:none}
+  .tab.home .ti{margin-top:0;width:44px;height:44px}
   #s-splash{flex-direction:row;align-items:center}
   #s-splash .title-block{margin:auto}
   #s-splash .menu{margin:auto}
@@ -269,6 +324,8 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 
 /* ===== Lists: inventory + shop ===== */
 .scroll{flex:1;min-height:0;overflow:auto;margin:0 calc(var(--s2) * -1);padding:var(--s2)}
+.main > .scroll:last-child{margin-bottom:calc(var(--s3) * -1);padding-bottom:var(--s5)} /* lists scroll right up to the bar edges, never stopping short of them */
+.main > .scroll:first-child{margin-top:calc(var(--s3) * -1);padding-top:calc(var(--s3) + var(--s2))}
 .invgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:var(--s3)}
 .cell{position:relative;display:grid;justify-items:center;gap:var(--s1);padding:var(--s4) var(--s2) var(--s3);border-radius:var(--r-m);
   background:var(--sand-100);color:var(--ink);box-shadow:var(--sh);--sh:0 4px 0 var(--sand-500)}
@@ -284,7 +341,7 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .detail{margin-top:var(--s4);background:var(--sand-100);color:var(--ink);border-radius:var(--r-l);padding:var(--s4);display:grid;gap:var(--s2);box-shadow:var(--e2)}
 .detail h2{margin:0;font:600 1.3rem/1.1 var(--display);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);overflow-wrap:anywhere}
 .detail p{margin:0;color:var(--ink-soft);max-width:60ch}
-.detail .how{display:flex;gap:var(--s2);align-items:flex-start;color:var(--ink);font-weight:700}
+.detail .how{display:flex;gap:var(--s2);align-items:flex-start;color:var(--ink);font-weight:700;border-top:1px solid var(--sand-line);padding-top:var(--s2)}
 .detail .how svg{margin-top:1px}
 .emptystate{display:grid;justify-items:center;text-align:center;gap:var(--s3);padding:var(--s6) var(--s4);margin:auto 0}
 .emptystate .ill{width:96px;height:96px;border-radius:50%;background:var(--tide-800);display:grid;place-items:center;color:var(--tide-300)}
@@ -303,7 +360,7 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .offer p{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
 .offer .own{display:inline-flex;align-items:center;gap:4px;margin-top:var(--s1);font:800 .9rem/1.2 var(--body);flex-wrap:wrap;letter-spacing:.06em;text-transform:uppercase;color:var(--kelp-700)}
 .offer .own svg{width:16px;height:16px}
-.offer .buyrow{grid-area:buy;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.offer .buyrow{grid-area:buy;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;border-top:1px solid var(--sand-line);padding-top:var(--s3)}
 .offer .buy{min-width:min(132px,100%);flex:0 1 auto;max-width:100%}
 .offer .buy .price{min-width:2.6ch;text-align:right}
 .offer .short{display:flex;align-items:center;gap:6px;color:var(--rose-700);font-weight:800;font-size:.95rem;flex:1;min-width:min(12ch,100%);overflow-wrap:anywhere}
@@ -325,9 +382,11 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 .bigstars svg{width:52px;height:52px;stroke:var(--tide-950)}
 .bigstars svg:nth-child(2){width:62px;height:62px}
 .bigstars .off{color:var(--tide-850);filter:drop-shadow(0 2px 0 rgba(134,194,191,.6))} /* empty star = a dark recess of the same silhouette, lit at its lower edge */ .bigstars .on{color:var(--gold-400)}
-.tally{display:grid;grid-template-columns:auto auto;justify-content:center;gap:var(--s2) var(--s5);margin:0 auto var(--s5);padding:var(--s4) var(--s5);
+.tally{display:grid;grid-template-columns:auto auto;justify-content:center;gap:var(--s2) 0;margin:0 auto var(--s5);padding:var(--s4) var(--s5);
   background:var(--tide-850);border-radius:var(--r-l);font-size:1.05rem;box-shadow:inset 0 0 0 2px var(--tide-700)}
-.tally dt{color:var(--tide-200);font-weight:700}
+.tally dt{color:var(--tide-200);font-weight:700;display:flex;align-items:center;padding-right:var(--s5)} /* no column gap, so each row rule runs unbroken */
+.tally dt ~ dt, .tally dt ~ dt + dd{border-top:1px solid var(--row-line);padding-top:var(--s2)} /* one rule per label-value row */
+.tally .rec:not(:empty){border-top:1px solid var(--row-line);padding-top:var(--s2)}
 .tally dd{margin:0;text-align:right;font:600 1.25rem/1.2 var(--display);color:var(--tide-50);min-width:6ch}
 .tally dd.coins{color:var(--gold-300);display:flex;gap:6px;align-items:center;justify-content:flex-end}
 .tally .rec{grid-column:1 / -1;text-align:center;color:var(--kelp-200);font-weight:800;letter-spacing:.06em;font-size:.95rem;min-height:1.2em}
@@ -370,7 +429,8 @@ svg.i *{vector-effect:non-scaling-stroke} /* every line icon draws a 2px stroke 
 @media (prefers-reduced-motion:reduce){ #boot .spin{animation:breathe 1.2s ease-in-out infinite alternate;border-color:var(--gold-300)} }
 @keyframes breathe{from{opacity:.35}to{opacity:1}}
 body.booting #app{visibility:hidden}
-.set{display:grid;gap:var(--s4)}
+.set{display:grid;gap:var(--s3)}
+.set > .row + .row{border-top:1px solid var(--sand-line);padding-top:var(--s3)} /* settings rows divided by rules */
 .row{display:grid;gap:var(--s1)}
 .row .top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3)}
 .row label,.row .lab{font:700 1rem/1.2 var(--body);color:var(--ink)}
@@ -403,7 +463,7 @@ body.booting #app{visibility:hidden}
 #s-game{container:game / inline-size}
 /* Large text on a narrow screen: the level name takes its own row instead of breaking letter by letter */
 @container game (max-width: 17rem){
-  .hud #b-pause{grid-area:1 / 1} .hud .moves{grid-area:1 / 3} .hud .mid{grid-area:2 / 1 / 3 / -1} .hudgoals{grid-row:3} .hud .slot{grid-row:4}
+  .hud #b-pause{grid-area:1 / 1} .hud .moves{grid-area:1 / 3} .hud .mid{grid-area:2 / 1 / 3 / -1} .hud .mid{border-left:0;padding-left:0} .hudgoals{grid-row:3} .hud .slot{grid-row:4}
 }
 .goal.score{width:auto;padding:0 var(--s3) 0 var(--s2);gap:6px;grid-auto-flow:column;color:var(--gold-300);font:600 1.05rem/1 var(--display)}
 .goal.score svg.i{width:20px;height:20px}
@@ -461,7 +521,8 @@ body.booting #app{visibility:hidden}
 .treward{display:inline-flex;align-items:center;gap:4px;font:800 .95rem/1.2 var(--body);color:var(--ink-soft)}
 .treward .coinmark{width:18px;height:18px}
 .treward svg.i{width:18px;height:18px;color:var(--sand-900)}
-.task .tact{flex:0 0 auto;margin-left:auto;display:flex;align-items:center}
+.task .tact{flex:0 0 auto;margin-left:auto;display:flex;align-items:center;align-self:stretch;border-left:1px solid var(--sand-line);padding-left:var(--s3)}
+.task.st-done .tact{border-left-color:var(--row-line)}
 .task .tact .btn{--br:var(--r-s);border-radius:var(--r-s);min-width:7.5rem}
 .task .tact .btn.primary{font-size:1.15rem;min-height:52px}
 .task.st-done{background:var(--tide-850);color:var(--tide-200);box-shadow:inset 0 0 0 2px var(--tide-700)}
@@ -472,7 +533,6 @@ body.booting #app{visibility:hidden}
 .task .collected{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 var(--s2);font:700 1rem/1 var(--body);color:var(--kelp-200)}
 .task .collected svg.i{width:22px;height:22px}
 .task.claimed .tart{animation:bump 320ms ease-out}
-.chips .badge.claim{background:var(--gold-400);color:var(--ink)}
 .task .btn.tertiary{--face:var(--sand-200); --edge:var(--sand-500); --txt:var(--ink); --sh:0 3px 0 var(--edge)}
 .tally dd.goals{justify-content:flex-end;padding-top:6px;min-width:0}
 .tally dd.goals .goal{--ring:var(--tide-850)}
@@ -495,24 +555,20 @@ body.booting #app{visibility:hidden}
 .confetti{position:absolute;width:10px;height:14px;border-radius:3px}
 #flash{position:fixed;inset:0;background:var(--gold-100);opacity:0;pointer-events:none;z-index:50}
 
-#legend{display:flex;align-content:center;justify-content:center;gap:var(--s2) var(--s4);flex-wrap:wrap;padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom,0px));
-  background:var(--tide-950);color:var(--tide-100);font:700 .9rem/1.2 var(--body);border-top:2px solid var(--tide-800)}
-/* The legend strip is always laid out (reserved), so switching input never moves the board or buttons.
-   Mouse users on desktop see keyboard hints; on touch devices the strip stays empty until a key or pad is used. */
-@media (pointer:coarse){ body:not(.kbd):not(.pad) #legend{background:transparent;border-top-color:transparent} body:not(.kbd):not(.pad) #legend > *{visibility:hidden} }
-/* Trade-off: on short touch screens the empty reserve would cost the board a fifth of its size, so it is not laid out until a key or pad is used (one shift, once). */
-@media (pointer:coarse) and (max-height:640px){ body:not(.kbd):not(.pad) #legend{display:none} }
-#legend .msg{font-weight:800;color:var(--gold-300)}
-#legend .k{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-#legend kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;border-radius:var(--r-xs);background:var(--tide-100);color:var(--tide-950);font:700 .9rem/1 var(--body);box-shadow:0 2px 0 var(--tide-400)}
-#legend kbd.round{border-radius:50%;min-width:26px;padding:0}
+/* Floating hint pill (title screen and dialogs only). Never laid out: it floats over empty background or the scrim,
+   is placed only where it covers nothing pressable (see placeLegend), and ignores pointer input. No space is reserved for it. */
+#legend{position:fixed;left:var(--s4);right:var(--s4);width:fit-content;margin:0 auto;bottom:calc(var(--s3) + var(--sb));z-index:40;display:none;align-items:center;justify-content:center;gap:var(--s1) var(--s4);flex-wrap:wrap;
+  padding:6px var(--s4);border-radius:var(--r-pill);background:var(--tide-950);color:var(--tide-100);font:700 .9rem/1.2 var(--body);box-shadow:inset 0 0 0 1px var(--bar-line);pointer-events:none}
+#legend.top{bottom:auto;top:calc(var(--s3) + var(--st))}
+body.hintpill #legend{display:flex}
+#legend.off{visibility:hidden}
+#legend .msg, #tabhint .msg{font-weight:800;color:var(--gold-300)}
 
 @media (orientation:landscape) and (max-height:560px){
-  .result{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:var(--s5);align-content:start}
-  .result .topbar{grid-column:1 / -1;margin-bottom:0}
+  .result .main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:var(--s5);align-content:start}
   .result .hero{grid-column:1;margin:0 0 var(--s3)}
   .result .tally,.result .saveerr{grid-column:1;margin-bottom:0}
-  .result .acts{grid-column:2;grid-row:2 / span 3;margin:0;align-self:center}
+  .result .acts{grid-column:2;grid-row:1 / -1;margin:0;align-self:center}
   .result .badge{width:64px;height:64px} .result .badge svg.i{width:36px;height:36px}
   .result h1{font-size:1.6rem} .bigstars{height:48px} .bigstars svg{width:40px;height:40px} .bigstars svg:nth-child(2){width:46px;height:46px}
 }
@@ -557,7 +613,7 @@ body.booting #app{visibility:hidden}
   <div id="stage">
 
     <!-- SPLASH -->
-    <section class="screen" id="s-splash" aria-label="Title">
+    <section class="screen band" id="s-splash" aria-label="Title">
       <div class="title-block">
         <div class="title-gems" id="titleGems" aria-hidden="true"></div>
         <h1 class="logo">Sea-Glass Cove<small>A TIDE-POOL MATCH-THREE</small></h1>
@@ -572,24 +628,22 @@ body.booting #app{visibility:hidden}
 
     <!-- MAP -->
     <section class="screen" id="s-map" aria-label="Level map">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back to title"><svg class="i"><use href="#i-back"/></svg></button>
         <h1>The Cove</h1>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
-      <div class="chips">
-        <button class="btn secondary" id="b-inv"><svg class="i"><use href="#i-bag"/></svg><span class="lbl">Bag</span><span class="badge num" id="bagCount">0</span></button>
-        <button class="btn secondary" id="b-shop"><svg class="i"><use href="#i-shop"/></svg><span class="lbl">Shop</span></button>
-        <button class="btn secondary" id="b-tasks"><svg class="i"><use href="#i-tasks"/></svg><span class="lbl">Tasks</span><span class="badge claim num" id="taskBadge" hidden>0</span></button>
+      <div class="main band">
+        <div class="mapwrap"><div class="map" id="map"></div></div>
+        <div class="mapdetail" id="mapDetail"></div>
       </div>
-      <div class="mapwrap"><div class="map" id="map"></div></div>
-      <div class="mapdetail" id="mapDetail"></div>
     </section>
 
     <!-- GAME -->
     <section class="screen" id="s-game" aria-label="Level">
+      <header class="topbar gamebar band">
       <div class="hud">
-        <button class="btn icon tertiary" id="b-pause" aria-label="Pause"><svg class="i"><use href="#i-pause"/></svg></button>
+        <button class="btn icon tertiary" id="b-pause" aria-label="Pause"><svg class="i"><use href="#i-pause"/></svg><kbd class="keycap" data-act="pause" aria-hidden="true"></kbd></button>
         <div class="mid"><div class="lvl" id="hudLevel">Level 1</div></div>
         <div class="moves" id="hudMoves"><span class="k"><svg class="i"><use href="#i-moves"/></svg><span id="movesLabel">Moves</span></span><span class="v num" id="movesVal">20</span></div>
         <div class="goals hudgoals" id="hudGoals" aria-label="Goals"></div>
@@ -599,60 +653,68 @@ body.booting #app{visibility:hidden}
         <span class="lab">Score</span><span class="val num"><span id="scoreVal">0</span></span>
         <div class="bar" id="bar"><div class="fill" id="barFill"></div></div>
       </div>
+      </header>
+      <div class="main band boardmain">
       <div class="boardwrap">
         <div class="board" id="board" tabindex="0" role="grid" aria-label="Board, 8 by 8. Arrow keys move, Enter picks a pebble, then an arrow swaps it.">
           <div class="clip" id="clip"><div class="cursor" id="cursor"></div></div>
           <div class="fx" id="fx"></div>
         </div>
       </div>
-      <div class="tray" id="tray">
-        <button class="boost" data-b="hammer"><span class="cnt num">0</span><svg class="i"><use href="#i-hammer"/></svg><span class="nm">Hammer</span><span class="why"></span></button>
-        <button class="boost" data-b="shuffle"><span class="cnt num">0</span><svg class="i"><use href="#i-shuffle"/></svg><span class="nm">Shuffle</span><span class="why"></span></button>
-        <button class="boost" data-b="moves"><span class="cnt num">0</span><svg class="i"><use href="#i-moves"/></svg><span class="nm">+5 Moves</span><span class="why"></span></button>
       </div>
+      <footer class="bottombar band">
+      <div class="tray" id="tray">
+        <button class="boost" data-b="hammer"><kbd class="keycap" data-act="b1" aria-hidden="true"></kbd><span class="cnt num">0</span><svg class="i"><use href="#i-hammer"/></svg><span class="nm">Hammer</span><span class="why"></span></button>
+        <button class="boost" data-b="shuffle"><kbd class="keycap" data-act="b2" aria-hidden="true"></kbd><span class="cnt num">0</span><svg class="i"><use href="#i-shuffle"/></svg><span class="nm">Shuffle</span><span class="why"></span></button>
+        <button class="boost" data-b="moves"><kbd class="keycap" data-act="b3" aria-hidden="true"></kbd><span class="cnt num">0</span><svg class="i"><use href="#i-moves"/></svg><span class="nm">+5 Moves</span><span class="why"></span></button>
+      </div>
+      </footer>
     </section>
 
     <!-- INVENTORY -->
     <section class="screen" id="s-inv" aria-label="Booster bag">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
         <h1>Booster Bag</h1>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
-      <div class="scroll" id="invBody"></div>
+      <div class="main band"><div class="scroll" id="invBody"></div></div>
     </section>
 
     <!-- SHOP -->
     <section class="screen" id="s-shop" aria-label="Shop">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
         <h1>Tide Shop</h1>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
-      <div class="scroll"><div class="shoplist" id="shopList" data-wrap></div>
+      <div class="main band"><div class="scroll"><div class="shoplist" id="shopList" data-wrap></div>
         <p class="shophint"><svg class="i"><use href="#i-info"/></svg><span>Coins come from clearing levels. Each star adds 10&nbsp;coins, and a first clear adds 20&nbsp;more.</span></p>
-        <p class="inlinenote" id="shopSaveErr" hidden><svg class="i"><use href="#i-alert"/></svg><span>Not saved — this browser blocks storage, so purchases last until the tab closes.</span></p></div>
+        <p class="inlinenote" id="shopSaveErr" hidden><svg class="i"><use href="#i-alert"/></svg><span>Not saved — this browser blocks storage, so purchases last until the tab closes.</span></p></div></div>
     </section>
 
     <!-- DAILY TASKS -->
     <section class="screen" id="s-tasks" aria-label="Daily tasks">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
         <h1>Daily Tasks</h1>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
+      <div class="main band">
       <p class="resetline"><svg class="i"><use href="#i-clock"/></svg><span>New tasks in&nbsp;<span class="num" id="taskClock">00:00:00</span></span></p>
       <div class="scroll"><div class="tasklist" id="taskList" data-wrap></div>
         <p class="inlinenote" id="taskSaveErr" hidden><svg class="i"><use href="#i-alert"/></svg><span>Not saved — this browser blocks storage, so claimed rewards last until the tab closes.</span></p></div>
+      </div>
     </section>
 
     <!-- WIN -->
     <section class="screen result" id="s-win" aria-label="Level complete">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back to map"><svg class="i"><use href="#i-map"/></svg></button>
         <span></span>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
+      <div class="main band">
       <div class="hero">
         <div class="bigstars" id="winStars" aria-label="Stars"></div>
         <h1 id="winTitle">Level 1 cleared</h1>
@@ -672,15 +734,17 @@ body.booting #app{visibility:hidden}
           <button class="btn tertiary" id="b-winmap"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Map</span></button>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- FAIL -->
     <section class="screen result" id="s-fail" aria-label="Level failed">
-      <header class="topbar">
+      <header class="topbar band">
         <button class="btn icon tertiary" data-back aria-label="Back to map"><svg class="i"><use href="#i-map"/></svg></button>
         <span></span>
         <div class="coinpill" role="status" aria-label="Coins"><svg class="coinmark"><use href="#i-coin"/></svg><span class="amt num">0</span></div>
       </header>
+      <div class="main band">
       <div class="hero">
         <div class="badge"><svg class="i"><use href="#i-wave"/></svg></div>
         <h1 id="failTitle">Out of moves</h1>
@@ -690,12 +754,21 @@ body.booting #app{visibility:hidden}
         <button class="btn primary wide" id="b-retry" data-focus><svg class="i"><use href="#i-retry"/></svg><span class="lbl">Try again</span></button>
         <button class="btn tertiary wide" id="b-failmap"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Map</span></button>
       </div>
+      </div>
     </section>
   </div>
-  <div id="legend" aria-hidden="true"></div>
+  <nav id="tabbar" class="band" aria-label="Main menu">
+    <button class="tab" id="b-shop" data-tab="s-shop"><span class="ti"><svg class="i"><use href="#i-shop"/></svg></span><span class="tl">Shop</span></button>
+    <button class="tab" id="b-inv" data-tab="s-inv"><span class="ti"><svg class="i"><use href="#i-bag"/></svg><span class="badge num" id="bagCount">0</span></span><span class="tl">Bag</span></button>
+    <button class="tab home" id="b-home" data-tab="s-map"><span class="ti"><svg class="i"><use href="#i-map"/></svg></span><span class="tl">Map</span></button>
+    <button class="tab" id="b-tasks" data-tab="s-tasks"><span class="ti"><svg class="i"><use href="#i-tasks"/></svg><span class="badge claim num" id="taskBadge" hidden>0</span></span><span class="tl">Tasks</span></button>
+    <button class="tab" id="b-settings3"><span class="ti"><svg class="i"><use href="#i-sliders"/></svg></span><span class="tl">Settings</span></button>
+    <div id="tabhint" aria-hidden="true"></div>
+  </nav>
 </div>
 
 <div id="scrim"></div>
+<div id="legend" aria-hidden="true"></div>
 
 <div class="dlg" id="d-pause" role="dialog" aria-modal="true" aria-labelledby="pauseH">
   <h2 id="pauseH">Paused</h2>
@@ -959,22 +1032,36 @@ addEventListener("click", e => {
 let current = null, showPrev = null;
 const navStack = [];
 const screenHooks = {};
-function show(id, {push=true, focus=null, back=null}={}){
+const HUBS = ["s-map", "s-inv", "s-shop", "s-tasks"]; // the screens that share the bottom tab bar
+/* Tabs are siblings: switching never deepens the back stack. Back from Bag/Shop/Tasks goes to the map, back from the map to the title. */
+function tabGo(id, focusEl=null, quiet=false){
+  if(current?.id === id){ if(focusEl) focusEl.focus({preventScroll:true}); return; }
+  if(!quiet) SFX.press();
+  navStack.length = 0; navStack.push("s-splash"); if(id !== "s-map") navStack.push("s-map");
+  show(id, {push:false, focus:focusEl, instant:true});
+}
+function updateBagCount(){ const b = $("#bagCount"); if(!b) return; const n = Object.values(S.inv).reduce((a,c)=>a+c,0); b.textContent = n; b.hidden = !n; // no "0" badge: a badge means there is something in it
+  $("#b-inv").setAttribute("aria-label", n ? `Bag, ${n} boosters` : "Bag, empty"); }
+function show(id, {push=true, focus=null, back=null, instant=false}={}){ // instant: tab switches cut, they do not fade (high-frequency action)
   const next = document.getElementById(id);
   const prev = current;
   if(prev && prev !== next){
     if(push) navStack.push(prev.id);
     prev._last = prev.contains(document.activeElement) ? document.activeElement : prev._last;
     prev.inert = true;
-    if(!reduced()) anim(prev, [{opacity:1},{opacity:0}], {duration:150, easing:"ease-in"}).then(()=>{ if(current !== prev) prev.classList.remove("on"); });
+    if(instant){ prev.getAnimations().forEach(a=>a.cancel()); prev.classList.remove("on"); }
+    else if(!reduced()) anim(prev, [{opacity:1},{opacity:0}], {duration:150, easing:"ease-in"}).then(()=>{ if(current !== prev) prev.classList.remove("on"); });
     else prev.classList.remove("on");
   }
   showPrev = prev ? prev.id : null; current = next;
+  document.body.classList.toggle("hub", HUBS.includes(id));
+  $$("#tabbar [data-tab]").forEach(t => t.dataset.tab === id ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
+  updateBagCount(); updateTaskBadge();
   $$("#fxlayer .confetti").forEach(c => anim(c, [{opacity:getComputedStyle(c).opacity},{opacity:0}], {duration:150}).then(()=>c.remove()));
   next.classList.add("on"); next.inert = false; next._openedAt = performance.now();
   next.getAnimations().forEach(a=>a.cancel());
   if(screenHooks[id]) screenHooks[id]();
-  if(!reduced()) anim(next, [{opacity:0, transform:"translateY(12px)"},{opacity:1, transform:"none"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
+  if(instant){} else if(!reduced()) anim(next, [{opacity:0, transform:"translateY(12px)"},{opacity:1, transform:"none"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
   else anim(next, [{opacity:0},{opacity:1}], {duration:120});
   const f = focus || (next._last && next.contains(next._last) && !next._last.closest("[hidden]") ? next._last : null) || $("[data-focus]:not([hidden])", next) || firstFocusable(next);
   if(f) f.focus({preventScroll:true});
@@ -989,7 +1076,7 @@ function openDlg(id, opener){
   const d = document.getElementById(id);
   if(dlgStack.length){ const top = dlgStack[dlgStack.length-1]; top.el.classList.remove("on"); top.el._last = document.activeElement; }
   dlgStack.push({el:d, opener: opener || document.activeElement});
-  $("#stage").inert = true; $("#scrim").classList.add("on");
+  $("#stage").inert = true; $("#tabbar").inert = true; $("#scrim").classList.add("on");
   d.classList.add("on"); d._openedAt = performance.now();
   if(!reduced()) anim(d, [{opacity:0, transform:"translate(-50%,-50%) scale(.94)"},{opacity:1, transform:"translate(-50%,-50%) scale(1)"}], {duration:220, easing:"cubic-bezier(.2,.8,.2,1)"});
   SFX.open();
@@ -1008,13 +1095,13 @@ function closeDlg(){
     const under = dlgStack[dlgStack.length-1].el; under.classList.add("on"); under._openedAt = performance.now();
     (under._last && under.contains(under._last) ? under._last : firstFocusable(under))?.focus({preventScroll:true});
   } else {
-    $("#stage").inert = false; $("#scrim").classList.remove("on");
+    $("#stage").inert = false; $("#tabbar").inert = false; $("#scrim").classList.remove("on");
     if(top.opener && document.contains(top.opener)) top.opener.focus({preventScroll:true});
     if(top.el.id === "d-pause" || top.el.id === "d-buy") G.paused = false;
   }
   updateLegend();
 }
-function closeAllDlg(){ while(dlgStack.length){ const t = dlgStack.pop(); t.el.classList.remove("on"); } $("#stage").inert = false; $("#scrim").classList.remove("on"); G.paused = false; }
+function closeAllDlg(){ while(dlgStack.length){ const t = dlgStack.pop(); t.el.classList.remove("on"); } $("#stage").inert = false; $("#tabbar").inert = false; $("#scrim").classList.remove("on"); G.paused = false; updateLegend(); }
 function activeLayer(){ return dlgStack.length ? dlgStack[dlgStack.length-1].el : current; }
 
 /* ================================================================
@@ -1024,11 +1111,13 @@ function focusables(root){
   return $$("button, input, .board, [data-nav]", root).filter(el => !el.disabled && el.getClientRects().length && !el.closest("[hidden]") && getComputedStyle(el).visibility !== "hidden");
 }
 function firstFocusable(root){ return focusables(root)[0]; }
+function navRoots(layer){ return (!dlgStack.length && document.body.classList.contains("hub")) ? [layer, $("#tabbar")] : [layer]; } // the tab bar belongs to every hub screen
 function moveFocus(dir){
   const layer = activeLayer(); if(!layer) return false;
-  const a = document.activeElement;
-  if(!layer.contains(a) || a === document.body){ const f = $("[data-focus]", layer) || firstFocusable(layer); f?.focus(); return true; }
-  const els = focusables(layer); const ra = a.getBoundingClientRect();
+  const a = document.activeElement, roots = navRoots(layer);
+  if(!roots.some(r => r.contains(a)) || a === document.body){ const f = $("[data-focus]", layer) || firstFocusable(layer); f?.focus(); return true; }
+  const tb = $("#tabbar"), inTabs = tb.contains(a) && (dir === "left" || dir === "right"); // left/right stays inside the tab bar
+  const els = inTabs ? focusables(tb) : roots.flatMap(r => focusables(r)); const ra = a.getBoundingClientRect();
   const ac = {x: ra.left + ra.width/2, y: ra.top + ra.height/2};
   let best = null, bs = Infinity;
   for(const el of els){
@@ -1043,6 +1132,7 @@ function moveFocus(dir){
     const s = main + cross * 2.2;
     if(s < bs){ bs = s; best = el; }
   }
+  if(!best && inTabs){ const list = focusables(tb); best = dir === "right" ? list[0] : list[list.length-1]; if(best === a) best = null; } // the tab bar is a linear list: it wraps
   if(!best){
     const wrap = a.closest("[data-wrap]");
     if(wrap && (dir === "up" || dir === "down")){
@@ -1138,27 +1228,49 @@ function padLoop(){
 }
 addEventListener("gamepadconnected", () => { legendMsg = "Controller connected"; clearTimeout(legendMsgT); legendMsgT = setTimeout(()=>{ legendMsg = ""; updateLegend(); }, 3000); updateLegend(); });
 
-/* Legend: same place on every screen, glyphs follow the device */
+/* Input hints: shown only once a keyboard or controller is used, and never laid out (no reserved strip).
+   Board: key caps on the boosters and Pause, move/pick hints in the HUD message lane.
+   Hub screens: over the tab bar's label row. Title, results and dialogs: a floating pill placed where it covers nothing pressable. */
 let legendMsg = "", legendMsgT = 0;
-function legendHTML(pad){
+function hintItems(pad, board){
   const K = (k, round) => `<kbd class="${round?"round":""}">${k}</kbd>`;
   const kb = a => keyGlyph(keys()[a][0]);
-  const mv = pad ? `<kbd><svg class="i" style="width:18px;height:18px"><use href="#i-dpad"/></svg></kbd>` : kb("left")+kb("right")+kb("up")+kb("down");
+  const mv = pad ? `<kbd><svg class="i"><use href="#i-dpad"/></svg></kbd>` : kb("left")+kb("right")+kb("up")+kb("down");
   const ok = pad ? K("A", true) : kb("confirm");
   const bk = pad ? K("B", true) : kb("back");
-  const inBoard = current?.id === "s-game" && !dlgStack.length;
-  let items;
-  if(inBoard) items = [[mv,"Move"],[ok,"Pick / swap"],[pad ? K("X",true)+K("Y",true)+K("RB") : kb("b1")+kb("b2")+kb("b3"),"Boosters"],[bk,"Pause"]];
-  else items = [[mv,"Move"],[ok,"Select"],[bk, dlgStack.length ? (dlgStack[dlgStack.length-1].el.id === "d-continue" ? "Give up" : "Close") : "Back"]];
-  if(!inBoard && current?.id === "s-splash" && !dlgStack.length) items.pop();
-  return (legendMsg ? `<span class="k msg">${legendMsg}</span>` : "") + items.map(([k,t]) => `<span class="k">${k}<span>${t}</span></span>`).join("");
+  if(board) return [[mv,"Move"],[ok,"Pick / swap"],[bk,"Pause"]];
+  const items = [[mv,"Move"],[ok,"Select"],[bk, dlgStack.length ? (dlgStack[dlgStack.length-1].el.id === "d-continue" ? "Give up" : "Close") : "Back"]];
+  if(current?.id === "s-splash" && !dlgStack.length) items.pop();
+  return items;
 }
+const hintHTML = items => (legendMsg ? `<span class="k msg">${legendMsg}</span>` : "") + items.map(([k,t]) => `<span class="k">${k}<span>${t}</span></span>`).join("");
 function updateLegend(){
-  const L = $("#legend"); if(!L) return;
-  // reserve the taller of the keyboard and controller versions, so a device switch never changes the strip height
-  L.style.minHeight = ""; L.innerHTML = legendHTML(true); const h1 = L.offsetHeight; L.innerHTML = legendHTML(false); const h2 = L.offsetHeight;
-  L.style.minHeight = Math.max(h1, h2) + "px";
-  L.innerHTML = legendHTML(document.body.classList.contains("pad"));
+  const m = modality(), pad = m === "pad", on = m !== "pointer";
+  $$(".keycap").forEach(k => { const a = k.dataset.act; k.textContent = !on ? "" : pad ? ({b1:"X", b2:"Y", b3:"RB", pause:"Start"})[a] : codeLabel(keys()[a][0]); });
+  const th = $("#tabhint"); th.className = "hintset"; th.innerHTML = on ? hintHTML(hintItems(pad, false)) : "";
+  const L = $("#legend"); L.className = "hintset";
+  const pill = on && (dlgStack.length > 0 || current?.id === "s-splash" || current?.classList.contains("result"));
+  document.body.classList.toggle("hintpill", pill);
+  L.innerHTML = pill ? hintHTML(hintItems(pad, false)) : "";
+  if(pill) placeLegend();
+  renderIdleHint();
+}
+// bottom first, then top; hidden when both would cover something the player can press
+function placeLegend(){
+  const L = $("#legend"); L.classList.remove("top", "off");
+  const layer = activeLayer(); if(!layer) return;
+  const targets = dlgStack.length ? [layer] : focusables(layer);
+  const hits = () => { const r = L.getBoundingClientRect(); return targets.some(t => { const q = t.getBoundingClientRect(); return !(q.right < r.left - 12 || q.left > r.right + 12 || q.bottom < r.top - 16 || q.top > r.bottom + 16); }); };
+  if(!hits()) return;
+  L.classList.add("top"); if(!hits()) return;
+  L.classList.add("off");
+}
+function renderIdleHint(){
+  const s = $("#hudSlot"); if(!s) return;
+  const m = modality(), isHint = s.classList.contains("hint");
+  if(m !== "pointer" && current?.id === "s-game" && !G.targeting && (isHint || !s.textContent.trim())){
+    s.className = "slot hint"; s.innerHTML = `<span class="hintset" aria-hidden="true">${hintHTML(hintItems(m === "pad", true))}</span>`;
+  } else if(m === "pointer" && isHint){ s.className = "slot"; s.innerHTML = ""; }
 }
 
 /* ================================================================
@@ -1170,6 +1282,7 @@ function updateLegend(){
    ================================================================ */
 let shownCoins = 0;
 function renderCoins(animate=false, from=null){
+  updateBagCount();
   const pills = $$(".coinpill .amt");
   if(!animate || reduced()){ shownCoins = S.coins; pills.forEach(p => p.textContent = fmt(S.coins)); return; }
   countTo(pills, from ?? shownCoins, S.coins, 450); shownCoins = S.coins;
@@ -1377,7 +1490,8 @@ function setSlot(text, cls="", ms=0, ic=null, prio=0){
   const now = performance.now(); if(prio < slotPrio && now < slotHold) return;
   slotPrio = prio; slotHold = ms ? now + ms : (text ? Infinity : 0);
   const s = $("#hudSlot"); s.innerHTML = (ic ? icon(ic) : "") + `<span></span>`; s.lastChild.textContent = text; s.className = "slot " + cls;
-  clearTimeout(slotTimer); if(ms) slotTimer = setTimeout(()=>{ if(!G.targeting) { s.textContent = ""; s.className = "slot"; } }, ms);
+  clearTimeout(slotTimer); if(ms) slotTimer = setTimeout(()=>{ if(!G.targeting) { s.textContent = ""; s.className = "slot"; renderIdleHint(); } }, ms);
+  if(!text) renderIdleHint();
 }
 /* Goals: the same chips in the HUD, the level-start window, the continue offer and the result */
 const gemLabel = c => GEM_NAMES[c] + " pebbles";
@@ -1966,7 +2080,7 @@ function renderMap(){
     svg.innerHTML = `<path d="M${pts.map(p=>p.join(" ")).join(" L")}" fill="none" stroke="var(--tide-300)" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>`;
     m.prepend(svg);
   });
-  $("#bagCount").textContent = Object.values(S.inv).reduce((a,b)=>a+b,0);
+  updateBagCount();
   updateTaskBadge();
 }
 function renderDetail(){
@@ -1996,7 +2110,7 @@ function renderInv(){
       <p>Boosters help when a level gets tight. Clear levels to earn coins, then spend them in the Shop.</p>
       <div class="acts"><button class="btn primary wide" id="b-inv2shop" data-focus>${icon("i-shop")}<span class="lbl">Open the Shop</span></button>
       <button class="btn tertiary wide" id="b-inv2play">${icon("i-play","fill")}<span class="lbl">Play level ${currentLevel()+1}</span></button></div></div>`;
-    $("#b-inv2shop").onclick = () => { SFX.press(); show("s-shop"); };
+    $("#b-inv2shop").onclick = () => tabGo("s-shop");
     $("#b-inv2play").onclick = (e) => { SFX.press(); openStart(currentLevel(), e.currentTarget); };
     return;
   }
@@ -2018,7 +2132,7 @@ function renderInvDetail(){
   $("#invDetail").innerHTML = `<h2><span>${b.name}</span><span class="num">${n} in bag</span></h2><p>${b.desc}</p>
     <div class="how">${icon("i-info")}<span>${n ? (b.start ? "Pick it in the level-start window, before you press Play." : `Use it during a level from the tray under the board${modality() === "kbd" ? `, or press ${codeLabel(keys()["b"+b.key][0])}` : modality() === "pad" ? `, or press ${["X","Y","RB"][+b.key-1]}` : ""}.`) : `You have none. ${b.name} costs ${b.price}\u00a0coins in the Shop.`}</span></div>
     <button class="btn primary" id="b-inv2shop2">${icon("i-shop")}<span class="lbl">${n ? "Get more in the Shop" : "Buy in the Shop"}</span></button>`;
-  $("#b-inv2shop2").onclick = () => { SFX.press(); show("s-shop"); };
+  $("#b-inv2shop2").onclick = () => tabGo("s-shop");
 }
 
 /* ================================================================
@@ -2306,8 +2420,8 @@ function init(){
   // title pebbles
   $("#titleGems").innerHTML = [0,1,2,3,4,5].map(c => gemSVG(c)).join("");
   // screen hooks
-  screenHooks["s-map"] = () => { const m = $("#s-map"), keep = m._last && m._last.closest(".chips") && ["s-inv","s-shop","s-tasks"].includes(showPrev) ? m._last : null; // returning from Bag/Shop/Tasks puts focus back on that chip
-    renderCoins(); renderMap(); mapSel = (navStack.length && m._last) ? mapSel : currentLevel(); renderDetail(); m._last = keep || $(`.node[data-l="${mapSel}"]`); };
+  screenHooks["s-map"] = () => { const m = $("#s-map"); // returning from Bag/Shop/Tasks puts focus back on that tab (tabGo passes it)
+    renderCoins(); renderMap(); mapSel = (navStack.length && m._last) ? mapSel : currentLevel(); renderDetail(); m._last = $(`.node[data-l="${mapSel}"]`); };
   screenHooks["s-inv"] = () => { renderCoins(); renderInv(); $("#s-inv")._last = null; };
   screenHooks["s-shop"] = () => { renderCoins(); renderShop(); const f = $(".buy:not([aria-disabled])") || $("#s-shop [data-back]"); $("#s-shop")._last = f; };
   screenHooks["s-splash"] = () => { $("#saveNote").hidden = storageOK; };
@@ -2316,9 +2430,8 @@ function init(){
   $("#b-play").onclick = () => { SFX.press(); show("s-map"); };
   $("#b-settings1").onclick = (e) => { SFX.press(); resetUndo = null; $("#resetLbl").textContent = "Reset all"; renderSettings(); openDlg("d-settings", e.currentTarget); };
   $("#b-settings2").onclick = (e) => { SFX.press(); resetUndo = null; $("#resetLbl").textContent = "Reset all"; renderSettings(); openDlg("d-settings", e.currentTarget); };
-  $("#b-inv").onclick = () => { SFX.press(); show("s-inv"); };
-  $("#b-shop").onclick = () => { SFX.press(); show("s-shop"); };
-  $("#b-tasks").onclick = () => { SFX.press(); show("s-tasks"); };
+  $$("#tabbar [data-tab]").forEach(t => t.onclick = () => tabGo(t.dataset.tab, t));
+  $("#b-settings3").onclick = (e) => { SFX.press(); resetUndo = null; $("#resetLbl").textContent = "Reset all"; renderSettings(); openDlg("d-settings", e.currentTarget); };
   $("#b-go").onclick = () => goStart();
   $("#b-contbag").onclick = () => doContinue("bag");
   $("#b-contbuy").onclick = () => doContinue("coins");
@@ -2329,6 +2442,7 @@ function init(){
     SFX.close();
     const sid = b.closest(".screen").id;
     if(sid === "s-win" || sid === "s-fail"){ if(resultSkip) resultSkip(); navStack.length = 0; navStack.push("s-splash"); show("s-map", {push:false}); return; }
+    if(HUBS.includes(sid) && sid !== "s-map"){ tabGo("s-map", $(`#tabbar [data-tab="${sid}"]`), true); return; }
     goBack();
   });
   $$("[data-close]").forEach(b => b.onclick = () => closeDlg());
@@ -2358,7 +2472,7 @@ function init(){
   BOARD.el.addEventListener("pointercancel", () => BOARD.drag = null);
   BOARD.el.addEventListener("contextmenu", e => e.preventDefault());
   // window
-  addEventListener("resize", () => { if(current?.id === "s-map") renderMap(), renderDetail(); });
+  addEventListener("resize", () => { if(current?.id === "s-map") renderMap(), renderDetail(); if(document.body.classList.contains("hintpill")) placeLegend(); });
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", applySettings);
   document.addEventListener("visibilitychange", () => { musicUpdate(); if(document.hidden && current?.id === "s-game" && !dlgStack.length && !G.over) openPause(); });
   // focus memory per screen
