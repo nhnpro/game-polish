@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Root: `the repository root (`game-polish/`)`. All paths below are relative to it.
+- Root: the repository root (`game-polish/`). All paths below are relative to it.
 - No engine or framework API names in `SKILL.md`, `checklists/`, `reference/` (banned words: Unity, Unreal, Godot, uGUI, TextMeshPro, UMG, CSS property names). Rules are measurements, ratios, timings, behaviours. `examples/` and `docs/` are exempt.
 - No number without a source in `docs/research/`. A number the research marks "unverified" is either dropped or written with the word "unverified" beside it.
 - A case with no sourced material is merged or dropped, never filled from memory.

@@ -171,7 +171,7 @@ says the rules apply in any engine.
   only.
 - SKILL.md stays short (about 150 lines). Checklists about 15–30 items
   each. Detail lives in reference/.
-- Built in `the repository root (`game-polish/`)`; installed by
+- Built in the repository root (`game-polish/`); installed by
   copying to `~/.claude/skills/game-polish/`.
 - Content source: four research files (visual craft, interaction, game
   UI, game feel). Research is running now; the files are being written

@@ -4,7 +4,7 @@ Skill: `~/.claude/skills/game-polish/` (declare, build, audit, report). File: `i
 
 ## How the evidence was gathered
 
-The folder was served with `python3 -m http.server 8731` and played through Playwright in headless Chromium. Each scenario is one script in `a local scratch folder (not committed)/`.
+The folder was served with `python3 -m http.server 8731` and played through Playwright in headless Chromium. Each scenario is one script in a local scratch folder (not committed): ``.
 
 - Every script opens a fresh browser context and clears storage.
 - The game is driven only through real input: touch taps, mouse clicks and key presses.
