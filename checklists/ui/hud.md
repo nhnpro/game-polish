@@ -4,6 +4,7 @@ Use when: you build anything shown during play.
 
 Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
 
+- [ ] [value] On a phone in portrait the top bar is about 20% of the height or less and the play view about 55% or more; no permanent tip or label rows. (hud §22)
 - [ ] [value] Every HUD element is readable over the brightest, darkest and busiest gameplay it can cover. (hud §1)
 - [ ] [value] Values read at a glance are bars or fills, not text alone. (hud §2)
 - [ ] [value] Persistent status sits at the screen edges; moment-critical information sits near the character or reticle. (hud §4)

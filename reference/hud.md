@@ -149,3 +149,10 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Check:** Set the value to 0, 1/10, half and full: measure the fill width against the track width each time; it matches the printed fraction.
 **Wrong → Right:** "5/10" over a bar filled to 65% → "5/10" over a bar filled to 50%.
 **Source:** https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design (observed defect; convention unverified)
+
+## §22 The play view is the hero; bars stay thin
+**Rule:** On a phone in portrait, the top bar (including the status-bar inset) takes about 20% of the screen height or less, and the board or play view takes at least about 55% (convention, unverified; observed boards sit in roughly the 22–78% height band). Put the goal, moves and score in one or two compact rows. Long tips, level names and secondary numbers go elsewhere: into a brief toast, the pause menu or the level-start popup. Never give them a permanent row.
+**Why:** The player came to play the board, and every row of HUD makes the cells smaller and harder to hit. A tall bar holding a permanent tip line and a loose stack of labels wastes height the board needed, and it pushes the eye away from play.
+**Check:** At 390 × 744 and 320 × 568, measure the top bar's height and the board's height as a share of the screen: top bar about 20% or less, board about 55% or more. List every row in the top bar; each one shows live game state, with no permanent tip or decoration rows.
+**Wrong → Right:** A 236 px top bar on a 744 px screen (32%), with the level name, a goal chip, a tip line and the score each on its own row → a 110 px bar with Pause, the goals and a large Moves count in one row and a slim score bar under it. The board grows by 70 px.
+**Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed proportions); owner phone test of docs/tests/match3 (convention, unverified)
