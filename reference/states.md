@@ -149,3 +149,17 @@ Contrast of disabled text: see colour-contrast. Press timing on touch: see touch
 **Check:** List every sentence that mentions the player's items, currency, lives, moves or progress. Set each underlying value to 0, 1 and many, open the screen, and read the sentence; each reads true.
 **Wrong → Right:** An out-of-moves screen that always says "Your boosters are still in the bag" while the bag is empty → "You have 2 boosters left: try a Shuffle" when there are some, and "Boosters are in the shop" when there are none.
 **Source:** No source located in the research (convention, unverified)
+
+## §22 A recap shows the same state as the screen behind it
+**Rule:** A popup or summary that recaps progress (goals met, score, stars, items) reads the same values the HUD or screen behind it shows at that moment, and the HUD is updated to its final values before the recap opens.
+**Why:** When a result popup ticks a goal that the HUD behind it still counts as unfinished, the player cannot tell which is true. This was found in a published level-complete design.
+**Check:** Finish a level with a goal completed by the final move. Freeze the frame when the result opens: every value the recap shows matches the HUD behind it (goal counts at zero, final score, final moves).
+**Wrong → Right:** Result popup ticks the balloon goal while the dimmed HUD behind it still reads "8" balloons → the HUD shows 0 and its own tick before the popup opens.
+**Source:** https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI (observed defect; convention unverified)
+
+## §23 Progress items show each state as a different control
+**Rule:** A task, quest, achievement or pass reward has distinct controls per state: in progress (a "Go" action or plain progress), ready to claim (a claim button, the loudest state), and collected (a tick, no button, dimmed). Ready-to-claim items sort to the top of a list.
+**Why:** A tint change alone is easy to miss and fails without colour. A claimable reward buried mid-list is the one thing the player came to this screen for.
+**Check:** Set one item to each state: each shows a different control or mark, not only a different colour; the claimable one appears first; the collected one is dimmed and has no button.
+**Wrong → Right:** Four task rows that differ only by a green or grey bar, with the claimable one third in the list → "Go" on unfinished rows, a green "Claim" on the finished row at the top, a tick on the collected row.
+**Source:** https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System (observed); https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design (observed); convention unverified

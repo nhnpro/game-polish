@@ -234,3 +234,10 @@ For contrast ratios see colour-contrast; for icon-to-text alignment see optical-
 **Check:** Search player-facing strings for straight quote marks, "...", " - " and the letter x followed by a digit.
 **Wrong → Right:** "Don't stop... x2 bonus" with straight apostrophe and three dots → "Don’t stop… ×2 bonus".
 **Source:** https://vercel.com/design/guidelines ; https://practicaltypography.com/summary-of-key-rules.html
+
+## §34 One place for counts, and a clear zero
+**Rule:** Put item counts in one position across the whole game (for example the icon's bottom-right, outlined digits) and replace the count at zero with one "get more" sign, which never uses the primary button's colour.
+**Why:** Players learn where to look once. A "+" in the start button's green beside the start button competes with it and blurs what green means.
+**Check:** List every counted icon (goals, boosters, rewards, inventory, wallet): the count sits in the same corner with the same style; at zero each shows the same sign; that sign's colour differs from the primary button's.
+**Wrong → Right:** Goal counts under the icon, booster counts top-left, and a green "+" next to a green Play → all counts bottom-right in outlined white digits; zero shows a gold "+" badge.
+**Source:** https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design ; https://www.behance.net/gallery/234807517/Match-Villains-Case-Study ; https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI (observed in 5 of 7 galleries; convention unverified)

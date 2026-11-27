@@ -29,9 +29,9 @@ Much of this area is shipped-game convention with little written source; those r
 ## §4 Give game buttons volume
 **Rule:** Build a game button from a base fill, a darker bottom lip, a top highlight, an outline, a drop shadow, a label with its own outline or shadow, and an icon slot.
 **Why:** Volume makes a button read as pressable against a busy scene; a flat rounded rectangle with centred white text reads as web UI.
-**Check:** The button art contains each of these parts (anatomy list is convention, unverified). On screen: in a greyscale thumbnail of the screen the button is still identifiable as a button.
+**Check:** The button art contains each of these parts (anatomy list is convention, unverified). Observed proportions in casual mobile work (convention): top highlight 6–9% of button height, bottom lip 7–10% in a dark tone of the button's own hue, one hard unblurred shadow, label outline in that same dark tone rather than black, label cap height about 40% of the face. On screen: in a greyscale thumbnail of the screen the button is still identifiable as a button.
 **Wrong → Right:** Flat single-colour rounded rectangle with white text → button with a lighter top edge, a darker lip along the bottom, an outline and a soft shadow beneath.
-**Source:** https://construct.net/en/tutorials/design-professional-looking-911
+**Source:** https://construct.net/en/tutorials/design-professional-looking-911 ; https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System ; https://www.behance.net/gallery/241958545/Game-UI-Buttons-Casual-Mobile-Interface (proportions measured from images)
 
 ## §5 Move the button face down when pressed
 **Rule:** In the pressed state, shift the button face down by the height of its lip, shrink the lip and shadow, and darken the face slightly.

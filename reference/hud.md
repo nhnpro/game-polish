@@ -143,3 +143,9 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Wrong → Right:** All status moved into the world for immersion, so health is only blood at the screen edge and players miss low health → health bar in the overlay, ammo count on the weapon, blood kept as a second cue.
 **Source:** https://www.yorku.ca/mack/ec2018.html ; https://discovery-pp.ucl.ac.uk/1470398/1/chip0179-iacovidesA.pdf
 
+## §21 A bar's fill matches its number
+**Rule:** The filled share of any progress bar or meter equals the value printed on or beside it, within a pixel or two, including when both animate.
+**Why:** A bar reading 5/10 drawn two-thirds full tells the player two different things; a published pass design shipped exactly this.
+**Check:** Set the value to 0, 1/10, half and full: measure the fill width against the track width each time; it matches the printed fraction.
+**Wrong → Right:** "5/10" over a bar filled to 65% → "5/10" over a bar filled to 50%.
+**Source:** https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design (observed defect; convention unverified)

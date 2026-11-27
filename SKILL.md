@@ -95,8 +95,8 @@ Always, for any gameplay event: `checklists/moments/any-moment.md`.
 | Confirm, alert, offer, any modal | `ui/popup-dialog` `components/panel-card` |
 | Store, offers, spending currency | `ui/shop-purchase` `moments/purchase-build-open` |
 | Inventory, skill tree, map, leaderboard | `ui/inventory-lists` `components/controls` |
-| Reward, daily reward, battle pass | `ui/reward-claim` `moments/pickup-currency-levelup` |
-| Win, lose, level complete, boss intro | `ui/level-result` `moments/win-lose` |
+| Reward, daily tasks, battle pass | `ui/reward-claim` `moments/pickup-currency-levelup` |
+| Level start, revive, win, lose, boss intro | `ui/level-result` `ui/popup-dialog` `moments/win-lose` |
 | Tutorial, onboarding, hints | `ui/tutorial-ftue` |
 | Anything that loads or can be empty | `ui/loading-empty-error` |
 | Any button, text, number, icon, interact prompt | `components/button` `text-and-numbers` `icon` |

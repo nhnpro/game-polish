@@ -121,3 +121,10 @@ Default focus on Cancel in destructive dialogs: see focus-navigation. Loading an
 **Check:** List every timed notification that contains an action; each action is also available elsewhere, or the timer can be disabled or extended. On screen: let the toast expire and still find the undo.
 **Wrong → Right:** "Item sold. Undo" in a toast that fades after 3 s, with no other undo → the same toast plus a buy-back entry that stays available.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/116 ; https://www.w3.org/TR/WCAG22/
+
+## §18 A level-start screen shows the goal first
+**Rule:** Order a level-start or pre-level screen as goal, then optional tools (boosters, loadout), then the start button, and keep event, offer and secondary reward content off it (secondary content may sit behind a small tappable element that opens its own popup).
+**Why:** The player is deciding how to play this level. A designer who rebuilt such a screen listed the old faults as competing focal points, no goal shown before entry, and event elements adding load; the player "enters the level without clearly understanding what to do, what to focus on, what to tap first".
+**Check:** Read the screen top to bottom: the level's goal (targets and counts, or the win condition) appears before any booster or reward, the start button comes last, and no event banner, offer or second button in the start button's colour is on the screen.
+**Wrong → Right:** Level title, a rewards strip, boosters, Play, then an event banner with its own green Join button, and no goal anywhere → title, "Goals: 12 crates, 15 eggs", boosters on the same inner panel, Play alone below the panel; rewards behind a small charm that opens a popup.
+**Source:** https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design (designer's stated pain points and fix; no playtest data)

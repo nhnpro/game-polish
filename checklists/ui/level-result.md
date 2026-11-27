@@ -20,3 +20,7 @@ Also run: any-screen, reward-claim, button.
 - [ ] [value] If saving or submitting the score fails, the screen says so and offers retry. (states §15)
 - [ ] [value] No ratings prompt or permission request appears here in the first sessions. (mobile-patterns §10)
 - [ ] [value] Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many. (states §21)
+- [ ] [value] A level-start screen shows the goal before boosters or rewards and ends in the start button. (hierarchy-actions §18)
+- [ ] [value] A revive offer says what it buys, shows lives or streak before and after, and has a text "Give up" in thumb reach. (mobile-patterns §27)
+- [ ] [value] The result shows the same goal counts, score and moves as the HUD behind it, and the HUD is final before it opens. (states §22)
+- [ ] [look] Empty stars are recesses with the filled star's silhouette, not grey copies. (icons §14)

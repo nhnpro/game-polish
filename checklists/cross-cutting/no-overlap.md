@@ -23,3 +23,4 @@ Use when: always, for any screen. Overlap shows up at the extremes, so each chec
 - [ ] [value] Nothing sits under a notch, cutout, home indicator or rounded corner. (touch-responsive §4)
 - [ ] [value] On touch devices nothing critical sits under the thumbs. (hud §10)
 - [ ] [value] The HUD does not cover the character, the reticle or incoming threats. (hud §4)
+- [ ] [look] Every dim or blocking layer covers the full screen, safe areas included. (layout-overlap §16)

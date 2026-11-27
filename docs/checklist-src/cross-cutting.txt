@@ -158,6 +158,7 @@ v Particles, glows and full-screen effects do not cover text or controls the pla
 v Nothing sits under a notch, cutout, home indicator or rounded corner | touch-responsive 4
 v On touch devices nothing critical sits under the thumbs | hud 10
 v The HUD does not cover the character, the reticle or incoming threats | hud 4
+l Every dim or blocking layer covers the full screen, safe areas included | layout-overlap 16
 
 @ cross-cutting/colour.md | Colour choices | always, before picking any colour and again at the end.
 v The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it | colour-contrast 14
@@ -181,6 +182,7 @@ v Shadows and borders are tinted toward the surface colour | radius-spacing 13
 v The accent is not the default indigo or a purple-to-blue gradient | slop-tells 6
 l The palette comes from the game's world and genre, not from a generic app theme | visual-language 2
 v Colour options change the actual colours rather than filtering the screen | accessibility 16
+v In every theme the primary button's hue appears on no panel, frame or badge of that screen | colour-contrast 18
 
 @ cross-cutting/never-stuck.md | Never feels stuck | always, for anything that loads, saves, calls a server, changes scene or does heavy work. A still screen with no explanation makes players press again and again.
 v Every press is acknowledged within 100 ms, even when its result is slow | responsiveness 1

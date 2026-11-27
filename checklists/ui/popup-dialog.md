@@ -22,3 +22,6 @@ Also run: any-screen, panel-card, button.
 - [ ] [look] A 2–3 line message breaks into near-equal lines. (typography-numbers §27)
 - [ ] [value] The scrim behind the dialog keeps the dialog text at full contrast. (colour-contrast §2)
 - [ ] [value] An error dialog says what happened, why, and how to fix it, with a recovery action. (states §15)
+- [ ] [value] A level-start popup shows the goal first, then boosters, then Play, with no event or offer banner. (hierarchy-actions §18)
+- [ ] [value] A paid continue names its gain and price, shows the after-state of declining, runs no timer, and has a text decline in thumb reach. (mobile-patterns §27)
+- [ ] [look] The dim layer behind the popup reaches all four screen edges. (layout-overlap §16)

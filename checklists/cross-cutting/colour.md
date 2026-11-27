@@ -23,3 +23,4 @@ Use when: always, before picking any colour and again at the end.
 - [ ] [value] The accent is not the default indigo or a purple-to-blue gradient. (slop-tells §6)
 - [ ] [look] The palette comes from the game's world and genre, not from a generic app theme. (visual-language §2)
 - [ ] [value] Colour options change the actual colours rather than filtering the screen. (accessibility §16)
+- [ ] [value] In every theme the primary button's hue appears on no panel, frame or badge of that screen. (colour-contrast §18)

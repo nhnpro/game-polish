@@ -14,7 +14,7 @@ Use when: you add or restyle any button, tab or pressable tile.
 - [ ] [value] Feedback to a press begins within 100 ms. (motion-feedback §3)
 - [ ] [value] Press scale is small (about 0.97) and the press animation can be interrupted. (motion-feedback §9)
 - [ ] [value] The face moves down or darkens when pressed, so the button reads as a physical object. (visual-language §5)
-- [ ] [look] The button has volume (base, edge, highlight, shadow) in the game's style, not a flat default rectangle. (visual-language §4)
+- [ ] [look] The button has volume (highlight, face, a lip in the dark tone of its own hue, one hard shadow) in the game's style, not a flat default rectangle. (visual-language §4)
 - [ ] [value] The hit area meets the platform minimum and is larger than the visible shape where the shape is small. (touch-responsive §2)
 - [ ] [value] Neighbouring targets have dead space between them. (touch-responsive §3)
 - [ ] [value] The button cannot fire twice from a double press. (hierarchy-actions §9)

@@ -94,3 +94,10 @@ see colour-contrast.
 **Check:** Measure the letter inside each prompt glyph at the target resolution; it meets the platform minimum (see typography-numbers §15). Glyphs scale together with the text when text size changes.
 **Wrong → Right:** Prompt glyph shrunk to match 18 px text on console, its inner letter far below the 26 px minimum at 1080p → text and glyph both enlarged until the inner letter measures at least 26 px.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101
+
+## §14 An empty slot keeps the filled shape
+**Rule:** Draw an empty star, heart, pip or slot with the same silhouette as the filled one, as a dark recess or outline, not as a grey copy.
+**Why:** A grey copy reads as disabled or broken; a recess in the same shape reads as "not yet earned" and lets the player count filled against empty at a glance.
+**Check:** Show a 2-of-3 result and a partly full row of pips: the empty ones share the filled outline and read as recessed (darker inside, highlight at the bottom edge), and the count is clear in greyscale.
+**Wrong → Right:** Two gold stars and one flat grey star → two gold stars and one dark maroon star-shaped socket of the same size.
+**Source:** https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI (observed; convention unverified)

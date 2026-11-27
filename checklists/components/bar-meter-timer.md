@@ -20,3 +20,4 @@ Use when: you build health, energy, XP or progress bars, cooldown displays, coun
 - [ ] [value] The bar is anchored to a screen edge or corner inside the safe zone. (hud §5)
 - [ ] [value] Fill ends and frame corners are concentric. (radius-spacing §1)
 - [ ] [value] A timer that is not part of gameplay can be extended or switched off. (accessibility §15)
+- [ ] [value] The fill share equals the printed value at 0, low, half and full. (hud §21)

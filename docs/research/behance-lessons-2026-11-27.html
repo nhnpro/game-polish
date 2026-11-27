@@ -1,0 +1,390 @@
+<title>Behance Game UI Lessons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single reading column (about 70ch) with full-width tables and demo rows; lessons grouped by theme, then per-gallery cards, then the skill gap table. */
+:root{
+  --bg:#F4F5F9; --panel:#FFFFFF; --ink:#1B2033; --muted:#5B6178; --line:#DCDFE9;
+  --accent:#D9690A; --accent-ink:#8B3F03; --go:#3C8F1C; --stop:#B83240; --chip:#EEF0F7;
+  --display:"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11141D; --panel:#1A1E2B; --ink:#E7E9F2; --muted:#A0A6BC; --line:#2C3244;
+  --accent:#F08A2A; --accent-ink:#FFC58A; --go:#6CC447; --stop:#F06A76; --chip:#232838; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141D; --panel:#1A1E2B; --ink:#E7E9F2; --muted:#A0A6BC; --line:#2C3244;
+  --accent:#F08A2A; --accent-ink:#FFC58A; --go:#6CC447; --stop:#F06A76; --chip:#232838; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+h2{font-size:26px;font-weight:600;margin-top:56px;padding-top:20px;border-top:2px solid var(--line)}
+h3{font-size:19px;font-weight:600}
+p{margin:0;max-width:70ch}
+.lede{color:var(--muted);font-size:17px;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
+.stack{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+ol.top{margin:18px 0 0;padding-left:0;list-style:none;counter-reset:t;display:grid;gap:10px}
+ol.top li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.top li::before{content:counter(t);font-family:var(--display);font-weight:700;font-size:20px;color:var(--accent);text-align:center}
+ol.top li>div{min-width:0}
+.tag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px;vertical-align:2px;margin-left:4px}
+.tag.s{background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go)}
+.tag.o{background:var(--chip);color:var(--muted)}
+.tag.v{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink)}
+ul.l{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+ul.l li::marker{color:var(--accent)}
+.bad li::marker{color:var(--stop)}
+.tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.3 var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:13px}
+code{font:13px var(--mono);background:var(--chip);padding:1px 5px;border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .by{color:var(--muted);font-size:13px}
+.card a{color:var(--accent-ink);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.card h4{font:600 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 0}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.stage{background:#1C2140;border-radius:14px;padding:26px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.stage .cap{color:#C9CEE6;font-size:12.5px;text-align:center;max-width:32ch;line-height:1.45}
+/* --- button anatomy demo (my own redraw of the observed construction) --- */
+.cta{--h:78px;position:relative;border:0;cursor:pointer;width:260px;max-width:100%;height:var(--h);border-radius:18px;
+  background:linear-gradient(#F9D452,#FF9700);color:#fff;font:700 27px/1 var(--display);letter-spacing:.02em;
+  -webkit-text-stroke:2.5px #8B3F03;paint-order:stroke fill;text-shadow:0 3px 0 #8B3F03;
+  box-shadow:inset 0 7px 0 #F7E7A6, 0 7px 0 #8B3F03, 0 12px 0 #2C1908;transition:transform 60ms,box-shadow 60ms}
+.cta:active,.cta.pressed{transform:translateY(7px);box-shadow:inset 0 5px 0 #F0D27C, 0 0 0 #8B3F03, 0 5px 0 #2C1908;filter:brightness(.95)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.cta.g{background:linear-gradient(#A3FF01,#5FC412);-webkit-text-stroke-color:#175B01;text-shadow:0 3px 0 #175B01;box-shadow:inset 0 6px 0 #D9FF8C,0 7px 0 #175B01,0 12px 0 #0B2A00}
+.anat{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#C9CEE6;width:100%;max-width:270px}
+.anat i{width:14px;height:14px;border-radius:4px;display:block;margin-top:2px}
+/* --- revive mock --- */
+.phone{width:220px;max-width:100%;background:#0B1022;border-radius:22px;padding:14px 12px 16px;display:flex;flex-direction:column;gap:10px;align-items:stretch;border:2px solid #2C3460}
+.wallet{display:flex;gap:6px;font:600 12px var(--display);color:#3B1B05}
+.wallet span{background:#FBEFD9;border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.pop{background:#F6E6CC;border:5px solid #2D7DE0;border-radius:18px;padding:12px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;color:#4A2A12;text-align:center}
+.pop .t{font:700 18px var(--display);color:#fff;background:#2D7DE0;border-radius:12px;padding:3px 14px;margin-top:-26px;-webkit-text-stroke:1px #123A7A;paint-order:stroke fill}
+.pop .x{position:absolute;top:-16px;right:-14px;width:30px;height:30px;border-radius:50%;background:#D8263A;color:#fff;font:700 15px/30px var(--display)}
+.pop .x.small{width:22px;height:22px;font-size:12px;line-height:22px;opacity:.9}
+.pop p{font-size:12px;line-height:1.35}
+.pop b.red{color:#C21E2E}
+.mini{border:0;border-radius:12px;width:100%;padding:9px 6px;font:700 15px var(--display);color:#fff;background:linear-gradient(#7BE04A,#3C9A17);box-shadow:0 4px 0 #1E5C08;-webkit-text-stroke:1px #1E5C08;paint-order:stroke fill}
+.decline{font:600 13px var(--display);color:#4A2A12;background:transparent;border:2px solid #C9A77F;border-radius:12px;width:100%;padding:8px 6px}
+.verdict{font:700 12px var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:6px}
+.verdict.w{background:#5A1720;color:#FFB3BC}.verdict.r{background:#173F12;color:#B6F59A}
+/* --- stars --- */
+.stars{display:flex;gap:6px;align-items:flex-end}
+.star{width:44px;height:44px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.star.on{background:linear-gradient(#FFE680,#FF9A1F)}
+.star.sock{background:#5A1E26;box-shadow:inset 0 3px 0 #3A0E14}
+.star.grey{background:#9AA0B4}
+.star.mid{width:52px;height:52px;margin-bottom:6px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lbl{font:600 11px var(--mono);color:#C9CEE6;text-align:center;margin-top:4px}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:75ch}
+.foot{margin-top:56px;font-size:13px;color:var(--muted);display:grid;gap:8px}
+a{color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Behance Game UI Lessons</h1>
+  <p class="lede">What seven casual-mobile game UI case studies teach, read at full resolution: the text inside every image, measured proportions, the patterns worth copying, and the mistakes even polished portfolio work ships with. It ends with what this means for the game-polish skill.</p>
+  <div class="meta">
+    <span><b>7</b> galleries (8 links, one duplicate)</span>
+    <span><b>22</b> source images, up to 7680 × 32768 px</span>
+    <span><b>67</b> reading tiles + zoom crops</span>
+    <span>Read <b>27 Nov 2026</b></span>
+  </div>
+</header>
+
+<section>
+  <h2>The eight lessons that matter most</h2>
+  <ol class="top">
+    <li><div><b>Goal first, then tools, then one button.</b> The only case study with written reasoning rebuilt its pre-level popup as <i>Goals → Boosters → Play</i>, top to bottom, because players "enter the level without clearly understanding what to do, what to focus on, what to tap first". <span class="tag s">stated</span></div></li>
+    <li><div><b>One saturated colour belongs to the primary action.</b> On every strong screen, the Play / Continue / Tap-to-play button is the only large element in its colour. Event banners carrying a second green "Join" button were removed from level entry. Where it fails (green Play on a green panel, a green Activate next to a green Claim), the hierarchy fails with it. <span class="tag o">observed</span></div></li>
+    <li><div><b>The primary button gets its own zone.</b> It sits in a "neck" or recessed tray that sticks out below the card, not inside the content. Measured: button about 57–64% of the card width, tray about 71%, aspect ratio about 3.3:1. <span class="tag s">stated</span> <span class="tag o">measured</span></div></li>
+    <li><div><b>A button is built from layers.</b> A hard top lip, a light-to-saturated gradient face, a solid depth band in the dark shade of the same hue, and one hard drop shadow. The label stroke uses that same dark shade. The depth band is what lets the face visibly drop when pressed. <span class="tag o">measured</span></div></li>
+    <li><div><b>One count convention everywhere.</b> Counts sit at the icon's bottom-right as white digits with a dark outline: goals, rewards, boosters, wallet. A "+" replaces the count at zero to mean "get more". <span class="tag o">observed in 5 of 7</span></div></li>
+    <li><div><b>Show every state as a different control, not a different tint.</b> A task row shows <i>GO!</i> (orange) while in progress, <i>CLAIM</i> (green) once done, and a tick with no button once collected. A pass uses a lock or tick in one fixed corner. An empty star is a recessed socket with the same silhouette as a filled one. <span class="tag o">observed</span></div></li>
+    <li><div><b>A cost screen shows the price, the wallet and the loss.</b> The good revive screen puts the price inside the button and keeps the wallet visible. It states the loss in one sentence and colours only the amount, and it has no countdown. It still fails on the way out: the only decline is a small X in the corner. <span class="tag o">observed</span></div></li>
+    <li><div><b>Portfolio-grade work still ships basic bugs.</b> Examples: a popup ticks a goal the HUD still counts as 8 left; a dim overlay stops short of the screen bottom; booster bars sit inside the home-indicator zone; a progress bar reading 5/10 is drawn about 65% full; a sound toggle shows on/off by colour only. These are exactly what a checklist catches and a mockup hides. <span class="tag v">verified</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Patterns, redrawn</h2>
+  <p class="note" style="margin-top:12px">These are my own CSS redraws of the constructions measured in the galleries, not the designers' artwork. Press the buttons: the face drops by exactly the depth-band height.</p>
+  <div class="demo">
+    <div class="stage">
+      <button class="cta" type="button" id="demo-cta">TAP TO PLAY</button>
+      <div class="anat">
+        <i style="background:#F7E7A6"></i><span>Top lip: flat, hard edge, 6–9% of height</span>
+        <i style="background:linear-gradient(#F9D452,#FF9700)"></i><span>Face: one hue, light to saturated</span>
+        <i style="background:#8B3F03"></i><span>Depth band: same hue's dark tone, 7–10%</span>
+        <i style="background:#2C1908"></i><span>Hard shadow: no blur, straight down</span>
+      </div>
+      <div class="cap">Label cap height is about 40% of the face. The stroke is about 4–5% of cap height and uses the depth-band colour, never black.</div>
+    </div>
+    <div class="stage">
+      <div class="row">
+        <div><div class="stars"><div class="star on"></div><div class="star on mid"></div><div class="star sock"></div></div><div class="lbl">socket: reads as 2 of 3</div></div>
+      </div>
+      <div class="row">
+        <div><div class="stars"><div class="star on"></div><div class="star on mid"></div><div class="star grey"></div></div><div class="lbl">grey: reads as disabled</div></div>
+      </div>
+      <div class="cap">The level-complete gallery draws the empty star as a dark recessed socket with the filled star's exact silhouette, and raises the middle star about 3% as a podium.</div>
+    </div>
+    <div class="stage">
+      <button class="cta g" type="button" id="demo-claim" style="width:180px;--h:64px;font-size:23px">CLAIM</button>
+      <div class="cap">Secondary buttons follow the same recipe in their own hue: lime face, dark-green depth band, dark-green stroke. Green means "collect", orange means "go".</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="stage">
+      <span class="verdict w">AS SHIPPED</span>
+      <div class="phone">
+        <div class="wallet"><span>Coins 5600</span><span>Lives 5 · Full</span></div>
+        <div class="pop" style="margin-top:18px">
+          <div class="t">Continue?</div><div class="x small">✕</div>
+          <p>You will lose <b class="red">1 life!</b></p>
+          <button class="mini" type="button" tabindex="-1">Play On · 900</button>
+        </div>
+      </div>
+      <div class="cap">What's good: the price is on the button, the wallet is visible and there is no countdown. What fails: the decline is an icon in the hardest-to-reach corner, the screen doesn't say what 900 buys, and "5 Full" contradicts "lose 1 life".</div>
+    </div>
+    <div class="stage">
+      <span class="verdict r">FIXED</span>
+      <div class="phone">
+        <div class="wallet"><span>Coins 5600</span><span>Lives 5 → 4</span></div>
+        <div class="pop" style="margin-top:18px">
+          <div class="t">Out of moves</div><div class="x">✕</div>
+          <p>Get <b>+5 moves</b> and keep your life.<br>Giving up costs <b class="red">1 life</b>.</p>
+          <button class="mini" type="button" tabindex="-1">+5 Moves · 900</button>
+          <button class="decline" type="button" tabindex="-1">Give up</button>
+        </div>
+      </div>
+      <div class="cap">The payment states what it buys, the hearts show the after-state, and the decline is a full-width text button in thumb reach, quieter than the paid button but impossible to miss.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Measurements worth reusing</h2>
+  <p class="note">Ratios measured by the readers from the full-resolution files. Treat them as about ±3% and as a starting point to tune, labelled "(convention)" if they go into the skill. Phone screens were 1284–1290 px wide (3× of 428–430 pt).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>What</th><th>Value</th><th>Where seen</th></tr></thead>
+    <tbody>
+      <tr><td>Primary CTA width</td><td class="num">57–67% of screen</td><td>Pre-level Play, revive Play On, Level complete Continue</td></tr>
+      <tr><td>Primary CTA aspect ratio</td><td class="num">2.9–3.6 : 1</td><td>All five button-bearing galleries</td></tr>
+      <tr><td>CTA vertical position</td><td class="num">≈65–68% down</td><td>Revive, level complete, pre-level (thumb zone)</td></tr>
+      <tr><td>Depth band under button face</td><td class="num">7–10% of height</td><td>Spinner CTA 9%, CLAIM 7.5%, GO! 7%</td></tr>
+      <tr><td>Top lip / highlight band</td><td class="num">6–9% of height</td><td>Spinner, Buttons sheet</td></tr>
+      <tr><td>Label cap height / face height</td><td class="num">≈39–47%</td><td>Spinner 39%, jelly Select 47%; icon glyph ≈36%</td></tr>
+      <tr><td>Label stroke / cap height</td><td class="num">4–5% (dark), ≈10% (tinted)</td><td>Spinner (dark), jelly (tinted, lower contrast)</td></tr>
+      <tr><td>Close button</td><td class="num">≈11–12% of width</td><td>Straddles the panel's top-right corner in 5 of 7</td></tr>
+      <tr><td>Match-3 cell</td><td class="num">≈10.7% of width (46 pt)</td><td>9 × 11 board in the 22–78% height band</td></tr>
+      <tr><td>HUD bands</td><td class="num">≈14% · 75% · 11%</td><td>Top info · playfield · bottom actions</td></tr>
+      <tr><td>Most important HUD number vs others</td><td class="num">1.75–2.5×</td><td>Moves vs goal counts (three galleries)</td></tr>
+      <tr><td>Count badge vs button</td><td class="num">≈36%, overlapping half</td><td>Booster "+" / count badges</td></tr>
+      <tr><td>Pass layout</td><td class="num">spine at 50%, cards ≈31% each</td><td>Free left, premium right, mirrored</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Gallery by gallery</h2>
+  <div class="cards">
+
+    <article class="card">
+      <h3>Match Villains: UX-Driven Pre-Level &amp; In-Game UI</h3>
+      <div class="by">Eda Güven · <a href="https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design">behance.net/gallery/243499321</a> · the only gallery with written reasoning and before/after</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The stated problem: "Player enters the level without clearly understanding what to do, what to focus on, what to tap first." The fix is a vertical decision flow, <i>Goals → Boosters → Play</i>. <span class="tag s">stated</span></li>
+        <li>Goals and boosters are grouped on one darker inner panel (#411C8D on a #6339BF card). The header and Play stay outside it. <span class="tag s">stated</span></li>
+        <li>"Fully opaque card to prevent background noise." Semi-transparent cards were listed as a pain point. <span class="tag s">stated</span></li>
+        <li>Rewards moved to a small hanging charm that opens its own dimmed popup: still explorable, but out of the main flow. <span class="tag s">stated</span></li>
+        <li>Event banners and the event's own green "Join" button were removed from level entry. <span class="tag s">stated</span></li>
+        <li>"Layered close button to reduce 'trap' anxiety." <span class="tag s">stated</span></li>
+        <li>In-game: goals left, moves right, with Moves about 2.5× the goal counts. The settings gear differs from the boosters by both shape and colour. <span class="tag s">stated</span></li>
+        <li>Booster hints only "when context is relevant", by lifting one slot instead of showing text. <span class="tag s">stated</span></li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>The "pink vs blue" recommended-booster cue is described but absent from the final art: all three rims sample the same lavender.</li>
+        <li>No playtest or metrics, so "faster decision-making" is a claim. Red means close, count badge and alert all at once.</li>
+        <li>The "Rewards" label on the charm is about 2% of card width, which is unreadable and a weak tap target.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Match Villains Case Study</h3>
+      <div class="by">Fulya Güzel · <a href="https://www.behance.net/gallery/234807517/Match-Villains-Case-Study">behance.net/gallery/234807517</a> · four mockups, two themes, no captions</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The four basic pieces differ in both shape and colour (apple, pentagon, cube, jar), so the board survives greyscale.</li>
+        <li>The board sits in the 22–78% height band, with cells at 46 pt, above the 44 pt touch minimum.</li>
+        <li>One orange/gold rim on every panel gives the chrome its identity, so re-theming blue to green only changes the base fill.</li>
+        <li>Pre-game boosters reuse the board's special-piece art, so the player already knows what each does.</li>
+        <li>UI chrome and 3D art share one material (gloss, bevel, rim), so nothing looks pasted on.</li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>The dim overlay stops short of the bottom edge. I checked the pixels: the last rows are RGB ≈50 against the overlay's ≈10. <span class="tag v">verified</span></li>
+        <li>The booster bar ends 21–26 pt from the bottom, inside the 34 pt home-indicator inset. The settings cog sits beside the boosters.</li>
+        <li>The pre-level popup shows rewards but not goals, and its title covers the HUD goal numbers.</li>
+        <li>In the green theme, a green Play on a green panel and red "+" badges blur the colour meanings.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Spinner Evolution: Game UI &amp; Component System</h3>
+      <div class="by">Eda Güven · <a href="https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System">behance.net/gallery/255154601</a> · main screen, daily tasks, component sheet</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The clearest button recipe in the set: lip 9%, gradient face, depth band 9% (#8B3F03), hard shadow 7%, and a label stroke in the depth colour.</li>
+        <li>Colour roles hold everywhere:
+          <ul class="l">
+            <li>orange: go</li>
+            <li>green: claim or done</li>
+            <li>blue: premium and frames</li>
+            <li>slate: soft-currency price</li>
+            <li>red: close and alert</li>
+          </ul>
+        </li>
+        <li>Task rows show three states as three controls: GO!, CLAIM, then a tick.</li>
+        <li>Each item category has one colour, repeated on its card art, level tag, progress segments and name stroke.</li>
+        <li>The regen timer is attached under the resource it refills ("+1 in 20:00"). Bar numbers are centred on the whole bar, not on the fill.</li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>No pressed, disabled or locked state anywhere: a sticker sheet, not a system.</li>
+        <li>Each upgrade card has two price buttons (coins and gems) with no hint of which one upgrades. Claimable tasks aren't sorted to the top.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Revive, Level Complete, LiveOps &amp; In-Game UI</h3>
+      <div class="by">Eda Güven · <a href="https://www.behance.net/gallery/254472051/Revive-Level-Complete-LiveOps-In-Game-UI">behance.net/gallery/254472051</a> · "Jelly UI", five phone screens</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The forward action has one shape, colour, size and spot: a green arrow about 67% of the width, about 65% down, on both fail and success.</li>
+        <li>The price is inside the button ("Play On 900") and the wallet (5600) stays visible. The loss line colours only the amount.</li>
+        <li>No countdown on the revive and soft currency only: no pressure tactics.</li>
+        <li>The event screen gives a one-line rule ("Beat levels without fail…") and a visible ladder (x1 → x100). The timer shows hours and minutes only ("16h 2m").</li>
+        <li>The leaderboard tints the player's own row and gives the top 3 medals. In the HUD, restart and pause sit in opposite corners.</li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>The only decline is a red X at the top-right, the same icon that means "dismiss" elsewhere. Nothing says what 900 buys.</li>
+        <li>"5 Full" sits next to "You will lose 1 life!". The event screen has no Play button. Booster slots sit inside the bottom safe area.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Level Completed Pop-up, Leaderboard &amp; Gameplay UI</h3>
+      <div class="by"><a href="https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI">behance.net/gallery/252711573</a> · principles, low-fi to hi-fi, asset sheets</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The stated principles: "Clarity &gt; Complexity / Familiarity &gt; Innovation / Feedback &gt; Static UI". For a 36–46+ casual audience: large targets, predictable structure. <span class="tag s">stated</span></li>
+        <li>The empty star is a recessed socket with the same silhouette. The Continue button sits in a recessed tray built into the frame.</li>
+        <li>The score line uses a dark label and a red value. Completed goals reuse the HUD goal icons with a tick.</li>
+        <li>The player's own leaderboard card differs three ways: fill, avatar ring, and the label "You".</li>
+        <li>Low-fi and hi-fi share the exact layout; hi-fi only styles it.</li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>State mismatch: the popup ticks the balloon goal while the HUD behind it still shows 8 left.</li>
+        <li>Sound, music and vibration toggles show on/off by red vs green only, and "off" red matches the exit button.</li>
+        <li>Other issues:
+          <ul class="l bad">
+            <li>a typo ("Vincet")</li>
+            <li>no actual rewards</li>
+            <li>leaderboard fixed at 5, with no tabs or scrolling</li>
+            <li>the cast and logo appear to be another studio's existing game</li>
+          </ul>
+        </li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Cosmic Seasonal Pass</h3>
+      <div class="by"><a href="https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design">behance.net/gallery/242385587</a> · one pass screen in two progress states</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>A vertical track works when lanes mirror around one spine at 50%: free left, premium right, cards about 31% wide, with pointers aimed at the tier node.</li>
+        <li>Status always sits in one fixed corner (tick or lock), so it isn't shown by colour alone. Claimable is shown three ways at once.</li>
+        <li>Premium rewards are shown undimmed with only a small lock, an honest preview of what paying gets. The lanes differ in material as well as hue.</li>
+        <li>The designer's stated goal was "Gentle premium CTA visibility": one button, no flashing, no fake discount. <span class="tag s">stated</span></li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>The bar reading 5/10 is drawn about 65% full, and 4/10 about 38%.</li>
+        <li>"Activate" shows no price and no terms. Green means paid button, claim, reached, filled and claimed all at once.</li>
+        <li>Reached tiers lose their number, and claimed cards are not dimmed.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Game UI Buttons: Casual Mobile Interface</h3>
+      <div class="by"><a href="https://www.behance.net/gallery/241958545/Game-UI-Buttons-Casual-Mobile-Interface">behance.net/gallery/241958545</a> · one six-button sheet, no text beyond labels</div>
+      <h4>Worth copying</h4>
+      <ul class="l">
+        <li>The "jelly" style reverses the depth: a rim lighter than the face, a glowing centre, a specular blob at about ¼ width and ¼ height, and an inner darker band above the bottom rim.</li>
+        <li>Icon glyphs are about 36% of the button height, text labels about 47%. Sparkles and glow appear only on the positive actions (Select, +).</li>
+      </ul>
+      <h4>Weak spots</h4>
+      <ul class="l bad">
+        <li>A transparency checkerboard is baked into the Select face. There are no states at all.</li>
+        <li>The tinted label stroke and lack of an outline lose the edge on bright backgrounds. The "i" is matte while the "+" is glossy.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>What this means for the game-polish skill</h2>
+  <p class="note">The skill already covers much of this. These galleries independently confirm several rules that are already in the skill:</p>
+  <ul class="l">
+    <li>price on the button (mobile-patterns §20)</li>
+    <li>no fake urgency (§15)</li>
+    <li>close visible at once (§16)</li>
+    <li>the fail screen does not sell first (§18)</li>
+    <li>the pressed face drops by the lip height (visual-language §5)</li>
+    <li>colour never alone</li>
+    <li>one primary action</li>
+    <li>safe areas</li>
+  </ul>
+  <p class="note">The gaps below are not in the skill yet:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Gap</th><th>Proposed rule</th><th>Evidence</th><th>Goes in</th></tr></thead>
+    <tbody>
+      <tr><td>Level-entry order</td><td>A pre-level screen shows the goal before tools or rewards, ends in Play, and carries no event or offer banners.</td><td>Match Villains pre-level (stated pain points and fix)</td><td><code>ui/level-result</code>, hierarchy-actions</td></tr>
+      <tr><td>Revive content</td><td>A paid continue says what it buys (+5 moves), shows the after-state of lives or streak, and offers a text decline in thumb reach, not only an X.</td><td>Revive screen</td><td>mobile-patterns §18, <code>ui/level-result</code></td></tr>
+      <tr><td>Summary agrees with HUD</td><td>A popup that recaps progress reads the same state the HUD shows behind it.</td><td>Level-complete balloon mismatch</td><td>states §21</td></tr>
+      <tr><td>Button anatomy numbers</td><td>Lip 6–9%, depth band 7–10% in the hue's own dark tone, one hard shadow, label stroke in that dark tone, cap height about 40% of the face (convention).</td><td>Spinner, Buttons, Revive</td><td>visual-language §4–§5, <code>components/button</code></td></tr>
+      <tr><td>Empty slot shape</td><td>An empty star or slot keeps the filled one's silhouette as a recess; grey reads as disabled.</td><td>Level-complete stars</td><td>icons, <code>ui/level-result</code></td></tr>
+      <tr><td>Count convention</td><td>One placement for counts across the game; at zero, "+" means get more, and that "+" never uses the primary button's colour.</td><td>5 of 7 galleries; green "+" next to green Play</td><td>typography-numbers, colour-contrast §6</td></tr>
+      <tr><td>Task / pass state model</td><td>In progress, claimable and collected are three different controls. Claimable sorts to the top. Collected dims. Tier numbers stay visible in every state.</td><td>Spinner tasks, Cosmic pass</td><td>states, mobile-patterns §22/§24</td></tr>
+      <tr><td>Battle pass layout</td><td>Our rule says the pass is a horizontal track. Allow a vertical track with mirrored lanes on one spine. The paid button shows price and differs from Claim in colour and shape.</td><td>Cosmic pass</td><td>mobile-patterns §24 (amend)</td></tr>
+      <tr><td>Bar fill</td><td>Fill width equals the value shown on the bar.</td><td>Cosmic 5/10 drawn about 65% full</td><td><code>components/bar-meter-timer</code></td></tr>
+      <tr><td>Overlay coverage</td><td>A dim or blocker layer covers the whole screen to the physical edges, safe areas included.</td><td>Match Villains Case Study (verified)</td><td>layout-overlap</td></tr>
+      <tr><td>Theme re-skin</td><td>When a theme recolours panels, the primary button keeps a colour no panel uses.</td><td>Green Play on green panel</td><td>colour-contrast §3</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p><b>How this was read.</b> The pages were loaded in a desktop-width browser, scrolled until every image had loaded, and checked against the page's own data so no image was missed. The originals were downloaded at source resolution and cut into overlapping 1500 px tiles. Six readers each took one gallery, transcribed all text in the images and zoomed into crops where text was small. I looked at sample tiles myself and re-checked one pixel claim.</p>
+  <p><b>Limits.</b> Only one gallery explains its decisions in writing. The rest are mockups, so most lessons are observations, marked as such. No gallery includes playtest data. All measurements are approximate. The artwork belongs to the designers and is linked, not copied.</p>
+</footer>
+</div>

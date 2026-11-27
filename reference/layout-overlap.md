@@ -111,3 +111,10 @@ typography-numbers.
 **Check:** Record the position of every pressable element, switch input device (touch → keyboard → mouse → controller), trigger each banner and legend, and load with slow fonts; no position changes. Press a target as the first action after switching input; the target pressed is the one under the pointer.
 **Wrong → Right:** A key legend that appears under the board on the first key press and pushes the board up 39 px, so the next mouse click selects the gem one row above → the legend sits in a reserved strip, or overlays the bottom edge, and the board never moves.
 **Source:** https://web.dev/articles/cls
+
+## §16 A dimming layer covers the whole screen
+**Rule:** A dim, blur or input-blocking layer behind a popup covers the full physical screen, safe areas and edges included, not just the content area.
+**Why:** A strip left undimmed at an edge looks like a rendering fault and can leave controls under it pressable. A published case study shipped a popup whose dim layer stopped short of the screen bottom.
+**Check:** Open each popup on a device or preview with safe areas: sample the colour at all four edges; each matches the dimmed colour. Tap at the very bottom edge: nothing behind the popup reacts.
+**Wrong → Right:** Overlay sized to the safe content area, leaving a bright strip under it → overlay anchored to the screen's four edges.
+**Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed defect, verified by pixel sampling; convention unverified)

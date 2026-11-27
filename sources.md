@@ -368,3 +368,10 @@ Every source cited in `reference/`, grouped by file. Labels such as
 - https://www.learnui.design/blog/7-rules-for-creating-gorgeous-ui-part-1.html
 - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103
 - https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
+- https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
+- https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
+- https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System
+- https://www.behance.net/gallery/254472051/Revive-Level-Complete-LiveOps-In-Game-UI
+- https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI
+- https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design
+- https://www.behance.net/gallery/241958545/Game-UI-Buttons-Casual-Mobile-Interface

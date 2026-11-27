@@ -122,3 +122,10 @@ For outline/plate treatments of text over gameplay see typography-numbers.
 **Check:** Compute the Lc value for each text style. Reference pairings: Lc 75 suits 18 px at weight 400, 16 px at 500 or 14 px at 700; Lc 60 suits 24 px at 400 or 16 px at 700; Lc 45 suits 36 px at 400 or 24 px bold.
 **Wrong → Right:** 13 px thin mid-grey text on a dark panel passing 4.5:1 but scoring below Lc 75 → lighter, heavier text reaching Lc 75.
 **Source:** https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html ; https://vercel.com/design/guidelines
+
+## §18 The primary button keeps its own colour in every theme
+**Rule:** When a theme, season or level re-skins panels, the primary button's colour stays one that no panel, frame or badge on that screen uses.
+**Why:** Re-theming is usually done by swapping the base fill. When the new base is the primary colour (a green theme behind a green Play), the button stops standing out and the screen loses its one focal point.
+**Check:** For each theme, list the colours of panels, frames and badges on screens with a primary button: none matches the button's hue.
+**Wrong → Right:** Green theme with a green Play on a green panel → green theme panels, with Play switched to the reserved orange in that theme or the panel shifted to teal.
+**Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed; convention unverified)

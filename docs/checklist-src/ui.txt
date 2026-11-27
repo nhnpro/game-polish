@@ -53,6 +53,7 @@ v There is an optional, adjustable background behind on-screen text | hud 18
 v The player can choose a HUD preset or scale | hud 19
 v Low-health flashing stays under 3 flashes per second | accessibility 4
 v Each value has its display type chosen by use: health and status in the overlay, counts read while aiming on the weapon or near the reticle | hud 20
+v Item counts sit in one corner with one style across the game, and zero shows one get-more sign not in the primary colour | typography-numbers 34
 
 @ ui/menus.md | Main menu and pause | you build a title screen, main menu or pause menu.
 + Also run: any-screen, button, input-and-focus.
@@ -118,6 +119,9 @@ v The frame's inner corners are concentric with the outer | radius-spacing 1
 l A 2–3 line message breaks into near-equal lines | typography-numbers 27
 v The scrim behind the dialog keeps the dialog text at full contrast | colour-contrast 2
 v An error dialog says what happened, why, and how to fix it, with a recovery action | states 15
+v A level-start popup shows the goal first, then boosters, then Play, with no event or offer banner | hierarchy-actions 18
+v A paid continue names its gain and price, shows the after-state of declining, runs no timer, and has a text decline in thumb reach | mobile-patterns 27
+l The dim layer behind the popup reaches all four screen edges | layout-overlap 16
 
 @ ui/shop-purchase.md | Shop and purchase | you build a store, offer, or any screen that spends currency or money.
 + Also run: any-screen, button, text-and-numbers, popup-dialog.
@@ -180,13 +184,14 @@ v Repeated pickup sounds are rate-limited and varied | motion-feedback 15
 v The claim button cannot fire twice | hierarchy-actions 9
 v A daily reward shows the whole cycle, not only today | mobile-patterns 22
 v Streak rules are stated before a reset can happen | mobile-patterns 23
-v A battle pass is an aligned track with free and paid rows in step | mobile-patterns 24
+v A battle pass is an aligned track (rows, or lanes mirrored on a spine) with free and paid rewards in step, tier numbers always shown, and a priced buy button unlike Claim | mobile-patterns 24
 v A badge always leads to something claimable, and clears when claimed | mobile-patterns 5
 v Badges propagate from item to tab to home | mobile-patterns 6
 v Amounts use fixed-width digits and one abbreviation scheme | typography-numbers 5
 v Rarity colours follow the established order with a second cue | colour-contrast 5
 v Flashes stay under 3 per second, and full-screen effects respect the intensity setting | accessibility 4
 v With reduced motion on, the reward is still clearly announced | accessibility 1
+v Tasks and rewards show in progress, claimable and collected as different controls, claimable sorted first, collected dimmed | states 23
 
 @ ui/level-result.md | Level result (win, lose, complete) | you build an end-of-level, game-over or round-summary screen.
 + Also run: any-screen, reward-claim, button.
@@ -206,6 +211,10 @@ v Rewards are granted before the animation | mobile-patterns 21
 v If saving or submitting the score fails, the screen says so and offers retry | states 15
 v No ratings prompt or permission request appears here in the first sessions | mobile-patterns 10
 v Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many | states 21
+v A level-start screen shows the goal before boosters or rewards and ends in the start button | hierarchy-actions 18
+v A revive offer says what it buys, shows lives or streak before and after, and has a text "Give up" in thumb reach | mobile-patterns 27
+v The result shows the same goal counts, score and moves as the HUD behind it, and the HUD is final before it opens | states 22
+l Empty stars are recesses with the filled star's silhouette, not grey copies | icons 14
 
 @ ui/tutorial-ftue.md | Tutorial and first-time experience | you build onboarding, hints or a tutorial.
 + Also run: any-screen, popup-dialog.

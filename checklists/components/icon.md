@@ -21,3 +21,5 @@ Use when: you add, pick, draw or resize any icon or button-prompt glyph.
 - [ ] [value] The character inside a prompt glyph meets the minimum text size. (icons §13)
 - [ ] [value] An icon-only control still has a hit area at the platform minimum. (touch-responsive §2)
 - [ ] [value] Locked, new and equipped are marked with their own icon or tag, not by dimming alone. (visual-language §9)
+- [ ] [look] An empty star, heart or slot keeps the filled silhouette as a recess. (icons §14)
+- [ ] [value] Counts on icons use the game's one count position, and zero uses the one get-more sign. (typography-numbers §34)

@@ -166,11 +166,11 @@ Not covered here: touch target sizes, safe-area values, digit styling and reward
 **Source:** https://www.gamedeveloper.com/business/the-science-craft-of-designing-daily-rewards-and-why-ftp-games-need-them
 
 ## §24 Battle pass as an aligned track
-**Rule:** Lay the battle pass out as a horizontal level track with free and premium rows aligned per level, pinned row labels, a current-progress marker, badges on claimable nodes, a "Claim all" button, and premium rewards visible but marked with a lock icon (layout is convention, unverified).
+**Rule:** Lay the battle pass out as a level track (horizontal rows, or vertical lanes mirrored around one central spine) with free and premium rewards aligned per level, pinned lane labels, a current-progress marker, badges on claimable nodes, a "Claim all" button, premium rewards visible but marked with a lock icon, tier numbers visible in every state, and a buy button that shows its price and differs from the claim button in both colour and shape (layout is convention, unverified).
 **Why:** Players know this layout and read progress from it at a glance. A locked reward shown only by greying is not clearly locked; it needs a second sign.
-**Check:** Scroll the track: row labels stay pinned, each level's free and premium nodes line up, claimable nodes are badged, locked nodes carry a lock icon.
-**Wrong → Right:** A vertical plain list reading "Level 3: 100 coins" → a horizontal track, 2 aligned rows, lock icons on premium nodes, "Claim all" present.
-**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 (layout unverified)
+**Check:** Scroll the track: lane labels stay pinned, each level's free and premium nodes line up, claimable nodes are badged, locked nodes carry a lock icon, every node still shows its tier number once reached, and the buy button shows a price and does not share the claim button's colour and shape.
+**Wrong → Right:** A vertical plain list reading "Level 3: 100 coins" → a track with 2 aligned lanes, lock icons on premium nodes, "Claim all" present, and a gold "Unlock pass · $4.99" banner button distinct from the green "Claim" pills.
+**Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 (layout unverified); https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design (vertical mirrored lanes observed)
 
 ## §25 Level result: one dominant next step
 **Rule:** Order a level-complete screen as result, then rewards, then one dominant "Next" button; lead a fail screen with Retry; keep secondary actions (home, share) smaller (convention, unverified).
@@ -185,3 +185,10 @@ Not covered here: touch target sizes, safe-area values, digit styling and reward
 **Check:** Read the timer: remaining time is derived from a saved timestamp, not decremented each frame. Background the app and resume; the timer is correct and never shows a negative value or sticks at "00:00".
 **Wrong → Right:** "Energy: 3" with no timer → current/max with a countdown to the next unit; tap shows time to full.
 **Source:** No written source; practitioner convention (unverified)
+
+## §27 A paid continue says what it buys and what declining costs
+**Rule:** A revive or continue offer names what the payment gives (for example "+5 moves"), shows the price on the button and the wallet on screen, shows what declining costs as an after-state (lives 5 → 4, streak lost), has no countdown, and offers the decline as a text button within thumb reach, not only as a close icon.
+**Why:** Without the gain the player cannot judge the price; without the after-state the loss is vague. A corner close icon as the only way out is the hardest target on the screen and reads as "back", not "give up", which pushes the paid tap. An observed revive screen got the price, wallet and no-countdown right and still failed on these points.
+**Check:** Open the offer: the paid button names its gain and price; the wallet is visible; the cost of declining is shown with numbers; no timer runs; a text button such as "Give up" sits in the lower half of the screen, at least the touch minimum tall, styled quieter than the paid button.
+**Wrong → Right:** "Continue? You will lose 1 life!" with a big "Play On 900" button and only a red X in the top corner, next to a lives counter reading "5 Full" → "Out of moves. +5 moves for 900, or give up and lose 1 life (5 → 4)", with a full-width "Give up" text button under the paid button.
+**Source:** https://www.behance.net/gallery/254472051/Revive-Level-Complete-LiveOps-In-Game-UI (observed, convention unverified); see also §15, §16 and §18
