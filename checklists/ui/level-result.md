@@ -22,5 +22,6 @@ Also run: any-screen, reward-claim, button.
 - [ ] [value] Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many. (states §21)
 - [ ] [value] A level-start screen shows the goal before boosters or rewards and ends in the start button. (hierarchy-actions §18)
 - [ ] [value] A revive offer says what it buys, shows lives or streak before and after, and has a text "Give up" in thumb reach. (mobile-patterns §27)
+- [ ] [value] Mashing the gameplay confirm key or tapping through the moment a result or offer opens chooses nothing. (hierarchy-actions §19)
 - [ ] [value] The result shows the same goal counts, score and moves as the HUD behind it, and the HUD is final before it opens. (states §22)
 - [ ] [look] Empty stars are recesses with the filled star's silhouette, not grey copies. (icons §14)

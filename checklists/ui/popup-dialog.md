@@ -24,4 +24,5 @@ Also run: any-screen, panel-card, button.
 - [ ] [value] An error dialog says what happened, why, and how to fix it, with a recovery action. (states §15)
 - [ ] [value] A level-start popup shows the goal first, then boosters, then Play, with no event or offer banner. (hierarchy-actions §18)
 - [ ] [value] A paid continue names its gain and price, shows the after-state of declining, runs no timer, and has a text decline in thumb reach. (mobile-patterns §27)
+- [ ] [value] A popup that opens on its own ignores presses for its first 300–500 ms (tuning start) and key repeats, and its default focus is on no spend or give-up choice. (hierarchy-actions §19)
 - [ ] [look] The dim layer behind the popup reaches all four screen edges. (layout-overlap §16)

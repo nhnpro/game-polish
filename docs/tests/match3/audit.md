@@ -1,750 +1,724 @@
-# Sea-Glass Cove — game-polish audit
+# Sea-Glass Cove: game-polish audit (rework 3)
 
-Skill: `~/.claude/skills/game-polish/` (SKILL.md workflow: declare → build → audit → report).
-Original file kept at `audit/index.original.html`; the fixed game is `index.html`.
-Evidence: play-test scripts in `audit/` (`play1.py` … `play6.py`, `lib.py`, `contrast.py`, `capcheck.js`), screenshots in `audit/shots/`.
-All play-testing used a private headless Chrome (Playwright, `channel="chrome"`) launched by those scripts, with real input:
-touch taps and CDP touch swipes on a 390×844 phone, mouse drags/clicks and keyboard on 1280×800, a mocked standard-mapping
-Gamepad API (button presses driven through `navigator.getGamepads`), and switches between them mid-level
-(touch → keyboard → touch; mouse → keyboard → mouse; pad → mouse). Game state was only *read* from the page (e.g. `findMove(G.grid)` to know where a legal swap is); every action went through input events.
+Skill: `~/.claude/skills/game-polish/` (declare, build, audit, report). File: `index.html`, edited in place. The previous version is `index.v2.html` and its audit is `audit.v2.md`.
 
-Legend: **PASS**, **FAIL→FIXED** (failed on the original, fixed, re-checked), **FAIL (open)** (failed, not fixed — needs a decision, see Open questions), **N/A**, **NOT VERIFIED** (a `[look]`/sensory item I could not judge).
+## How the evidence was gathered
+
+The folder was served with `python3 -m http.server 8731` and played through Playwright in headless Chromium. Each scenario is one script in `/Users/namnh/Desktop/Projects/.playwright-mcp/sgc/`.
+
+- Every script opens a fresh browser context and clears storage.
+- The game is driven only through real input: touch taps, mouse clicks and key presses.
+- Game state was only read, never written. For example, `findMove(G.grid)` was read to know where a legal swap is.
+- Every script logged page errors, and any request that went somewhere other than localhost or Google Fonts. Every run logged none of either.
+
+The scripts:
+
+- `a.js`: phone 390×844, touch. Covers splash, map, tasks, claim (double tap), bag, shop (double-tap buy), a locked level, the level-start popup, quick buy, play, quick buy from the tray, an invalid swap and playing to the end. Ends with overlap and small-text scans.
+- `b.js`: desktop 1440×900, keyboard only.
+  - Settings toggles, and that they persist after a reload.
+  - Map chips, and a task claim with a double Enter.
+  - Map to level 11, the level-start popup, quick buy and Esc.
+  - Hammer by key, then playing to the continue offer.
+  - Esc on the offer, continue from the bag, a second offer bought with coins, then the win.
+- `c.js`: phone, keyboard.
+  - Sound and music audio-graph checks.
+  - A forced fail with too few coins: refused buy, Give up, fail screen, Try again.
+  - Claim by keyboard, and where focus lands after Back.
+- `d.js`, `d2.js`: a sweep over 320×568, 390×844, 844×390, 1280×800, 1440×900 and 2560×1080. Each size at 100% and 200% text, with every string doubled, on every screen and dialog.
+- `e.js`: phone with reduced motion. Claim without the coin flight; the first tap completes the win summary and the second goes on.
+- `f.js`: game-screen layout at 320×568, 390×844 and 844×390, at 100% and 200% text.
+- Contrast: the WCAG formula applied to the token hex values, in a Python one-off. Figures are quoted inline.
+
+Screenshots are in `shots/` (a01–a18, b01–b13, c01–c05, d-*, e01–e02, f-*). I looked at each one I cite.
+
+## Legend
+
+- **PASS**
+- **FAIL→FIXED**: failed in this build or in the inherited version, then fixed and re-checked.
+- **FAIL (open)**: not fixed; see Open questions.
+- **N/A**
+- **NOT VERIFIED**: needs a human look, or can't be heard or felt headless.
+- **†**: measured in the previous audit, on code this rework did not change. I re-read the code to confirm it is unchanged, but did not measure it again.
 
 ---
 
-## 1. Declare — brief for what the game already is
+## 1. Declare
 
 ```
-Cases: ui/any-screen, ui/menus (title + pause), ui/hud, ui/settings, ui/popup-dialog (pause, confirm, settings),
-  ui/shop-purchase, ui/inventory-lists (booster bag, level map), ui/level-result (win, fail), ui/reward-claim (win coins),
-  ui/loading-empty-error (empty bag, storage blocked, font load), ui/tutorial-ftue (first-level hint, special-pebble hints),
-  components/button, text-and-numbers, icon, panel-card, controls, bar-meter-timer (score bar),
-  cross-cutting/* (input-and-focus, responsive, no-overlap, colour, never-stuck, localisation, motion-timing, anti-slop, accessibility),
-  moments/any-moment, turn-based-puzzle (swap, match, cascade, invalid swap, shuffle, hammer), pickup-currency-levelup (chain counter,
-  coins flying to the counter), purchase-build-open (shop purchase), win-lose.
-  Not opened (nothing like them in the game): attack-melee, attack-ranged, hit-landed, take-damage, death-respawn,
-  block-parry-charge-ability, jump-land-dash.
-Direction: a tide pool at dusk. Materials: dark sea-water (teal "tide" ramp) behind everything, sun-bleached sand panels,
-  glossy sea-glass pebbles with a top-left highlight, brass-gold for things earned. Type roles: Fredoka (rounded display:
-  titles, buttons, numbers) + Nunito (body, labels). Feel: "a calm, tactile pebble puzzle — clear first, juicy second,
-  big only when you win."
-Targets: portrait phones first (320×568 … 430×932, touch; landscape phone 844×390 supported), tablets 1024×768, desktop
-  1280×800 … 1920×1080 and ultrawide 2560/3840×1080 with mouse + keyboard; standard gamepad optional. English only.
-Per screen (primary action · states · default focus · back):
-  Title: Play · ideal, storage-blocked note, font-loading · Play · none (root)
-  Map: Play/Replay in level panel · ideal, locked level selected · current level node · back arrow top-left → Title
-  Game: swap pebbles · playing, busy (resolving), targeting (hammer), low moves, paused · board · Esc/B/pause button → Pause
-  Bag: use/get boosters · empty (first use and used-up), owned · empty: "Open the Shop"; owned: last cell · back top-left
-  Shop: Buy (one primary per offer panel) · affordable, unaffordable (lock + "Need N more coins"), bought, not-saved · first affordable Buy · back top-left
-  Win: Next level · summary animating, complete, save failed · Next level · map icon top-left
-  Fail: Try again · with/without +5 Moves in bag · Try again · map icon top-left
-  Pause / Confirm / Settings dialogs: Resume / Keep playing (safe) / Done · — · that button · Esc/B closes one layer
-Per element: buttons have rest, hover (fine pointers only), pressed (down + darker), focused (keyboard/pad ring), selected
-  (aria-pressed: kelp face + inset ring), disabled-with-reason (aria-disabled + lock icon + text). Loading state omitted:
-  no button triggers async work. Pebbles: rest, hover (fine pointer), picked (lifted + neighbours dashed), keyboard cursor, targeted (hammer).
+Cases: ui/any-screen, hud, menus (title, pause), settings, popup-dialog (level start, continue offer, quick buy,
+  pause, confirm, settings), shop-purchase, inventory-lists (bag, level map, daily task list), reward-claim (daily tasks,
+  win coins and gift), level-result (win, fail, continue offer as the revive), loading-empty-error, tutorial-ftue;
+  components/button, text-and-numbers, icon, panel-card, controls, bar-meter-timer (score bar, task bars);
+  cross-cutting/* (all nine); moments/any-moment, turn-based-puzzle, pickup-currency-levelup, purchase-build-open, win-lose.
+  Not opened: attack-melee, attack-ranged, hit-landed, take-damage, death-respawn, block-parry-charge-ability,
+  jump-land-dash (no such events).
+Direction: a tide pool at dusk. Dark sea-water (teal "tide" ramp) behind everything, sun-bleached sand panels,
+  glossy sea-glass pebbles lit from the top left, brass gold for anything earned. Fredoka for display, buttons and
+  numbers; Nunito for body. Feel: "a calm, tactile pebble puzzle: clear first, juicy second, big only when you win."
+Targets: portrait phones 320×568–430×932 (touch), landscape phone 844×390, desktop 1280×800–2560×1080
+  (mouse, keyboard), standard gamepad optional. English only. Text size 100–200%.
+Per screen (primary · states · default focus · back):
+  Splash/title: Play · ideal, font-loading gate, storage blocked · Play · none (root)
+  Map: Play in level panel (opens level start) · ideal, locked selected, task badge on/off · current node ·
+    top-left arrow to title
+  Level start (dialog): Play · goals, picks owned/selected/none (quick buy) · Play · X / Esc back to the opener
+  Quick buy (dialog over start or game): Buy 1 · affordable, short (reason + where coins come from) ·
+    Buy, or "Not now" when unaffordable · Esc back to the pick or tray tile that opened it
+  Game: swap pebbles · playing, busy, targeting, low moves, paused · board · pause button/Esc
+  Continue offer (alertdialog): bag +5 if owned, else coin buy · bag/no bag, affordable/short · that primary,
+    or Give up when unaffordable · first Back focuses Give up, second Back gives up
+  Fail: Try again · with/without boosters in bag · Try again · map icon
+  Win: Next level · summary animating (first press completes), complete, save failed · Next level · map icon
+  Bag: detail of the focused item · empty (first use, used up), owned · last cell · top-left arrow
+  Shop: Buy per offer · affordable, short (lock + how many + where), bought, not saved · first affordable Buy ·
+    top-left arrow
+  Daily tasks: Claim (first claimable row) · claimable, in progress (Go), collected (dimmed, check, no button),
+    all collected, new day · first Claim else first Go · top-left arrow
+  Settings (dialog): Done · ideal, after reset (undo) · Done · Esc
+Per element: buttons rest, hover (fine pointer only), pressed (down + darker), focused (3px ring with dark gap),
+  selected (aria-pressed: kelp face + inset ring + "Taking 1"), disabled with a reason (aria-disabled + lock/words).
+  No loading state: nothing is async. Pebbles: rest, hover, picked, cursor, targeted.
+  Task row: progress (Go), claimable (gold-lit sand row + Claim), collected (dark row, check + "Collected", no button).
 Per moment (tier · layers):
-  T1 pick / cursor step / menu tick: pose (lift), sound tick, haptic tick.
-  T2 swap + match clear: pose (overshoot swap), staggered pop, sparks, rising-pitch sound, haptic thump, score float (interface).
-  T2 invalid swap: swap-and-return, small shake, dull sound, double haptic, hint line; nothing lost.
-  T3 line/prism activation, hammer, chain ≥2: adds beam, board flash (≤2/s), camera shake (trauma²), faster resolution after chain 3.
-  T4 level won: freeze beat 0.9 s (skippable), full-screen flash, confetti, board ripple, fanfare, then the summary beats.
-  Level lost: soft two-note sound, "Out of moves" note, 0.65 s, Retry first.
-Per transition: screen in 220 ms cubic-bezier(.2,.8,.2,1) opacity+translateY, out 150 ms ease-in, interrupt = cancel and
-  jump to the new screen; dialog in 220 ms scale .94→1 + opacity, out 140 ms; button press 90 ms ease-out translateY;
-  swap 150 ms overshoot; pop 170 ms; fall ≤416 ms with bounce; coin count-up 450 ms; score count-up 600 ms; any press
-  during resolution fast-forwards (×0.4); reduced motion swaps every move for a fade.
+  T1 pick, cursor step, menu tick, task claim: pose, sound tick, haptic tick; claim adds coins flying to the pill.
+  T2 swap and match: overshoot swap, staggered pop, sparks, rising pitch, thump, score float; a collect goal
+    reaching 0 pops its chip and plays the goal sound.
+  T2 invalid swap: swap and return, small shake, dull sound, double pulse, lane line; nothing lost.
+  T3 line/prism, hammer, chain ≥ 2: beam, board flash (≤ 2/s), trauma² shake, speed-up after chain 3.
+  T4 level won: 0.9 s freeze (skippable), flash, confetti, ripple, fanfare, music ducked, then summary beats
+    (stars, score, goals, coins, gift).
+  Level lost: soft two-note sound, continue offer (no timer); declining leads to a quiet fail screen, Retry first.
+Per transition: screen in 220 ms cubic-bezier(.2,.8,.2,1) opacity + translateY, out 150 ms ease-in, an interrupt
+  cancels and jumps; dialog in 220 ms scale .94→1 + opacity, out 140 ms; a stacked dialog hides the one below;
+  press 90 ms; swap 150 ms; pop 170 ms; fall ≤ 416 ms; coin count 450 ms; score count 600 ms; goal chip bump
+  260 ms; reduced motion turns every move into a fade.
 Colour (one meaning each):
-  tide (teal ramp) = water / neutral surfaces and text; sand = panels and secondary buttons;
-  coral = the primary action (and the "next level" node, which is the same action) — collision listed, kept apart by shape (disc vs button);
-  brass gold = earned rewards (coins, stars, score fill, chain text);
+  tide = water, neutral surfaces and text; sand = panels, secondary and tertiary buttons;
+  coral = the primary action only (the current map node moved from coral to kelp in this rework);
+  gold = earned (coins, stars, score, rewards), and also the get-more "+" badge on a zero count (collision);
   kelp blue = selection, focus, current position, owned-count badges;
-  rose = warning / shortfall, always with an icon and words;
-  gem hues (red, amber, green, blue, purple, pearl) = pebble identity only, always paired with a distinct shape.
-  Collision: purple gem vs no UI purple; gold stars vs gold coins (both "earned", intended).
-HUD classification: everything is non-diegetic overlay except score floats, which are spatial (on the board).
+  rose = warning or shortfall, always with an icon and words;
+  gem hues = pebble identity only, always with a distinct shape.
+  Collisions: gold stars vs gold coins (both earned, intended); gold "+" (get more) vs gold (earned), kept apart
+  by the "+" glyph and the count position.
+HUD: overlay, except score floats (spatial, on the board).
 ```
 
 ---
 
-## 2. Audit — every item
+## 2. Audit, every item
 
 ### ui/any-screen
-- PASS — exactly one primary per screen/panel: Title Play; Map panel Play; Bag empty "Open the Shop"; Shop one Buy per offer panel; Win Next; Fail Try again; dialogs Resume / Keep playing / Done (code + screenshots).
-- PASS — screen states designed: empty bag, storage blocked (`p4-08`), partial N/A (local data), offline works (local file + font fallback); loading added (FIXED below under loading-empty-error).
-- PASS — every interactive element has its states (see Button).
-- PASS — one element focused on open: `show()` focuses `[data-focus]` / last focused; play1/2 STATE traces show focus on b-play, current node, board, b-next, b-retry.
-- PASS — back closes one layer, shown in the same place (top-left arrow/map/pause icon; Esc/B): shop→map→title traced in play4.
-- PASS — screen says where you are: headings "The Cove", "Booster Bag", "Tide Shop", "Level N", result titles.
-- PASS — safe area: `#app` padded by `env(safe-area-inset-*)`, layout is flex/grid anchored.
-- PASS — checked at narrowest and widest: 320×568 … 3840×1080, 844×390, 1024×768 (play3 sweep).
-- FAIL→FIXED — text minimum size: smallest text was .72rem (11.5px; 14.4px on the 125% desktop default, under the PC 18px floor). Raised every label to ≥ .9rem (14.4px phone / 18px desktop). Re-checked: sweep reports no text < 12px.
-- PASS — text contrast: `audit/contrast.py`, all text pairs ≥ 4.5:1 (lowest 4.92 white on coral, 5.60 coral-300 tag), measured on the brightest part of the background gradient.
-- PASS — no meaning by colour alone: locked = lock icon, low moves = "Last" label + ring, unaffordable = lock + text, stars filled vs outline, gems = shapes (greyscale screenshot `p5-game-grey.png`).
-- PASS — colour meanings kept, collisions listed (colour table above).
-- PASS — changing numbers use tabular digits (`.num`) in reserved slots (coin pill 4.2ch, moves 2ch, tally 6ch).
-- FAIL→FIXED — labels fit translation growth: pseudo-localised (doubled) strings overflowed map chips, map Play, bag detail heading, shop note, confirm buttons, bag cell names. Fixed with wrapping containers (see no-overlap). Re-checked in sweep3.
-- FAIL→FIXED — radii/spacing from scales, concentric: buttons (16px) inside 24px panels with 16px padding were not concentric. `--r-s` is now 8px (= 24 − 16) and used for buttons/art on panel padding; highlight radius follows the button radius.
-- PASS — tighter spacing inside groups than between (4–8px inside rows, 12–24px between).
-- PASS [look] — aligned to intentional edges (screenshots p1-*, p2-*).
-- PASS — icons one family, no emoji (inline SVG sprite, 24-unit line icons).
-- PASS — every failing action ends in a visible result: invalid swap message, locked level nudge, unaffordable flash, save failure lines.
-- PASS — destructive actions confirmed or undoable: quit/restart confirm dialogs; settings reset has undo.
-- PASS — feedback < 100 ms: pressed transform measured 32 ms after pointerdown (play4).
-- PASS — no animation blocks input: screens/dialogs are interruptible; board input during resolution is queued/fast-forwards.
-- PASS [look] — UI from the world (sand panels, sea-glass pebbles, tide water).
-- PASS [look] — squint test: greyscale/blurred view keeps board, moves box and primary buttons first.
-- PASS — zero / max / overflow: coins 0, 999, 999,999 ("999.9K"), 12,345,678 ("12.3M") fit without moving the title (play5); 0 boosters, 99+ cap.
-- FAIL→FIXED — no overlap or clipping at extremes: at 200% text on 320×568 the map Play button, "Level 4" HUD title ("Le…"), confirm buttons and bag detail clipped. Fixed (see no-overlap); sweep3 re-run clean except intentional overlaps.
-- FAIL→FIXED — sentences built from values: fail screen said "Your boosters are still in the bag." even with an empty bag. Now "Boosters from the Shop can help next time." / "You have 1 booster…" / "You have N boosters…".
+- **PASS**: one primary per screen.
+  - Title: Play. Map panel: Play. Start popup: Play. Win: Next. Fail: Try again.
+  - Offer: bag or buy, with one coral button.
+  - Tasks: the claimable row's Claim is the only coral; Go is tertiary sand. With 2+ claimable tasks there would be several coral Claims (Open question 5).
+  - Screenshots a03, a12, b11.
+- **PASS**: screen states designed. Loading (font gate †), empty bag (a06), all tasks collected (a05), storage blocked †, offline (single file). Partial is N/A: data is local.
+- **PASS**: states on every interactive element (see Button). The new pick tiles have rest, focus, pressed, selected (aria-pressed + ring + "Taking 1") and none (gold "+" badge + price).
+- **PASS**: one element focused on open. Logged in a.js, b.js and c.js: b-play, current node, first Claim, b-go, b-qbuy, board, b-contbag or b-giveup, b-next, b-retry.
+- **PASS**: Back closes one layer, and the way back is in the same place.
+  - A top-left arrow on map, bag, shop and tasks; a map icon on the results; X on the start popup; Esc everywhere.
+  - c.js: Esc on tasks goes to the map with focus on b-tasks; Back from the bag focuses b-inv.
+- **PASS**: says where you are ("Daily Tasks", "Level N", "Out of moves", "Level N cleared" / "not cleared").
+- **PASS**: safe area. `#app` is padded by `env(safe-area-inset-*)`; layout is flex and grid.
+- **PASS**: narrowest and widest checked: 320×568 to 2560×1080, plus 844×390 (d.js, d2.js).
+- **PASS**: minimum text. The smallText scan found nothing under 14px on any screen or dialog (a.js, b.js).
+- **PASS**: contrast of the new pairs.
+  - Count, white on kelp-700: 6.84.
+  - "Collected", kelp-200 on tide-850: 10.15.
+  - Goal heading: 6.29.
+  - Reset line on the brightest glow: 5.62.
+  - Shortfall, rose-700 on sand: 6.31.
+- **FAIL→FIXED**: the gold "+" badge was gold-800 on gold-400 (3.86). It is now ink on gold-400 (7.66).
+- **PASS**: no meaning by colour alone. Task states differ by row surface and control (Claim / Go / check + "Collected"). Zero is the "+" glyph, a done goal is a check, a selected pick has a ring and "Taking 1".
+- **FAIL→FIXED**: one meaning per colour. The current map node was coral, the same as the primary button. It is now kelp with an inset ring. The gold "+" collision is listed in the colour table.
+- **PASS**: tabular numbers in reserved slots: coin pill, moves, goal counts, task progress, the task clock (hh:mm:ss).
+- **PASS**: labels fit translation growth. Doubled strings were swept on every new screen (d2.js result `{}`).
+- **PASS**: radii and spacing from the scales, and concentric. New panels use `--r-s` 8px inside 24px frames with 16px padding (24 − 16 = 8).
+- **PASS**: tighter inside groups. Task-row internals are 4–8px; rows are 12px apart.
+- **PASS [look]**: aligned edges. In a03, a12 and b11, heading, text and controls share the panel's left edge.
+- **PASS**: one icon family, no emoji. New i-plus, i-tasks, i-clock and i-gift use the same 24-unit line style.
+- **PASS**: every failing action ends in a visible result.
+  - Short of coins on quick buy or the offer: a rose line naming the shortfall and where coins come from, plus a shake (c.js).
+  - Locked level: Play opens nothing and the panel says "Clear level N to open" (a.js).
+- **PASS**: destructive actions confirmed or undoable. Give up needs the Give up button or a deliberate second Back. Quit and restart confirm †. Settings reset has undo †.
+- **PASS**: feedback < 100 ms. Press transform on pointerdown †. A claim updates the pill on the press (e.js: 60 → 100 within 80 ms).
+- **PASS**: no animation blocks input.
+- **PASS [look]**: UI from the world (sand panels, sea-glass art in picks, tasks and goal chips).
+- **PASS [look]**: squint test. In a12 the goals panel reads first, then Play; in b11 the primary continue button dominates.
+- **PASS**: zero, max and overflow. Coins 999,999 show "999.9K" (d-* shots). A count of 0 shows "+", 100+ shows "99+" †. Task progress is capped at the goal.
+- **PASS**: no overlap or clipping at the extremes (d2.js at 320 and 390 @200% with doubled strings: `{}`; f.js after the HUD fixes below).
+- **FAIL→FIXED**: sentences built from current values.
+  - Offer: "You need 1,100 points more." or "… 10 green triangle pebbles more", built by `remainingText()`.
+  - Fail line: "You were 280 points short." (c.js).
+  - Bag button: "(1 left)". Quick buy: "You have none."; "Need 30 more coins".
 
 ### ui/hud
-- PASS — readable over brightest/darkest: HUD sits on the plain water backdrop, never over the board.
-- PASS — glance values are bars: score bar with star ticks.
-- PASS — persistent status at the edges (top), moment info near the action (score floats on the board).
-- PASS — only decision info: level, moves, score/goal, message lane, boosters.
-- PASS — elements with no info fade: the message lane is empty when there is nothing to say.
-- PASS — each element classified (brief: overlay except spatial score floats).
-- PASS — spatial info in world (score floats), abstract on overlay.
-- N/A — no in-world readout that competes with the overlay.
-- PASS — density matches a casual puzzle.
-- PASS — HUD in safe zone, anchored top/bottom.
-- PASS — ultrawide cap: `#stage` max 760px; 2560×1080 and 3840×1080 screenshots centred.
-- PASS — nothing critical under thumbs: thumbs rest on the board/tray; moves and score are at the top.
-- PASS — neighbours differ in shape: sand moves tile vs pill score bar vs tray tiles.
-- FAIL→FIXED — state change signalled once at matching strength, through more than one sense: low moves was a colour change + a toast that covered the score bar, no sound. Now: ring + "Last" label + one pop + a soft two-note sound + tick haptic + message in the HUD lane (once).
-- N/A — health ghost chunk (no health).
-- N/A — cooldowns.
-- PASS — HUD does not shake: shake is applied to `#board` only.
-- PASS — counters fixed-width.
-- FAIL→FIXED — effects never cover HUD: shop/locked/no-booster toasts sat at top:76px and covered the score bar during play (`p1-09-game.png`, `p1-20-low-moves.png`). Toasts removed; in-game messages use a reserved 2-line HUD lane; menu messages are inline.
-- N/A — optional background behind on-screen text: no HUD text is drawn over gameplay (floats have an outline; board notes a plate).
-- PASS — HUD scale: Text size 100–200% scales the HUD.
-- N/A — low-health flashing.
+- **PASS**: readable over any gameplay. The HUD sits above the board on the water backdrop and never overlaps it.
+- **FAIL→FIXED**: glance values are bars. The score bar printed "0 / 2,500" while its fill ran to the 3-star threshold, so the fill didn't match the printed fraction. It now prints the score only, with star ticks marking the thresholds.
+- **PASS**: persistent status at the top; score floats near the action.
+- **PASS**: decision info only: level, moves, goals, lane, boosters.
+- **PASS**: empty elements fade. The lane is blank when idle; a done goal becomes a check.
+- **PASS**: elements classified (brief).
+- **PASS**: spatial info in the world, abstract info on the overlay.
+- **N/A**: no hard-to-read in-world readout.
+- **PASS**: casual density.
+- **PASS**: inside the safe zone and anchored.
+- **PASS**: ultrawide cap. `#stage` is at most 760px wide; the d-2560 shots are centred.
+- **PASS**: thumbs. Tray and board are low; goals and moves are high.
+- **PASS**: neighbours differ in shape (sand moves tile, dark goal plates, pill score bar, tray tiles).
+- **PASS**: a state change is signalled once. A collect goal reaching 0 pops once, with a sound and a lane line. Low moves †.
+- **N/A**: health ghost; cooldowns.
+- **PASS †**: no HUD shake.
+- **PASS**: tabular counters.
+- **PASS**: effects never cover the HUD (no toasts).
+- **N/A**: background behind on-screen text (no text over gameplay).
+- **PASS**: HUD scale via Text size 100–200%.
+- **N/A**: low-health flash.
+- **PASS**: display type by use. Goals and moves are in the overlay; booster counts are on the tray tiles.
+- **FAIL→FIXED**: one count position, and zero is one get-more sign not in the primary colour. Counts were drawn differently on the tray, bag and shop, and zero showed "None". Now there is one `.cnt` badge at top-right everywhere: kelp with a number, gold "+" at zero, a check when done (a15).
 
-### ui/menus (title + pause)
-- PASS — Play first, focused, one input away.
-- PASS — Pause: Resume first, Quit last.
-- PASS — Quit/Restart confirm with focus on "Keep playing" (play1 STATE focus b-confno).
-- PASS — Settings reachable from the title.
-- PASS — Back closes one layer (Esc from confirm → pause → game, traced).
-- PASS — way back always shown in the same place (top-left).
-- PASS — each screen says where.
-- PASS — menu wraps last → first (`data-wrap` on title menu, pause stack, settings list, shop list).
-- PASS — returning restores last focused item (`_last` per screen; pause → settings → back focuses Settings).
-- FAIL→FIXED — legend in one constant place matching the device: the legend strip appeared only after the first key press and pushed the board/tray up 7–44px (play2: "LAYOUT SHIFT on first key"). Now the strip is always laid out (height = taller of keyboard/pad versions), keyboard glyphs on desktop, pad glyphs with a pad, invisible but reserved on touch. Re-checked: shift {} on key and on mouse.
-- PASS — gap between menu items: label-to-label spacing ≈ 74px ≈ 3.5× text height on big tiles (≥ 2×).
-- PASS [look] — Fredoka logo with sand bevel and pebbles.
-- PASS — menu text size/contrast (≥ 4.5:1 over the background).
-- PASS — no moving background.
-- PASS — the press that opened pause cannot activate Resume (click guard `_openedAt`; Enter key repeat ignored).
-- PASS — open/close interruptible and < 300 ms (220 / 140 ms).
-- PASS — accessibility settings reachable from the title.
-- PASS [look] — does not look like a web page (screenshots).
+### ui/menus (title, pause)
+- **PASS**: Play is first and focused (a.js: b-play).
+- **PASS †**: Resume first, Quit last; destructive items confirm with focus on "Keep playing".
+- **PASS**: Settings reachable from the title (b.js).
+- **PASS**: Back closes one layer (b.js: Esc closed settings and returned to b-settings1).
+- **PASS**: way back always shown; says where.
+- **PASS †**: wraps.
+- **PASS**: restores last focus. Returning from Bag, Shop or Tasks focuses the chip that opened it (c.js).
+- **PASS, with one exception**: legend in one constant place, matching the device. On desktop the keyboard strip is always there (b10, b11), and on the offer it reads "Esc Give up". On touch screens 640px tall or less, the empty strip isn't laid out until a key or pad is used. That causes one layout shift, once, and buys a larger board (Open question 3; documented in the CSS).
+- **PASS †**: item gap.
+- **PASS [look]**: display face and materials (a01).
+- **PASS**: menu text size and contrast.
+- **PASS**: a moving background can be stopped. Music is the only always-on element and has a switch; there is no visual idle loop.
+- **PASS †**: the pause press can't activate Resume; open and close take under 300 ms.
+- **PASS**: accessibility settings reachable from the title.
+- **PASS [look]**: not a web page (a01, a02).
 
-### ui/popup-dialog (pause, confirm, settings)
-- PASS — takes focus, keeps it inside (`#stage.inert`, spatial nav limited to the top dialog), blocks input behind.
-- PASS — closing returns focus to the opener (confirm → b-quit; pause → b-pause; play1).
-- PASS — destructive dialog opens on the safe option.
-- PASS — one primary; destructive "Quit level" is an outlined danger button.
-- PASS — destructive and safe separated (24px column gap; stacked with 12px when narrow).
-- PASS — same order in every dialog (secondary/destructive first, primary last).
-- PASS — copy names object and consequence, verb buttons ("Quit level", "Keep playing", "Restart").
-- PASS — cheap action (reset settings) uses undo, not a confirm.
-- PASS — one popup at a time (stacked dialogs hide the one below).
-- PASS — close control visible at once; decline neutral ("Keep playing").
-- PASS — scale .94→1 ease-out 220 ms, exit 140 ms.
-- PASS — opening press cannot activate a dialog button (click guard).
-- PASS — confirm cannot submit twice (`confBusy`).
-- PASS — Back closes the dialog only.
-- FAIL→FIXED — frame corners concentric: dialog buttons were 16px inside a 24px frame with 16px padding; now 8px.
-- PASS [look] — messages break into even lines (`text-wrap:pretty`; `p1-17-confirm.png`).
-- PASS — scrim keeps dialog text at full contrast (dialog is opaque sand).
-- N/A — error dialogs (none).
-- FAIL→FIXED (extra, controls §18/§15) — Settings: the focused default button (Done) was below the fold of a scrolling dialog. Footer with Reset/Done is now sticky; `scroll-padding-bottom` keeps focused rows clear of it.
+### ui/popup-dialog (level start, continue offer, quick buy, pause, confirm, settings)
+- **PASS**: takes focus, keeps it, blocks input behind it. a.js: with d-start and d-buy stacked, focus stayed in d-buy on b-qbuy.
+- **PASS**: closing returns focus to the opener.
+  - Quick buy Esc returns to the Prism pick (b.js, c.js).
+  - Quick buy opened from the tray returns to the Hammer tile, and the game un-pauses (a.js: paused true → false).
+- **PASS**: a destructive dialog opens on the safe option. The offer opens on the continue button, not Give up.
+- **PASS**: one primary; the destructive option is not primary. b.js classes: `btn primary`, `btn secondary`, `btn tertiary` (Give up).
+- **PASS**: destructive and safe separated. On desktop Give up is at top 614, against 486 + 52 for the buy button, with the after-state line between them.
+- **PASS**: consistent order. Stacked dialogs (start, offer, quick buy) put the primary on top. The older side-by-side dialogs keep secondary first, primary last †.
+- **PASS**: copy names object and consequence.
+  - Offer: "Give up: level 11 ends uncleared, and this try's 2,500 points are lost."
+  - Quick buy: the title names the booster, the body says what you own, the button is "Buy 1" with the coin price.
+- **PASS †**: cheap actions use undo.
+- **PASS**: one popup at a time. Quick buy hides the start popup beneath it (a13).
+- **PASS**: close visible at once, and the decline is neutral (X; "Not now"; "Give up").
+- **PASS**: scales from .94, 220 ms ease-out; exits in 140 ms.
+- **PASS**: the opening press can't activate a button (`_openedAt` guard; a double tap on a pick opened quick buy once and bought nothing).
+- **PASS**: no double submit. `qBusy`; the second offer charged once (b.js: 540 → 420).
+- **PASS, see note**: Back closes the dialog and nothing else. On the offer the first Back only focuses Give up, and the second gives up (Open question 7).
+- **PASS**: concentric corners (8px inside 24 − 16).
+- **PASS [look]**: even line breaks (b11).
+- **PASS**: the scrim keeps text at full contrast (opaque sand panels).
+- **N/A**: error dialogs. Short of coins is an inline line with recovery text.
+- **FAIL→FIXED**: a level-start popup shows goal, then boosters, then Play, with no banner. There was no level-start popup; it is new. a.js measured top positions: title 207, "Goals" 275, goal chips 300, "Take in" 416, picks 441, Play 595. No banner.
+- **FAIL→FIXED**: a paid continue names its gain and price, shows the after-state of declining, runs no timer, and has a text decline in thumb reach.
+  - Before: there was no offer; running out of moves went straight to fail.
+  - Now: the button reads "+5 moves" with coin 60/120/180, the wallet pill is in the header, there is an after-state line, and there is no timer.
+  - Give up is a text button, 52px tall, at top 578 of 844 on the phone (lower half; c.js).
+- **PASS [look]**: the dim layer reaches all four edges (c.js: scrim 390×844 = viewport; b11).
 
 ### ui/settings
-- FAIL→FIXED — baseline set: had volumes, haptics, shake, flash, reduced motion, speed, contrast, text size; no control remapping. Added remappable keyboard keys (all ten actions, swap on conflict, saved). Controller remapping still missing → FAIL (open), see Open questions. Subtitles/sensitivity N/A (no speech, no aiming).
-- PASS — settings saved and survive a restart (text 150% after reload; key bindings after reload — play4/play5).
-- PASS — reachable before play.
-- PASS — one-line description per setting.
-- PASS — previews while changing (sound plays, board shakes, screen flashes, text resizes).
-- PASS — volume split (game sounds / menu sounds; there is no music or voice).
-- PASS — shake and flash sliders to 0 (blur/bob N/A).
-- PASS — haptics switch + strength slider.
-- N/A — subtitles.
-- FAIL→FIXED (keyboard) / FAIL (open, controller) — controls remapping: see above.
-- PASS — prompt glyphs follow bindings: legend shows "J Select" after rebinding (play5).
-- N/A — no holds.
-- PASS — UI scale exists and layouts survive (after the overlap fixes).
-- PASS — text scales to 200% (after fixes).
-- PASS — high-contrast mode.
-- PASS — colour options change actual tokens, not a filter.
-- PASS — sliders don't trap (up/down leave, left/right step; remapped left/right also step).
-- PASS — no unsaved state (applied live); "Reset all" with inline "Undo reset" that lasts until the dialog closes.
-- N/A — tabs.
-- PASS — defaults from the device: reduced motion from OS, 125% text on large fine-pointer screens, input mode detected.
+- **FAIL→FIXED (brief requirement)**: baseline set. There were no Sound or Music toggles and no music. Added Sound, Music and Vibration switches at the top, a generative music bed and a Music volume slider.
+- **PASS †**: the rest of the set (volumes, shake, flash, reduced motion, speed, contrast, text size, keyboard remap).
+- **FAIL (open) †**: controller remap.
+- **PASS**: saved across a restart. b.js after a reload: `{"sound":true,"music":true,"haptics":false}` matched the toggled state.
+- **PASS**: reachable before play.
+- **PASS**: one-line descriptions. They change when muted ("Muted by Sound off").
+- **PASS**: previews while changing (c.js). Music off: gain 0, timer stopped. Music on: gain 0.194, timer running.
+- **PASS**: volume split into music, game and menu. Sound off mutes the sfx and ui buses (c.js: gain 0).
+- **PASS †**: shake and flash sliders go to 0; haptics have a switch and a strength slider.
+- **N/A**: subtitles.
+- **FAIL (open) †**: full remap (pad).
+- **PASS †**: glyphs follow bindings.
+- **N/A**: holds.
+- **PASS**: UI scale exists and layouts survive it; text goes to 200%.
+- **PASS †**: high contrast; colour options change tokens.
+- **PASS**: sliders don't trap (b.js moved up and down through toggles and sliders).
+- **PASS †**: reset with inline undo; changes apply live.
+- **N/A**: tabs.
+- **PASS †**: defaults from the device.
 
-### ui/shop-purchase
-- PASS — price on the button with the coin icon.
-- N/A — odds (no random purchases).
-- PASS — buy buttons away from back/close.
-- PASS — fires once: double-click bought one Shuffle (coins 150→110, play4).
-- PASS — no fake urgency.
-- PASS — close visible immediately, neutral.
-- N/A — purchased currency / real money.
-- PASS — unaffordable marked by colour + lock icon + "Need N more coins".
-- PASS — says what is missing and where to get it (inline note + "Coins come from clearing levels…").
-- PASS — currency pill same place/order on every screen.
-- PASS — balances round down (`Math.floor` in `fmt`); costs never abbreviated.
-- FAIL→FIXED — prices/numbers stay with their unit: "Need 10 more coins" etc. now joined with no-break spaces; long strings wrap instead of running off screen (sweep doubled strings).
-- PASS — owned shown as "N in bag" tag.
-- N/A — rarity.
-- FAIL→FIXED — purchase result visible without covering content: success/failure were toasts that covered the first offer's heading (`p1-07-shop-cant.png`). Now: the "N in bag" tag updates and bumps, the art bumps; failure flashes the inline "Need N more coins" note + shake + sound; a blocked save shows a persistent inline line.
-- PASS — granted before the celebration (state changes on the press).
-- PASS — stored balance changes on press; pill counts down 450 ms.
-- N/A — reward reveal to skip.
-- N/A — real-money confirm.
-- FAIL→FIXED — only undo never inside something that expires: settings-reset undo lived in a 5 s toast; now an inline button that stays until the dialog closes.
-- PASS — no offer in onboarding (shop only when opened).
+### ui/shop-purchase (shop, quick buy, continue buy)
+- **PASS**: price on the button with the coin icon (shop Buy, quick buy "Buy 1 · coin 50", offer "+5 moves · coin 60").
+- **N/A**: odds.
+- **PASS**: no accidental purchase. Buy buttons are away from back and close. Quick buy opens on "Not now" when the player can't afford it.
+- **PASS**: fires once (a.js double-tap buy: 100 → 60, one Shuffle).
+- **PASS**: no fake urgency. The offer has no timer, and the 60/120/180 price steps are shown on the button.
+- **PASS**: close visible; neutral decline.
+- **N/A**: purchased currency.
+- **PASS**: unaffordable is shown by colour, a lock icon and words (a09; the offer buy has aria-disabled and a rose line).
+- **PASS**: says what is missing and where to get it: "Need 30 more coins. Coins come from clearing levels and daily tasks." (c.js).
+- **PASS**: the same coin pill everywhere, including the tasks header and the quick buy and offer dialogs.
+- **PASS †**: balances round down; costs are never abbreviated.
+- **PASS**: prices never truncated (doubled sweep).
+- **PASS**: owned items tagged ("N in bag" and the count badge).
+- **N/A**: rarity.
+- **PASS**: result visible. Success: bump and count update. Failure: shake and a line. Not saved †.
+- **PASS**: granted before the celebration; state changes in the press handler.
+- **PASS**: stored balance changes on the press; the pill drains over 450 ms.
+- **N/A**: reward sequence in the shop; real money.
+- **PASS †**: no undo inside something that expires.
+- **PASS**: no offer during onboarding. The offer appears only when moves run out; level 1 has 20 moves and was won in every run. The shop opens only on request.
 
-### ui/inventory-lists (booster bag; level map)
-- N/A — sort/filter: three item types.
-- PASS — detail panel updates on focus (`invDetail` on focus/click).
-- N/A — stat comparison.
-- PASS — grids do not wrap (no `data-wrap` on the bag grid or map).
-- PASS — removal: items never disappear (count 0 stays as a "None" cell).
-- PASS — remembers last focused cell (`invSel`).
-- N/A — rarity.
-- PASS — locked levels show a lock icon + "Clear level N to open".
-- PASS — "Next" tag on the current level; owned counts tagged.
-- PASS [look] — booster icons read by silhouette.
-- PASS — stack counts tabular, anchored top-right.
-- PASS — empty bag says why and offers Shop / Play.
-- N/A — skill tree.
-- N/A — map legend/centre/list: the level map is a 12-node level select that fits one screen with the current node pre-selected, not a spatial world map.
-- N/A — leaderboard.
-- N/A — numeric columns (no tables besides the result tally, right-aligned).
-- N/A — long lists / pooling.
-- N/A — too much data.
-- PASS — tried 0 and 3 items (500+ N/A).
-- N/A — drag and drop.
-- PASS — cells vary by state (owned/none/selected, different art colours).
+### ui/inventory-lists (bag, level map, daily task list)
+- **N/A**: sort and filter (5 boosters in 2 groups).
+- **PASS**: detail updates on focus.
+- **N/A**: stat comparison.
+- **PASS**: grids don't wrap; the task list wraps.
+- **PASS**: removal goes to a defined neighbour. After a claim, focus goes to the next Claim, else the next Go, else Back (b.js, c.js). Bag items at 0 stay as "+" cells.
+- **PASS**: remembers its last cell.
+- **N/A**: rarity.
+- **PASS**: lock icon and "Clear level N to open" (a11).
+- **PASS**: tagged ("Next" on the map †; task states are shown by their control).
+- **PASS [look]**: silhouettes (a10).
+- **PASS**: counts tabular, top-right.
+- **PASS**: empty bag explains and offers Shop / Play (a06).
+- **N/A**: skill tree; map legend (a 12-node level select on one screen with the current node pre-selected †); leaderboard; numeric columns; pooling; too much data.
+- **PASS**: tried 0, 1 and many (500+ N/A).
+- **N/A**: drag and drop.
+- **PASS**: cells vary by state and art (a03, a10).
 
-### ui/level-result (win, fail)
-- PASS — one dominant next step focused (Next level / Try again).
-- PASS — fail offers Retry before anything else (the +5 Moves button spends the player's own booster, it sells nothing).
-- PASS — Replay secondary, Map tertiary.
-- PASS — counts up in fixed time (score 600 ms, coins 450 ms) and can be skipped.
-- PASS — sequenced in beats (stars → score → coins fly).
-- FAIL→FIXED — any press completes the summary: one Enter (or tap on Next) both completed it *and* started the next level, so the result was never seen (play4 "after ONE Enter": s-game). Now the first press only completes (play4: stays on s-win; play6: tap on Next completes, second tap advances).
-- PASS — input not blocked while animating.
-- PASS — the press that ended the level cannot activate a result button (`_openedAt` guard; keyboard arrows only move focus).
-- PASS — scores tabular, reserved width.
-- PASS — win/lose differ by title, icon (stars vs wave), sound.
-- PASS — record/first-clear announced once in the tally line.
-- PASS [look] — heading on one line ("Level 1 cleared").
-- PASS — rewards granted before animation (coins added and saved in `winSequence`).
-- PASS — save failure says so + "Save again" (now answers inline instead of a toast).
-- PASS — no ratings/permissions prompts.
-- FAIL→FIXED — sentences true at 0/1/many (fail line, see any-screen).
+### ui/level-result (win, fail, continue offer)
+- **PASS**: one dominant next step, focused (b-next, b-retry).
+- **PASS**: the fail screen offers Retry before selling. The fail screen sells nothing; the paid continue comes before it and can be declined.
+- **PASS**: Replay secondary, Map tertiary.
+- **PASS**: count-ups in fixed time and skippable.
+- **PASS**: beats: stars, score, goals row, coins, then the gift row last (its label stays hidden until its value appears).
+- **PASS**: any press completes. e.js: the first tap moved the score from "0" to "3,820" and stayed on s-win; the second tap opened the next level's start popup.
+- **PASS**: input not blocked.
+- **PASS †**: the press that ended the level can't activate a result button.
+- **PASS**: tabular scores in reserved width.
+- **PASS**: win and lose differ by title ("cleared" / "not cleared"), icon (stars / wave) and sound.
+- **PASS**: first clear announced once ("First clear · +20 bonus coins and a gift", e01).
+- **PASS [look]**: heading on one line (e01).
+- **PASS**: rewards granted first. The gift and coins are added in `winSequence` (e.js: inventory had Shuffle 1 when the result showed).
+- **PASS †**: save failure shows a line and "Save again".
+- **PASS**: no ratings or permission prompts.
+- **PASS**: sentences true at 0, 1 and many (fail line; booster sentence †).
+- **FAIL→FIXED**: the level-start screen shows the goal first and ends in Start (see popup-dialog).
+- **FAIL→FIXED**: the revive offer says what it buys, shows before and after, and has a text Give up in reach.
+  - The button says "+5 moves"; the wallet pill shows the balance before, and the button shows what it costs.
+  - The after-state of declining is a line of text.
+  - Give up is text in the lower half (c.js: top 578 of 844, 52px tall).
+  - There are no lives or streak, so the moves before (0 in the HUD) and the gain (+5) stand in for them.
+- **FAIL→FIXED**: the result shows the same goals, score and moves as the HUD, and the HUD is final before it opens.
+  - The offer and the win recap now render goals with the same `goalsHTML` as the HUD.
+  - b.js: HUD goals text equals offer goals text. e.js: win goals "2,500" equal HUD goals "2,500". Moves are 0 in both.
+  - `checkEnd` runs after the last cascade settles.
+- **FAIL→FIXED [look]**: empty stars are recesses. They were grey outline copies. They are now tide-850 with a lighter lower edge (edge contrast 3.7:1), keeping the filled star's silhouette (e01).
 
-### ui/reward-claim (win coins)
-- PASS — granted before animation.
-- FAIL→FIXED — any press skips (see level-result).
-- PASS — sequenced in beats.
-- PASS — coins fly from the tally icon to the live pill; pill updates when the first lands.
-- PASS — fixed-time count-ups.
-- PASS — strength follows importance (coin ticks small; fanfare only on win).
-- NOT VERIFIED — [look] sounds land on contact (sound fires in the arrival callback in code, but I could not listen in a headless browser).
-- PASS — coin sounds varied (each one semitone higher, capped) and limited to 6 per reward.
-- N/A — claim button (no claim).
-- N/A — daily reward, streak, battle pass.
-- N/A — notification badges (the Bag chip shows a count, not a "claimable" badge).
-- PASS — amounts tabular, one formatter.
-- N/A — rarity.
-- PASS — flashes ≤ 1 per event, scaled by the Flashes setting.
-- PASS — reduced motion still announces (stars appear, count jumps, coin sound).
+### ui/reward-claim (daily tasks, win coins and gift)
+- **PASS**: granted before the animation. A claim adds coins and saves on the press (e.js: the pill showed 100 within 80 ms).
+- **PASS**: any press skips (win summary). Claim flights block nothing.
+- **PASS**: in beats.
+- **PASS**: coins fly from the row's reward icon to the tasks pill, and the pill counts when they land (a04 mid-flight, a05 landed).
+- **PASS**: fixed-time count-ups (450 ms).
+- **PASS**: strength follows importance (claim T1, win T4).
+- **NOT VERIFIED [look]**: sounds on contact. They fire in the arrival callback, but I couldn't listen.
+- **PASS †**: repeat sounds rate-limited and varied.
+- **FAIL→FIXED**: the claim button can't fire twice.
+  - A double tap was already fine: one grant, 60 → 100 (a.js).
+  - A fast double Enter also claimed once, but the repeat landed on the next row's Go (focus had moved there) and opened a level-start popup (b.js).
+  - Go now ignores presses during the 400 ms claim lock. Re-check: double Enter gave 60 → 100, focus on Go, no dialog; a later deliberate Enter opened the popup.
+- **N/A**: daily reward cycle and streak. These are daily tasks, not a login calendar. The reset time is shown ("New tasks in hh:mm:ss").
+- **N/A**: battle pass.
+- **PASS**: the badge leads to something claimable and clears. The map's Tasks badge showed "1" before the claim and was hidden after it (a.js).
+- **PASS, see note**: badges propagate. The claimable row feeds the map chip badge, and the map is treated as home; there is no badge on the title (Open questions, skill notes).
+- **PASS**: amounts tabular, one formatter.
+- **N/A**: rarity.
+- **PASS †**: flashes under 3 per second; full-screen effects scaled by the Flashes setting.
+- **PASS**: with reduced motion the reward is still announced. e.js: the pill jumps with a bump and a sound; the summary shows final values.
+- **PASS**: in progress, claimable and collected are different controls, claimable sorted first, collected dimmed.
+  - a.js rows: `st-claim` "Claim", `st-prog` "Go", `st-prog` "Go", `st-done` "Collected" (no button).
+  - The order is not changed under the finger; c.js re-entry order was in-progress first, then collected.
+  - The initial state is one claimable, one collected, two in progress, as the brief asks.
 
 ### ui/loading-empty-error
-- FAIL→FIXED — every screen state designed: there was no loading state; the title rendered in fallback fonts and re-flowed when Fredoka arrived. Now the app stays hidden until fonts load (max 1.5 s): nothing for 250 ms, then a spinner + "Gathering pebbles…" held ≥ 400 ms (play6: slow fonts spinner 0.55→1.07 s; blocked fonts revealed at 1.78 s with fallback; fast: no spinner).
-- PASS — empty kinds: first-use and used-up bag share one correct message + actions; "no results" N/A.
-- PASS — empty never shown while loading (data is synchronous).
-- FAIL→FIXED — indicator matches the wait (see above).
-- FAIL→FIXED — indicator delayed 250 ms, held ≥ 400 ms.
-- N/A — skeletons.
-- PASS — errors say what/why/fix: storage blocked note on title, inline notes in shop and win.
-- N/A — partial data.
-- PASS — offline: single file works offline; fonts fall back.
-- N/A — too much data.
-- PASS — zero/max values tried (play5 coins).
-- N/A — loading buttons.
-- PASS — optimistic change reverted visibly: purchase kept in memory with a visible "Not saved" line (nothing is lost this session).
-- FAIL→FIXED — screen does not jump when content arrives: late web font re-flow removed by the font gate (play6: no button moved after reveal).
-- PASS — error not red alone (icon + words).
-- PASS — way back during loading/error (boot is ≤ 1.5 s; error screens keep their back buttons).
+- **PASS †**: every state designed.
+- **PASS**: empty kinds: first use and used up (bag); all tasks collected (rows stay, with the reset clock).
+- **PASS**: no empty message while loading (data is synchronous).
+- **PASS †**: the indicator matches the wait; delayed 250 ms and held ≥ 400 ms.
+- **N/A**: skeletons.
+- **PASS**: errors say what, why and how to fix it.
+- **N/A**: partial data.
+- **PASS**: offline.
+- **N/A**: too much data.
+- **PASS**: zero and max values tried.
+- **N/A**: loading buttons.
+- **PASS**: an optimistic change that fails is kept with a "Not saved" line (claims added `#taskSaveErr`).
+- **PASS †**: no jump when content arrives.
+- **PASS**: error not shown by red alone.
+- **PASS**: a way back is kept.
 
-### ui/tutorial-ftue (first-level hint, special pebbles)
-- PASS — teaches by doing ("Line up 3 to score" while the board is live).
-- FAIL→FIXED — one mechanic at a time, when it matters: line and prism pebbles appeared with no explanation. Now the first one ever made shows "Line pebble: clears its line" / "Prism: swap to clear a colour" once (saved), with priority over chain messages.
-- N/A — forced steps.
-- PASS — no ratings/permissions/purchases during onboarding.
-- PASS — no starter offer.
-- PASS — one popup at a time.
-- PASS — hint size ≥ .95rem.
-- PASS — hint sits on the HUD backdrop, not over gameplay.
-- FAIL→FIXED — prompts match the device: the hammer hint said "Esc cancels" on touch. Now Esc/rebound key on keyboard, "B cancels" on pad, "tap Hammer to cancel" on touch/mouse, updated live on device switch; the bag detail names the key only for keyboard/pad.
-- PASS — highlights not colour alone, no pulsing.
-- PASS — first-use empty state explains + offers the action.
-- PASS — accessibility options before the first step (title → Settings).
-- N/A — subtitles.
-- PASS — no long blocking animations.
+### ui/tutorial-ftue
+- **PASS**: teaches by doing.
+  - Level 1: "Line up 3 to score".
+  - First collect goal: "New goal: clear the pebbles shown above…" (b.js).
+  - With starters: "Started with a Line Pair".
+- **PASS**: one mechanic at a time (collect goals start at level 2; picks are optional).
+- **N/A**: forced steps.
+- **PASS**: no ratings, permissions, purchases or starter offer during onboarding.
+- **PASS**: one popup at a time.
+- **PASS**: hint size ≥ 14px.
+- **PASS**: hints sit on the HUD backdrop.
+- **PASS**: prompts match the device (b.js: "Pick a pebble · Esc cancels"; touch †).
+- **PASS**: highlights don't rely on colour; no pulsing.
+- **PASS**: the first-use empty state explains the feature and offers an action.
+- **PASS**: accessibility before the first step.
+- **N/A**: subtitles.
+- **PASS**: no long blocking animations.
 
 ### components/button
-- FAIL→FIXED — label cap height centred within 1 px: measured with font metrics (`capcheck.js`): caps sat 1.1–1.5 px low (diff above/below 2.2–3.0 px) because the Fredoka "nudge" pushed text down. Changed to lift by .06em; re-measured diff −0.58 / +0.49 / −0.01 px.
-- FAIL→FIXED — icon + label: icon centre now within 0.3 px of cap centre (was 1.1–1.5 px); "Next level ▶" had the larger padding on its icon side — now `icon-end` padding.
-- PASS — triangles by centroid: play glyph centroid at x=12 of 24 (bbox centre 13.75, shifted toward the point); back chevron likewise.
-- PASS — states present (rest, hover on hover-capable devices, pressed, focus, selected, disabled); loading omitted: no async actions.
-- PASS [look] — focus (ring), selected (kelp face + inset ring), pressed (down + darker) differ (`p2-…-09-hammer-target.png`).
-- FAIL→FIXED — selected not by colour alone: a selected booster only changed colour. Added an inset 3px kelp ring + darker hint text.
-- PASS — disabled shows why (lock + "Need N more coins", "Clear level N to open", "None left").
-- N/A — loading button.
-- PASS — pressed on down (`:active`), fires on release (native click).
-- PASS — feedback < 100 ms (32 ms).
-- PASS — press moves 3 px down, 90 ms, interruptible.
-- PASS — face moves down and darkens.
-- PASS [look] — volume: edge, top highlight, drop shadow.
-- FAIL→FIXED — hit area ≥ platform minimum: toggles, segmented buttons, sliders, "Save again" were 44 px (below Android 48 dp); now 48 px. Board cells at 320 px width are 36 px → FAIL (open), see Open questions.
-- PASS — ≥ 8 px dead space between targets.
-- PASS — no double fire (buy lock, confirm lock, click guard).
-- PASS — level by fill, one primary.
-- PASS — destructive outlined, apart.
-- FAIL→FIXED — translation growth: labels can now wrap (`overflow-wrap:anywhere`, `max-width:100%`), checked with doubled strings.
-- PASS — focus ring 3 px + dark 3 px gap, ≥ 3:1 on water and on sand.
-- PASS — press/disabled sounds and haptics (press, denied, tick/thump/double).
-- PASS — contrast of every state incl. disabled ≥ 3:1 (5.90).
-- PASS — price on the buy button with the coin icon.
+- **PASS †**: cap-height centring, icon on cap centre, triangle by centroid. The new buttons reuse `.btn`/`.lbl`/`icon-end`.
+- **PASS**: states present. Loading is omitted because nothing is async.
+- **PASS [look]**: focus, selected and pressed differ (b08 focus ring vs a14 selected pick).
+- **PASS**: second cues for selected (ring + "Taking 1") and disabled (lock + words).
+- **PASS**: a disabled button says why.
+- **N/A**: loading button.
+- **PASS †**: pressed on down, fires on release; the press moves 3px over 90 ms and can be interrupted.
+- **PASS**: feedback < 100 ms; the face moves down and darkens.
+- **PASS [look]**: volume on Claim, Go, Play and Give up (a03, b11).
+- **FAIL (open)**: board hit area.
+  - Menu controls are all ≥ 48px (Give up 52px, continue 58px).
+  - Board cells are 27px at 320×568 (height-limited since the goals row was added) and 42.8px at 390×844. They were 36px at 320 in the previous build. Open question 1.
+- **PASS**: ≥ 8px dead space between targets.
+- **PASS**: no double fire (claimBusy, qBusy, buy lock, Go guard).
+- **PASS**: level shown by fill; one primary.
+- **PASS**: Give up is tertiary and set apart.
+- **PASS**: translation growth.
+- **PASS**: focus ring.
+- **PASS**: sounds and haptics, including a deny sound and shake on a refused buy.
+- **PASS**: contrast of every state (white on coral 4.92; disabled 5.9 †).
+- **PASS**: price on the button.
 
 ### components/text-and-numbers
-- PASS — tabular digits on all changing numbers.
-- PASS — reserved slots and display past max (`fmt`: K/M; 99+).
-- N/A — time display.
-- PASS — currency: icon, fixed gap, right-aligned amount; icon does not move (play5 coins 0→12.3M).
-- PASS — one shared formatter `fmt`.
-- PASS — balances round down; costs not abbreviated.
-- PASS — locale formatter `Intl.NumberFormat(navigator.language)`.
-- FAIL→FIXED — number and unit not split ("2,500 points", "20 swaps", "10 more coins", "N moves left" now use no-break spaces).
-- PASS — numeric columns right-aligned (tally).
-- PASS — tried 0, 999, 999,999 and 12,345,678.
-- PASS — abbreviations through `fmt`.
-- FAIL→FIXED — smallest text (see any-screen).
-- PASS — text over art has outline (score floats) or plate (board notes).
-- PASS — contrast on worst background.
-- FAIL→FIXED — overflow policy: HUD level name and message lane truncated with "…", hiding the distinguishing end ("Le…"); now they wrap (lane reserves 2 lines). Other text wraps; numbers never truncate.
-- FAIL→FIXED — automatic shrinking: booster names used `min(.9rem, 5.2cqw)` and ignored the text-size setting; removed, names wrap.
-- FAIL→FIXED — containers sized for growth (see no-overlap).
-- FAIL→FIXED — body line length: tagline/empty-state/result lines were capped at 30–34ch (below 45); now 46ch (≤ 80).
-- FAIL→FIXED — line height: setting descriptions were 1.35; now 1.45. Headings 1.05–1.1.
-- PASS — text over 3 lines is start-aligned (dialogs, shop, detail); centred blurbs are ≤ 3 lines at default size.
-- PASS [look] — headings balanced (`text-wrap:balance`).
-- FAIL→FIXED — last line ≥ 2 words: "Reach 2,500 points in 20 / swaps." left an orphan (`p1-02-map.png`); no-break spaces + `text-wrap:pretty` fix it.
-- FAIL→FIXED — all-caps: subtitle tracking .14em → .10em; the long caps line "FIRST CLEAR · +20 BONUS COINS" is now sentence case.
-- PASS — no weight change for state.
-- PASS — two families (Fredoka, Nunito), weights ≥ 500.
-- PASS — no text in images.
-- PASS — English glyphs; stacked marks N/A.
-- PASS — curly apostrophes, "×", "—", "…".
-- PASS [look] — labels share a baseline.
-- PASS — label quieter than value (small caps "SCORE" vs large number).
+- **PASS**: tabular digits in reserved slots; display past the max (`fmt`, 99+).
+- **PASS**: time zero-padded. The new reset clock shows hh:mm:ss in tabular digits; the label is now joined to it with a no-break space.
+- **PASS**: currency is icon, gap, amount.
+- **PASS**: one formatter; balances round down; locale-aware formatter.
+- **FAIL→FIXED**: number and unit not split. "Stars at 2,400, 3,250, 4,100" broke inside a number at 200% on 320 (d-320 shot: "3," / "250"). Each threshold is now a no-wrap span (f-320-200-start).
+- **PASS**: numeric columns right-aligned.
+- **PASS †**: tried 0, 999, 999,999 and max; abbreviations shared.
+- **PASS**: smallest text ≥ 14px.
+- **PASS**: text over art has a plate.
+- **PASS**: contrast.
+- **FAIL→FIXED**: overflow policy. The HUD level name used `overflow-wrap:anywhere` and broke "Level 4" letter by letter at 200% on 320 (f shot). It is now `break-word`, and a container query gives the name its own row when the HUD is narrower than 17rem.
+- **PASS**: no auto-shrink; containers sized for growth.
+- **PASS**: line length ≤ 80; line height 1.45 for body, 1.05–1.1 for headings; text over 3 lines is start-aligned.
+- **PASS [look], minor**: headings balanced. "Get 3 stars on a / level" in a03 leaves one word on its last line, because the action column fixes the title width. Accepted.
+- **PASS**: last line of a paragraph holds ≥ 2 words.
+- **PASS**: short all-caps labels with tracking.
+- **PASS**: no weight change for state.
+- **PASS**: two font families, weights ≥ 500.
+- **PASS**: no baked text; English glyphs; typographic characters (’ · …).
+- **PASS [look]**: shared baselines.
+- **PASS**: label quieter than the value.
 
 ### components/icon
-- PASS — no emoji or text symbols (arrows in the legend and key boxes are SVG).
-- PASS — one family, one style.
-- FAIL→FIXED — one stroke width: icons used 1.2–3 viewBox stroke widths at 14–56 px (on-screen 1.5–4.2 px). Now `vector-effect:non-scaling-stroke`: every line icon draws 2 px on screen.
-- FAIL→FIXED — resized icons keep stroke width (same fix).
-- PASS — no stretching (square viewBoxes, equal width/height).
-- FAIL (open) — whole-pixel positions: sizes are whole, but flex centring puts icons at fractional x (e.g. .31, .66, .98 px; play5). Not fixable in a fluid CSS layout without per-element rounding; see Open questions.
-- PASS [look] — silhouettes identifiable at 16–24 px.
-- FAIL→FIXED — keylines: alert/info circles were 17 units (keyline 20); now r=10.
-- PASS [look] — stroke weight close to label stems (2 px vs Fredoka 600 stems).
-- FAIL→FIXED — inline icon 1.3–1.5× cap height: 24 px icons beside 16–18 px labels were 1.9–2.1×; now 1em in buttons and 1.05em inline → measured 1.45×, and they now scale with text size.
-- PASS — icon centre on cap centre (≤ 0.3 px after fix).
-- PASS — pointed glyphs centred by centroid.
-- PASS — filled vs outline = earned vs not (stars).
-- PASS — meaningful icons labelled or named (`aria-label` on icon-only buttons; labels elsewhere).
-- PASS — icons ≥ 3:1.
-- PASS — prompt glyphs match device and bindings (legend: arrows/Enter/Esc ↔ D-pad/A/B; rebinding updates).
-- PASS — glyph characters ≥ .9rem.
-- PASS — icon-only controls 52 px.
-- PASS — locked/new tagged with icon/word.
+- **PASS**: no emoji; one family; one stroke width (non-scaling stroke on the new icons); resized icons keep their stroke; no stretching.
+- **FAIL (open) †**: whole-pixel positions.
+- **PASS [look]**: silhouettes of the new icons (a03, e01).
+- **PASS**: keylines (clock r=10).
+- **PASS [look]**: stroke matches the label stems.
+- **PASS**: inline icon ≈ 1.45× cap height; centred on the cap centre; pointed glyphs by centroid.
+- **PASS**: filled vs outline means earned vs not.
+- **PASS**: names on demand ("Collect 11 blue diamond pebbles, 11 left").
+- **PASS**: icon contrast ≥ 3:1.
+- **PASS**: glyphs match the device; glyph characters ≥ 14px.
+- **PASS**: icon-only controls at 52px.
+- **PASS**: lock and tag used for locked and new.
+- **FAIL→FIXED [look]**: empty star as a recess (see level-result).
+- **FAIL→FIXED**: one count position, one get-more sign (see hud).
 
 ### components/panel-card
-- FAIL→FIXED — nested radius = outer − gap (see any-screen).
-- PASS — no child rounder than its parent.
-- PASS — radius scale: 6, 8, 16, 24, pill.
-- PASS — spacing scale 4–48.
-- PASS — tighter inside groups.
-- PASS — focus outline offset follows the element radius (browser outline radius); selection rings use spread shadows.
-- PASS — no card in a card.
-- PASS — shadows from above.
-- PASS — elevation e1–e3 plus button edges.
-- PASS — shadows tinted toward tide.
-- N/A — sliced bitmap panels (CSS panels).
-- N/A — patterned edges.
-- PASS — one panel scale.
-- PASS [look] — lit from above-left consistently.
-- PASS [look] — text and icons share edges in panels.
-- PASS — gem shapes matched by area (circle 76 vs square 68 ≈ 1.12).
-- PASS [look] — sand/water materials.
-- PASS — secondary text on sand is brown ink-soft, not grey.
-- N/A — images/avatars.
-- PASS — shop offers and bag cells differ by art colour and state, not a uniform wall.
+- **PASS**: radius and spacing scales; nested radius = outer − gap; no child rounder than its parent; rings follow the radius.
+- **PASS**: tighter inside groups.
+- **FAIL→FIXED**: card inside a card. The first build of the start popup put goal chips as cards inside the goal panel inside the dialog. The chips are now flat plates, and the goal panel is a tinted area.
+- **PASS**: shadows from above, in fixed levels, tinted.
+- **N/A**: sliced bitmaps; patterned edges.
+- **PASS**: one panel scale.
+- **PASS [look]**: same light direction; shared edges; world materials.
+- **PASS †**: gem area matching.
+- **PASS**: secondary text tinted (brown on sand, tide on the dark collected row).
+- **N/A**: images and avatars.
+- **PASS**: no uniform card wall (a03).
 
 ### components/controls
-- PASS — sliders don't trap.
-- PASS — held direction repeats (pad: 380 ms then 130 ms; 900 ms hold moved 5 cells), one flick = one step.
-- PASS — linear lists wrap, grids don't.
-- PASS — screens remember last focus.
-- PASS — same inputs everywhere.
-- PASS — selected segment has a check icon; toggle has position + On/Off; no weight change.
-- PASS — one focus stop per row.
-- FAIL→FIXED — focused row fully in view and never covered: settings Done was focused off-screen; now sticky footer + scroll padding.
-- N/A — pooling.
-- FAIL→FIXED — primary after a long list (settings Done) — now sticky.
-- PASS — nothing hover-only.
-- N/A — tooltips.
-- PASS — settings preview and save.
-- PASS — one-line descriptions.
-- PASS — toggle readable without colour.
-- PASS — focus moves are not animated.
-- PASS — empty list (bag) explained with actions.
-- N/A — too many items.
+- **PASS**: sliders don't trap.
+- **PASS †**: a held direction repeats.
+- **PASS**: lists wrap, grids don't; screens remember focus; same inputs everywhere.
+- **PASS**: toggles show position plus On/Off.
+- **PASS**: a list row is one focus stop.
+- **PASS**: the focused row is kept in view.
+- **N/A**: pooling.
+- **PASS**: no primary after a long list.
+- **PASS**: nothing hover-only.
+- **N/A**: tooltips.
+- **PASS**: settings preview and save; one-line descriptions; toggles readable without colour; focus moves not animated; empty list explained.
+- **N/A**: too many items.
 
-### components/bar-meter-timer (score bar)
-- PASS — score read from a bar.
-- PASS [look] — large, stark gold fill on dark track (`p1-10`).
-- N/A — damage ghost.
-- PASS — star ticks fill and pop (shape + motion, not colour only).
-- PASS — readable (track 9.9:1).
-- N/A — cooldown.
-- N/A — countdown.
-- PASS — score number right-aligned in its own column; growth does not push neighbours.
-- N/A — energy.
-- PASS — fill animates 260 ms whatever the change.
-- PASS — goal reached signalled once (sound + lane message).
-- N/A — low-health flash.
-- PASS — bar does not shake.
-- N/A — neighbouring meters.
-- N/A — idle meter fade (always relevant in a level).
-- PASS — anchored at the top.
-- PASS — pill fill inset 3 px in a pill track (concentric).
-- N/A — non-gameplay timer.
+### components/bar-meter-timer (score bar, task bars)
+- **PASS**: bars for glance values.
+- **PASS [look]**: stark gold fill on a dark track (a17, a03).
+- **N/A**: ghost chunk.
+- **PASS**: state not by colour alone; readable.
+- **N/A**: cooldown.
+- **PASS**: the task clock is zero-padded and tabular.
+- **PASS**: reserved slot.
+- **N/A**: energy.
+- **PASS**: fixed-time fill; state change signalled once.
+- **N/A**: low-health flash.
+- **PASS**: no shake; neighbouring meters differ; anchored; concentric fill.
+- **N/A**: idle fade.
+- **N/A (Open questions, skill notes)**: a non-gameplay timer that can be extended. The only one is the real daily reset clock.
+- **FAIL→FIXED**: fill share equals the printed value. Score: see hud. Tasks (a.js, filled px of track px):
+
+  | Printed | Fill |
+  |---|---|
+  | 150/150 | 61 of 61 |
+  | 1/3 | 20 of 61 |
+  | 0/2 | 0 |
+  | 1/1 | 66 of 66 |
 
 ### cross-cutting/input-and-focus
-- PASS — every screen opens with focus.
-- PASS — indicator visible for keyboard/pad (`.kbd :focus`, `.pad :focus`; board cursor).
-- PASS — 3 px ring + 3 px dark gap (≥ 3:1 on water 9.3:1 and on sand 14.6:1 via the dark gap).
-- PASS — fully operable by arrows/Enter/Esc and by pad (whole level played by keyboard in play4, by pad swaps in play4).
-- PASS — spatial navigation reaches every element.
-- PASS — focus order follows the visual order.
-- PASS — focus moves to a neighbour when an element disappears (shop re-render keeps focus on the same/next Buy).
-- PASS — modal focus kept inside.
-- PASS — focus returns to opener.
-- PASS — destructive dialog focuses safe option.
-- PASS — lists wrap, grids don't.
-- PASS — same mappings everywhere (one action map for keys and pad).
-- PASS — back closes one layer.
-- FAIL→FIXED — legend in the same place (see menus).
-- PASS — prompts switch live (pad ↔ keyboard legend; hammer hint).
-- PASS — no stick-driven cursor.
-- PASS — mouse + controller together keep focus (play4).
-- PASS — controller works with no setup.
-- N/A — text entry.
-- PASS — navigation recomputed live on layout changes.
-- PASS — opening press can't activate the new screen.
-- PASS — input during transitions kept (screens are interactive during their 220 ms entrance; board queues one swap).
-- PASS — ≤ ~6 presses to cross a screen.
-- FAIL→FIXED — switching input moves nothing and the first press hits its target: legend push measured 7–44 px; now 0 px, first click after keyboard selected the expected pebble (play2).
+- **PASS**: every screen opens focused.
+- **PASS**: indicator visible.
+- **PASS †**: indicator 3px plus gap, ≥ 3:1.
+- **PASS**: fully operable by digital input. b.js played everything by keyboard: settings, map, claim, start popup, quick buy, the Esc chain, Hammer by "1", swaps by arrows + Enter, both offers, and the win.
+- **PASS**: every element reachable.
+- **PASS**: focus order follows the visual order.
+- **PASS**: a defined neighbour when an element disappears.
+- **PASS**: modal focus kept inside; focus returns to the opener; destructive dialogs open on the safe option.
+- **PASS**: lists wrap, grids don't; same mappings everywhere; Back closes one layer.
+- **PASS, with exception**: legend in a constant place (see menus).
+- **PASS †**: prompts switch live; mouse and pad together work; pad works with no setup.
+- **PASS**: no stick-driven cursor.
+- **N/A**: text entry.
+- **PASS**: navigation rebuilt on layout change.
+- **FAIL→FIXED**: the press that opened something can't activate something on it. A claim repeat used to activate Go (see reward-claim).
+- **PASS**: input during transitions kept.
+- **PASS**: ≤ 6 presses to cross a screen.
+- **PASS**: switching input moves nothing (desktop and tall touch screens).
 
 ### cross-cutting/responsive
-- PASS — safe-area insets.
-- FAIL (open) — gesture zones: the board starts 16 px from the screen edges, inside Android back-swipe zones; widening the margin shrinks pebbles further. See Open questions.
-- PASS — aspect range 16:9 … 21:9 phones, 4:3, 16:10, 16:9, 21:9, 32:9 (sweep3).
-- PASS — ultrawide cap.
-- N/A — TV title-safe and 10-foot sizing.
-- PASS — handheld 1280×800 checked.
-- PASS — anchored layout.
-- FAIL→FIXED (menus) / FAIL (open, board at 320 px) — touch targets ≥ 48: menu controls fixed; 8×8 board cells are 36 px on a 320 px phone (44.7 px at 390).
-- PASS — frequent actions low (tray, board), rare high (pause).
-- PASS — nothing critical under thumbs.
-- PASS — UI scale with layouts surviving 200% (after fixes).
-- PASS — rotation/resize: portrait ↔ landscape layouts, map re-renders on resize.
-- PASS — defaults from device.
-- FAIL→FIXED — smallest text (see any-screen).
-- N/A — sliced panels.
-- PASS — nothing depends on hover.
-- PASS — swipe has a tap-tap alternative (and keyboard/pad).
+- **PASS**: safe-area insets.
+- **FAIL (open) †**: gesture zones.
+- **PASS**: aspect range (d.js, d2.js).
+- **PASS**: ultrawide cap.
+- **N/A**: TV.
+- **PASS**: 1280×800 checked.
+- **PASS**: anchored.
+- **FAIL (open)**: board cells at 320×568 are 27px. Menu controls are all ≥ 48px.
+- **PASS**: frequent actions low, status high; thumbs clear.
+- **PASS**: largest UI scale survives. At 200% text on phones the game screen scrolls (by 104px at 390×844, 394px at 320×568) rather than shrinking the board below `min(62vw, 240px)`. Nothing overlaps or clips (f.js).
+- **PASS**: rotation and resize (1-column map at 320@200%).
+- **PASS †**: defaults from the device.
+- **PASS**: smallest text.
+- **N/A**: sliced panels.
+- **PASS**: nothing depends on hover; gestures have tap alternatives.
 
 ### cross-cutting/no-overlap
-- FAIL→FIXED — sibling intersection: none in sweep3 except intentional ones (booster count badges overhanging their tile corner; sticky settings footer over scrolled rows).
-- PASS — repeated at narrowest/widest.
-- FAIL→FIXED — at 200% text: map Play button, map "Next" tag (nodes now scale with text and the map drops to 2 columns when needed), HUD title, confirm buttons, bag heading — fixed.
-- FAIL→FIXED — doubled strings: chips, shop buy button and shortfall note, bag cell names, bag heading — fixed with wrap.
-- FAIL→FIXED — containers from content (map panel is now flex-wrap; dialog button rows auto-fit).
-- PASS — hit areas don't intersect.
-- FAIL→FIXED — no text outside containers (same fixes).
-- N/A — stacked marks.
-- PASS — reserved widths for numbers.
-- PASS — declared layers: stage < scrim 40 < dialogs 41 < flash 50 < fx 55 < boot 80.
-- N/A — tooltips.
-- FAIL→FIXED — nothing covers the focused element (settings Done).
-- PASS — one modal at a time.
-- FAIL→FIXED — toasts in a reserved lane away from controls: they covered the score bar and the shop's first offer; toasts removed, messages now live in the HUD lane, inline notes, or the legend strip ("Controller connected").
-- FAIL→FIXED [look] — toasts covered text (`p1-07`, `p1-09`, `p1-20`); now there are none.
-- FAIL→FIXED — nothing pressable moves when the legend or a late font appears (legend and font gate fixes).
-- PASS — score floats appear at the first cleared cell of each step, rise and fade (cascade steps land in different places).
-- FAIL→FIXED — particles over controls: win confetti kept falling over the result buttons; confetti now fades when the result screen opens.
-- PASS — safe area.
-- PASS — thumbs.
-- N/A — HUD covering a character/reticle.
+- **PASS**: no sibling overlap except the intended count badges (scans `[]` in a.js; d2.js `{}`).
+- **PASS**: checked at the narrowest and widest.
+- **FAIL→FIXED**: three overlaps at 200% text.
+  1. 320px map nodes ran off screen. The map can now drop to 1 column.
+  2. The HUD level name hit the moves box. Goals now have their own row, plus the container query (f.js: `lvlOverMoves:false` at 320, 390 and 844).
+  3. The board collapsed to one visible row (f shot). It now has a minimum height, and the screen scrolls instead.
+- **FAIL→FIXED**: doubled strings widened `#app` past the viewport. Fixed with `minmax(0,1fr)`; d2.js re-run clean.
+- **PASS**: containers sized from content; hit areas don't intersect; no text outside its container.
+- **N/A**: stacked marks.
+- **PASS**: reserved widths; declared layers.
+- **N/A**: tooltips.
+- **PASS**: nothing covers focus; one modal at a time; notices in reserved regions.
+- **PASS [look]**: no toasts.
+- **PASS, see menus**: nothing pressable moves when the legend or a font appears.
+- **PASS †**: score floats offset.
+- **PASS**: particles don't cover controls; safe area; thumbs.
+- **N/A**: character or reticle.
+- **PASS [look]**: dim layer covers the full screen.
 
 ### cross-cutting/colour
-- FAIL→FIXED — palette defined, every colour from it: stray hexes (#1d5560, #29474d, #1b363c, #ffe3e8, #fff7e0, #ffe7a3, #f7d9c4, #d4eadf, #d8e4f7, #86c2bf, #8a3c17, #1f5e47, #24497d) are now tokens; gold and kelp ramps extended (gold 6, kelp 5, coral 6 shades; tide 12+).
-- PASS — meaning table with collisions (brief).
-- PASS — budget: tide neutral + coral + gold + semantic rose/kelp per screen.
-- PASS — highest saturation on interactive (coral, pebbles) and reward (gold).
-- PASS — body ≥ 4.5:1, large ≥ 3:1.
-- PASS — measured on the worst background (gradient top #1d5560).
-- FAIL→FIXED — control edges ≥ 3:1: tertiary buttons (pause, back, Map) and empty booster tiles were 1.3–1.7:1 against the water; added a 2 px tide-400 outline (3.4–6:1). Locked map nodes also outlined.
-- PASS — no meaning by colour alone.
-- PASS — two-sided coding coral vs kelp (orange vs blue).
-- N/A — rarity.
-- PASS — disabled ≥ 3:1 with lock/text.
-- PASS — state contrast rises (hover brighter, pressed darker/down, focus ring).
-- PASS — neutrals tinted teal; no pure black/white surfaces.
-- PASS — secondary text tinted.
-- PASS — gradients tied to light (water glow from above, glossy pebbles) and reward (gold fill).
-- PASS — ramps shift hue (tide cool when dark, greener when light).
-- PASS [look] — greyscale keeps hierarchy (`p5-game-grey.png`).
-- PASS — shadows tinted.
-- PASS — accent not indigo.
-- PASS [look] — palette from the tide-pool world.
-- PASS — high contrast changes tokens.
+- **PASS**: every new rule uses palette tokens only.
+- **PASS**: meaning table with collisions listed; per-screen budget.
+- **PASS**: highest saturation on interactive and reward elements.
+- **PASS**: contrast measured on the worst real background (glow `#1d5560`: 5.62).
+- **PASS**: control edges ≥ 3:1.
+- **PASS**: no colour-only meaning; orange vs blue.
+- **N/A**: rarity.
+- **PASS**: disabled text ≥ 3:1 with a second cue; state contrast rises; neutrals tinted; secondary text tinted; gradients have a meaning; ramps shift hue; shadows tinted; accent not indigo.
+- **NOT VERIFIED [look]**: greyscale screenshot of the new screens. Not taken this round. Task states don't depend on hue: they differ by control and by row lightness.
+- **PASS [look]**: palette from the world.
+- **PASS †**: colour options change tokens.
+- **FAIL→FIXED**: the primary hue appears on no panel, frame or badge. The current-node disc was coral and is now kelp. A search of every `coral` use leaves only `.btn.primary` and the red pebble gem colour.
 
 ### cross-cutting/never-stuck
-- PASS — every press acknowledged < 100 ms.
-- FAIL→FIXED — indicator matches the wait (font gate spinner).
-- FAIL→FIXED — delayed 250 ms, held ≥ 400 ms.
-- PASS — in-flight controls ignore presses (buy lock, board busy queue).
-- N/A — busy buttons.
-- PASS — purchases/confirms can't fire twice.
-- PASS — heavy work small and synchronous (grid generation < 1 ms; no frame stalls seen).
-- NOT VERIFIED — [look] spinner keeps moving for the whole load (CSS animation on the compositor; only still screenshots taken).
-- PASS — full-screen load has motion and a line saying what is happening; progress bar N/A (< 10 s).
-- PASS — no wait can exceed 10 s (font wait capped at 1.5 s).
-- PASS — the only network wait (fonts) times out at 1.5 s and the game continues with fallback fonts.
-- PASS — screen change starts on the press.
-- PASS — input during waits: one swap queued, presses during resolution fast-forward, no burst replay.
-- PASS — opening press guard.
-- PASS — saving is synchronous and silent; failures shown inline.
-- FAIL→FIXED — late content doesn't move controls (font gate).
-- PASS — failed font load stops the spinner and shows the game.
-- PASS — empty not shown while loading.
-- N/A — skeletons.
-- PASS — no animation blocks input.
-- PASS — next-tick response in gameplay (swap animation starts in the press handler).
+- **PASS**: acknowledged < 100 ms.
+- **PASS †**: indicator matches the wait; delayed and held.
+- **PASS**: in-flight controls ignore presses; purchases and claims fire once.
+- **N/A**: busy buttons.
+- **PASS**: heavy work is small. Music is scheduled by a 100 ms lookahead.
+- **NOT VERIFIED [look] †**: the spinner keeps moving through the whole load.
+- **PASS †**: full-screen load has motion and a line; no wait over 10 s; the font wait times out.
+- **PASS**: screen change starts on the press.
+- **PASS**: input during waits. A claim repeat is ignored, not replayed.
+- **PASS**: opening-press guard.
+- **PASS**: saving is silent, with an inline line on failure.
+- **PASS**: late content doesn't move controls.
+- **PASS †**: a failed load stops its indicator.
+- **PASS**: no empty while loading.
+- **N/A**: skeletons.
+- **PASS**: no animation blocks input; next-tick response in gameplay.
 
 ### cross-cutting/localisation
-- FAIL→FIXED — containers sized for growth (doubled-string sweep).
-- PASS — no baked text.
-- PASS — English only ships; Fredoka/Nunito with system fallbacks.
-- N/A — stacked marks / Vietnamese / Thai.
-- N/A — CJK line breaking.
-- PASS — ≤ 80 glyphs per line (46–60ch caps).
-- PASS — `Intl.NumberFormat`.
-- FAIL→FIXED — number + unit on one line.
-- PASS — overflow policy per element; numbers never truncate.
-- FAIL→FIXED — no auto-shrink across siblings (booster names).
-- N/A — right-to-left.
-- NOT VERIFIED — optical centring with fallback fonts (measured for Fredoka only; fallback appears only if fonts fail to load).
-- N/A — subtitles.
-- PASS — 200% text with doubled strings (sweep3).
-- PASS — confirm copy names object + consequence.
+- **PASS**: growth (doubled sweep including tasks, start, offer, quick buy).
+- **PASS**: no baked text; fallbacks.
+- **N/A**: stacked marks; CJK.
+- **PASS**: ≤ 80 glyphs per line; `Intl.NumberFormat`.
+- **FAIL→FIXED**: number and unit on one line.
+- **PASS**: overflow policy; no auto-shrink.
+- **N/A**: RTL.
+- **NOT VERIFIED †**: optical centring with fallback fonts.
+- **N/A**: subtitles.
+- **PASS**: 200% text with doubled strings.
+- **PASS**: confirm copy names object and consequence.
 
 ### cross-cutting/motion-timing
-- PASS — 90 ms press, 220 ms dialogs/screens, menus ≤ 500 ms.
-- PASS — interruptible, non-blocking.
-- PASS — feedback < 100 ms.
-- PASS — UI entrances from .94 scale / 12 px offset with opacity.
-- PASS — ease-out entrances.
-- PASS — exits faster (150/140 vs 220).
-- PASS — focus moves and sliders not animated.
-- N/A — popovers.
-- PASS — win stars stagger once per result.
-- PASS — no layout-read sizes animated (bar fill is absolutely positioned); no always-on idle animation (rAF loops draw nothing when idle).
-- PASS — durations/easing/property/interrupt stated (brief).
-- PASS — UI timers real time.
-- PASS — state changes on the action frame (moves, coins, inventory).
-- PASS — overshoot small (1.13–1.22 pops, settle).
-- PASS — each event class has its own sound/haptic.
-- PASS — haptics: tick, thump, double pulse.
-- FAIL→FIXED — repeated sounds varied: pitch varied ±3% but always one timbre; pick/swap now alternate waveforms and clears pick from three overtone ratios; rate limits 45–60 ms kept.
-- NOT VERIFIED — [look] sound on the frame of contact (cannot listen headless).
-- PASS — strength follows importance (tiers).
-- PASS — motion never moves a target about to be pressed (board shake ≤ 3 px at default, only after specials).
-- PASS — at most one idle loop (none).
-- FAIL→FIXED — screen doesn't change by itself while reading: toasts appeared over the shop/score bar; removed.
-- FAIL→FIXED — loading indicator delay/hold (font gate).
-- PASS — reduced motion: every move becomes a fade, no confetti/shake/ripple, coins appear without flying (`p4-07`).
+- **PASS**: durations by type; interruptible; feedback < 100 ms; entrances from .94 with ease-out; faster exits; high-frequency actions not animated.
+- **N/A**: popovers.
+- **PASS**: stagger plays once.
+- **PASS**: no animated size that layout reads; no idle visual loop.
+- **PASS**: every transition stated (brief).
+- **PASS**: UI timers on real time (the task clock uses `Date`).
+- **PASS**: state changes on the action frame.
+- **PASS**: small overshoot.
+- **PASS**: each event class has its own sound (claim, goal complete, deny, music duck).
+- **PASS †**: three haptic patterns; repeated sounds varied.
+- **NOT VERIFIED [look]**: sound lands on the contact frame.
+- **PASS**: strength by importance.
+- **PASS**: no target moves under the player (task reorder waits until the screen is re-opened).
+- **PASS**: ≤ 1 idle loop.
+- **PASS**: the screen doesn't change while the player reads it.
+- **PASS †**: loading delay and hold.
+- **PASS**: reduced-motion replacements (e.js).
 
 ### cross-cutting/anti-slop
-- PASS — direction written (brief).
-- PASS [look] — not a dashboard.
-- PASS — no emoji.
-- PASS — accent coral, not indigo.
-- PASS — fonts chosen (Fredoka/Nunito).
-- PASS — no placeholders (range inputs and toggles styled; `window.__sim` is an unused tuning helper, invisible).
-- PASS — not everything in a card (title, map, HUD, results are open layouts).
-- PASS — no uniform grid of identical cards (see panel-card).
-- PASS — well under 70% centred text.
-- PASS — spacing/radius vary by meaning.
-- PASS — not rounded-rect + shadow on everything (text, bar, map path, pill, legend have none).
-- PASS — dark water theme is the declared direction, with no neon glow.
-- PASS — no gradient text.
-- PASS — no blurred glass.
-- PASS — no stretched sprites.
-- PASS — no generated images.
-- PASS — no accent stripes.
-- PASS — result tally is a definition list, not big-number cards.
-- PASS — backgrounds tinted, never pure black/white.
-- PASS [look] — not ivory/serif default.
-- PASS — copy specific ("Gathering pebbles…", "Wash the board…").
-- PASS [look] — squint test.
+- **PASS**: direction written; no emoji; coral accent; chosen fonts.
+- **PASS [look]**: not a dashboard.
+- **PASS**: no placeholders; not everything in a card; no uniform grid; under 70% centred text; varied spacing and radius; not rounded-rect + shadow everywhere.
+- **PASS**: no neon; no gradient text; no glass; no stretched sprites; no generated art; no accent stripes; no big-number cards; no pure black or white.
+- **PASS [look]**: not ivory and serif; squint test.
+- **PASS**: game-specific copy.
 
 ### cross-cutting/accessibility
-- PASS — no information by colour alone.
-- PASS — contrast.
-- PASS — orange vs blue.
-- PASS — flashes ≤ 1 per event, board flash throttled to ≥ 450 ms apart (< 3/s).
-- PASS — reduced motion option replaces motion with fades.
-- PASS — shake and flash sliders to 0 (bob/blur N/A).
-- PASS — haptics switch + strength.
-- FAIL→FIXED — critical cues through two senses: low moves had no sound (now sound + haptic + text); everything else already had sound + visual.
-- PASS — reachable before play.
-- N/A — subtitles (no speech).
-- N/A — subtitle length.
-- N/A — subtitle size.
-- FAIL→FIXED (keyboard) / FAIL (open, controller) — full remapping.
-- N/A — holds.
-- N/A — hold-to-confirm.
-- PASS — single separate presses (swipe has tap-tap alternative).
-- FAIL→FIXED — 200% text without clipping (sweep3).
-- PASS — high contrast.
-- PASS — colour options change colours.
-- PASS — volume split by category (game / menu; no music or voice exist).
-- PASS — no timers outside gameplay now (toasts removed; undo no longer expires).
-- PASS — settings persist.
+- **PASS**: no colour-only info; contrast; orange vs blue.
+- **PASS †**: flashes under 3 per second.
+- **PASS**: reduced motion (e.js).
+- **PASS †**: shake and flash sliders.
+- **PASS**: Vibration switch plus strength slider.
+- **PASS**: critical cues through two senses.
+- **PASS**: reachable before play.
+- **N/A**: subtitles (3 items).
+- **FAIL (open) †**: pad remap.
+- **N/A**: holds; hold-to-confirm.
+- **PASS**: single presses; 200% text.
+- **PASS †**: high contrast; colour options.
+- **PASS**: volume by category plus a master Sound switch.
+- **N/A (skill notes)**: timers outside gameplay. The daily reset isn't an action time limit, and the offer has no timer.
+- **PASS**: settings persist.
+- **PASS**: perception barriers fixed before assists; boosters are optional.
 
 ### moments/any-moment
-Hold back: puzzle genre is information-first, so clarity outranks impact; nothing repeats many times a second.
-- PASS — feel statement (brief).
-- PASS — four tiers, each adding a layer (brief).
-- PASS — visible/audible change next tick (< 100 ms).
-- PASS — layers in order: pose (lift/overshoot), reaction (pop), effect (sparks/beam), audio, haptic, camera (shake), time (fast-forward), interface (float/lane).
-- PASS — impact layers on contact; floats trail.
-- FAIL→FIXED — every event has a sound: low-moves warning was silent; added.
-- FAIL→FIXED — repeating sounds varied by pitch and timbre (see motion-timing).
-- PASS — eased, overshooting, nothing linear (except the spinner rotation).
-- PASS — effects stay readable (sparks small, beams brief).
-- PASS — control never taken beyond commitment; input buffered.
-- PASS — named buffer: `G.queued` (one swap during resolution) + fast-forward.
-- N/A — grace windows (not time-critical).
-- PASS — forgiving input: swipe threshold 1/3 cell, whole-cell tap targets.
-- PASS — one decaying trauma value, applied squared.
-- PASS — directional offset, rotation ≤ .4° × amount.
-- PASS — full-screen flash/confetti only on win.
-- PASS — traces/reactions: falling pebbles bounce, neighbours highlight on pick, board ripples on win.
-- PASS — shake, flash, haptics multiplied by settings (camera motion N/A).
-- Player toggles: shake 0–100 ✓, flash 0–100 ✓, haptics on/off + strength ✓, reduced motion ✓.
+Hold back: information-first puzzle; nothing repeats many times a second.
+- **PASS**: feel statement; four tiers; next-tick change; layer order; impact on contact.
+- **PASS**: every event has a sound (new: claim, goal, deny, quick buy, music duck).
+- **PASS †**: repeated sounds varied.
+- **PASS**: eased and overshooting; the board stays readable; control isn't taken beyond what the player committed to.
+- **PASS †**: buffer `G.queued`.
+- **N/A**: grace windows.
+- **PASS †**: forgiving input; one trauma value; directional shake.
+- **PASS**: full-screen effects only on the win; traces and reactions; settings multipliers.
+- Player toggles: shake ✓, flash ✓, haptics ✓, reduced motion ✓.
 
 ### moments/turn-based-puzzle
-- PASS — pick lifts (1.13 + raise) and marks valid neighbours (dashed).
-- PASS — commit lands with overshoot + swap sound.
-- PASS — effects resolve in order (distance-sorted stagger, creations one by one).
-- PASS — staggered clear, fall with bounce.
-- PASS — cascade escalates: +2 semitones per step (capped), more sparks from step 2, "Chain ×N" line.
-- PASS — input during resolution buffered and fast-forwards; auto speed-up after chain 3.
-- PASS — solved board ripples, confetti, fanfare.
-- PASS — invalid move: return, shake, dull sound, nothing lost (moves 17→17, play1).
-- PASS — losing soft, Retry first.
-- PASS — board readable (effects brief, notes only when the board is not playable).
-- PASS — information-first.
-- PASS — pitch per chain link with cap.
-- PASS — next tick.
-- PASS — no unskippable sequence > 1 s (any press fast-forwards; win beat skippable).
-- Player toggles: animation speed ✓, flash ✓, haptics ✓.
+- **PASS †**: pick, commit, ordered resolution, staggered clear, escalation, pitch steps.
+- **PASS**: input buffered; solved board ripples.
+- **PASS**: invalid move, nothing lost (a.js: moves 17 → 17, lane says "No match: a swap needs 3 in a row").
+- **PASS**: losing is soft, with the way back first (declinable offer, text Give up, Try again focused).
+- **PASS**: board readable; information-first; next tick; no unskippable sequence > 1 s.
+- Player toggles: speed ✓, flash ✓, haptics ✓.
 
-### moments/pickup-currency-levelup (chain counter, coins)
-Hold back: routine coins get small feedback; no level-ups.
-- N/A — idle pickups / magnet radius.
-- PASS — coins pop at the counter (bump).
-- PASS — rising blips per coin, capped at 10 steps.
-- PASS — counter reacts when the first coin lands.
-- PASS — coins burst outward then home in.
-- PASS — staggered arrivals 70 ms apart, rising pitch.
-- N/A — XP.
-- N/A — level-up.
-- N/A — level-up burst.
-- N/A — choice screen.
-- PASS — chain counter pops with rising pitch.
-- N/A — combo timeout (cascades are automatic).
-- N/A — combo break.
-- PASS — counters tabular.
-- PASS — coin sounds limited to the group.
-- PASS — pickup effects hide nothing.
-- Player toggles: flash ✓, haptics ✓, reduced motion → counter updates without fly ✓.
+### moments/pickup-currency-levelup (chain, coins, task rewards)
+- **N/A**: idle pickups; XP and level-up (4 items); combo timeout and break.
+- **PASS**: coins pop at the counter; rising, capped blips; counter reacts on arrival (a04/a05); burst then home; staggered arrivals.
+- **PASS †**: chain pops.
+- **PASS**: tabular counters; rate-limited; nothing hidden.
+- Player toggles: flash ✓, haptics ✓, reduced motion → counter highlight ✓ (e.js).
 
-### moments/purchase-build-open (shop)
-- PASS — affordability before, price state after (re-rendered).
-- PASS — buy sound + pill drains.
-- PASS — bought item art bumps; "N in bag" bumps (rarity N/A).
-- N/A — build ghost, placement, rapid placement.
-- N/A — chest, chest repeat.
-- N/A — door, checkpoint.
-- PASS — saving doesn't block.
-- PASS — failed purchase says what is missing (inline).
-- PASS — item granted before animation.
-- N/A — reveal skip.
+### moments/purchase-build-open (shop, quick buy, continue)
+- **PASS**: affordability shown before, price updated after (offer 60 → 120; b.js).
+- **PASS**: buy sound and the pill drains (540 → 420).
+- **PASS**: the item reacts (pick selected and bumps; shop art bumps).
+- **N/A**: build ghost, placement, rapid placement, chest (3 items), door, checkpoint, reveal skip.
+- **PASS**: save doesn't block; a failed buy says what is missing (c.js); granted before the animation.
 - Player toggles: flash ✓, haptics ✓, reduced motion ✓.
 
 ### moments/win-lose
-- PASS — decisive beat: 0.9 s freeze with note, flash, ripple, fanfare (no music track exists).
-- PASS — input guard on the banner/result.
-- PASS — one flash.
-- FAIL→FIXED — results sequenced and skippable without skipping past them (see level-result).
-- PASS — losing shorter (0.65 s) and softer.
-- PASS — differ by title, sound, icon.
-- PASS — top tier only here.
-- PASS — fixed-time totals.
-- PASS — beats.
-- FAIL→FIXED — any press completes the sequence (only completes now).
-- PASS — rewards granted first.
-- PASS — no > 1 s without skip.
+- **FAIL→FIXED**: the decisive moment. The freeze, flash, ripple and fanfare were there; the music change wasn't, because there was no music. Music now ducks on the win.
+- **PASS**: input guard; one flash; results in sequence and skippable (e.js); losing shorter and softer; title, sound and icon differ; top tier only here.
+- **PASS**: fixed-time totals; beats; any press completes; rewards first; no more than 1 s without a skip.
 - Player toggles: flash ✓, shake ✓, haptics ✓, reduced motion ✓.
 
 ---
 
-## 3. Re-check after fixes
-- `play1.py` (phone, touch → keyboard → touch): no toasts, lane messages, win summary; no page errors; only Google Fonts requests.
-- `play2.py` (desktop, mouse → keyboard → mouse): layout shift on input switch `{}` both ways; first click after the switch selected the expected pebble; fail screen + "Use +5 Moves" by keyboard.
-- `play3.py` (sweep): 320×568, 390×844, 844×390, 1024×768, 1280×800, 1920×1080, 2560×1080, 3840×1080 × text 100/200% × every screen × doubled strings: see `audit/sweep3.txt`.
-- `play4.py` (pad, reduced motion, storage blocked, double-buy, latency, Enter during result): all as listed above.
-- `play5.py` (cap-height centring via font metrics, number extremes, greyscale, key remap + persistence).
-- `play6.py` (font loading gate; tap during the win summary).
+## 3. Report
 
-## 4. Open questions (choices for the owner)
-1. Pebble size on 320 px phones: an 8×8 board gives 36 px cells (44.7 px at 390). Options: 7×7 board on narrow screens, or accept.
-2. Edge gesture zones: the board starts 16 px from the screen edge; a wider margin protects Android back-swipe but shrinks pebbles.
-3. Controller remapping: keyboard keys are now remappable; the pad (A/B/X/Y/RB/Start) is fixed.
-4. Whole-pixel icon positions: icons are whole-pixel sized but flex centring places some at fractional x; fixing needs per-element rounding.
-5. There is no music, so there is no music volume and no "music changes" on win; add a track or keep it sound-effects only.
-6. Sound timing and haptics could not be heard or felt in a headless browser.
+**Checklists run:** ui/any-screen, hud, menus, settings, popup-dialog, shop-purchase, inventory-lists, reward-claim, level-result, loading-empty-error, tutorial-ftue; components/button, text-and-numbers, icon, panel-card, controls, bar-meter-timer; cross-cutting/accessibility, anti-slop, colour, input-and-focus, localisation, motion-timing, never-stuck, no-overlap, responsive; moments/any-moment, turn-based-puzzle, pickup-currency-levelup, purchase-build-open, win-lose.
+
+**Fixed during audit:**
+
+Rules from the checklists:
+- **Score bar:** it printed "score / goal" while the fill ran to the 3-star mark. It now prints the score only.
+- **Item counts:** one top-right badge everywhere, gold "+" at zero, a check when done.
+- **Map current node:** it was coral (the primary hue); now kelp.
+- **Empty result stars:** now recesses instead of grey outlines.
+- **"+" badge contrast:** 3.86 → 7.66.
+
+Bugs found while playing:
+- **Claim repeat:** a double Enter on Claim opened the next row's Go. Go is now covered by the claim lock.
+- **Focus return:** focus didn't come back to the map chip after Bag, Shop or Tasks.
+- **Class clash:** the gem art class collided with the board's `.gem` class.
+- **Gift row:** its label showed before its value.
+
+Layout at large text and long strings:
+- **Doubled strings:** they widened the app grid past the viewport.
+- **320px map at 200%:** nodes ran off screen.
+- **HUD at 200%:**
+  - The level name broke letter by letter and hit the moves box.
+  - The board collapsed to one visible row.
+- **Split numbers:** star thresholds and the reset clock could split across lines.
+- **Task rows:** the action wrapped under the text.
+- **Zero pick label:** it read "50 to buy".
+- **Goal chips:** they were cards inside a card.
+
+**Not verified (needs a human look or listen):** sounds landing on contact; music feel and level; haptics; spinner motion; optical centring with fallback fonts; a greyscale pass of the new screens.
+
+**Not applicable:** attack-melee, attack-ranged, hit-landed, take-damage, death-respawn, block-parry-charge-ability, jump-land-dash (no such events). Within the checklists: subtitles, TV, rarity, odds, real money, skill tree, leaderboard, drag and drop, cooldowns, health, energy, XP and level-up, chests and doors, login calendar and streak.
+
+**Open questions (yours to decide):**
+1. **Board cell size on small phones.** At 320×568 the board is height-limited to 27px cells now that goals have their own HUD row. It is 42.8px at 390×844, and was 36px at 320 in the previous build. Options: a 7×7 board on short screens, goals moved beside moves, or accept.
+2. **200% text on phones.** The game screen scrolls (104px at 390×844) rather than shrinking the board further.
+3. **Legend on short touch screens.** On touch screens 640px tall or less, the reserved legend strip appears only on the first key or pad press, which shifts the layout once. This trades the "nothing moves on device switch" rule for board size.
+4. **Gold means two things.** Gold is both "earned" and the "+" get-more sign. The skill only bans the primary colour for get-more; a third hue would break the one-accent budget.
+5. **Several Claim buttons.** If several tasks are claimable, several coral Claims show at once.
+6. **Continue price.** It rises 60 / 120 / 180 coins within one try of a level.
+7. **Back on the continue offer.** The first Back focuses Give up and the second gives up. A literal "Back closes the dialog" would lose the run in one press.
+8. **Still open from the previous audit †:** controller remapping, the gesture-zone margin, fractional icon positions.

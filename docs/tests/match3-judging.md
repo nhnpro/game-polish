@@ -61,3 +61,42 @@ controller remapping, music.
 
 Files: `match3/index.v1.html` + `audit.v1.md` (first build),
 `match3/index.html` + `audit.md` (after the second pass).
+
+## Third build: after the Behance lessons (2026-11-27)
+
+The skill gained 10 rules and 2 amendments from a study of seven
+casual-mobile UI case studies. A fresh agent reworked the game with
+only the skill and a screen list (adding a level-start popup, an
+out-of-moves continue offer, star results, daily tasks and settings
+toggles). It was not told the new rules.
+
+Judged by hand at 390 × 844, playing real moves:
+
+- Followed without prompting: level-start popup puts goals before
+  boosters and ends in Play; the continue offer names "+5 moves",
+  shows the price and wallet, states what giving up loses, runs no
+  timer and has a full-width "Give up" in the lower half; tasks show
+  Claim / Go / a dimmed tick and sort the claimable row first; empty
+  stars are recesses of the same silhouette; the win recap matches
+  the HUD (score 4,920, goal ticked on both); one count position with
+  a gold "+" at zero; dim layer reaches every edge; toggles say On/Off.
+- Missed, and not covered by the skill: repeating Enter (the swap key)
+  through the last move bought the continue with all 60 coins. The
+  offer opened with focus on the paid button and only pointer presses
+  were guarded. New rule hierarchy-actions §19 (a popup that opens on
+  its own ignores input for 300–500 ms and key repeats, and its default
+  focus is on no spend or give-up choice). Fixed in the game: 73 Enter
+  presses through the moment it opens now leave coins at 60 and the
+  offer open; Down reaches "+5 moves", Tab reaches "Give up".
+- Missed, covered by the skill (typography-numbers §27): the
+  first-clear line left "gift" alone on its last line. Fixed with a
+  balanced wrap and a non-breaking space.
+
+Skill ambiguities the agent raised, for a later pass: several Claim
+buttons on one list versus one primary per screen; a score bar whose
+fill runs to star thresholds versus "fill equals the printed value";
+gold meaning both "earned" and "get more"; Back on a dialog whose
+closing loses the run.
+
+Files: `match3/index.v2.html` + `audit.v2.md` (second build),
+`match3/index.html` + `audit.md` (third build, with my two fixes).
