@@ -128,7 +128,8 @@ svg.pa{display:block;flex:none;overflow:visible} /* painted booster art: base, s
 }
 .btn::before{content:"";position:absolute;inset:2px 6px auto 6px;height:36%;border-radius:calc(var(--br, var(--r-m)) - 6px) calc(var(--br, var(--r-m)) - 6px) var(--r-s) var(--r-s);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.12));pointer-events:none}
 .btn .lbl{padding-top:0} /* measured: with the 4px lip excluded, caps sit 0.4px from the face centre (audit, pass 5) */
-.btn.primary{--face:var(--go-400); --face2:var(--go-600); --lip:var(--go-700); --ol:var(--go-900); min-height:60px}
+.btn.primary{--face:var(--go-400); --face2:var(--go-500); --lip:var(--go-700); --ol:var(--go-900); --txt:var(--go-900); min-height:60px}
+.btn.primary, .btn.primary .lbl{text-shadow:0 1px 0 rgba(255,255,255,.45)} .btn.primary > svg.i{filter:none} /* dark label on bright green: about 5:1 against #3cc81c, no outline needed */
 .btn.secondary{--face:var(--v-400); --face2:var(--v-600); --lip:var(--v-800)}
 .btn.tertiary{--face:var(--v-700); --face2:var(--v-800); --lip:var(--v-950)}
 .btn.tertiary::before{opacity:.45}
@@ -215,7 +216,7 @@ body.hub #tabbar{display:grid}
 .tab.home .ti svg.i{width:28px;height:28px}
 /* count badge: one look for every count in the game (white disc, dark digits, dark outline). Never red. */
 .tab .badge{position:absolute;top:-7px;left:calc(50% + 6px);min-width:min(1.5rem,24px);height:min(1.5rem,24px);padding:0 .3em;border-radius:var(--r-pill);background:#fff;color:var(--v-950);font:var(--fw-2) min(var(--fs-s),15px)/min(1.5rem,24px) var(--display);text-align:center;box-shadow:0 0 0 2px var(--v-950), 0 2px 0 2px var(--v-950)}
-.tab .badge.claim{background:var(--gold-300);color:var(--gold-800)} /* a claimable reward = earned = gold */
+/* every count badge is the white disc, including claimable tasks: one look for counts */
 /* keyboard / controller hints: drawn over the label row only, never laid out, so nothing moves */
 #tabhint{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 4px);height:24px;display:none;align-items:center;justify-content:center;gap:var(--s1) var(--s2);
   background:var(--bar-solid);color:#fff;font:var(--fw-1) var(--fs-s)/1 var(--body);pointer-events:none;white-space:nowrap;overflow:hidden}
@@ -283,7 +284,7 @@ body.hub #tabbar{display:grid}
 .goals.hudgoals{padding-top:12px;gap:var(--s2) var(--s4);flex-wrap:wrap} /* 12px clears the count badges above the tiles */
 .hudgoals .goal{width:3.25rem;height:2.5rem;justify-items:start;padding-left:3px} .hudgoals .goal svg.gemart{width:1.85rem;height:1.85rem} /* wide tile: the art sits left, the count badge covers only empty tile */
 .hudgoals .goal.score{width:auto;height:2.5rem;font-size:var(--fs-s);padding-left:var(--s2)}
-.hudgoals .goal.score:not(:only-child){display:none} /* with collect goals, the score target lives on the score row (value / goal, first star) */
+.hudgoals .goal.score{display:none} /* the score target lives only on the score row (value / goal), never twice */
 /* The message lane is a toast on the board's top edge: shown only while it has something to say, never laid out, never pressable. */
 .boardmain{position:relative}
 #s-game .boardmain.band{padding-left:max(calc(var(--s2) + var(--sl)), calc((100% - var(--cw)) / 2)); padding-right:max(calc(var(--s2) + var(--sr)), calc((100% - var(--cw)) / 2))}
