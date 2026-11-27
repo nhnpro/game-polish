@@ -129,3 +129,10 @@ For outline/plate treatments of text over gameplay see typography-numbers.
 **Check:** For each theme, list the colours of panels, frames and badges on screens with a primary button: none matches the button's hue.
 **Wrong → Right:** Green theme with a green Play on a green panel → green theme panels, with Play switched to the reserved orange in that theme or the panel shifted to teal.
 **Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed; convention unverified)
+
+## §19 Separate the foreground by lowering the background
+**Rule:** Characters, game pieces and interactive controls carry clearly more saturation than the scene or panel behind them, roughly twice its mean saturation (observed, unverified). When something fails to stand out, desaturate or darken the background. Do not brighten the foreground. The loudest "act now" colour appears on one element per screen at most.
+**Why:** Pushing the foreground each time something gets lost ends in a cast of neon fighting itself and a UI with nowhere louder to go. There is far more room at the bottom of the saturation range than at the top. A second attention-coloured element cancels the first.
+**Check:** Measure the mean saturation of the pieces or controls against the background behind them. The foreground is clearly higher, about double. Look at the change history for any separation fix: it lowered the background. Count elements in the attention colour on each screen: at most one.
+**Wrong → Right:** Gems lost on a vivid purple board, fixed by adding glow and brightening the gems → board darkened and desaturated until the gems separate, with the glow removed; only the Play button uses the attention gold.
+**Source:** https://blog.makko.ai/game-art-bible-template/

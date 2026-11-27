@@ -2,6 +2,8 @@
 
 Use when: always, last. This is the check for the recognisable marks of machine-made UI.
 
+- [ ] [look] Each element type (button, tab, toast, tooltip, modal, panel, slot) has its own look; none stands in for another. (visual-language §18)
+- [ ] [look] Radius, outline weight, light direction, text sizes (about 3) and weights (2) and the attention colour are written values, used on every screen. (visual-language §19)
 - [ ] [value] A design direction was written down before building: the world, the materials, the palette roles, the type roles. (slop-tells §1)
 - [ ] [look] The screen could not pass as a business dashboard or a generic app. (slop-tells §3)
 - [ ] [value] No emoji or text symbols stand in for icons. (slop-tells §2)

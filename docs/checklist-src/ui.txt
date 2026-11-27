@@ -81,7 +81,7 @@ l The menu does not look like a web page or dashboard | slop-tells 3
 
 @ ui/settings.md | Settings | you build an options or settings screen.
 + Also run: any-screen, controls, accessibility.
-v Settings cover the baseline set: volumes, subtitles, controls, sensitivity, UI scale, colour options, shake and motion, haptics | menus 2
+v Settings cover the baseline set: volumes, subtitles, controls, sensitivity, UI scale, colour options, shake and motion, haptics, and a frame-rate or quality option where hardware varies | menus 2
 v Settings are saved and survive a restart | menus 3
 v Settings are reachable before play | menus 4
 v Each setting has a one-line description | menus 5
@@ -153,6 +153,7 @@ v No offer appears during onboarding | mobile-patterns 10
 
 @ ui/inventory-lists.md | Inventory, grids, skill tree, map, leaderboard | you build item grids, lists, trees, maps or ranked tables.
 + Also run: any-screen, controls, icon, panel-card.
+v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
 v Inventory is a grid with sort and filter | menus 13
 v Item stats live in a fixed detail panel that updates on focus, not in a hover tooltip | menus 11
 v Stat comparison shows sign, arrow and colour together | menus 12

@@ -2,6 +2,8 @@
 
 Use when: always, before picking any colour and again at the end.
 
+- [ ] [value] When a piece or control fails to stand out, the background was lowered (desaturated or darkened), not the foreground brightened. (colour-contrast §19)
+- [ ] [value] The loudest act-now colour sits on one element per screen at most. (colour-contrast §19)
 - [ ] [value] The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it. (colour-contrast §14)
 - [ ] [value] A colour-meaning table exists (for example gold = premium currency, orange = danger), and every collision between contexts is listed with how it is kept apart. (colour-contrast §6)
 - [ ] [value] Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours. (colour-contrast §7)

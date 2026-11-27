@@ -2,6 +2,7 @@
 
 Use when: you add or restyle any button, tab or pressable tile.
 
+- [ ] [value] In greyscale, a disabled button cannot be mistaken for a secondary or quiet one. (states §4)
 - [ ] [value] The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px. (optical-alignment §1)
 - [ ] [value] With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side. (optical-alignment §5)
 - [ ] [value] A triangle, arrow or chevron inside the button is centred by its centroid, shifted toward its point, not by its bounding box. (optical-alignment §6)

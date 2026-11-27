@@ -118,3 +118,10 @@ typography-numbers.
 **Check:** Open each popup on a device or preview with safe areas: sample the colour at all four edges; each matches the dimmed colour. Tap at the very bottom edge: nothing behind the popup reacts.
 **Wrong → Right:** Overlay sized to the safe content area, leaving a bright strip under it → overlay anchored to the screen's four edges.
 **Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed defect, verified by pixel sampling; convention unverified)
+
+## §17 Content that continues past an edge shows that it does
+**Rule:** Any list, grid, map or panel whose content extends past its visible edge shows that more exists: a scrollbar or position indicator, an edge fade, or a row or item cut part-way at the edge. The cue disappears when the end is reached.
+**Why:** Without a cue, content below the fold is invisible, and a long list looks complete or truncated. On touch there is no hover scrollbar to reveal it.
+**Check:** Open each scrolling container with more content than fits. A cue is visible at the start. Scroll to the end and the cue at that edge is gone. A list that fits entirely shows no cue.
+**Wrong → Right:** A level map whose bottom row ends exactly at the panel edge, so players never learn it scrolls → the next row is shown half-cut under a soft fade, and the fade disappears at the last level.
+**Source:** https://blog.makko.ai/2d-game-ui-kit-checklist/

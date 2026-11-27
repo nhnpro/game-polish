@@ -116,6 +116,8 @@ v The loading indicator is delayed (150–300 ms), then held (300–500 ms), so 
 v With reduced motion on, each animation has a non-moving replacement | accessibility 1
 
 @ cross-cutting/anti-slop.md | Anti-slop pass | always, last. This is the check for the recognisable marks of machine-made UI.
+l Each element type (button, tab, toast, tooltip, modal, panel, slot) has its own look; none stands in for another | visual-language 18
+l Radius, outline weight, light direction, text sizes (about 3) and weights (2) and the attention colour are written values, used on every screen | visual-language 19
 v A design direction was written down before building: the world, the materials, the palette roles, the type roles | slop-tells 1
 l The screen could not pass as a business dashboard or a generic app | slop-tells 3
 v No emoji or text symbols stand in for icons | slop-tells 2
@@ -140,6 +142,7 @@ v Copy is specific to the game; no generic or repeated lines | slop-tells 26
 l Squint test: the most important thing on the screen is the first thing seen | hierarchy-actions 12
 
 @ cross-cutting/no-overlap.md | No overlap, no clipping | always, for any screen. Overlap shows up at the extremes, so each check is run there.
+v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
 v No two sibling elements' rectangles intersect, unless the overlap is drawn on purpose | layout-overlap 1
 v The overlap check was repeated at the narrowest and widest target aspect ratios | layout-overlap 2
 v The overlap check was repeated at 200% text and the largest UI scale | layout-overlap 3
@@ -164,6 +167,8 @@ v The HUD does not cover the character, the reticle or incoming threats | hud 4
 l Every dim or blocking layer covers the full screen, safe areas included | layout-overlap 16
 
 @ cross-cutting/colour.md | Colour choices | always, before picking any colour and again at the end.
+v When a piece or control fails to stand out, the background was lowered (desaturated or darkened), not the foreground brightened | colour-contrast 19
+v The loudest act-now colour sits on one element per screen at most | colour-contrast 19
 v The palette was defined before building: 8–10 greys and 5–10 shades of each primary and accent, and every colour used comes from it | colour-contrast 14
 v A colour-meaning table exists (for example gold = premium currency, orange = danger), and every collision between contexts is listed with how it is kept apart | colour-contrast 6
 v Each screen keeps to the budget: one dominant neutral, one or two accents, plus the fixed semantic colours | colour-contrast 7

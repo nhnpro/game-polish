@@ -2,6 +2,7 @@
 
 Use when: you add, pick, draw or resize any icon or button-prompt glyph.
 
+- [ ] [look] Painted icons use a base, one shadow and one highlight per material; details too small for the smallest size are colour, outlines match at display size. (icons §15)
 - [ ] [value] No emoji or text symbol is used as an icon. (icons §1)
 - [ ] [value] All icons come from one family in one rendering style. (icons §2)
 - [ ] [value] Line icons share one stroke width, one corner radius and one line-end style. (icons §3)

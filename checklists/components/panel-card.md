@@ -2,6 +2,8 @@
 
 Use when: you build any container: panel, card, tile, tooltip, dialog frame.
 
+- [ ] [look] The kit grid (element type by state) has every cell designed or marked dropped with a reason, and every screen is built from it. (visual-language §18)
+- [ ] [look] Panel, button in every state and one bar were built and checked before other screens, against written style values. (visual-language §19)
 - [ ] [value] A rounded element nested in a rounded container has radius = container radius − gap, never below 0. (radius-spacing §1)
 - [ ] [value] No child is rounder than its parent. (radius-spacing §3)
 - [ ] [value] Every radius comes from a named scale of 3–5 steps. (radius-spacing §4)

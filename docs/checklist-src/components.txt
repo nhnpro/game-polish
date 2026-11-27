@@ -1,4 +1,5 @@
 @ components/button.md | Button | you add or restyle any button, tab or pressable tile.
+v In greyscale, a disabled button cannot be mistaken for a secondary or quiet one | states 4
 v The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px | optical-alignment 1
 v With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side | optical-alignment 5
 v A triangle, arrow or chevron inside the button is centred by its centroid, shifted toward its point, not by its bounding box | optical-alignment 6
@@ -56,6 +57,7 @@ l Labels in a row share one baseline | optical-alignment 3
 v A label is quieter than the value it names | hierarchy-actions 14
 
 @ components/icon.md | Icon | you add, pick, draw or resize any icon or button-prompt glyph.
+l Painted icons use a base, one shadow and one highlight per material; details too small for the smallest size are colour, outlines match at display size | icons 15
 v No emoji or text symbol is used as an icon | icons 1
 v All icons come from one family in one rendering style | icons 2
 v Line icons share one stroke width, one corner radius and one line-end style | icons 3
@@ -79,6 +81,8 @@ l An empty star, heart or slot keeps the filled silhouette as a recess | icons 1
 v Counts on icons use the game's one count position, and zero uses the one get-more sign | typography-numbers 34
 
 @ components/panel-card.md | Panel, card and popup frame | you build any container: panel, card, tile, tooltip, dialog frame.
+l The kit grid (element type by state) has every cell designed or marked dropped with a reason, and every screen is built from it | visual-language 18
+l Panel, button in every state and one bar were built and checked before other screens, against written style values | visual-language 19
 v A rounded element nested in a rounded container has radius = container radius − gap, never below 0 | radius-spacing 1
 v No child is rounder than its parent | radius-spacing 3
 v Every radius comes from a named scale of 3–5 steps | radius-spacing 4

@@ -375,3 +375,8 @@ Every source cited in `reference/`, grouped by file. Labels such as
 - https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI
 - https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design
 - https://www.behance.net/gallery/241958545/Game-UI-Buttons-Casual-Mobile-Interface
+
+## Kit, art bible and checklist (2026-11-27)
+- https://blog.makko.ai/2d-game-ui-kit-checklist/
+- https://blog.makko.ai/game-art-bible-template/
+- https://checklist.gg/templates/game-ui-ux-checklist

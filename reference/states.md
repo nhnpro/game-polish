@@ -27,7 +27,7 @@ Contrast of disabled text: see colour-contrast. Press timing on touch: see touch
 ## §4 A disabled control says why and what unlocks it
 **Rule:** Show, inline or on focus/hover, the reason a control is disabled and the condition that enables it, plus a non-dimming marker such as a lock icon or label.
 **Why:** A silently greyed button is a dead end: the player presses it, nothing happens, and they do not know whether the game is broken or what to do next.
-**Check:** For every place a control is set non-interactive, find the reason string and the marker that go with it. On screen: every disabled control shows text such as "Requires level 12" or "Not enough gold: 40/100".
+**Check:** For every place a control is set non-interactive, find the reason string and the marker that go with it. On screen: every disabled control shows text such as "Requires level 12" or "Not enough gold: 40/100". In a greyscale screenshot, a disabled button cannot be mistaken for a secondary or quiet button: dimming alone is not a disabled state.
 **Wrong → Right:** Control set non-interactive at 50% opacity with no text → dimmed control with a lock icon and "Not enough gold: 40/100" under the label.
 **Source:** https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103 ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
 

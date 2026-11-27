@@ -4,6 +4,7 @@ Use when: you build item grids, lists, trees, maps or ranked tables.
 
 Also run: any-screen, controls, icon, panel-card.
 
+- [ ] [value] A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end. (layout-overlap §17)
 - [ ] [value] Inventory is a grid with sort and filter. (menus §13)
 - [ ] [value] Item stats live in a fixed detail panel that updates on focus, not in a hover tooltip. (menus §11)
 - [ ] [value] Stat comparison shows sign, arrow and colour together. (menus §12)

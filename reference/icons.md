@@ -101,3 +101,10 @@ see colour-contrast.
 **Check:** Show a 2-of-3 result and a partly full row of pips: the empty ones share the filled outline and read as recessed (darker inside, highlight at the bottom edge), and the count is clear in greyscale.
 **Wrong → Right:** Two gold stars and one flat grey star → two gold stars and one dark maroon star-shaped socket of the same size.
 **Source:** https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI (observed; convention unverified)
+
+## §15 Painted icons use few tones, and small details become colour
+**Rule:** Render painted icons and small sprites with a flat base, one shadow step and one highlight step for each material (about four tones at most, convention, unverified). Any detail too small to survive the smallest shipped size is shown as colour, not drawn as a shape. Outline weight is matched at the displayed size, so a large and a small source read equally heavy on screen. The outer outline is the darkest line.
+**Why:** Soft airbrushed gradients and fine drawn detail turn to mush at icon size, and icons drawn on different canvases end up with mismatched line weights once scaled.
+**Check:** Count the tones in one material region of each icon: four or fewer. Shrink each to its smallest shipped size next to its neighbours: no detail has turned to noise, and outlines look equally heavy. Trace the outer edge: it is closed and darker than every interior line.
+**Wrong → Right:** A coin icon with a twelve-step gradient and engraved text that blurs at 24 px, beside a gem with a thinner outline → a coin with base, shadow and highlight only, its engraving reduced to a darker ring, and outlines matched at 24 px.
+**Source:** https://blog.makko.ai/game-art-bible-template/

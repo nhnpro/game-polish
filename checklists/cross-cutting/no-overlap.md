@@ -2,6 +2,7 @@
 
 Use when: always, for any screen. Overlap shows up at the extremes, so each check is run there.
 
+- [ ] [value] A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end. (layout-overlap §17)
 - [ ] [value] No two sibling elements' rectangles intersect, unless the overlap is drawn on purpose. (layout-overlap §1)
 - [ ] [value] The overlap check was repeated at the narrowest and widest target aspect ratios. (layout-overlap §2)
 - [ ] [value] The overlap check was repeated at 200% text and the largest UI scale. (layout-overlap §3)

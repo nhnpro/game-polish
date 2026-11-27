@@ -11,11 +11,11 @@ Not covered here: how focus moves and looks, button and element states, text and
 **Source:** https://gameaccessibilityguidelines.com/basic/
 
 ## §2 Settings cover the baseline set
-**Rule:** Ship a settings screen that contains at least: separate volume sliders (master, music, effects, voice), subtitles on/off with size and background, control remapping, sensitivity, text/UI scale, colour-blind or colour-choice options, toggles for screen shake, camera motion and motion blur, a haptics toggle, and language.
+**Rule:** Ship a settings screen that contains at least: separate volume sliders (master, music, effects, voice), subtitles on/off with size and background, control remapping, sensitivity, text/UI scale, colour-blind or colour-choice options, a frame-rate cap or quality or battery-saver option where hardware varies, toggles for screen shake, camera motion and motion blur, a haptics toggle, and language.
 **Why:** These are the options players expect and accessibility guidelines list as basic. A player who cannot turn off shake or raise text size may be unable to play at all.
 **Check:** Tick each item in the list against the settings screen; every one is present and works.
 **Wrong → Right:** Settings with only "Music: on/off" and "Sound: on/off" → 4 separate volume sliders plus every item in the list above.
-**Source:** https://gameaccessibilityguidelines.com/basic/ ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117 ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101
+**Source:** https://checklist.gg/templates/game-ui-ux-checklist ; https://gameaccessibilityguidelines.com/basic/ ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117 ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101
 
 ## §3 Settings are saved
 **Rule:** Save every setting when it changes and restore it on the next launch.
