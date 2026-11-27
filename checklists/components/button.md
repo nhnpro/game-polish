@@ -2,6 +2,7 @@
 
 Use when: you add or restyle any button, tab or pressable tile.
 
+- [ ] [value] Label contrast is measured on the fill alone (outline and shadow do not count); on a bright face the label is dark. (colour-contrast §1)
 - [ ] [value] In greyscale, a disabled button cannot be mistaken for a secondary or quiet one. (states §4)
 - [ ] [value] The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px. (optical-alignment §1)
 - [ ] [value] With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side. (optical-alignment §5)

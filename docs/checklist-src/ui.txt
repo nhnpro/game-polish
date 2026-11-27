@@ -32,6 +32,7 @@ v Every sentence about the player's items, currency, lives, moves or progress is
 
 @ ui/hud.md | HUD | you build anything shown during play.
 + Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
+v Each value (score target, moves, goal count, currency) appears once on the screen; count badges share one style, not the alert or act-now colour | hud 23
 v On a phone in portrait the top bar is about 20% of the height or less and the play view about 55% or more; no permanent tip or label rows | hud 22
 v Every HUD element is readable over the brightest, darkest and busiest gameplay it can cover | hud 1
 v Values read at a glance are bars or fills, not text alone | hud 2

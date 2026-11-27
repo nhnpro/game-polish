@@ -7,7 +7,8 @@ Default focus on Cancel in destructive dialogs: see focus-navigation. Loading an
 **Rule:** Style exactly one action per screen, and one per modal or panel, as primary; make every other action visibly secondary or tertiary.
 **Why:** Several equally loud buttons force the player to read and decide every time; on a controller the primary action is also the natural default focus, so it must be unambiguous.
 **Check:** Count primary-styled buttons per screen and per modal; the count is 1. Three or more buttons sharing one style is a failure. On screen: blur the screenshot; exactly one button stands out.
-**Wrong → Right:** 3 filled accent buttons in a row → 1 filled button, 1 outlined, 1 text-only.
+In a list where every row has the same action (Buy, Claim, Go), the row action uses a secondary style. At most one row, the most relevant one such as the first claimable reward, may use the primary style, and then the screen has no other primary.
+**Wrong → Right:** 3 filled accent buttons in a row → 1 filled button, 1 outlined, 1 text-only. A shop with six green Buy buttons → Buy in the secondary style, with the green primary saved for the one act-now action.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md ; https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c
 
 ## §2 Three button levels, told apart by fill

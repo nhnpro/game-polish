@@ -156,3 +156,10 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Check:** At 390 × 744 and 320 × 568, measure the top bar's height and the board's height as a share of the screen: top bar about 20% or less, board about 55% or more. List every row in the top bar; each one shows live game state, with no permanent tip or decoration rows.
 **Wrong → Right:** A 236 px top bar on a 744 px screen (32%), with the level name, a goal chip, a tip line and the score each on its own row → a 110 px bar with Pause, the goals and a large Moves count in one row and a slim score bar under it. The board grows by 70 px.
 **Source:** https://www.behance.net/gallery/234807517/Match-Villains-Case-Study (observed proportions); owner phone test of docs/tests/match3 (convention, unverified)
+
+## §23 Each value appears once on a screen
+**Rule:** Show each piece of game state (the score target, moves, a goal count, a currency) in one place on a screen. Do not repeat it in a chip and again in a label or bar. Put each count badge in one style, distinct from the alert and attention colours.
+**Why:** A value shown twice costs space, makes the player check whether the two are the same thing, and drifts out of sync the first time one copy is updated and the other is not. A count badge in the alert colour reads as a warning.
+**Check:** List every number and label in the top bar and the screen behind it. No value appears twice. Count badges share one style that is neither the alert colour nor the act-now colour.
+**Wrong → Right:** A "★ 2,500" goal chip beside a score bar labelled "0 / 2,500", and a gold Tasks badge beside white count badges → the target only on the score bar, and every count badge a white disc.
+**Source:** Owner review of docs/tests/match3, fifth build; https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design (red used for close, count and alert at once)

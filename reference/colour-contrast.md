@@ -7,7 +7,7 @@ For outline/plate treatments of text over gameplay see typography-numbers.
 ## §1 Meet the text contrast ratio
 **Rule:** Give body text a contrast ratio of at least 4.5:1 against its background, and large text at least 3:1, where game platforms define large as 52 px on console and 36 px on PC/VR at 1080p (body height), and 36 px at 100 DPI on mobile; the web's 24 px definition is too small for a screen across the room, without rounding.
 **Why:** Below these ratios text is hard or impossible to read for many players and on poor screens. Pale grey captions on white measure about 2.5:1.
-**Check:** Compute ratio = (L1 + 0.05) / (L2 + 0.05), where L = 0.2126 R + 0.7152 G + 0.0722 B on linearised colour values and L1 is the lighter colour. 4.499 fails. Logos and pure decoration are exempt.
+**Check:** Compute ratio = (L1 + 0.05) / (L2 + 0.05), where L = 0.2126 R + 0.7152 G + 0.0722 B on linearised colour values and L1 is the lighter colour. 4.499 fails. Logos and pure decoration are exempt. Measure the text fill against the surface directly behind it. An outline or drop shadow helps but does not count toward the ratio. When a label on a bright face (a light green or yellow button) fails, use a dark label before darkening the face.
 **Wrong → Right:** Light grey caption on a white panel at about 2.5:1 → darker grey measuring 4.5:1 or more.
 **Source:** https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
 
