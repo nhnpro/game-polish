@@ -21,7 +21,7 @@ if (!args.length || args[0] === "-h" || args[0] === "--help") {
 
 const target = /^https?:\/\//i.test(args[0]) ? args[0] : pathToFileURL(path.resolve(args[0])).href;
 const sizesIdx = args.indexOf("--sizes");
-const sizes = (sizesIdx >= 0 && args[sizesIdx + 1] ? args[sizesIdx + 1] : "320x568,390x844,1280x800,1440x900")
+const sizes = (sizesIdx >= 0 && args[sizesIdx + 1] ? args[sizesIdx + 1] : "320x568,390x844,844x390,768x1024,1440x900")
   .split(",")
   .map((s) => s.split("x").map(Number));
 const shotsIdx = args.indexOf("--shots");

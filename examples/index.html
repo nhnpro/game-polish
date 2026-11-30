@@ -144,7 +144,57 @@ table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeri
 th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--muted);font-size:.8125rem}
 td.n,th.n{text-align:right;padding-right:0}
-@media (prefers-reduced-motion: reduce){ .spin{animation-duration:2.4s} .btn,.gbtn{transition:none} }
+@media (prefers-reduced-motion: reduce){ .spin{animation-duration:2.4s} .btn,.gbtn,.tac-btn,.tac-pill,.tac-card,.tac-sheen{transition:none!important;animation:none!important} }
+/* adaptive shell exhibit */
+.vp-frame{background:#121b26;border:2px solid var(--line);border-radius:18px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#f3f6f9;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:width .22s ease,height .22s ease;max-width:100%}
+.vp-top{background:#1c2b3c;border-bottom:1px solid rgba(255,255,255,.1);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.vp-mid{flex:1;display:flex;min-height:0;position:relative}
+.vp-play{flex:1;display:grid;place-items:center;padding:8px;min-width:0;min-height:0;background:radial-gradient(circle at 50% 35%,#29415a,#152230)}
+.vp-board{aspect-ratio:1/1;height:100%;max-width:100%;max-height:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;background:rgba(10,16,24,.45);border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+.vp-board i{border-radius:6px;background:linear-gradient(145deg,#4db6ac,#26736c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.vp-board i:nth-child(3n){background:linear-gradient(145deg,#f4c14a,#c98a10)}
+.vp-board i:nth-child(4n){background:linear-gradient(145deg,#e06c75,#a93b44)}
+.vp-nav{background:#192636;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-around;align-items:center;padding:6px 4px;gap:4px;flex:none}
+.vp-tab{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border-radius:8px;font-size:.72rem;font-weight:600;color:#c3d1df;white-space:nowrap}
+.vp-tab.act{background:#2d4561;color:#fff}
+.vp-tab svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
+.vp-badge{background:#f0b429;color:#1b1200;font-size:.62rem;font-weight:800;padding:1px 5px;border-radius:999px}
+.vp-chip{background:rgba(255,255,255,.08);padding:3px 7px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.vp-frame.is-land .vp-mid{flex-direction:row}
+.vp-frame.is-land .vp-rail{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px;background:#192636;border-right:1px solid rgba(255,255,255,.1);flex:none}
+.vp-frame.is-compact .vp-lbl{display:none}
+.vp-frame.is-tiny .vp-extra{display:none}
+/* tactile vs boring exhibit */
+.flat-card{background:#2a2e33;border:1px solid #454c54;border-radius:8px;padding:14px;width:270px;max-width:100%;color:#e2e6ea;display:grid;gap:10px}
+.flat-tabs{display:flex;gap:4px}
+.flat-tabs button{flex:1;padding:6px;border:1px solid #4c535c;background:#353a40;color:#cfd6dd;border-radius:4px;cursor:pointer;font-size:.78rem}
+.flat-tabs button.on{background:#525a64;color:#fff}
+.flat-cta{background:#4f6d8a;color:#fff;border:0;border-radius:6px;padding:10px;font-weight:600;cursor:pointer}
+.flat-cta:hover{opacity:.9}
+.flat-lock{background:#3d4248;color:#939ba4;border:1px solid #505760;border-radius:6px;padding:8px;font-size:.8rem;cursor:not-allowed}
+.tac-wrap{perspective:720px;width:276px;max-width:100%}
+.tac-card{position:relative;overflow:hidden;background:linear-gradient(165deg,#2a3f57 0%,#1b2b3d 65%,#142130 100%);border-radius:16px;padding:14px;color:#f4f7fa;display:grid;gap:10px;
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(10,20,35,.28),0 14px 28px rgba(10,20,35,.36);
+  transform-style:preserve-3d;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}
+.tac-glint{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.24),transparent 58%);transition:opacity .2s ease}
+.tac-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#121e2b;padding:3px;border-radius:10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+.tac-pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:8px;background:linear-gradient(180deg,#3d6185,#2b4663);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 5px rgba(0,0,0,.3);transition:transform .26s cubic-bezier(.34,1.38,.64,1)}
+.tac-tabs button{position:relative;z-index:1;background:none;border:0;color:#b8c8d8;font-weight:700;font-size:.78rem;padding:6px 0;cursor:pointer;transition:color .15s,transform .22s cubic-bezier(.34,1.5,.64,1)}
+.tac-tabs button.on{color:#fff;transform:scale(1.06)}
+.tac-head{display:flex;justify-content:space-between;align-items:center}
+.tac-wallet{display:inline-flex;align-items:center;gap:6px;background:#121e2b;padding:4px 10px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.88rem;box-shadow:inset 0 2px 4px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.34,1.6,.64,1)}
+.tac-wallet.pop{transform:scale(1.16)}
+.tac-btn{position:relative;overflow:hidden;border:0;border-radius:12px;padding:11px 16px;font-family:var(--display);font-weight:700;font-size:.95rem;color:#261800;cursor:pointer;
+  background:linear-gradient(180deg,#ffd45a 0%,#f0b429 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 4px 0 #9f6d08,0 8px 14px rgba(0,0,0,.32);
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,filter .12s ease}
+.tac-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.tac-btn:active{transform:translateY(3px) scale(.97);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #9f6d08,0 2px 4px rgba(0,0,0,.3)}
+.tac-sheen{position:absolute;top:-20%;bottom:-20%;left:-45%;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:sheen 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,72%{left:-45%;opacity:0}78%{opacity:1}100%{left:135%;opacity:0}}
+.tac-lock{background:linear-gradient(180deg,#2c3c4f,#212f3f);color:#c2d0de;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+@keyframes nope{0%,100%{transform:translateX(0)}22%{transform:translateX(-5px)}48%{transform:translateX(5px)}74%{transform:translateX(-3px)}}
+.tac-lock.shake{animation:nope .22s ease-out;border-color:#ff8d84;color:#ffd0cc}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe07a;pointer-events:none;z-index:10}
 </style>
 </head><body>
 <div class="wrap">
@@ -153,11 +203,84 @@ td.n,th.n{text-align:right;padding-right:0}
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">552</b>sourced rules</span>
-    <span><b id="c-lists">41</b>checklists by case</span>
-    <span><b id="c-items">658</b>pass/fail items</span>
+    <span><b id="c-rules">578</b>sourced rules</span>
+    <span><b id="c-lists">43</b>checklists by case</span>
+    <span><b id="c-items">684</b>pass/fail items</span>
   </div>
 </header>
+
+<section class="exhibit" id="adaptive">
+  <header><span class="ref">cross-cutting/adaptive-layout · adaptive-responsive §1, §2, §6, §12</span>
+    <h2>Auto-responsive at any screen size: shrink, compact to icons, reorder</h2>
+    <p>Switch presets or drag the viewport size. The left shell stays rigid—wrapping raggedly at 320 px and crushing the board in landscape. The right shell shrinks panels fluidly, abbreviates counts, collapses secondary labels to icon-only, folds overflow, and morphs bottom tabs into a slim landscape side-rail.</p></header>
+  <div class="controls">
+    <button class="btn primary" data-vp="300,360" type="button">Narrow 320</button>
+    <button class="btn" data-vp="350,420" type="button">Phone 390</button>
+    <button class="btn" data-vp="440,220" type="button">Landscape 844×390</button>
+    <button class="btn" data-vp="440,340" type="button">Tablet / Wide</button>
+    <span class="note" id="vp-readout">300 × 360 (narrow portrait)</span>
+  </div>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Rigid layout: wraps, clips, crushes board</span>
+      <div class="stage" style="padding:12px">
+        <div class="vp-frame" id="vp-bad" style="width:300px;height:360px">
+          <div class="vp-top" style="flex-wrap:wrap"><span>Level 14 · Tide Cove</span><span>Coins: 12,500</span><span>Moves: 18</span><span>Settings</span></div>
+          <div class="vp-mid"><div class="vp-play"><div class="vp-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+          <div class="vp-nav" style="flex-wrap:nowrap;overflow:hidden"><span class="vp-tab">Shop</span><span class="vp-tab">Inventory</span><span class="vp-tab act">World Map</span><span class="vp-tab">Daily Tasks</span><span class="vp-tab">Settings</span></div>
+        </div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Adaptive: compacts labels, morphs to rail in landscape</span>
+      <div class="stage" style="padding:12px">
+        <div class="vp-frame is-compact is-tiny" id="vp-good" style="width:300px;height:360px">
+          <div class="vp-top"><span class="vp-chip" id="vp-coins">12.5K</span><span class="vp-chip">18 moves</span><span class="vp-chip vp-extra">Goal 3/5</span><span class="vp-chip" title="More">⋯</span></div>
+          <div class="vp-mid">
+            <div class="vp-rail" id="vp-rail" hidden>
+              <span class="vp-tab" title="Shop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+              <span class="vp-tab act" title="Map"><svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span>
+              <span class="vp-tab" title="Tasks"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg><span class="vp-badge">2</span></span>
+            </div>
+            <div class="vp-play"><div class="vp-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="vp-nav" id="vp-bnav">
+            <span class="vp-tab" title="Shop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="vp-lbl">Shop</span></span>
+            <span class="vp-tab vp-extra" title="Bag"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="vp-lbl">Bag</span></span>
+            <span class="vp-tab act" title="Play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></svg><span>Play</span></span>
+            <span class="vp-tab" title="Tasks"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg><span class="vp-lbl">Tasks</span><span class="vp-badge">2</span></span>
+            <span class="vp-tab" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg><span class="vp-lbl">Settings</span></span>
+          </div>
+        </div>
+      </div></div>
+  </div>
+</section>
+
+<section class="exhibit" id="tactile">
+  <header><span class="ref">cross-cutting/tactile-feel · tactile-ui-feel §1–§4, §8–§12</span>
+    <h2>Real-feel tactile game UI, not a flat static web form</h2>
+    <p>Hover, switch tabs, click Claim, and tap the locked offer on both sides. The right card uses layered materiality, magnetic 3D tilt with moving sheen, a gliding spring tab pill, physical button depress + spark burst + rolling counter bounce, and a physical micro-shake on locked presses.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Boring flat AI UI (dead states)</span>
+      <div class="stage">
+        <div class="flat-card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>Daily Crate</b><span id="fl-coins">120 coins</span></div>
+          <div class="flat-tabs"><button type="button" class="on">Shop</button><button type="button">Bag</button><button type="button">Gear</button></div>
+          <button class="flat-cta" id="fl-claim" type="button">Claim +50</button>
+          <button class="flat-lock" type="button" disabled>Mythic Chest (500)</button>
+        </div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-feel tactile game UI</span>
+      <div class="stage">
+        <div class="tac-wrap">
+          <div class="tac-card" id="tac-card">
+            <div class="tac-glint" id="tac-glint"></div>
+            <div class="tac-head"><b style="font-family:var(--display);font-size:1.05rem">Daily Crate</b><span class="tac-wallet" id="tac-wallet"><span style="width:12px;height:12px;border-radius:50%;background:var(--g-gold);display:inline-block"></span><span id="tac-coins">120</span></span></div>
+            <div class="tac-tabs" id="tac-tabs"><div class="tac-pill" id="tac-pill"></div><button type="button" class="on" data-i="0">Shop</button><button type="button" data-i="1">Bag</button><button type="button" data-i="2">Gear</button></div>
+            <button class="tac-btn" id="tac-claim" type="button"><span class="tac-sheen"></span>Claim +50 Coins</button>
+            <button class="tac-lock" id="tac-lock" type="button"><span>Mythic Chest</span><span id="tac-need">Need 380 more</span></button>
+          </div>
+        </div>
+      </div></div>
+  </div>
+</section>
 
 <section class="exhibit" id="hit">
   <header><span class="ref">moments/hit-landed · game-feel §2, §6</span>
@@ -324,7 +447,7 @@ td.n,th.n{text-align:right;padding-right:0}
       <tr><td>Screens</td><td>screen type</td><td>HUD, menus, settings, popup, shop, inventory, multiplayer lobby, reward, level result, tutorial</td><td class="n">12</td></tr>
       <tr><td>Components</td><td>building block</td><td>button, text and numbers, icon, panel, bar and timer, controls</td><td class="n">6</td></tr>
       <tr><td>Moments</td><td>gameplay event</td><td>melee attack, hit landed, ranged shot, take damage, death, jump and dash, pickup, win or lose</td><td class="n">12</td></tr>
-      <tr><td>Cross-cutting</td><td>concern</td><td>input and focus, responsive, no overlap, colour, never stuck, accessibility, localisation, motion, anti-slop, audio, platform cert</td><td class="n">11</td></tr>
+      <tr><td>Cross-cutting</td><td>concern</td><td>adaptive layout, tactile feel, input and focus, responsive, no overlap, colour, never stuck, accessibility, localisation, motion, anti-slop, audio, platform cert</td><td class="n">13</td></tr>
     </tbody></table></div>
 </section>
 
@@ -360,6 +483,73 @@ window.__RESULTS={
 <script>
 (function(){
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* adaptive shell simulator */
+document.querySelectorAll('[data-vp]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const [w,h]=btn.dataset.vp.split(',').map(Number);
+    document.querySelectorAll('[data-vp]').forEach(b=>b.classList.toggle('primary',b===btn));
+    for(const el of [$('#vp-bad'),$('#vp-good')]){ el.style.width=w+'px'; el.style.height=h+'px'; }
+    const g=$('#vp-good'), isLand=w>h && h<=260, isCompact=w<380, isTiny=w<=310;
+    g.classList.toggle('is-land',isLand);
+    g.classList.toggle('is-compact',isCompact);
+    g.classList.toggle('is-tiny',isTiny);
+    $('#vp-rail').hidden=!isLand;
+    $('#vp-bnav').hidden=isLand;
+    $('#vp-coins').textContent=isCompact?'12.5K':'12,500 coins';
+    $('#vp-readout').textContent=btn.textContent+' · '+(isLand?'landscape rail (board >82% height)':isTiny?'icon-only + overflow fold':isCompact?'compact icons + abbreviated counts':'full labels + spacious bar');
+  });
+});
+
+/* tactile real-feel vs boring card */
+(function(){
+  let fCoins=120, tCoins=120, tDisp=120;
+  document.querySelectorAll('.flat-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.flat-tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  }));
+  $('#fl-claim').addEventListener('click',()=>{ fCoins+=50; $('#fl-coins').textContent=fCoins+' coins'; });
+
+  const card=$('#tac-card'), glint=$('#tac-glint');
+  if(!reduce){
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-3px) rotateX(${(-ny*9).toFixed(2)}deg) rotateY(${(nx*9).toFixed(2)}deg)`;
+      glint.style.opacity='1'; glint.style.background=`radial-gradient(circle at ${((nx+.5)*100).toFixed(0)}% ${((ny+.5)*100).toFixed(0)}%,rgba(255,255,255,.26),transparent 55%)`;
+    });
+    card.addEventListener('pointerleave',()=>{ card.style.transform=''; glint.style.opacity='0'; });
+  }
+  $('#tac-tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    $('#tac-tabs').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $('#tac-pill').style.transform=`translateX(${Number(b.dataset.i)*100}%)`;
+  }));
+  $('#tac-claim').addEventListener('click',e=>{
+    const start=tCoins; tCoins+=50;
+    const need=Math.max(0,500-tCoins);
+    $('#tac-need').textContent=need?`Need ${need} more`:'Unlocked!';
+    const w=$('#tac-wallet'); w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop');
+    setTimeout(()=>w.classList.remove('pop'),240);
+    const t0=performance.now();
+    (function roll(now){
+      const k=Math.min(1,(now-t0)/340), ease=1-Math.pow(1-k,3);
+      tDisp=Math.round(start+(tCoins-start)*ease);
+      $('#tac-coins').textContent=tDisp;
+      if(k<1) requestAnimationFrame(roll);
+    })(t0);
+    if(!reduce){
+      const cr=card.getBoundingClientRect(), br=e.currentTarget.getBoundingClientRect();
+      const ox=br.left-cr.left+br.width/2, oy=br.top-cr.top+br.height/2;
+      for(let i=0;i<10;i++){
+        const sp=document.createElement('span'); sp.className='spark'; sp.style.left=ox+'px'; sp.style.top=oy+'px'; card.append(sp);
+        const a=(Math.PI*2*i)/10+(Math.random()-.5)*.4, dist=28+Math.random()*30;
+        sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist}px)) scale(0)`,opacity:0}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>sp.remove();
+      }
+    }
+  });
+  $('#tac-lock').addEventListener('click',()=>{
+    const el=$('#tac-lock'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  });
+})();
 
 /* optical & colour */
 $('#opt-guides').addEventListener('change',e=>$('#opt-pair').classList.toggle('guides',e.target.checked));

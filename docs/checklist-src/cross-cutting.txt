@@ -253,3 +253,33 @@ v OS suspend, overlay open or focus loss pauses single-player gameplay, clears h
 v Full storage, blocked storage and corrupt save files recover with plain-language choices instead of crashing | platform-cert 7
 v Account or profile sign-out clears session state cleanly and returns to title without leaking save data | platform-cert 8
 v Startup flows, EULAs and update notices are 100% operable by controller from the first frame with no mouse-only launcher | platform-cert 9
+
+@ cross-cutting/adaptive-layout.md | Adaptive and auto-responsive layout | always, for every UI screen in both prototype and ship profiles.
+v Every HUD bar, toolbar and panel defines a four-stage compaction ladder (fluid shrink, abbreviate, icon-only collapse, priority+ fold) without clipping or shrinking text below minimums | adaptive-responsive 1
+l Shell topology morphs across form factors: thin top/bottom bars in portrait, slim side rails in short landscape (≥ 75% playfield height), 2-pane layouts on tablets and capped width on desktop | adaptive-responsive 2
+v Reusable cards, shop offers and stat rows adapt to their own container width (horizontal row to stacked card to compact tile) | adaptive-responsive 3
+v Panel widths, gutters, grids and display headings use fluid clamped scales with readable minimums and sensible max-width ceilings | adaptive-responsive 4
+v Contextual overlays present as thumb-reachable bottom sheets (with dismiss handle and tap fallback) on portrait phones and centered cards or side drawers on wide screens | adaptive-responsive 5
+v Every HUD datum is ranked Tier 1 (always visible), Tier 2 (compactable) or Tier 3 (deferred to inspect/drawer), and no Tier-1 value disappears at 320 px | adaptive-responsive 6
+v Primary actions and navigation sit in the bottom 40% thumb zone in portrait and split cleanly to lower-left/lower-right thumb zones in landscape | adaptive-responsive 7
+l The playfield sizes dynamically from the remaining safe rectangle with unstretched geometry and zero dead bands across aspect ratios | adaptive-responsive 8
+v Multi-column grids and comparison tables reflow column counts or stack cleanly on narrow viewports with zero horizontal page scrolling | adaptive-responsive 9
+v Dynamic viewport height and live resize keep bottom trays above mobile browser chrome and keep dialogs clear of foldable hinges | adaptive-responsive 10
+v Icon-only compaction is used only on recognizable silhouettes with accessible names and focus/long-press labels, never on obscure jargon verbs | adaptive-responsive 11
+l Every screen is verified across the five-point adaptive matrix (320×568, 390×844, 844×390, 768×1024, 1440×900) with intentional layout at every size | adaptive-responsive 12
+
+@ cross-cutting/tactile-feel.md | Tactile and alive game UI feel | always, for every interactive UI screen in both prototype and ship profiles.
+v Interactive buttons, cards, sheets, toggles and modals use damped spring physics (response 0.15–0.32 s, damping 0.72–1.0, tuning start) or interruptible velocity-preserving motion, never stiff linear ramps | tactile-ui-feel 1
+l Buttons depress physically on press-down (face sinks 2–4 px, shadow collapses, scale 0.96–0.98, tuning start) and rebound crisply on release | tactile-ui-feel 2
+l Hero cards, collectible tiles and featured shop offers react with lift, subtle 3D magnetic tilt (±4°–8°, tuning start) and moving specular sheen, disabled under reduced motion | tactile-ui-feel 3
+l Active indicators on tab bars, segmented controls and switches glide physically as one continuous pill or thumb with a subtle icon pop | tactile-ui-feel 4
+l Screens and modals arrive in tight, interruptible choreographed beats (backdrop → panel → focal hero → brief CTA stagger within 220–320 ms) | tactile-ui-feel 5
+l Swipeable sheets, carousels and trays track pointer position directly with rubber-band over-drag and velocity-aware snap or dismiss on release (flick threshold tuning start) | tactile-ui-feel 6
+l Dragged items lift, tilt lightly with travel velocity (±10°–15°, tuning start), magnetically highlight valid drop targets and snap-settle on release | tactile-ui-feel 7
+l Rewarding UI actions (claim, buy, upgrade, unlock) emit pooled localized micro-particles or impact rings (4–12 sparks, 250–500 ms, tuning start) at the anchor | tactile-ui-feel 8
+l Changing counters, badges and meters roll smoothly in fixed-width slots (250–500 ms, tuning start), pop-scale the receiving pill and flash a brief delta cue | tactile-ui-feel 9
+l Panels, buttons, tracks and slots share one light direction with layered physical materiality (top rim, tonal gradient/texture, bottom lip or inner recess, hue-tinted layered shadows), never flat bare web boxes | tactile-ui-feel 10
+l Hubs and primary screens include restrained ambient micro-life (subtle atmospheric drift and at most one periodic 4–6 s sheen sweep on the primary CTA, tuning start), paused under reduced motion | tactile-ui-feel 11
+l Pressing a disabled, locked or unaffordable control responds with a crisp horizontal micro-shake (±4–6 px, 180–240 ms, tuning start), reason pulse and soft muted thud | tactile-ui-feel 12
+l Reward claims, purchases and contextual popovers connect origin to destination visually (flying tokens to wallet or unfolding from trigger edge, 250–450 ms, tuning start) | tactile-ui-feel 13
+l Every screen expresses a declared world-grounded tactile interaction signature rather than feeling like a generic static web form | tactile-ui-feel 14

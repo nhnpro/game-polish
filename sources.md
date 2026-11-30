@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 165 unique URLs across 25 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 187 unique URLs across 27 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -24,6 +24,23 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 165 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114
 - https://accessible.games/apx
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/120
+
+## Adaptive and auto-responsive game UI (`references/adaptive-responsive.md`)
+
+- https://css-tricks.com/the-priority-navigation-pattern/
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout
+- https://m3.material.io/foundations/layout/understanding-layout/overview
+- https://developer.android.com/games/large-screen/build-large-screen-games
+- https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- https://unicoconnect.com/blogs/responsive-mobile-app-design
+- https://www.nngroup.com/articles/bottom-sheet/
+- https://m3.material.io/foundations/interaction/gestures
+- https://primer.style/product/ui-patterns/progressive-disclosure/
+- https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users/
+- https://10turtle.com/blog/mobile-game-ui-design-trends-for-2026/
+- https://gamedevcheatsheet.com/screen-reference
+- https://developer.android.com/blog/posts/google-play-adaptive-quality-standards
+- https://www.nngroup.com/articles/icon-usability/
 
 ## Audio feedback (`references/audio-feedback.md`)
 
@@ -356,6 +373,24 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 165 unique URLs across
 - https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI
 - https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System
 - https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design
+
+## Tactile and alive game UI feel (`references/tactile-ui-feel.md`)
+
+- https://www.youtube.com/watch?v=HaZ2jw9rx9M
+- https://www.exodeui.com/learn/spring-animation/
+- https://emilkowal.ski/ui/great-animations
+- https://emilkowal.ski/ui/7-practical-animation-tips
+- https://medium.com/@mezoistvan/juicy-ui-why-the-smallest-interactions-make-the-biggest-difference-5cb5a5ffc752
+- https://www.youtube.com/watch?v=Zt98JSmptp8
+- https://www.exodeui.com/learn/micro-interactions/
+- https://m2.material.io/design/motion/choreography.html
+- https://m3.material.io/foundations/interaction/gestures
+- https://arxiv.org/abs/2011.09201
+- https://arxiv.org/abs/2512.13695
+- https://dev.to/kiwibreaksme/why-ai-generated-uis-look-off-and-the-one-principle-that-fixes-it-4j20
+- https://alexlavaee.me/blog/lessons-learned-designing-with-ai/
+- https://www.arcellasound.com/post/the-psychology-of-ui-ux-sound-design-architecting-feedback-in-aaa-games
+- https://medium.com/@josephquick/persona-5-royal-a-masterclass-in-ux-ace6a4da5dda
 
 ## Touch and responsive layout (`references/touch-responsive.md`)
 
