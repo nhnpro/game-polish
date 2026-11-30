@@ -1,49 +1,30 @@
 @ components/button.md | Button | you add or restyle any button, tab or pressable tile.
-v Label contrast is measured on the fill alone (outline and shadow do not count); on a bright face the label is dark | colour-contrast 1
 v In greyscale, a disabled button cannot be mistaken for a secondary or quiet one | states 4
 v The label's cap height is centred vertically: the gap above the capitals equals the gap below the baseline, within 1 px | optical-alignment 1
 v With an icon and a label, the icon's centre sits on the label's cap-height centre and the icon side has less padding than the text side | optical-alignment 5
 v A triangle, arrow or chevron inside the button is centred by its centroid, shifted toward its point, not by its bounding box | optical-alignment 6
-v The button has every state that applies on the declared devices (rest, hover, pressed, focused, selected, disabled, loading), and each one left out is named with a reason | states 1
 l Focused, selected and pressed look different from each other and from rest | states 2
 v No state is shown by colour alone; selected and disabled each have a second cue | states 3
 v A disabled button shows why it is disabled and what unlocks it | states 4
-v A loading button keeps its label and its width | states 7
 v The pressed look appears on touch-down or button-down, and the action fires on release | touch-responsive 6
-v Feedback to a press begins within 100 ms | motion-feedback 3
 v Press scale is small (about 0.97) and the press animation can be interrupted | motion-feedback 9
 v The face moves down or darkens when pressed, so the button reads as a physical object | visual-language 5
 l The button has volume (highlight, face, a lip in the dark tone of its own hue, one hard shadow) in the game's style, not a flat default rectangle | visual-language 4
 v The hit area meets the platform minimum and is larger than the visible shape where the shape is small | touch-responsive 2
 v Neighbouring targets have dead space between them | touch-responsive 3
-v The button cannot fire twice from a double press | hierarchy-actions 9
 v Its level (primary, secondary, tertiary) is shown by fill, and the view has only one primary | hierarchy-actions 2
 v A destructive button is not styled as the primary action and sits apart from the safe one | hierarchy-actions 4
-v The label's width is budgeted for translation growth (up to 200–300% for labels of 10 characters or fewer) | typography-numbers 16
-v The focus indicator is visible on the button, thick and high-contrast | focus-navigation 3
-v Press, release and disabled-press each have a sound, and a haptic where the device supports it | motion-feedback 14
-v Text and background on every state meet the contrast ratio, including disabled at 3:1 | colour-contrast 8
 v A price on a buy button is on the button itself, with the currency icon | mobile-patterns 20
+v Pointer and touch menu buttons activate on release and cancel if the pointer slides off first | touch-responsive 7
 
 @ components/text-and-numbers.md | Text and numbers | you place any label, heading, paragraph, counter, timer, score or price.
-v Every number that changes in place uses fixed-width digits | typography-numbers 1
-v Each changing number has a reserved slot wide enough for its largest realistic value, and a defined display past that value | typography-numbers 2
 v Time is zero-padded with fixed-width separators (03:07) | typography-numbers 3
 v Currency is icon, fixed gap, then amount, and the icon does not move when the value changes | typography-numbers 4
 v Large numbers go through one shared formatter with one suffix scheme and a fixed count of significant digits | typography-numbers 5
 v Abbreviated balances round down and abbreviated costs round up | typography-numbers 6
-v Digit grouping and decimal marks come from a locale-aware formatter | typography-numbers 7
-v A number and its unit cannot be split across lines | typography-numbers 8
 v Numeric columns are right-aligned with equal decimal places | typography-numbers 9
-v Every number display was tried at 0, 999, 999,999 and its largest value, and fits its reserved slot | typography-numbers 2
 v Abbreviated values (1.2M) and capped badges (99+) go through the shared formatter | typography-numbers 5
-v The smallest text meets the platform minimum size at default settings | typography-numbers 15
 v Text drawn over gameplay or art has an outline, shadow, plate or scrim | typography-numbers 17
-v Text contrast is at least 4.5:1, or 3:1 for large text, measured on the worst background it can meet | colour-contrast 2
-v Each text element has an explicit overflow policy: truncate with "…" or wrap; numbers and prices never truncate | typography-numbers 22
-v Automatic shrinking is off, except on single labels with truly variable content and a tight size range | typography-numbers 18
-v Containers are sized for translation growth by string length | typography-numbers 16
-v Body lines are 45–90 characters, at most 80 in game text blocks | typography-numbers 23
 v Line height is about 1.5 for multi-line text and 1.0–1.2 for headings | typography-numbers 24
 v Text of more than 2–3 lines is start-aligned, not centred or justified | typography-numbers 26
 l A 2–3 line heading breaks into near-equal lines, with no single short word left on the last line | typography-numbers 27
@@ -51,16 +32,17 @@ v The last line of a paragraph or tooltip holds at least 2 words | typography-nu
 v All-capitals text is a short label with 5–12% letter-spacing | typography-numbers 25
 v State is not shown by a change of font weight, so labels do not shift width | typography-numbers 14
 v At most two font families plus a numeric face are used, and no weight is below 400 | typography-numbers 30
-v No text is baked into an image | typography-numbers 19
-v Every shipped language has glyphs, and stacked marks (Vietnamese, Thai) are not clipped | typography-numbers 21
 v Strings use real typographic characters: curly quotes, "…", "×" | typography-numbers 33
 l Labels in a row share one baseline | optical-alignment 3
 v A label is quieter than the value it names | hierarchy-actions 14
+v HUD and data numbers use lining (cap-height) digits rather than old-style hanging digits | typography-numbers 10
+v Fixed-width digits apply only to numeric slots, never globally to running prose | typography-numbers 11
+v Room codes, friend codes, seeds and coordinates distinguish 0 from O and 1 from l and I | typography-numbers 12
+v UI text stays at weight 400 or heavier, with no thin or light weights below 24 px | typography-numbers 31
 
 @ components/icon.md | Icon | you add, pick, draw or resize any icon or button-prompt glyph.
 l Painted icons use a base, one shadow and one highlight per material; details too small for the smallest size are colour, outlines match at display size | icons 15
 v No emoji or text symbol is used as an icon | icons 1
-v All icons come from one family in one rendering style | icons 2
 v Line icons share one stroke width, one corner radius and one line-end style | icons 3
 v A resized line icon keeps its on-screen stroke width | icons 5
 v No icon is stretched, and none is shown above its native resolution | icons 6
@@ -73,75 +55,60 @@ v The icon's centre sits on the cap-height centre of its label | optical-alignme
 v Icons with a tail, badge or point are centred by their body or centroid | optical-alignment 7
 v Filled versus outline is used as a state convention, with the other variant reserved for the selected item | icons 10
 v Every meaningful icon has a visible label or a name available on demand | icons 12
-v Meaningful icons have at least 3:1 contrast against what is behind them | colour-contrast 11
 v Button-prompt glyphs match the active input device and controller family | focus-navigation 22
 v The character inside a prompt glyph meets the minimum text size | icons 13
 v An icon-only control still has a hit area at the platform minimum | touch-responsive 2
 v Locked, new and equipped are marked with their own icon or tag, not by dimming alone | visual-language 9
 l An empty star, heart or slot keeps the filled silhouette as a recess | icons 14
 v Counts on icons use the game's one count position, and zero uses the one get-more sign | typography-numbers 34
+l Circular and pointed icons overshoot alignment lines slightly past flat-edged square neighbours | optical-alignment 10
 
 @ components/panel-card.md | Panel, card and popup frame | you build any container: panel, card, tile, tooltip, dialog frame.
-l The kit grid (element type by state) has every cell designed or marked dropped with a reason, and every screen is built from it | visual-language 18
-l Panel, button in every state and one bar were built and checked before other screens, against written style values | visual-language 19
-v A rounded element nested in a rounded container has radius = container radius − gap, never below 0 | radius-spacing 1
 v No child is rounder than its parent | radius-spacing 3
 v Every radius comes from a named scale of 3–5 steps | radius-spacing 4
 v Every spacing value comes from one scale | radius-spacing 5
-v Space inside a group is smaller than space between groups | radius-spacing 2
 v A ring or outline drawn k px outside an element has the element's radius + k | radius-spacing 7
 v No card sits inside a card; grouping uses spacing or a divider first | radius-spacing 9
 v All shadows share one light direction, from above | radius-spacing 10
 v Elevation uses 3–5 fixed shadow levels | radius-spacing 11
-v Shadows are tinted toward the surface colour, not neutral black | radius-spacing 13
 v Stretchable panel art is sliced so corners never stretch, and is never sized below its borders | visual-language 13
 v Patterned edges tile instead of stretching | visual-language 14
 v The same panel art is shown at one scale everywhere | visual-language 16
 l Bevels and highlights on every asset are lit from the same direction | visual-language 6
 l Text and icons inside align to one shared visual edge | optical-alignment 11
 v Sibling shapes of different outline are matched by area (a circle is about 1.13 times a square's side) | optical-alignment 9
-l The panel's material and shape come from the game's world, not from a generic app | visual-language 1
-v Secondary text on a coloured panel is a tint of the panel's hue, not neutral grey | colour-contrast 13
 v Images and avatars have a 1 px inner outline at about 10% opacity | radius-spacing 18
-v The panel is not one of three or more identical cards in a uniform grid | slop-tells 9
+v Padding beside a close cross, caret or chevron is measured from the glyph's ink within 2 px of the text side | optical-alignment 8
+l Drop shadows combine a tight contact layer and a soft ambient layer (or baked art) rather than one flat blur | radius-spacing 12
+l Sunken elements (inputs, bar tracks, slots, pressed buttons) reverse shading: dark top edge, light bottom edge | visual-language 7
+v Each 9-slice fixed border is at least as large as the corner radius plus stroke and baked shadow | visual-language 15
 
 @ components/bar-meter-timer.md | Bar, meter, cooldown and timer | you build health, energy, XP or progress bars, cooldown displays, countdowns.
 v A value read at a glance during play is a bar or fill, not text alone | hud 2
 l The bar is large and stark, and its value reads from fill length or brightness | hud 3
 v On damage the bar drops at once and a delayed "ghost" chunk drains after it | hud 12
-v The bar's state is not carried by colour alone (low health also changes shape, icon or motion) | colour-contrast 3
-v The bar stays readable over the brightest and darkest gameplay it can cover | hud 1
+l The bar stays readable over the brightest and darkest gameplay it can cover | hud 1
 v A cooldown shows both progress (a wipe) and time left (a number) | hud 11
 v Countdown digits are fixed-width and zero-padded, so the timer does not jitter | typography-numbers 3
-v The number beside a bar has a reserved slot for its largest value | typography-numbers 2
 v Energy shows current, maximum and time to the next unit | mobile-patterns 26
 v A count-up to a new value takes a fixed short time, whatever the size of the change | motion-feedback 19
 v A state change (low, full, ready) is signalled once, at a strength that matches its importance | hud 9
-v Flashing on low health stays under 3 flashes per second | accessibility 4
 v The bar does not shake with the camera | hud 13
-v Neighbouring meters differ in shape and are separated by spacing, not only by colour | hud 8
+l Neighbouring meters differ in shape and are separated by spacing, not only by colour | hud 8
 v A meter that carries no information right now fades out | hud 7
-v The bar is anchored to a screen edge or corner inside the safe zone | hud 5
-v Fill ends and frame corners are concentric | radius-spacing 1
-v A timer that is not part of gameplay can be extended or switched off | accessibility 15
 v The fill share equals the printed value at 0, low, half and full | hud 21
 
 @ components/controls.md | Sliders, toggles, tabs, lists and tooltips | you build settings rows, tab bars, scrolling lists or detail tooltips.
 v A slider does not trap navigation: up and down leave it, left and right change it | focus-navigation 11
 v A held direction repeats, and one stick flick is one step | focus-navigation 27
-v Linear lists wrap from last to first; 2D grids do not | focus-navigation 12
 v Each tab and screen remembers its last focused item | focus-navigation 13
-v Tab and page switching use the same inputs on every screen | focus-navigation 19
 v The selected tab has a second cue besides colour, and its label does not change weight | typography-numbers 14
 v A list row is one focus stop on TV and console | focus-navigation 30
 v The focused row is scrolled fully into view and never covered | focus-navigation 15
 v A long list reuses a small pool of rows | menus 18
 v A primary action is not placed after a long list | focus-navigation 18
-v Nothing is available only on hover; detail lives in a fixed panel or opens on focus | touch-responsive 8
 v The first tooltip is delayed and later ones are not | motion-feedback 13
-v A setting previews its effect and is saved | accessibility 21
 v Each setting has a one-line description | accessibility 23
 v Toggle state is readable without colour (position, label or icon) | states 3
-v Scrolling, tab switching and other high-frequency actions are not animated | motion-feedback 7
 v An empty list shows what it is, why it is empty and a next action | states 10
 v Too many items is handled by sort, filter or paging | states 18

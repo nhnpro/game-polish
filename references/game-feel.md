@@ -51,6 +51,7 @@ Per-event feedback stacks live in moments-combat, moments-movement and moments-r
 **Check:** Freeze duration is a function of damage or weight, not a constant; a global cap exists; a damage-over-time tick gives 0 f. On screen: a heavy hit visibly holds longer than a light one and neither interrupts the flow of a fast combo.
 **Wrong → Right:** No freeze at all, or Smash Ultimate's 15 f for a 15% hit copied onto a basic attack that lands many times per second → a scaled formula such as Smash Melee's ⌊d/3+3⌋ f (a 15% hit = 8 f) with a cap (Smash caps at 20 f / 30 f), kept near 2–4 f (tuning start, unverified) for frequent light hits; Celeste ships a 3 f freeze.
 **Source:** https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ ; https://www.ssbwiki.com/Hitlag ; https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs ; https://arxiv.org/abs/2011.09201 ; tier values (unverified)
+**Scope:** reference-only
 
 ## §4 Hit-stop pauses the simulation, not the game
 **Rule:** Implement hit-stop as a pause of the affected simulation that keeps rendering, audio and input buffering running, take the maximum (not the sum) when several hits land together, and shorten or skip it for projectiles and crowds.
@@ -65,6 +66,7 @@ Per-event feedback stacks live in moments-combat, moments-movement and moments-r
 **Check:** The shake writes to a render offset, not to the entity position or collider; amplitude is multiplied by a decaying factor over the freeze; the axis depends on grounded state. On screen: the victim buzzes and settles, and a second hit during the shake still connects where the body is.
 **Wrong → Right:** The victim's position is randomised each frame of the freeze at constant amplitude, moving its hurtbox → render-only offset, horizontal on the ground, vertical in the air, decaying, with the hurt pose blended in over 4 frames as in Smash.
 **Source:** https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/
+**Scope:** reference-only
 
 ## §6 Give every event an intensity tier and keep a budget
 **Rule:** Define 3–4 intensity tiers (for example tick, normal, heavy, climactic), assign every event to one, make each tier up add a new layer instead of more of the same, and allow full-screen effects, slow-motion and long freezes only in the top tier.

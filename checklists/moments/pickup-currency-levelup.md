@@ -17,9 +17,6 @@ Also run: any-moment, and reward-claim for the screen that follows. Items are in
 - [ ] [value] The combo counter pops on each step with rising pitch. (moments-reward §11)
 - [ ] [value] The combo's timeout is visible, and milestones add a new layer. (moments-reward §12)
 - [ ] [value] A combo break is mild: a soft sound and fade, not a punishment sting. (moments-reward §13)
-- [ ] [value] Counters use fixed-width digits in a reserved slot, so they do not jitter while counting. (typography-numbers §1)
-- [ ] [value] Repeated pickup sounds are rate-limited and varied. (game-feel §16)
-- [ ] [value] Pickup effects do not hide threats. (game-feel §7)
 
 ## Hold back when
 - Pickups arrive by the dozen: one blip per group and one counter pop, not one each.

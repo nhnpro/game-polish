@@ -60,10 +60,10 @@ Not covered here: how focus moves and looks, button and element states, text and
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114 ; https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104
 
 ## §6 Back closes one layer, everywhere
-**Rule:** Give the back input one meaning on every screen: it closes the topmost layer only and returns to the previous screen.
-**Why:** If back sometimes closes a popup and sometimes the whole menu stack, the player loses their place and stops trusting the button.
-**Check:** Read the back handler: it pops exactly one entry from the screen stack. On screen: open menu, sub-screen and popup; three back presses close them one at a time in reverse order.
-**Wrong → Right:** Back closes the whole menu stack from a sub-screen → back closes the popup, then the sub-screen, then the menu: 3 presses for 3 layers.
+**Rule:** Give the back input one meaning on every screen: it closes the topmost layer only and returns to the previous screen. Exception: on a modal whose dismissal forfeits progress (such as an out-of-moves continue offer), the first back press moves focus to the "Give up" / forfeit action without immediately forfeiting, and a second explicit confirm (or second back press) triggers the forfeit.
+**Why:** If back sometimes closes a popup and sometimes the whole menu stack, the player loses their place and stops trusting the button; conversely, letting one accidental Esc forfeit a 10-minute run feels punitive.
+**Check:** Read the back handler: it pops exactly one entry from the screen stack, and on forfeit modals requires a two-step focus-then-confirm guard. On screen: open menu, sub-screen and popup; three back presses close them one at a time in reverse order.
+**Wrong → Right:** Back closes the whole menu stack from a sub-screen, or one Esc instantly forfeits an out-of-moves offer → back pops one layer at a time, and on a forfeit offer the first Back focuses "Give up" while a second press confirms.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112
 
 ## §7 A way back is always shown, in the same place

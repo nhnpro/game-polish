@@ -170,10 +170,10 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Source:** https://www.yorku.ca/mack/ec2018.html ; https://discovery-pp.ucl.ac.uk/1470398/1/chip0179-iacovidesA.pdf
 
 ## §21 A bar's fill matches its number
-**Rule:** The filled share of any progress bar or meter equals the value printed on or beside it, within a pixel or two, including when both animate.
+**Rule:** The filled share of any progress bar or meter equals the value printed on or beside it, within a pixel or two, including when both animate. Where a bar spans multiple marked milestones (such as 1-, 2- and 3-star thresholds), place the milestone markers at their true proportional positions along the track (or label the active segment's denominator) so the fill never disagrees with the printed value.
 **Why:** A bar reading 5/10 drawn two-thirds full tells the player two different things; a published pass design shipped exactly this.
-**Check:** Set the value to 0, 1/10, half and full: measure the fill width against the track width each time; it matches the printed fraction.
-**Wrong → Right:** "5/10" over a bar filled to 65% → "5/10" over a bar filled to 50%.
+**Check:** Set the value to 0, 1/10, half and full (and each milestone threshold): measure the fill width against the track width each time; it matches the printed fraction or marked milestone scale.
+**Wrong → Right:** "5/10" over a bar filled to 65%, or evenly spaced star ticks for non-linear thresholds 1,000 / 2,500 / 5,000 → "5/10" at 50% fill, and star ticks placed at their true fractions along the track (20%, 50%, 100%).
 **Source:** https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design (observed defect; convention unverified)
 
 ## §22 The play view is the hero; bars stay thin

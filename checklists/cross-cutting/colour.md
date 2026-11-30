@@ -26,3 +26,5 @@ Use when: always, before picking any colour and again at the end.
 - [ ] [look] The palette comes from the game's world and genre, not from a generic app theme. (visual-language §2)
 - [ ] [value] Colour options change the actual colours rather than filtering the screen. (accessibility §16)
 - [ ] [value] In every theme the primary button's hue appears on no panel, frame or badge of that screen. (colour-contrast §18)
+- [ ] [value] Text pairs also pass a perceptual APCA contrast check alongside WCAG (Lc 60+ body, 45+ large). (colour-contrast §17)
+- [ ] [value] Text on coloured panels uses a tint of the surface hue or translucent white/black, not neutral grey. (slop-tells §27)

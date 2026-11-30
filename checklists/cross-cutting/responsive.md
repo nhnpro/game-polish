@@ -23,3 +23,4 @@ Use when: always, for any screen. Declare the target devices first.
 - [ ] [value] The top bar is pinned to the top edge, the bottom bar to the bottom edge, and the main view fills all the height between at every target height. (touch-responsive §21)
 - [ ] [value] No blank strip is reserved for key or pad hints on touch; hints appear inside a bar without moving anything. (touch-responsive §22)
 - [ ] [value] Hub destinations (map, bag, shop, tasks) sit in a bottom tab bar, same order and place on every hub screen, current tab marked. (mobile-patterns §2)
+- [ ] [value] In portrait, primary and frequent actions sit in the lower half and read-only status sits in the top. (mobile-patterns §1)

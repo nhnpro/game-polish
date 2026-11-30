@@ -82,6 +82,7 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Take a greyscale screenshot of a screen that shows normal, selected, locked, new, equipped, unaffordable and cooling-down items; each state can be named.
 **Wrong → Right:** Selected item marked by a slightly lighter tint → selected item with a frame and a larger scale.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103
+**Scope:** reference-only
 
 ## §9 Mark locked items with a lock, not dimming alone
 **Rule:** Show a locked or unavailable item with a lock icon or "Not available" text in addition to dimming.
@@ -110,6 +111,7 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Trigger an ability; its icon shows both a shrinking wipe and a seconds count until ready.
 **Wrong → Right:** Ability icon with only "8" printed on it during cooldown → icon covered by a radial wipe with "8" on top.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103 ; specific treatment is convention (unverified)
+**Scope:** reference-only
 
 ## §13 Never size a sliced panel below its borders
 **Rule:** Keep every stretchable panel at least as large as the sum of its two borders on each axis.

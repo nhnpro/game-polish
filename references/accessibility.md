@@ -162,6 +162,7 @@ Contrast ratios: see colour-contrast. Colour-only state coding: see states. Mini
 **Check:** Review image assets for labels drawn into the picture. On screen: raise text scale and switch language; every label changes.
 **Wrong → Right:** Button art with "PLAY" drawn into the texture → blank button art with a live text label.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102
+**Scope:** reference-only
 
 ## §20 A high-contrast mode exists
 **Rule:** Provide a high-contrast mode that raises text and essential UI to at least 7:1, defaulting to the system contrast setting where one exists (measurement method: see colour-contrast).
@@ -197,4 +198,3 @@ Contrast ratios: see colour-contrast. Colour-only state coding: see states. Mini
 **Check:** List the barriers found; every input and perception barrier is fixed or planned before any challenge assist; each challenge assist is optional and off by default unless the player chooses it at start.
 **Wrong → Right:** An easy mode shipped while the game still needs a held button nobody can remap and colour-only enemy cues → remapping, a hold-to-toggle option and shape cues first, then the assist mode.
 **Source:** https://accessible.games/apx
-

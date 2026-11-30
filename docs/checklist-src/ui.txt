@@ -5,81 +5,54 @@ l Top bar, main view and bottom bar are different surfaces with a separator line
 l Lists of three or more rows and blocks of label-value pairs have dividers or alternating fills | visual-language 17
 v Every screen state is designed: loading, empty, partial, error, offline, and the ideal one | states 9
 v Every interactive element has every state that applies on the declared devices | states 1
-v One element is focused when the screen opens | focus-navigation 1
 v Back closes one layer, and the way back is shown in the same place as on other screens | menus 7
 v The screen says where the player is (title, breadcrumb or highlighted tab) | menus 8
-v All content is inside the safe area and anchored, not absolutely positioned | touch-responsive 4
-v The layout was checked at the narrowest and widest target aspect ratios | touch-responsive 9
-v Text meets the platform minimum size | typography-numbers 15
-v Text contrast meets 4.5:1 (3:1 for large text) on its real background | colour-contrast 1
-v No meaning is carried by colour alone | colour-contrast 3
-v Each colour keeps one meaning within each context, and collisions are listed in the colour table | colour-contrast 6
 v Every changing number uses fixed-width digits in a reserved slot | typography-numbers 1
-v Labels fit at translation growth for their length | typography-numbers 16
 v All radii and spacing come from the scales, and nested corners are concentric | radius-spacing 1
 v Spacing shows grouping: tighter inside groups than between them | radius-spacing 2
 l Every element is aligned to something intentional, with few distinct left edges | optical-alignment 12
 v Icons are one family, one style, no emoji | icons 2
 v Every action that can fail ends in a visible result | states 8
 v Destructive or irreversible actions have a confirm or an undo | hierarchy-actions 5
-v Feedback to any press starts within 100 ms | motion-feedback 3
-v No animation blocks input | motion-feedback 2
 l The UI is derived from the game's world and genre | visual-language 1
-l Squint test passes: importance order is visible with the screen blurred | hierarchy-actions 12
 v Design for zero, maximum-length and overflow values was checked | states 19
-v No elements overlap or clip, checked at the extreme aspect ratios, largest text scale and longest strings | layout-overlap 1
 v Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many | states 21
+l Visual hierarchy separates levels using weight and colour before relying on size alone | hierarchy-actions 13
+v A heading and the subtitle directly beneath it do not repeat the same words or meaning | hierarchy-actions 15
 
 @ ui/hud.md | HUD | you build anything shown during play.
 + Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
 v Each value (score target, moves, goal count, currency) appears once on the screen; count badges share one style, not the alert or act-now colour | hud 23
 v On a phone in portrait the top bar is about 20% of the height or less and the play view about 55% or more; no permanent tip or label rows | hud 22
-v Every HUD element is readable over the brightest, darkest and busiest gameplay it can cover | hud 1
+l Every HUD element is readable over the brightest, darkest and busiest gameplay it can cover | hud 1
 v Values read at a glance are bars or fills, not text alone | hud 2
-v Persistent status sits at the screen edges; moment-critical information sits near the character or reticle | hud 4
 v The HUD shows only information that changes a decision right now | hud 6
 v Elements that carry no information at the moment fade out | hud 7
 v Each element is classified (in the fiction or not, in the world or on the overlay) and the choice is deliberate | hud 14
 v Spatial information is shown in the world; abstract status is on the overlay | hud 15
 v Where an in-world readout is hard to read, the overlay version wins | hud 16
-v HUD density matches how competitive the game is | hud 17
-v The HUD is inside the safe zone and anchored to edges and corners | hud 5
-v On ultrawide screens the HUD is capped to a central width | touch-responsive 10
-v On touch devices nothing critical sits under the thumbs | hud 10
-v Neighbouring elements differ in shape and are separated by spacing | hud 8
+l HUD density matches how competitive the game is | hud 17
+l Neighbouring elements differ in shape and are separated by spacing | hud 8
 v State changes (low health, ability ready) are signalled once, at a strength matching their importance | hud 9
 v Health drops at once with a delayed ghost chunk | hud 12
 v Cooldowns show a wipe and a number | hud 11
 v The HUD does not shake with the camera | hud 13
-v Counters and timers use fixed-width digits in reserved slots | typography-numbers 2
-v Gameplay effects never cover or move HUD elements the player must read | motion-feedback 23
 v There is an optional, adjustable background behind on-screen text | hud 18
 v The player can choose a HUD preset or scale | hud 19
-v Low-health flashing stays under 3 flashes per second | accessibility 4
 v Each value has its display type chosen by use: health and status in the overlay, counts read while aiming on the weapon or near the reticle | hud 20
 v Item counts sit in one corner with one style across the game, and zero shows one get-more sign not in the primary colour | typography-numbers 34
+v Virtual thumbsticks appear where the thumb lands and virtual controls can be resized or repositioned | touch-responsive 16
 
 @ ui/menus.md | Main menu and pause | you build a title screen, main menu or pause menu.
 + Also run: any-screen, button, input-and-focus.
 v Play (or Continue) is the first item, focused by default, one input away | menus 1
 v Pause lists Resume first and Quit last | menus 9
-v Quit and other destructive items need a confirm, with focus starting on the safe option | focus-navigation 7
 v Settings are reachable from here, before play starts | menus 4
-v Back closes one layer everywhere | menus 6
-v The way back is always shown, in the same place | menus 7
-v Each screen says where the player is | menus 8
-v The menu wraps from last item to first | focus-navigation 12
 v Returning to the menu restores the last focused item | focus-navigation 13
-v The button legend sits in one constant place and matches the active device | focus-navigation 20
-v The main menu or hub uses a bottom tab bar of 3 to 5 icon-plus-label destinations, core loop in the centre | mobile-patterns 2
 v The gap between menu items is about 2 times the text height | radius-spacing 15
-l The title and menu use the game's display face and materials | visual-language 2
 v Menu text meets the platform minimum size and contrast over the background art | typography-numbers 17
 v A moving background behind the menu can be stopped | accessibility 5
-v The press that opened the pause menu does not activate Resume | hierarchy-actions 10
-v Opening and closing the menu is interruptible and under 300 ms | motion-feedback 1
-v Accessibility settings are offered on first launch or reachable from the title screen | accessibility 6
-l The menu does not look like a web page or dashboard | slop-tells 3
+v Destructive menu actions (delete save, reset progress, quit unsaved) require a confirm with safe default focus | menus 10
 
 @ ui/settings.md | Settings | you build an options or settings screen.
 + Also run: any-screen, controls, accessibility.
@@ -87,47 +60,25 @@ v Settings cover the baseline set: volumes, subtitles, controls, sensitivity, UI
 v Settings are saved and survive a restart | menus 3
 v Settings are reachable before play | menus 4
 v Each setting has a one-line description | menus 5
-v A setting previews its effect while it is being changed | accessibility 21
-v Volume is split by category | accessibility 22
-v Shake, bob, blur and flash each have a slider down to zero | accessibility 2
-v Haptics have a switch and an intensity slider | accessibility 3
-v Subtitle size and background are adjustable | accessibility 9
-v Controls can be fully remapped | accessibility 12
 v Prompt glyphs follow the new bindings | focus-navigation 22
-v Every hold has a toggle alternative | accessibility 13
-v A UI scale option exists and layouts survive it | touch-responsive 17
-v Text scales to 200% | accessibility 17
-v A high-contrast mode exists | accessibility 20
-v Colour options change colours rather than filtering the screen | accessibility 16
 v Sliders do not trap navigation | focus-navigation 11
 v Unsaved changes are guarded, and a reset to defaults exists | hierarchy-actions 16
 v Tabs remember their last focused row | focus-navigation 13
-v Defaults come from the device (language, safe area, input type) | touch-responsive 20
 
 @ ui/popup-dialog.md | Popup and dialog | you build any modal: confirm, alert, offer, info popup.
 + Also run: any-screen, panel-card, button.
-v The dialog takes focus, keeps it inside and blocks input behind it | focus-navigation 5
-v Closing returns focus to the element that opened it | focus-navigation 6
-v A destructive dialog opens with focus on the safe option | focus-navigation 7
 v There is one primary action, and the destructive option is not styled as primary | hierarchy-actions 3
 v Destructive and safe buttons are spatially separated | hierarchy-actions 4
 v Confirm and cancel sit in the same order as in every other dialog | hierarchy-actions 11
-v The confirm copy names the object and the consequence; buttons are verbs, not "OK" | hierarchy-actions 7
 v Cheap actions use undo instead of a confirm dialog | hierarchy-actions 6
 v Only one popup shows at a time; others queue by priority | mobile-patterns 4
 v The close control is visible at once and the decline text is neutral | mobile-patterns 16
-v The dialog scales in from about 0.93 with ease-out in 200–300 ms, and exits faster | motion-feedback 4
-v The press that opened the dialog cannot activate a button on it | hierarchy-actions 10
-v A confirm cannot be submitted twice | hierarchy-actions 9
-v Back closes the dialog and nothing else | menus 6
-v The frame's inner corners are concentric with the outer | radius-spacing 1
 l A 2–3 line message breaks into near-equal lines | typography-numbers 27
-v The scrim behind the dialog keeps the dialog text at full contrast | colour-contrast 2
 v An error dialog says what happened, why, and how to fix it, with a recovery action | states 15
 v A level-start popup shows the goal first, then boosters, then Play, with no event or offer banner | hierarchy-actions 18
 v A paid continue names its gain and price, shows the after-state of declining, runs no timer, and has a text decline in thumb reach | mobile-patterns 27
 v A popup that opens on its own ignores presses for its first 300–500 ms (tuning start) and key repeats, and its default focus is on no spend or give-up choice | hierarchy-actions 19
-l The dim layer behind the popup reaches all four screen edges | layout-overlap 16
+v A confirm button never sits disabled without a visible reason directly beside it | states 6
 
 @ ui/shop-purchase.md | Shop and purchase | you build a store, offer, or any screen that spends currency or money.
 + Also run: any-screen, button, text-and-numbers, popup-dialog.
@@ -142,12 +93,8 @@ v An unaffordable price is marked by colour and an icon, not colour alone | visu
 v When the player cannot afford something, the screen says what is missing and where to get it | mobile-patterns 19
 v The currency bar shows the same currencies in the same order as elsewhere | mobile-patterns 3
 v Abbreviated balances round down and costs round up | typography-numbers 6
-v Prices are never truncated and stay with their currency symbol | typography-numbers 8
 v Owned, locked, new and equipped items are tagged, not only tinted | visual-language 11
-v Rarity uses the established colour order plus a second cue | colour-contrast 5
-v The purchase result is visible: success, failure and pending each have a state | states 8
 v The item is granted before the celebration plays | mobile-patterns 21
-v The stored balance changes on the press; the displayed counter then drains to it | motion-feedback 25
 v Any press skips the reward sequence | motion-feedback 22
 v Real-money purchases need a confirm step | mobile-patterns 13
 v The only undo is never inside something that expires | hierarchy-actions 17
@@ -155,18 +102,13 @@ v No offer appears during onboarding | mobile-patterns 10
 
 @ ui/inventory-lists.md | Inventory, grids, skill tree, map, leaderboard | you build item grids, lists, trees, maps or ranked tables.
 + Also run: any-screen, controls, icon, panel-card.
-v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
 v Inventory is a grid with sort and filter | menus 13
 v Item stats live in a fixed detail panel that updates on focus, not in a hover tooltip | menus 11
 v Stat comparison shows sign, arrow and colour together | menus 12
-v Grids do not wrap; lists do | focus-navigation 12
-v When an item is removed, focus moves to a defined neighbour | focus-navigation 4
 v The grid remembers its last focused cell | focus-navigation 13
-v Rarity follows the established colour order with a second cue | colour-contrast 5
 v Locked items show a lock, not dimming alone | visual-language 9
 v New and equipped items are tagged | visual-language 11
 l Item icons read by silhouette at the cell size | icons 4
-v Stack counts use fixed-width digits and are anchored in the cell corner | typography-numbers 2
 v An empty inventory or empty filter result says why and offers a next action | states 10
 v A skill tree shows links, four node states, cost and prerequisite | menus 14
 v A map has a legend, a centre-on-player action and a list alternative | menus 15
@@ -174,9 +116,8 @@ v A leaderboard row is one focus stop | menus 17
 v Ranks and scores are right-aligned in fixed-width digits; names are left-aligned | typography-numbers 9
 v Long lists reuse a small pool of rows | menus 18
 v Too much data is handled by sort, filter or paging | states 18
-v The list was tried with 0, 1 and 500+ items: empty prompt, single row, and no frame drop | states 19
 v Drag and drop lifts the item, marks valid slots, snaps on valid release and springs back on invalid | motion-feedback 28
-v Cells are not a uniform wall of identical cards: state, rarity and selection vary them | slop-tells 9
+v Locked or disabled-but-informative items stay focusable so players can read why they are unavailable | states 5
 
 @ ui/reward-claim.md | Reward, claim, daily reward, battle pass | you build any screen that gives the player something.
 + Also run: any-screen, button, motion-timing.
@@ -185,19 +126,12 @@ v Any press skips or fast-forwards the sequence | motion-feedback 22
 v The celebration is sequenced in beats, not fired all at once | motion-feedback 21
 v Rewards fly from their source to the live counter, and the counter updates when they land | motion-feedback 20
 v Count-ups take a fixed short time whatever the amount | motion-feedback 19
-v Feedback strength follows the reward's importance; small rewards get small feedback | motion-feedback 17
-l Sounds land on the frame of visual contact | motion-feedback 16
-v Repeated pickup sounds are rate-limited and varied | motion-feedback 15
-v The claim button cannot fire twice | hierarchy-actions 9
 v A daily reward shows the whole cycle, not only today | mobile-patterns 22
 v Streak rules are stated before a reset can happen | mobile-patterns 23
 v A battle pass is an aligned track (rows, or lanes mirrored on a spine) with free and paid rewards in step, tier numbers always shown, and a priced buy button unlike Claim | mobile-patterns 24
 v A badge always leads to something claimable, and clears when claimed | mobile-patterns 5
 v Badges propagate from item to tab to home | mobile-patterns 6
 v Amounts use fixed-width digits and one abbreviation scheme | typography-numbers 5
-v Rarity colours follow the established order with a second cue | colour-contrast 5
-v Flashes stay under 3 per second, and full-screen effects respect the intensity setting | accessibility 4
-v With reduced motion on, the reward is still clearly announced | accessibility 1
 v Tasks and rewards show in progress, claimable and collected as different controls, claimable sorted first, collected dimmed | states 23
 
 @ ui/level-result.md | Level result (win, lose, complete) | you build an end-of-level, game-over or round-summary screen.
@@ -208,16 +142,10 @@ v Secondary actions (Home, Share) are a lower button level | hierarchy-actions 2
 v Score and reward totals count up in a fixed short time and can be skipped | motion-feedback 19
 v The summary is sequenced in beats | motion-feedback 21
 v Any press completes the summary | motion-feedback 22
-v Input is not blocked while the summary animates | motion-feedback 2
-v The press that ended the level cannot activate a button on the result screen | hierarchy-actions 10
-v Scores use fixed-width digits and reserved width | typography-numbers 1
-v Win and lose differ by more than colour: title, icon, sound | colour-contrast 3
-v A new record or star rating is announced once, at matching strength | motion-feedback 17
 l The heading breaks into near-equal lines | typography-numbers 27
 v Rewards are granted before the animation | mobile-patterns 21
 v If saving or submitting the score fails, the screen says so and offers retry | states 15
 v No ratings prompt or permission request appears here in the first sessions | mobile-patterns 10
-v Every sentence about the player's items, currency, lives, moves or progress is built from current values and reads true at 0, 1 and many | states 21
 v A level-start screen shows the goal before boosters or rewards and ends in the start button | hierarchy-actions 18
 v A revive offer says what it buys, shows lives or streak before and after, and has a text "Give up" in thumb reach | mobile-patterns 27
 v Mashing the gameplay confirm key or tapping through the moment a result or offer opens chooses nothing | hierarchy-actions 19
@@ -232,30 +160,17 @@ v A forced step points at the live control, not a picture of it | mobile-pattern
 v No ratings, permissions or purchases appear during onboarding | mobile-patterns 10
 v No starter offer appears before the player understands the game | mobile-patterns 11
 v Only one popup shows at a time | mobile-patterns 4
-v Hint text meets the minimum text size | typography-numbers 15
 v Hint text has a plate or scrim over gameplay | typography-numbers 17
 v Prompts show the glyph for the active input device and current bindings | focus-navigation 22
-v A highlight does not rely on colour alone, and its pulse stays under 3 flashes per second | accessibility 4
 v The first-use empty state explains the feature and offers the first action | states 10
-v Accessibility options are offered before the first tutorial step | accessibility 6
-v Subtitles are on or offered before the first spoken line | accessibility 7
-v The tutorial does not block input with long animations | motion-feedback 2
 
 @ ui/loading-empty-error.md | Loading, empty, error and offline | any screen fetches, saves, or can have no content.
 + Also run: any-screen.
-v Every screen state is designed before the ideal one | states 9
 v There are three kinds of empty (first use, no results, cleared), each with its own next action | states 10
-v The empty message never shows while loading | states 11
 v The loading indicator matches the wait: nothing under 0.1 s, only the delayed indicator from 0.1 to 1 s, spinner or skeleton from 1 to 10 s, progress over 10 s | states 12
-v The loading indicator is delayed 150–300 ms, then held 300–500 ms | states 13
-v Skeletons mirror the final layout | states 14
 v Errors say what happened, why, and how to fix it, with a recovery action | states 15
 v Partial data renders what arrived | states 16
 v Offline is a designed state | states 17
 v Too much data is a designed state | states 18
-v Zero, maximum-length and overflow values were tried | states 19
-v A loading button keeps its label and width | states 7
-v An optimistic change is reverted visibly if it fails | states 8
-v The screen does not jump when content arrives | states 20
 v Error is not signalled by red alone | states 3
-v Loading and error states keep a working way back | menus 7
+v Every screen state is designed before the ideal one | states 9

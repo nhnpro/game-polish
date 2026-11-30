@@ -25,3 +25,5 @@ Use when: always. These are options and floors every game needs, not extras.
 - [ ] [value] Timers outside gameplay can be extended or switched off. (accessibility §15)
 - [ ] [value] Settings persist between sessions. (accessibility §21)
 - [ ] [value] Input and perception barriers are fixed before challenge assists, and every assist is optional. (accessibility §24)
+- [ ] [value] Important non-speech gameplay sounds have directional or text captions. (accessibility §10)
+- [ ] [value] Mobile builds respect the operating system's dynamic text-size setting. (accessibility §18)

@@ -66,6 +66,7 @@ For stretchable panel art and bevel lighting see visual-language.
 **Check:** No computed radius is negative. Where padding exceeds 24 px (single practitioner source), the child's radius is a deliberate scale value. Where horizontal and vertical padding differ, the corner was checked by eye.
 **Wrong → Right:** 12 px-radius panel with 16 px padding and the formula applied blindly, giving a negative radius → clamped to 0, or the smallest scale step if a square corner looks harsh.
 **Source:** https://github.com/w3c/csswg-drafts/issues/7707 ; https://cdn.jsdelivr.net/npm/@hegemonart/get-design-done@1.60.4/reference/surfaces.md
+**Scope:** reference-only
 
 ## §7 Offset outlines take the element's radius plus the offset
 **Rule:** Give an outline, ring or outer border drawn k px outside an element a radius of the element's radius plus k, and clip images inside rounded containers to the concentric inner radius.
@@ -80,6 +81,7 @@ For stretchable panel art and bevel lighting see visual-language.
 **Check:** Compute radius ÷ short side for each size of the same component; the values are close.
 **Wrong → Right:** Item thumbnail with an 8 px radius at both 32 px and 320 px → 8 px at 32 px and 80 px at 320 px (25% of the side, derived).
 **Source:** Practitioner convention, no fetched source (unverified)
+**Scope:** reference-only
 
 ## §9 Limit containers and never nest cards
 **Rule:** Group with spacing, a divider or a background change before reaching for another bordered box, and never place a card inside a card.
@@ -122,6 +124,7 @@ For stretchable panel art and bevel lighting see visual-language.
 **Check:** Light theme reference: 1 px ring of black at 0.06 opacity plus shadows at 0.06 and 0.04 opacity. Dark theme reference: 1 px ring of white at 0.08 opacity. No opaque grey border coexists with a shadow.
 **Wrong → Right:** Opaque light-grey border plus a drop shadow on a card → 1 px black ring at 0.06 opacity plus the shadow.
 **Source:** https://jakub.kr/writing/details-that-make-interfaces-feel-better ; https://vercel.com/design/guidelines
+**Scope:** reference-only
 
 ## §15 Start with generous whitespace
 **Rule:** When unsure between two spacing steps, take the larger; the gap between menu items should be about 2 times the text height.
@@ -136,6 +139,7 @@ For stretchable panel art and bevel lighting see visual-language.
 **Check:** Large panel and button art is drawn with a smoothed corner (a design-tool corner smoothing of 60% matches the familiar phone-icon shape). Sibling shapes at the same level all use the same corner type.
 **Wrong → Right:** Smoothed-corner app icons sitting on a circular-arc panel of similar size → both drawn with the same smoothed corner.
 **Source:** https://www.figma.com/blog/desperately-seeking-squircles/ ; https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape
+**Scope:** reference-only
 
 ## §17 Do not smooth pills or small elements
 **Rule:** Apply corner smoothing only where the radius is at most about one third of the short side (convention, unverified); leave pills and small elements as circular arcs.
@@ -143,6 +147,7 @@ For stretchable panel art and bevel lighting see visual-language.
 **Check:** For every smoothed shape, radius ÷ short side ≤ about 1/3.
 **Wrong → Right:** Corner smoothing on a 32 px-tall pill with a 16 px radius → plain circular ends on the pill, smoothing kept for the large panel behind it.
 **Source:** https://www.figma.com/blog/desperately-seeking-squircles/ ; threshold is convention (unverified)
+**Scope:** reference-only
 
 ## §18 Outline images and avatars
 **Rule:** Give images, thumbnails and avatars a 1 px inner outline at about 10% opacity (black on light themes, white on dark).

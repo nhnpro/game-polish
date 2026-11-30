@@ -34,6 +34,7 @@ For icon drawing rules see icons; for padding scales see radius-spacing.
 **Check:** Search for one-off vertical nudges on individual labels; there should be one offset per font (or a trim setting), not one per button. On screen: every button using the same font has the same optical centring.
 **Wrong → Right:** Twelve buttons each with a hand-tuned bottom padding of 2, 3 or 4 px → one cap-height trim or one per-font offset applied to the shared button style, with numerically equal padding.
 **Source:** https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim
+**Scope:** reference-only
 
 ## §3 Keep one baseline across a row of labels
 **Rule:** Position labels by baseline and cap height and let descenders hang, so every label in a row sits on the same y regardless of its letters.
@@ -111,6 +112,7 @@ For icon drawing rules see icons; for padding scales see radius-spacing.
 **Check:** Compare the x of the first heavy stroke of the heading with the left edge of the body text below it; they match. On screen: a big title starting with "T" or a quote mark does not look indented against the text under it.
 **Wrong → Right:** Quote mark at the body's left edge with the first letter indented by the quote's width → quote mark hanging outside the edge, first letter on the edge.
 **Source:** Typographic convention, no fetched source (unverified)
+**Scope:** reference-only
 
 ## §14 Re-check optical centring with every shipped font
 **Rule:** Repeat the measurements in §1 and §4 with each font the product actually renders, including the fallback fonts used for other languages.

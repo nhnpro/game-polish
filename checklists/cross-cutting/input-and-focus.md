@@ -26,3 +26,7 @@ Use when: always, for any screen a player can operate. Covers mouse, touch, keyb
 - [ ] [value] Input arriving during a transition is kept, not dropped. (motion-feedback §10)
 - [ ] [value] Crossing the screen takes about six presses at most. (menus §16)
 - [ ] [value] Switching between touch, mouse, keyboard and controller moves no pressable element, and the first press after a switch hits the target under it. (layout-overlap §15)
+- [ ] [value] Every popup, info panel and actionable toast has at least one focusable control or global back. (focus-navigation §10)
+- [ ] [value] The focus ring hides during mouse or touch input and appears immediately on keyboard or controller input. (focus-navigation §14)
+- [ ] [value] The letter or symbol inside a button prompt glyph meets the platform minimum text size. (focus-navigation §23)
+- [ ] [value] Confirm and cancel are bound by semantic meaning, never hard-coded to a face-button position. (focus-navigation §24)

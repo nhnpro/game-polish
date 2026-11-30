@@ -61,6 +61,7 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Check:** Button art has a lip, highlight and shadow, and the pressed art differs by more than opacity (see visual-language §4 and §5).
 **Wrong → Right:** Flat single-colour button that only fades when pressed → bevelled button whose face moves down when pressed.
 **Source:** https://construct.net/en/tutorials/design-professional-looking-911 ; checklist item is practitioner convention (unverified)
+**Scope:** reference-only
 
 ## §5 Replace placeholder defaults
 **Rule:** Remove every placeholder before calling a screen done: filler text, the engine's default grey buttons, the engine's default font, untinted default white sprites and uniform 100% opaque black panels (threshold is a convention, unverified).
@@ -159,6 +160,7 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Check:** Every HUD text style has an outline, shadow or backing plate (see typography-numbers §17).
 **Wrong → Right:** Plain white timer over the scene → white timer with a black outline.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
+**Scope:** reference-only
 
 ## §19 Do not show state or comparison by colour only
 **Rule:** Add a shape, icon or text cue to every state and every better/worse comparison that is currently shown by colour alone.
@@ -166,6 +168,7 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Check:** Greyscale screenshot; every state and comparison is still readable (see colour-contrast §3 and visual-language §8).
 **Wrong → Right:** Stat comparison shown as green or red numbers only → numbers with up and down arrows as well.
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103
+**Scope:** reference-only
 
 ## §20 Do not use one-sided accent stripes
 **Rule:** Do not mark panels, rows or callouts with a thick coloured stripe along one side only (one side 3 px or more with the other sides under 2 px, at 1x scale) on more than 2 elements (threshold is a convention, unverified).

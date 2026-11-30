@@ -2,13 +2,12 @@
 + Items are in priority order. Numbers marked as tuning starts in the reference are places to begin, not targets.
 v A one-line feel statement was written for this game, and the feedback profile fits the genre | game-feel 24
 v Every event is assigned one of 3–4 intensity tiers, and a higher tier adds a new layer instead of more of the same | game-feel 6
-v A visible or audible change starts on the next tick after the press, under 100 ms from input | game-feel 1
-v Layers are filled in order (actor pose, target reaction, local effect, audio, haptics, camera, time, interface) until the tier is satisfied | game-feel 2
-v Every impact layer starts on the contact frame; only interface layers may trail | game-feel 2
+l Layers are filled in order (actor pose, target reaction, local effect, audio, haptics, camera, time, interface) until the tier is satisfied | game-feel 2
+l Every impact layer starts on the contact frame; only interface layers may trail | game-feel 2
 v Every gameplay verb and event has a sound | game-feel 15
 v Any sound that can repeat more than about once a second is pitch-varied and picked from several samples | game-feel 16
 v No state change is linear or instant: responses ease out, anticipation eases in, pops overshoot | game-feel 21
-v Effects stay behind or around the player, enemy silhouettes, telegraphs and projectiles | game-feel 7
+l Effects stay behind or around the player, enemy silhouettes, telegraphs and projectiles | game-feel 7
 v Control is never taken longer than the player committed to; freezes keep buffering input | game-feel 8
 v Each time-critical verb has a named, non-zero input buffer | game-feel 9
 v Each time-critical verb has a named, non-zero grace window | game-feel 10
@@ -43,7 +42,6 @@ v A whiff plays the full swing and whoosh, with no hit-stop, no shake and no imp
 v A miss by dice roll shows "Miss" text, a sidestep on the target and a soft swish | moments-combat 19
 l An enemy's swing has an anticipation pose that reads in silhouette, plus one other cue | game-feel 14
 v An enemy's signal plus active time is at least 340 ms, with a punish window of at least 170 ms after (tuning start) | game-feel 13
-v The swing arc and effects do not hide the target or other threats | game-feel 7
 # Hold back when
 - The attack is very fast and repeated: keep the trail and whoosh, drop the lunge.
 - The game is turn-based: the swing is an animation to watch, so clarity of who hit whom matters more than responsiveness.
@@ -59,17 +57,14 @@ v During the freeze only the victim's drawn sprite shakes, with shrinking amplit
 v The victim flashes solid white for 1–3 frames on the contact frame and switches to a flinch pose (tuning start) | moments-combat 8
 v The victim is pushed away from the attacker, scaled by damage and eased out | moments-combat 9
 v An impact marker with directional particles spawns at the contact point (about 5–20 particles, 150–400 ms) (tuning start) | moments-combat 10
-v An impact sound with a transient and a body plays on the contact frame, pitch-varied, louder and lower for stronger hits | moments-combat 11
+l An impact sound with a transient and a body plays on the contact frame, pitch-varied, louder and lower for stronger hits | moments-combat 11
 v Trauma is added by tier (light 0.1–0.2, medium 0.3–0.4, heavy 0.5–0.7), keeping the offset around 0.5–3% of the screen, along the hit direction (tuning start) | moments-combat 12
 v Only heavy hits punch the camera in (1–3%) and send a rumble pulse (50–150 ms) (tuning start) | moments-combat 13
 v A damage number, if shown, pops at the hit point with overshoot, drifts up and fades over 0.5–1.0 s (tuning start) | moments-combat 14
-v Consecutive damage numbers are offset so they do not pile on one spot | layout-overlap 13
 v In a multi-hit attack the first hits get the strongest reaction | moments-combat 15
 v A critical hit adds at least one new layer (distinct sound, extra particle type, different number style), not only a bigger number | moments-combat 16
 v If critical chance can exceed about 30%, critical feedback is demoted toward normal (tuning start) | moments-combat 17
 v The target's health bar drops at once with a delayed ghost chunk | hud 12
-v The hit leaves a trace (mark, debris) and nearby objects react | game-feel 23
-v Hit effects do not cover the enemy's next telegraph | game-feel 7
 # Hold back when
 - Hits are frequent (crowds, automatic fire, projectiles): shorten or skip hit-stop and shake, keep flash and sound.
 - Hit-stop on every hit of a fast combo: fighting games use long freezes because hits are rare and deliberate; in a high-hit-rate action game start from the light tier and keep heavy freezes for heavy hits.
@@ -88,14 +83,13 @@ v The camera kicks slightly opposite to the fire direction | moments-combat 21
 v Automatic fire adds only small trauma per shot (0.05–0.15) (tuning start) | moments-combat 21
 v Each shot has a bass-heavy transient plus tail, pitch-varied | moments-combat 23
 v An empty weapon gives a dry click; reload has its own sequence of 2–3 beats (tuning start) | moments-combat 23
-v Projectiles are drawn bigger and brighter than realistic, with direction readable in a still frame | moments-combat 22
-v Fast or instant shots draw a tracer that fades in 2–6 frames (tuning start) | moments-combat 22
+l Projectiles are drawn bigger and brighter than realistic, with direction readable in a still frame | moments-combat 22
+l Fast or instant shots draw a tracer that fades in 2–6 frames (tuning start) | moments-combat 22
 v Impact on a character runs the hit-landed layers with shorter hit-stop than melee | moments-combat 24
 v Impact on a wall shows a spark, a mark and a ricochet sound | moments-combat 24
 v Casings or smoke are left behind | moments-combat 24
 v Enemy projectiles are drawn at exactly the size of the area that deals damage | game-feel 12
 l An enemy shot is telegraphed by a pose plus one other cue, and off-screen shooters have an indicator or sound | game-feel 14
-v Muzzle flash and tracers do not hide the target or incoming fire | game-feel 7
 # Hold back when
 - Fire rate is high: per-shot shake accumulates, so keep per-shot trauma small and let the trauma cap do the limiting.
 - Many shooters are on screen: enemy shots get quieter feedback than the player's.
@@ -109,18 +103,15 @@ v Muzzle flash and tracers do not hide the target or incoming fire | game-feel 7
 l The enemy attack has an anticipation pose readable in silhouette plus at least one other cue | game-feel 14
 v Signal plus active time is at least 340 ms unless damage is trivial, with a punish window of at least 170 ms (tuning start) | game-feel 13
 v The danger indicator is drawn at exactly the area that deals damage | game-feel 12
-v The player's hurtbox is smaller than the sprite (about 60–80%) (tuning start) | game-feel 11
 v On the hit the game freezes for 4–10 frames, longer than the player's own hit of the same tier (tuning start) | moments-combat 25
 v The player sprite flashes, switches to a hurt pose and is knocked away from the source | moments-combat 25
 v Invulnerability follows for about 0.5–1.5 s, shown by a blink of at most 3 flashes per second or a steady translucency (tuning start) | moments-combat 26
 v A red-tinted vignette pulses at the screen edges for 150–300 ms; there is no full-screen saturated red flash (tuning start) | moments-combat 27
 v When the source can be off-screen, an arc or arrow at the screen edge points to it and fades over 1–2 s (tuning start) | moments-combat 27
-v Trauma is higher than for dealing damage (about 0.3–0.6), with a stronger, longer rumble and a distinct hurt sound (tuning start) | moments-combat 28
+l Trauma is higher than for dealing damage (about 0.3–0.6), with a stronger, longer rumble and a distinct hurt sound (tuning start) | moments-combat 28
 v The health bar drops at once, leaves a ghost segment that holds 0.3–0.6 s then drains, and jolts on the hit (tuning start) | moments-combat 29
 v At low health there is a calm persistent cue: a vignette pulsing at 1–2 Hz or slower, an audio state, and a bar that changes colour together with an icon (tuning start) | moments-combat 30
 v Leaving low health plays a relief sound and removes the cues at once | moments-combat 31
-v Damage feedback does not hide the next threat | game-feel 7
-v Damage is never signalled by colour or shake alone | game-feel 25
 # Hold back when
 - Damage arrives as many small ticks: use the bar, a soft sound and a light vignette, and skip freeze and knockback.
 - The low-health cue is persistent: it must be calm enough to play under for minutes.
@@ -137,15 +128,13 @@ v The character then breaks apart or ragdolls with shake and rumble; music ducks
 v Where death is frequent, the player is back in play in about 1 s, with no long unskippable screen (tuning start) | moments-combat 33
 v Respawn plays a spawn-in effect and grants invulnerability for about 1–2 s (tuning start) | moments-combat 34
 v On respawn the camera is already in position and input is accepted and buffered at once | moments-combat 34
-v An enemy's killing blow gets the longest hit-stop of its tier and a white flash | moments-combat 35
-v The enemy bursts, dissolves or ragdolls along the hit direction | moments-combat 35
-v The death sound is distinct from the hit sound: lower and heavier | moments-combat 35
+l An enemy's killing blow gets the longest hit-stop of its tier and a white flash | moments-combat 35
+l The enemy bursts, dissolves or ragdolls along the hit direction | moments-combat 35
+l The death sound is distinct from the hit sound: lower and heavier | moments-combat 35
 v A corpse or debris remains | moments-combat 36
 v Drops burst outward in an arc with a bounce, and wait 150–300 ms before any magnet engages (tuning start) | moments-combat 36
 v Death effects scale with enemy size; ordinary kills get only a small confirm marker or counter tick | moments-combat 37
 v Slow-motion and music changes are reserved for boss kills | moments-combat 37
-v Death effects do not hide surviving enemies or their telegraphs | game-feel 7
-v The retry path never takes control away longer than about 1 s without a skip (tuning start) | game-feel 8
 # Hold back when
 - Enemies die in crowds: a pop, a sound and a drop are enough; freezes would stall the game.
 - Death is rare and meaningful (story games): a longer beat is fine, but it still needs a skip on repeat.
@@ -157,19 +146,19 @@ v The retry path never takes control away longer than about 1 s without a skip (
 
 @ moments/block-parry-charge-ability.md | Block, parry, charge, ability and cooldown | the game has guarding, timed parries, charged attacks, special abilities or cooldowns.
 + Also run: any-moment, and hit-landed for the impact. Skip the sections the game does not have and mark them not applicable.
-v A blocked hit has shorter hit-stop than a clean hit, a distinct metallic clank with sparks, and reduced knockback | moments-combat 38
-v A guard meter, if present, chips and shakes on a blocked hit | moments-combat 38
+l A blocked hit has shorter hit-stop than a clean hit, a distinct metallic clank with sparks, and reduced knockback | moments-combat 38
+l A guard meter, if present, chips and shakes on a blocked hit | moments-combat 38
 v A timed parry has a learnable window of about 6–12 frames (tuning start) | moments-combat 39
 v A successful parry gets top-tier feedback: a freeze of 8–15 frames or brief slow-motion, a bright contact flash, a unique ring, strong rumble (tuning start) | moments-combat 39
-v A guard break has its own crunch, flash and long stagger, distinct from block and parry | moments-combat 40
+l A guard break has its own crunch, flash and long stagger, distinct from block and parry | moments-combat 40
 v Starting a charge gives a cue on the press | moments-combat 41
 v Charge progress shows as growing glow or converging particles, a rising tone and increasing shake | moments-combat 41
 v Each charge level is marked by a distinct flash and sound, and full charge holds a steady pulse | moments-combat 41
 v Every release layer scales with charge level, and the player is slowed while charging | moments-combat 42
 v An ability's anticipation length is proportional to its power | moments-combat 43
 v Release has a flash, shockwave, camera kick and bass hit sized to its importance | moments-combat 43
-v The area indicator matches the true hit area exactly | moments-combat 44
-v Routine abilities are visually quiet; lingering embers and smoke fade without covering gameplay | moments-combat 44
+l The area indicator matches the true hit area exactly | moments-combat 44
+l Routine abilities are visually quiet; lingering embers and smoke fade without covering gameplay | moments-combat 44
 v Cooldown progress shows as a sweep or fill with a number | moments-combat 45
 v Readiness is marked by an icon flash and pop (1.1–1.2 times over 150–250 ms), a quiet chime and a cue on the character (tuning start) | moments-combat 45
 v A press during cooldown gets a dull click and an icon shake, and is buffered if the cooldown is nearly done | moments-combat 45
@@ -227,9 +216,6 @@ v A level-up choice screen has an input guard, so the press that was fighting ca
 v The combo counter pops on each step with rising pitch | moments-reward 11
 v The combo's timeout is visible, and milestones add a new layer | moments-reward 12
 v A combo break is mild: a soft sound and fade, not a punishment sting | moments-reward 13
-v Counters use fixed-width digits in a reserved slot, so they do not jitter while counting | typography-numbers 1
-v Repeated pickup sounds are rate-limited and varied | game-feel 16
-v Pickup effects do not hide threats | game-feel 7
 # Hold back when
 - Pickups arrive by the dozen: one blip per group and one counter pop, not one each.
 - The pickup is routine (ammo, common coin): lowest tier. Save the fanfare for rare items.
@@ -249,11 +235,7 @@ v Input during resolution is buffered or the animation can be sped up; opponent 
 v Solving a puzzle locks the pieces, sends a ripple, and makes the world react | moments-reward 20
 v An invalid move gets a small shake and a dull sound, and the piece returns; nothing is lost | moments-reward 21
 v Losing the level is signalled clearly but softly, with the way back first | moments-reward 22
-v The state of the board is readable at every moment; effects never hide pieces | game-feel 7
-v The profile is information-first: clarity of what happened outranks impact | game-feel 24
 v Pitch rises one step per chain link, with a cap | game-feel 17
-v Every move responds on the next tick | game-feel 1
-v No resolution sequence longer than about 1 s is unskippable (tuning start) | game-feel 8
 # Hold back when
 - The player is thinking: no idle animation or sound that nags.
 - Resolution chains are long: speed up automatically after the first few steps.
@@ -294,13 +276,10 @@ v The banner appears with an input guard, so the press that won the round cannot
 v Any banner flash stays under 3 flashes per second (tuning start) | moments-reward 36
 v Results appear in sequence and can be skipped | moments-reward 37
 v Losing is shorter and softer than winning, with the fastest way back to play | moments-reward 38
-v Win and lose differ by title, sound and icon, not colour alone | colour-contrast 3
-v The top intensity tier is used here and nowhere more routine | game-feel 6
 v Totals count up in a fixed short time | motion-feedback 19
 v The celebration is sequenced in beats | motion-feedback 21
 v Any press completes the sequence | motion-feedback 22
 v Rewards are granted before the animation | mobile-patterns 21
-v The sequence never takes control away for more than about 1 s without a skip (tuning start) | game-feel 8
 # Hold back when
 - Rounds are short and frequent: the win beat shrinks to about a second.
 - The player lost: no long sequence between them and the retry.

@@ -13,11 +13,7 @@ Also run: any-moment. Items are in time order.
 - [ ] [value] Solving a puzzle locks the pieces, sends a ripple, and makes the world react. (moments-reward §20)
 - [ ] [value] An invalid move gets a small shake and a dull sound, and the piece returns; nothing is lost. (moments-reward §21)
 - [ ] [value] Losing the level is signalled clearly but softly, with the way back first. (moments-reward §22)
-- [ ] [value] The state of the board is readable at every moment; effects never hide pieces. (game-feel §7)
-- [ ] [value] The profile is information-first: clarity of what happened outranks impact. (game-feel §24)
 - [ ] [value] Pitch rises one step per chain link, with a cap. (game-feel §17)
-- [ ] [value] Every move responds on the next tick. (game-feel §1)
-- [ ] [value] No resolution sequence longer than about 1 s is unskippable (tuning start). (game-feel §8)
 
 ## Hold back when
 - The player is thinking: no idle animation or sound that nags.

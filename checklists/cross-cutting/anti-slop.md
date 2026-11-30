@@ -3,7 +3,7 @@
 Use when: always, last. This is the check for the recognisable marks of machine-made UI.
 
 - [ ] [look] Each element type (button, tab, toast, tooltip, modal, panel, slot) has its own look; none stands in for another. (visual-language §18)
-- [ ] [look] Radius, outline weight, light direction, text sizes (about 3) and weights (2) and the attention colour are written values, used on every screen. (visual-language §19)
+- [ ] [value] Radius, outline weight, light direction, text sizes (about 3) and weights (2) and the attention colour are written values, used on every screen. (visual-language §19)
 - [ ] [value] A design direction was written down before building: the world, the materials, the palette roles, the type roles. (slop-tells §1)
 - [ ] [look] The screen could not pass as a business dashboard or a generic app. (slop-tells §3)
 - [ ] [value] No emoji or text symbols stand in for icons. (slop-tells §2)
@@ -26,3 +26,5 @@ Use when: always, last. This is the check for the recognisable marks of machine-
 - [ ] [look] The result is not the replacement default either (ivory background, oversized serif, one italic word). (slop-tells §24)
 - [ ] [value] Copy is specific to the game; no generic or repeated lines. (slop-tells §26)
 - [ ] [look] Squint test: the most important thing on the screen is the first thing seen. (hierarchy-actions §12)
+- [ ] [value] Monospace type is kept to codes and aligned data, not used broadly for atmosphere. (slop-tells §22)
+- [ ] [look] Screens use real game art where imagery is needed rather than abstract shapes drawn in code. (slop-tells §25)

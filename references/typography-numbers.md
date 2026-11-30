@@ -131,6 +131,7 @@ For contrast ratios see colour-contrast; for icon-to-text alignment see optical-
 **Check:** The colon in a timer is vertically centred on the digit height; the slash in "3/5" spans the digit height.
 **Wrong → Right:** Colon in "12:45" sitting near the baseline → colon centred between digit top and baseline.
 **Source:** https://rsms.me/inter/
+**Scope:** reference-only
 
 ## §14 Never change font weight to show a state
 **Rule:** Keep the same font weight for selected, hovered and focused text; show the state by colour, background, underline or indicator.
@@ -264,6 +265,7 @@ For contrast ratios see colour-contrast; for icon-to-text alignment see optical-
 **Check:** For a font without optical sizes, compare against this reference curve (derived): 8 px +0.024 em, 12 px about 0, 16 px −0.011 em, 24 px −0.020 em, larger sizes approaching −0.022 em. No caption at 12 px or below has negative spacing.
 **Wrong → Right:** 72 px title at default spacing and 12 px caption tightened → title at about −0.02 em, caption at 0.
 **Source:** https://d.rsms.me/inter-website/v3/dynmetrics/ ; https://developer.apple.com/design/human-interface-guidelines/typography
+**Scope:** reference-only
 
 ## §33 Use real typographic characters
 **Rule:** In player-facing strings use curly quotes and apostrophes, the single ellipsis character "…", proper dashes, and the multiplication sign for multipliers ("×2").

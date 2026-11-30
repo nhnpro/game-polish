@@ -17,7 +17,6 @@ Also run: any-moment. Items are in time order.
 - [ ] [value] A miss by dice roll shows "Miss" text, a sidestep on the target and a soft swish. (moments-combat §19)
 - [ ] [look] An enemy's swing has an anticipation pose that reads in silhouette, plus one other cue. (game-feel §14)
 - [ ] [value] An enemy's signal plus active time is at least 340 ms, with a punish window of at least 170 ms after (tuning start). (game-feel §13)
-- [ ] [value] The swing arc and effects do not hide the target or other threats. (game-feel §7)
 
 ## Hold back when
 - The attack is very fast and repeated: keep the trail and whoosh, drop the lunge.
