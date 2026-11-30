@@ -55,7 +55,7 @@ First run the bundled deterministic pre-audit scripts where available:
 
 - `python3 scripts/check_static.py <path> --profile <prototype|ship>`
 - `python3 scripts/check_contrast.py "#fg:#bg" ...` (checks WCAG 2.1 + APCA Lc)
-- Web builds (optional): `node scripts/check_web_runtime.mjs <url-or-html>` (sweeps 5-point adaptive matrix)
+- Web builds (optional): `python3 scripts/check_web_runtime.py <url-or-html>` or `node scripts/check_web_runtime.mjs <url-or-html>` (sweeps 5-point adaptive matrix)
 
 Then open each matching checklist and go line by line. Mark **pass**,
 **fail**, or **not applicable** with brief evidence. Fix every fail and

@@ -24,8 +24,9 @@ behaviours valid in any engine or framework.
 - `scripts/` — deterministic pre-audit validators agents run directly:
   - `check_contrast.py` (WCAG 2.1 + APCA Lc hex pair checker)
   - `check_static.py` (engine-agnostic static slop & craft scanner)
-  - `check_web_runtime.mjs` (optional Playwright 5-point adaptive matrix
-    auditor: overflow, overlap, font size and input-switch layout shift)
+  - `check_web_runtime.py` / `check_web_runtime.mjs` (optional Playwright
+    5-point adaptive matrix auditor: overflow, overlap, font size and
+    input-switch layout shift)
 - `examples/` — interactive wrong-vs-right gallery; open `index.html`.
 - `sources.md` — deduplicated index of every cited URL.
 

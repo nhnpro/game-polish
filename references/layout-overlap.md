@@ -105,10 +105,10 @@ typography-numbers.
 **Source:** https://www.pocketgamer.biz/pgc-digital-how-to-enhance-the-first-time-user-experience (unverified)
 
 ## §12 Transient messages have their own lane
-**Rule:** Give toasts, pickup notices and system messages a reserved region where they stack in order, away from controls, from text the player is reading and from the centre of play, on a background opaque enough that the text under it never shows through.
-**Why:** A message that appears over a button or over the action blocks a press or hides a threat at the moment it matters.
-**Check:** Fire several notices in a row during play and on a busy menu (a shop list scrolled to the top is the usual failure); they stack inside their region and cover no control and no heading or body text.
-**Wrong → Right:** An achievement banner sliding in over the pause button → banners appear in a top-centre lane inside the safe area, below the status bar, stacking downward up to a set count.
+**Rule:** Give toasts, pickup notices and system messages a reserved region where they stack in order, away from controls, from text the player is reading and from the centre of play, on a background opaque enough that the text under it never shows through. Dismiss active transient messages when switching screens, changing tabs, opening a modal/sheet or entering active play so stale notices never bleed into the new view.
+**Why:** A message that appears over a button or over the action blocks a press or hides a threat at the moment it matters, and a toast left alive across a screen or modal transition often lands on top of the new screen's controls or distracts from combat.
+**Check:** Fire several notices in a row during play and on a busy menu (a shop list scrolled to the top is the usual failure); they stack inside their region and cover no control and no heading or body text. Trigger a notice, then immediately open a modal or start gameplay; the stale notice clears instead of covering the new view.
+**Wrong → Right:** An achievement banner sliding in over the pause button, or a shop error toast lingering over a newly opened gear sheet or combat HUD → banners appear in a top-centre lane inside the safe area, below the status bar, stacking downward up to a set count, and clear immediately on screen, tab or modal transitions.
 **Source:** No source located in the research (convention, unverified)
 
 ## §13 World-anchored labels are de-conflicted and clamped

@@ -16,7 +16,7 @@ Use when: always, for any screen. Overlap shows up at the extremes, so each chec
 - [ ] [value] Tooltips and popovers stay fully on screen and do not cover their trigger. (layout-overlap §9)
 - [ ] [value] Nothing covers the focused element. (layout-overlap §10)
 - [ ] [value] Only one modal shows at a time; the rest queue. (layout-overlap §11)
-- [ ] [value] Toasts and notices stack in a reserved region away from controls. (layout-overlap §12)
+- [ ] [value] Toasts and notices stack in a reserved region away from controls and clear on screen, tab or modal transitions. (layout-overlap §12)
 - [ ] [look] Toasts cover no heading or body text the player is reading, and nothing shows through their background. (layout-overlap §12)
 - [ ] [value] Nothing a player can press moves when a legend, banner, late font or image appears or disappears. (layout-overlap §15)
 - [ ] [value] World-anchored labels and damage numbers are offset so they do not pile up, and off-screen markers clamp to the edge. (layout-overlap §13)
