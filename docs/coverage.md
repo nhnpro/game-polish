@@ -3,7 +3,7 @@
 Which research feeds which file. This is the file list for the build;
 it replaces the provisional list in `design.md`.
 
-## reference/
+## references/
 
 | File | Research sections |
 |---|---|

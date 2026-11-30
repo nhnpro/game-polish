@@ -1,12 +1,12 @@
 # Brief for writing reference files
 
-You are turning research notes into the `reference/` files of an
+You are turning research notes into the `references/` files of an
 engine-agnostic skill called game-polish. The skill makes AI coding
 agents build game UI and gameplay feedback without sloppy mistakes.
 Readers are AI agents working in ANY engine or framework. Read
 `docs/design.md` once for context.
 
-## Format (enforced by `python3 scripts/lint.py`, which must print OK)
+## Format (enforced by `python3 tools/lint.py`, which must print OK)
 
 Each file: a `# Title` line, a 1–3 line intro saying what the file
 covers, then rules. Each rule is exactly:
@@ -51,6 +51,6 @@ after writing. Each label on its own line, starting the line.
 
 ## Finish
 
-Run `python3 scripts/lint.py` from the repo root and fix every line it
+Run `python3 tools/lint.py` from the repo root and fix every line it
 reports for your files. Reply with: the files written, rule count per
 file, and any research rules you deliberately dropped and why (brief).

@@ -1,6 +1,6 @@
 # game-polish — design
 
-Date: 2026-11-26. Status: awaiting approval.
+Date: 2026-11-26. Status: implemented (v1; evolved in v2).
 
 ## Intent
 

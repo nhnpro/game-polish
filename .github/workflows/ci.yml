@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check checklist generation drift
+        run: python3 tools/build_checklists.py --check
+      - name: Check TOCs and sources.md sync
+        run: python3 tools/sync_docs.py --check
+      - name: Run skill format & integrity lint
+        run: python3 tools/lint.py . --check-orphans
+      - name: Run tool & audit script unit tests
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+      - name: Verify examples/index.html head/body structure
+        run: |
+          python3 - << 'EOF'
+          from html.parser import HTMLParser
+          src = open("examples/index.html", encoding="utf-8").read()
+          assert "claude:viewport-fit-sides" not in src, "stray tool meta tag"
+          assert src.index("<title>") < src.index("</head>"), "<title> must be in <head>"
+          assert src.index("<link ") < src.index("</head>"), "<link> must be in <head>"
+          assert src.index("</head>") < src.index("<body>"), "</head> must precede <body>"
+          print("examples/index.html OK")
+          EOF
+      - name: Smoke-test skill packaging
+        run: python3 tools/package_skill.py --out /tmp/game-polish-pkg --zip
