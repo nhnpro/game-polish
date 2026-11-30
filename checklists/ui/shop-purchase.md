@@ -21,3 +21,5 @@ Also run: any-screen, button, text-and-numbers, popup-dialog.
 - [ ] [value] Real-money purchases need a confirm step. (mobile-patterns §13)
 - [ ] [value] The only undo is never inside something that expires. (hierarchy-actions §17)
 - [ ] [value] No offer appears during onboarding. (mobile-patterns §10)
+- [ ] [value] Items priced in bought virtual currency also display their real-money equivalent in local currency. (mobile-patterns §28)
+- [ ] [value] Randomized packs disclose exact drop-rate odds within one tap before purchase, and countdown timers reflect real expiry. (mobile-patterns §29)

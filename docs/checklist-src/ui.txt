@@ -42,6 +42,7 @@ v The player can choose a HUD preset or scale | hud 19
 v Each value has its display type chosen by use: health and status in the overlay, counts read while aiming on the weapon or near the reticle | hud 20
 v Item counts sit in one corner with one style across the game, and zero shows one get-more sign not in the primary colour | typography-numbers 34
 v Virtual thumbsticks appear where the thumb lands and virtual controls can be resized or repositioned | touch-responsive 16
+v In 3D or large worlds, world-space markers clamp to a readable screen-size range and off-screen objectives pin to the safe edge | hud 24
 
 @ ui/menus.md | Main menu and pause | you build a title screen, main menu or pause menu.
 + Also run: any-screen, button, input-and-focus.
@@ -99,6 +100,8 @@ v Any press skips the reward sequence | motion-feedback 22
 v Real-money purchases need a confirm step | mobile-patterns 13
 v The only undo is never inside something that expires | hierarchy-actions 17
 v No offer appears during onboarding | mobile-patterns 10
+v Items priced in bought virtual currency also display their real-money equivalent in local currency | mobile-patterns 28
+v Randomized packs disclose exact drop-rate odds within one tap before purchase, and countdown timers reflect real expiry | mobile-patterns 29
 
 @ ui/inventory-lists.md | Inventory, grids, skill tree, map, leaderboard | you build item grids, lists, trees, maps or ranked tables.
 + Also run: any-screen, controls, icon, panel-card.
@@ -174,3 +177,14 @@ v Offline is a designed state | states 17
 v Too much data is a designed state | states 18
 v Error is not signalled by red alone | states 3
 v Every screen state is designed before the ideal one | states 9
+
+@ ui/multiplayer-lobby.md | Multiplayer and network UI | any online, co-op, matchmaking or lobby screen.
+v Network degradation shows thresholded latency and packet-loss icons with text or tier cues (not colour alone), quiet when healthy | network-multiplayer 1
+v Connection drops show a non-destructive reconnecting overlay with progress and Cancel/Exit while preserving local UI state | network-multiplayer 2
+v Matchmaking queues display the current stage, a fixed-width elapsed timer and an always-reachable Cancel control | network-multiplayer 3
+v Unrecoverable disconnects and desyncs state plain-language cause, progress impact and Retry/Menu actions | network-multiplayer 4
+l Local inputs respond immediately while server rollbacks reconcile smoothly without stealing focus or leaving stale gauges | network-multiplayer 5
+v Lobby rosters handle max player counts and long usernames safely with clear ready badges and Mute/Report within two presses | network-multiplayer 6
+v Team multiplayer offers non-voice communication alternatives (ping wheel, quick chat, text or TTS/STT) | network-multiplayer 7
+v Networked purchases, claims and trades use idempotency or in-flight locks with stable-width pending states | network-multiplayer 8
+v Region, crossplay status and unambiguous party join codes (with Copy and Hide toggles) are visible before queueing | network-multiplayer 9

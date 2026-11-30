@@ -17,3 +17,5 @@ Use when: any screen that shows text, even if only one language ships today.
 - [ ] [value] Subtitles keep their length limit in every language. (accessibility §8)
 - [ ] [value] Text scales to 200% in the longest language without clipping. (accessibility §17)
 - [ ] [value] Confirm copy names the object and the consequence, so it survives translation without a vague "Are you sure?". (hierarchy-actions §7)
+- [ ] [value] Player-facing strings use complete parameterized plural-aware templates, never concatenated English fragments. (typography-numbers §35)
+- [ ] [value] Screens pass a pseudolocalization stress test (30–50% longer bracketed strings with tall accents and RTL where supported). (typography-numbers §36)

@@ -73,7 +73,7 @@ Per-event feedback stacks live in moments-combat, moments-movement and moments-r
 **Why:** If every hit gets the maximum shake and flash, the boss kill has nothing left and the screen is noise. A study of 3018 players found that both no juice and extreme juice significantly reduce player experience; medium and high beat both.
 **Check:** A feedback matrix (event × layer) exists in the design or code. The most frequent event (basic hit, coin) has no screen-wide flash and uses at most the lowest shake tier. On screen: rare events are visibly and audibly bigger than common ones.
 **Wrong → Right:** The same maximum-strength shake and full-screen flash on every basic hit and every coin → 4 tiers: tick = sound only; normal = sprite flash + spark + sound; heavy = adds hit-stop and shake; climactic = adds slow-motion and a full-screen effect.
-**Source:** https://doi.org/10.1016/j.entcom.2020.100359 ; https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/ ; https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ ; https://arxiv.org/abs/2011.09201
+**Source:** https://doi.org/10.1016/j.entcom.2020.100359 ; https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/ ; https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ ; https://arxiv.org/abs/2011.09201 ; https://arxiv.org/abs/2512.13695
 
 ## §7 Feedback never hides gameplay
 **Rule:** Keep effects short and place them behind or around gameplay-critical shapes so the player, enemy silhouettes, enemy telegraphs and incoming projectiles stay visible during every effect.

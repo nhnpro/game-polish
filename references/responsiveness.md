@@ -20,6 +20,8 @@ press feedback timing is in motion-feedback.
 - §10 Saving and syncing do not block play
 - §11 Slow results arrive without moving what the player is using
 - §12 Failure ends the wait with a way forward
+- §13 Pool high-frequency feedback objects to prevent GC frame hitches
+- §14 Avoid per-frame full-layout rebuilds on ticking counters
 
 ## §1 Acknowledge every press at once, even when the result is slow
 **Rule:** Show that a press was received within 100 ms (pressed look, sound, or the control entering a busy state), whether or not the action it starts takes longer.
@@ -104,3 +106,17 @@ press feedback timing is in motion-feedback.
 **Check:** Force each operation to fail and confirm the indicator stops and an error with an action appears.
 **Wrong → Right:** The leaderboard request fails and the spinner turns forever → "Could not load scores" with Retry.
 **Source:** https://www.nngroup.com/articles/response-times-3-important-limits/
+
+## §13 Pool high-frequency feedback objects to prevent GC frame hitches
+**Rule:** Pre-allocate and reuse (object-pool) high-frequency UI and gameplay feedback nodes—such as floating damage numbers, impact sparks, coin flyers and toast slots—instead of instantiating and garbage-collecting them every hit or frame.
+**Why:** Spawning and destroying dozens of UI nodes during a combo triggers garbage-collection spikes and allocation stutters right when frame pacing matters most.
+**Check:** Inspect spawning code for damage numbers, particles and currency flyers; bursts reuse pooled objects or canvas arrays with bounded capacity rather than creating and tearing down scene nodes per event.
+**Wrong → Right:** Creating and destroying 30 new label nodes per second during rapid combat causing 40 ms GC stutters → fixed ring buffer / pool of 32 recycled damage-number elements.
+**Source:** https://www.gamedeveloper.com/programming/programming-responsiveness
+
+## §14 Avoid per-frame full-layout rebuilds on ticking counters
+**Rule:** Isolate frequently updating HUD readouts (countdown timers, score roll-ups, health fills) inside fixed-size slots or transform/scale-animated layers so ticking values never trigger full-screen layout recalculations every frame.
+**Why:** Measuring text width and re-laying out ancestor containers 60 times a second wastes main-thread frame time and causes visible sub-pixel jitter on mobile and handheld devices.
+**Check:** Inspect timer, score and bar update loops; changing a counter updates text/transform inside a pre-sized container without mutating structural layout dimensions every frame.
+**Wrong → Right:** Resizing the entire top HUD bar width every frame as a timer counts down → fixed-width tabular slot (`min-width`) and transform-scaled bar fill causing zero layout thrash.
+**Source:** https://www.gamedeveloper.com/programming/programming-responsiveness ; https://vercel.com/design/guidelines

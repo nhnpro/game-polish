@@ -29,6 +29,7 @@ Contrast ratios: see colour-contrast. Colour-only state coding: see states. Mini
 - §22 Volume is split by category
 - §23 Each setting has a one-line description
 - §24 Fix access barriers before challenge barriers
+- §25 Expose semantic names, roles and live states for UI narration
 
 ## §1 A reduced-motion option replaces motion, not feedback
 **Rule:** Provide a "Reduce motion" option, defaulting to the system setting where one exists, that replaces slides, zooms, bounces and parallax with short fades or instant changes while keeping every state change perceivable.
@@ -198,3 +199,10 @@ Contrast ratios: see colour-contrast. Colour-only state coding: see states. Mini
 **Check:** List the barriers found; every input and perception barrier is fixed or planned before any challenge assist; each challenge assist is optional and off by default unless the player chooses it at start.
 **Wrong → Right:** An easy mode shipped while the game still needs a held button nobody can remap and colour-only enemy cues → remapping, a hold-to-toggle option and shape cues first, then the assist mode.
 **Source:** https://accessible.games/apx
+
+## §25 Expose semantic names, roles and live states for UI narration
+**Rule:** Give every interactive control, icon-only button, tab, modal and live status readout a programmatic accessible name, role and current state (selected, disabled, value/max) so screen readers and platform UI narration can announce them accurately.
+**Why:** An icon button with no accessible label is announced as "button", and a custom game widget without state metadata is unusable for blind and low-vision players relying on UI narration.
+**Check:** Inspect interactive elements and icon buttons in the UI tree; none lacks a readable accessible name/label, modals expose modal semantics, and toggles/tabs/sliders report current values.
+**Wrong → Right:** Icon-only gear button and canvas menu with zero accessible labels → explicit accessible name ("Settings"), role ("button" / "dialog" / "switch"), and live state attributes.
+**Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114 ; https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/120

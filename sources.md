@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across 22 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 165 unique URLs across 25 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -23,6 +23,19 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://developer.apple.com/design/human-interface-guidelines/designing-for-games
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114
 - https://accessible.games/apx
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/120
+
+## Audio feedback (`references/audio-feedback.md`)
+
+- https://www.audiokinetic.com/en/community/blog/approaching-ui-audio-ui-design-perspective-2/
+- https://www.arcellasound.com/post/the-psychology-of-ui-ux-sound-design-architecting-feedback-in-aaa-games
+- https://www.asoundeffect.com/game-audio-immersion/
+- https://www.strayspark.studio/blog/game-ui-ux-design-principles
+- https://gameaccessibilityguidelines.com/full-list/
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104
+- https://www.gamedeveloper.com/programming/programming-responsiveness
+- https://arxiv.org/abs/2011.09201
+- https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices
 
 ## Colour and contrast (`references/colour-contrast.md`)
 
@@ -80,6 +93,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://arxiv.org/abs/2011.09201
 - https://doi.org/10.1016/j.entcom.2020.100359
 - https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/
+- https://arxiv.org/abs/2512.13695
 - https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html
 - https://80.lv/articles/dead-cells-hidden-tricks-that-make-the-game-feel-fair
 - https://www.gamedeveloper.com/design/enemy-attacks-and-telegraphing
@@ -134,6 +148,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design
 - https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
 - https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
+- https://partner.steamgames.com/doc/steamdeck/compat
 
 ## Icons (`references/icons.md`)
 
@@ -198,6 +213,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103
 - https://www.behance.net/gallery/242385587/Cosmic-Seasonal-Pass-Mobile-Game-UI-Design
 - https://www.behance.net/gallery/254472051/Revive-Level-Complete-LiveOps-In-Game-UI
+- https://commission.europa.eu/news-and-media/news/european-commission-hosts-stakeholders-talks-application-cpc-networks-key-principles-games-virtual-2025-06-03_en
+- https://arxiv.org/abs/2412.05039
 
 ## Combat moments — feedback layers (`references/moments-combat.md`)
 
@@ -225,6 +242,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs
 - https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html
 - https://arxiv.org/abs/2011.09201
+- https://gamineai.com/blog/input-buffering-and-coyote-time-in-2d-a-godot-4-and-unity-friendly-timing-primer
 - https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers
 - https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3
 
@@ -259,6 +277,16 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/116
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117
 
+## Network and multiplayer UI (`references/network-multiplayer.md`)
+
+- https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.5/manual/latency-performance.html
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103
+- https://www.nngroup.com/articles/progress-indicators/
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114
+- https://web.cs.wpi.edu/~claypool/papers/nav-chi-22/paper-draft.pdf
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/120
+- https://www.nngroup.com/articles/response-times-3-important-limits/
+
 ## Optical alignment (`references/optical-alignment.md`)
 
 - https://vercel.com/design/guidelines
@@ -267,6 +295,13 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://jakub.kr/writing/details-that-make-interfaces-feel-better
 - https://medium.com/tab-design/alignment-of-a-play-icon-6ac66b907290
 - https://m2.material.io/design/iconography/system-icons.html
+
+## Platform certification and handheld PC readiness (`references/platform-cert.md`)
+
+- https://partner.steamgames.com/doc/steamdeck/compat
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112
+- https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/console-certification-requirements-and-tests?view=gdk-2610
+- https://www.lynxbytegames.com/blog/bugs-that-fail-console-certification
 
 ## Radius, spacing, shadows and borders (`references/radius-spacing.md`)
 
@@ -288,6 +323,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://www.nngroup.com/articles/response-times-3-important-limits/
 - https://vercel.com/design/guidelines
 - https://www.nngroup.com/articles/animation-duration/
+- https://www.gamedeveloper.com/programming/programming-responsiveness
 
 ## Slop tells (`references/slop-tells.md`)
 
@@ -373,6 +409,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 149 unique URLs across
 - https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
 - https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
 - https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI
+- https://asialocalize.com/blog/best-practices-for-game-localization/
+- https://www.gridly.com/blog/game-ui-design-localization-best-practices/
 
 ## Visual language (`references/visual-language.md`)
 

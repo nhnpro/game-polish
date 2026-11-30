@@ -28,6 +28,7 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 - §21 A bar's fill matches its number
 - §22 The play view is the hero; bars stay thin
 - §23 Each value appears once on a screen
+- §24 Clamp world-space markers by distance and pin off-screen targets to the safe edge
 
 ## §1 Readable over the worst background
 **Rule:** Give every HUD glyph and text its own contrast treatment (outline, drop shadow or backing plate) and verify it over the worst gameplay frame, not an average one.
@@ -189,3 +190,10 @@ Not covered here: contrast ratios, text sizes, safe-area inset values, touch tar
 **Check:** List every number and label in the top bar and the screen behind it. No value appears twice. Count badges share one style that is neither the alert colour nor the act-now colour.
 **Wrong → Right:** A "★ 2,500" goal chip beside a score bar labelled "0 / 2,500", and a gold Tasks badge beside white count badges → the target only on the score bar, and every count badge a white disc.
 **Source:** Owner review of docs/tests/match3, fifth build; https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design (red used for close, count and alert at once)
+
+## §24 Clamp world-space markers by distance and pin off-screen targets to the safe edge
+**Rule:** For 3D or large-world games, clamp world-space interact prompts, nameplates and objective markers to a readable minimum and maximum screen-space size regardless of camera distance, fade or hide occluded noise, and pin critical off-screen targets cleanly to the inner safe-area edge with a directional arrow.
+**Why:** Pure perspective scaling shrinks distant markers into unreadable specks on handhelds and blows up nearby tags to cover the screen; unpinned off-screen objectives force players to spin the camera blindly.
+**Check:** Inspect world-space HUD projection code; projected scale is clamped between a readable floor (meeting the platform text minimum) and a ceiling, and off-screen objective indicators clamp inside the safe rectangle with an edge pointer.
+**Wrong → Right:** 3D floating marker scaling down to 4 px at 40 metres and vanishing off-screen → distance-clamped screen-space marker (14–28 px) with a safe-edge directional arrow when off-screen.
+**Source:** https://partner.steamgames.com/doc/steamdeck/compat ; https://www.yorku.ca/mack/ec2018.html

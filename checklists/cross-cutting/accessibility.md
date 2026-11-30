@@ -27,3 +27,4 @@ Use when: always. These are options and floors every game needs, not extras.
 - [ ] [value] Input and perception barriers are fixed before challenge assists, and every assist is optional. (accessibility §24)
 - [ ] [value] Important non-speech gameplay sounds have directional or text captions. (accessibility §10)
 - [ ] [value] Mobile builds respect the operating system's dynamic text-size setting. (accessibility §18)
+- [ ] [value] Interactive controls, icon-only buttons, tabs and modals expose semantic accessible names, roles and live states for UI narration. (accessibility §25)

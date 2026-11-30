@@ -40,6 +40,8 @@ For contrast ratios see colour-contrast; for icon-to-text alignment see optical-
 - §32 Adjust letter-spacing to text size
 - §33 Use real typographic characters
 - §34 One place for counts, and a clear zero
+- §35 Never concatenate translated fragments; use parameterized plural templates
+- §36 Stress-test layouts with pseudolocalization
 
 ## §1 Use fixed-width digits for any number that changes in place
 **Rule:** Set timers, scores, currency, counters, health, ammo, percentages and table columns in tabular (fixed-width) digits.
@@ -280,3 +282,17 @@ For contrast ratios see colour-contrast; for icon-to-text alignment see optical-
 **Check:** List every counted icon (goals, boosters, rewards, inventory, wallet): the count sits in the same corner with the same style; at zero each shows the same sign; that sign's colour differs from the primary button's.
 **Wrong → Right:** Goal counts under the icon, booster counts top-left, and a green "+" next to a green Play → all counts bottom-right in outlined white digits; zero shows a gold "+" badge.
 **Source:** https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design ; https://www.behance.net/gallery/234807517/Match-Villains-Case-Study ; https://www.behance.net/gallery/252711573/Level-Completed-Pop-up-Leaderboard-Gameplay-UI (observed in 5 of 7 galleries; convention unverified)
+
+## §35 Never concatenate translated fragments; use parameterized plural templates
+**Rule:** Externalize every player-facing string as a complete parameterized template (such as `"{count} coins earned"` with locale-aware plural rules) rather than concatenating fragments like `"You found " + n + " " + item`.
+**Why:** Word order, grammatical gender and plural forms (languages with 2 to 6 plural categories) vary across locales; concatenated English fragments produce broken or nonsensical translations.
+**Check:** Search UI code for string concatenation combining prose literals with dynamic variables or naive `n == 1 ? "" : "s"` plural logic; replace with full message templates and CLDR plural selectors.
+**Wrong → Right:** `"Need " + diff + " more coin" + (diff === 1 ? "" : "s")` → pluralized template key `shop.shortfall` with `{count}` parameter.
+**Source:** https://asialocalize.com/blog/best-practices-for-game-localization/ ; https://www.gridly.com/blog/game-ui-design-localization-best-practices/
+
+## §36 Stress-test layouts with pseudolocalization
+**Rule:** Before shipping, run every screen through a pseudolocalized pass that expands strings by about 30–50%, adds tall accented glyphs and brackets (`[!! Ŧḗşŧ !!]`), and tests right-to-left mirroring where supported.
+**Why:** Pseudolocalization catches hardcoded untranslated strings, clipped diacritics and overflowing buttons immediately without waiting for paid translation drops.
+**Check:** Toggle pseudolocalization (or 1.4× bracketed test strings) on every screen and dialog; every string shows brackets (proving externalization), nothing clips vertically or horizontally, and no layout overlaps.
+**Wrong → Right:** Discovering 14 clipped buttons and 6 untranslated labels the week before launch → automated pseudolocalization pass catching every truncation and hardcoded string early.
+**Source:** https://www.gridly.com/blog/game-ui-design-localization-best-practices/ ; https://asialocalize.com/blog/best-practices-for-game-localization/

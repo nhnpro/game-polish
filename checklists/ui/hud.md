@@ -24,3 +24,4 @@ Also run: any-screen, bar-meter-timer, text-and-numbers, icon.
 - [ ] [value] Each value has its display type chosen by use: health and status in the overlay, counts read while aiming on the weapon or near the reticle. (hud §20)
 - [ ] [value] Item counts sit in one corner with one style across the game, and zero shows one get-more sign not in the primary colour. (typography-numbers §34)
 - [ ] [value] Virtual thumbsticks appear where the thumb lands and virtual controls can be resized or repositioned. (touch-responsive §16)
+- [ ] [value] In 3D or large worlds, world-space markers clamp to a readable screen-size range and off-screen objectives pin to the safe edge. (hud §24)

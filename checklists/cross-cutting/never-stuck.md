@@ -23,3 +23,5 @@ Use when: always, for anything that loads, saves, calls a server, changes scene 
 - [ ] [value] Skeletons mirror the final layout. (states §14)
 - [ ] [value] No animation blocks input, and input during a transition is kept. (motion-feedback §2)
 - [ ] [value] In gameplay, a visible or audible change starts on the next tick after a press. (game-feel §1)
+- [ ] [value] High-frequency feedback elements (damage numbers, impact sparks, coin flyers) are pooled rather than allocated and destroyed per event. (responsiveness §13)
+- [ ] [value] Ticking timers, scores and bars update inside fixed-size or transform layers without forcing per-frame full-layout rebuilds. (responsiveness §14)

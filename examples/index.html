@@ -153,9 +153,9 @@ td.n,th.n{text-align:right;padding-right:0}
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">516</b>sourced rules</span>
-    <span><b id="c-lists">38</b>checklists by case</span>
-    <span><b id="c-items">750</b>pass/fail items</span>
+    <span><b id="c-rules">552</b>sourced rules</span>
+    <span><b id="c-lists">41</b>checklists by case</span>
+    <span><b id="c-items">658</b>pass/fail items</span>
   </div>
 </header>
 
@@ -268,29 +268,63 @@ td.n,th.n{text-align:right;padding-right:0}
   </div>
 </section>
 
+<section class="exhibit" id="shift">
+  <header><span class="ref">layout-overlap §15 · focus-navigation §14</span><h2>Nothing pressable moves on its own</h2>
+    <p>When a keyboard hint bar appears or disappears dynamically, a layout-pushing bar shifts targets right under the player’s cursor. Toggle input mode to compare.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Hint pushes targets (+28 px shift)</span>
+      <div class="stage" style="align-content:start;gap:8px;min-height:142px">
+        <div id="sh-hint-a" hidden style="font-size:.75rem;background:var(--g-panel-2);color:var(--g-text);padding:4px 10px;border-radius:6px">Arrows: move · Enter: swap · Esc: pause</div>
+        <button class="gbtn" type="button">Swap gem</button>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reserved slot (0 px shift)</span>
+      <div class="stage" style="align-content:start;gap:8px;min-height:142px">
+        <div style="min-height:28px;display:grid;place-items:center"><div id="sh-hint-b" style="opacity:0;font-size:.75rem;background:var(--g-panel-2);color:var(--g-text);padding:4px 10px;border-radius:6px;transition:opacity .12s">Arrows: move · Enter: swap · Esc: pause</div></div>
+        <button class="gbtn" type="button">Swap gem</button>
+      </div></div>
+  </div>
+  <div class="controls"><label><input type="checkbox" id="sh-kbd"> Simulate keyboard input active</label><span class="note" id="sh-note">pointer mode — both buttons still</span></div>
+</section>
+
+<section class="exhibit" id="l10n">
+  <header><span class="ref">typography-numbers §16, §36</span><h2>Text survives translation growth and pseudolocalization</h2>
+    <p>English labels are unusually short. Fixed-width buttons clip in German or pseudolocalized 1.4× strings with tall accents; flexible containers expand and wrap cleanly.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Fixed width, clips and collides</span>
+      <div class="stage"><div style="display:flex;gap:8px"><button class="gbtn" id="l10n-a1" type="button" style="width:96px;min-width:0;overflow:hidden;white-space:nowrap;padding:0 8px">Upgrade</button><button class="gbtn" id="l10n-a2" type="button" style="width:96px;min-width:0;overflow:hidden;white-space:nowrap;padding:0 8px;background:var(--g-panel-2);color:var(--g-text);box-shadow:none">Cancel</button></div></div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Flexible width + safe line height</span>
+      <div class="stage"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button class="gbtn" id="l10n-b1" type="button" style="height:auto;min-height:48px;padding:10px 16px;line-height:1.35">Upgrade</button><button class="gbtn" id="l10n-b2" type="button" style="height:auto;min-height:48px;padding:10px 16px;line-height:1.35;background:var(--g-panel-2);color:var(--g-text);box-shadow:none">Cancel</button></div></div></div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="l10n-en" type="button">English</button>
+    <button class="btn" id="l10n-de" type="button">German</button>
+    <button class="btn" id="l10n-ps" type="button">Pseudoloc (1.4×)</button>
+  </div>
+</section>
+
 <section class="exhibit" id="how">
   <header><span class="ref">SKILL.md</span><h2>How the skill makes an AI do this</h2>
-    <p>Rules alone get skimmed. The skill forces four steps and gives a checklist for each case, so the AI checks its own work line by line.</p></header>
+    <p>Rules alone get skimmed. The skill forces four steps, runs deterministic pre-audit scripts, and gives a deduplicated checklist for each case.</p></header>
   <ol class="flow4">
-    <li><b>Declare</b>Name the cases, the direction, the targets, every state and every feedback layer before building.</li>
+    <li><b>Declare</b>Choose prototype or ship profile; name the cases, direction, targets, states and feedback layers.</li>
     <li><b>Build</b>With fourteen non-negotiables in view.</li>
-    <li><b>Audit</b>Open the matching checklists and mark each line pass, fail or not applicable, with evidence.</li>
+    <li><b>Audit</b>Run contrast/static/runtime scripts, then check matching checklists line by line with evidence.</li>
     <li><b>Report</b>Say what was fixed and what could not be seen. Never claim an unseen check.</li>
   </ol>
   <pre>- [ ] [value] Every number that changes in place uses fixed-width digits. (typography-numbers §1)
 - [ ] [value] Attacker and victim freeze for the same duration on contact. (moments-combat §6)
 - [ ] [look]  A 2–3 line heading breaks into near-equal lines. (typography-numbers §27)
 
-[value]  checked by reading code or data
-[look]   only visible on screen; if the AI cannot see it, it must report
+[value]  checked by reading code, tokens or script output
+[look]   only visible on screen or in play; if unseen, report
          "not verified — needs a human look", never "pass"</pre>
   <div class="tablewrap"><table>
     <thead><tr><th>Checklist group</th><th>One per</th><th>Examples</th><th class="n">Files</th></tr></thead>
     <tbody>
-      <tr><td>Screens</td><td>screen type</td><td>HUD, menus, settings, popup, shop, inventory, reward, level result, tutorial</td><td class="n">11</td></tr>
+      <tr><td>Screens</td><td>screen type</td><td>HUD, menus, settings, popup, shop, inventory, multiplayer lobby, reward, level result, tutorial</td><td class="n">12</td></tr>
       <tr><td>Components</td><td>building block</td><td>button, text and numbers, icon, panel, bar and timer, controls</td><td class="n">6</td></tr>
       <tr><td>Moments</td><td>gameplay event</td><td>melee attack, hit landed, ranged shot, take damage, death, jump and dash, pickup, win or lose</td><td class="n">12</td></tr>
-      <tr><td>Always on</td><td>concern</td><td>input and focus, screen sizes, no overlap, colour, never stuck, accessibility, localisation, motion, anti-slop</td><td class="n">9</td></tr>
+      <tr><td>Cross-cutting</td><td>concern</td><td>input and focus, responsive, no overlap, colour, never stuck, accessibility, localisation, motion, anti-slop, audio, platform cert</td><td class="n">11</td></tr>
     </tbody></table></div>
 </section>
 
@@ -327,9 +361,29 @@ window.__RESULTS={
 (function(){
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* optical */
+/* optical & colour */
 $('#opt-guides').addEventListener('change',e=>$('#opt-pair').classList.toggle('guides',e.target.checked));
 $('#col-grey').addEventListener('change',e=>$('#col-pair').classList.toggle('grey',e.target.checked));
+
+/* layout shift on input switch */
+$('#sh-kbd').addEventListener('change',e=>{
+  const on=e.target.checked;
+  $('#sh-hint-a').hidden=!on;
+  $('#sh-hint-b').style.opacity=on?'1':'0';
+  $('#sh-note').textContent=on?'keyboard active — left button shifted down, right stayed at 0 px':'pointer mode — left button snapped back up, right stayed at 0 px';
+});
+
+/* pseudolocalization / text growth */
+const L10N={en:['Upgrade','Cancel'],de:['Verbessern','Abbrechen'],ps:['[!! Ûƥğřȧƌḗ ḗẋŧ !!]','[!! Ćȧñćḗł ẋẋ !!]']};
+function setL10n(k){
+  const [a,b]=L10N[k];
+  $('#l10n-a1').textContent=a; $('#l10n-a2').textContent=b;
+  $('#l10n-b1').textContent=a; $('#l10n-b2').textContent=b;
+  for(const id of ['en','de','ps']) $('#l10n-'+id).classList.toggle('primary',id===k);
+}
+$('#l10n-en').addEventListener('click',()=>setL10n('en'));
+$('#l10n-de').addEventListener('click',()=>setL10n('de'));
+$('#l10n-ps').addEventListener('click',()=>setL10n('ps'));
 
 /* digits */
 let run=!reduce, t0=performance.now(), acc=7110, coins=1111;

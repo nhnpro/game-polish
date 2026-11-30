@@ -25,18 +25,18 @@ Numbers marked "(tuning start, unverified)" have no located source: start there 
 - §18 Dodge — perfect-dodge bonus tier
 
 ## §1 Jump — coyote time
-**Rule:** Allow a jump for a short grace time after the character leaves the ground without jumping; start at 0.1 s (6 f).
-**Why:** Tells the player the game understood what they meant: they pressed jump at the edge they saw. Without it they fall off ledges they believe they jumped from. The exact value is disputed for Celeste (the code constant is 0.1 s; a wiki citing its designer says 5 f), so 5–6 f is the grounded range.
-**Check:** A named grace-time constant exists and is non-zero; the jump condition tests "time since grounded ≤ grace", not "grounded". Test: press jump 4 frames after walking off a ledge and the jump happens.
-**Wrong → Right:** Jump allowed only while grounded on the frame of the press → Celeste's grace time of 0.1 s (6 f); Neon White uses 0.3 s.
-**Source:** https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs ; https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html ; https://arxiv.org/abs/2011.09201
+**Rule:** Allow a jump for a short grace time in seconds (not raw frames, so 30, 60 and 120 fps feel identical) after the character leaves the ground without jumping; start at 0.08–0.14 s (about 0.1 s / 6 f at 60 fps).
+**Why:** Tells the player the game understood what they meant: they pressed jump at the edge they saw. Without it they fall off ledges they believe they jumped from, and frame-counted timers break on 120 Hz screens.
+**Check:** A named grace-time constant in seconds exists and is non-zero; the jump condition tests "time since grounded ≤ grace", not "grounded", and clears on jump. Test: press jump 80 ms after walking off a ledge at 60 and 120 fps and the jump happens identically.
+**Wrong → Right:** Jump allowed only while grounded, or counted in raw frames → Celeste's grace time of 0.1 s (6 f at 60 fps); Neon White uses 0.3 s.
+**Source:** https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs ; https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html ; https://arxiv.org/abs/2011.09201 ; https://gamineai.com/blog/input-buffering-and-coyote-time-in-2d-a-godot-4-and-unity-friendly-timing-primer
 
 ## §2 Jump — input buffer
-**Rule:** Store a jump press made just before landing and fire it on the first grounded tick.
-**Why:** Tells the player an early press still counts. Without it, a press one frame before touchdown is dropped and the character lands and stands still.
-**Check:** A named buffer-time constant exists and is non-zero; the press sets a timer that is consumed on landing. Test: press jump 4 frames before landing and the jump happens on landing.
-**Wrong → Right:** The press is tested only on the frame it happens → buffered: Mario caches jump for 1–2 f, Braid for 0.23 s, Celeste for about 0.08 s (tuning start, unverified).
-**Source:** https://arxiv.org/abs/2011.09201 ; https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs ; Celeste buffer duration (unverified)
+**Rule:** Store a jump press made just before landing in a frame-rate-independent timer (about 0.08–0.15 s, tuning start) and consume it immediately on the first grounded tick so it never double-fires.
+**Why:** Tells the player an early press still counts. Without it, a press one frame before touchdown is dropped and the character lands and stands still; failing to clear the buffer on jump triggers unwanted double jumps.
+**Check:** A named buffer-time constant in seconds exists and is non-zero; the press sets a timer that is cleared the instant the jump fires. Test: press jump 80 ms before landing and the jump happens once on landing.
+**Wrong → Right:** The press is tested only on the frame it happens, or the buffer timer is never cleared → buffered and consumed on landing: Mario caches jump for 1–2 f, Braid for 0.23 s, Celeste for about 0.08 s (tuning start, practitioner).
+**Source:** https://arxiv.org/abs/2011.09201 ; https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs ; https://gamineai.com/blog/input-buffering-and-coyote-time-in-2d-a-godot-4-and-unity-friendly-timing-primer
 
 ## §3 Jump — take-off stretch, dust and sound
 **Rule:** On take-off stretch the character tall and thin, emit a small puff of dust at the feet and play a jump sound, all on the tick the jump starts.

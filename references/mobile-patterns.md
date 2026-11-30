@@ -33,6 +33,8 @@ Not covered here: touch target sizes, safe-area values, digit styling and reward
 - §25 Level result: one dominant next step
 - §26 Energy shows current, max and time to next
 - §27 A paid continue says what it buys and what declining costs
+- §28 Show real-money equivalents alongside virtual currency prices
+- §29 Disclose randomized drop odds and avoid deceptive urgency timers
 
 ## §1 Primary actions low, status high
 **Rule:** In portrait, place primary and frequent actions in the lower half of the screen and keep the top for read-only status.
@@ -222,3 +224,17 @@ Not covered here: touch target sizes, safe-area values, digit styling and reward
 **Check:** Open the offer: the paid button names its gain and price; the wallet is visible; the cost of declining is shown with numbers; no timer runs; a text button such as "Give up" sits in the lower half of the screen, at least the touch minimum tall, styled quieter than the paid button; default focus is not on the paid button (see hierarchy-actions §19).
 **Wrong → Right:** "Continue? You will lose 1 life!" with a big "Play On 900" button and only a red X in the top corner, next to a lives counter reading "5 Full" → "Out of moves. +5 moves for 900, or give up and lose 1 life (5 → 4)", with a full-width "Give up" text button under the paid button.
 **Source:** https://www.behance.net/gallery/254472051/Revive-Level-Complete-LiveOps-In-Game-UI (observed, convention unverified); see also §15, §16 and §18
+
+## §28 Show real-money equivalents alongside virtual currency prices
+**Rule:** Whenever an item or bundle is priced in purchasable virtual currency, display its clear real-world money equivalent (in the player's local currency) beside the virtual price, and avoid forcing mismatched currency bundle sizes that hide true cost or leave stranded remainders.
+**Why:** Multi-layer virtual currency conversions obscure what an item actually costs and are actively enforced against under the EU CPC Network's 2025 Key Principles on In-Game Virtual Currencies.
+**Check:** Inspect every shop item priced in bought virtual currency; its real-money cost equivalent is visible before confirm, and pack denominations align cleanly with common item prices.
+**Wrong → Right:** A skin priced at "1,350 Gems" when packs sell only 1,000 or 2,200 Gems with no local-currency reference → "1,350 Gems (≈ €9.99)" with transparent pack pricing and direct purchase option.
+**Source:** https://commission.europa.eu/news-and-media/news/european-commission-hosts-stakeholders-talks-application-cpc-networks-key-principles-games-virtual-2025-06-03_en
+
+## §29 Disclose randomized drop odds and avoid deceptive urgency timers
+**Rule:** Display exact drop-rate probabilities before any randomized purchase (gacha, chest, loot pack) within one tap of the Buy button, and never attach fake countdown timers to persistent or routinely rotating offers.
+**Why:** Hidden odds and artificial scarcity countdowns exploit players, erode long-term trust, and violate app-store guidelines and European consumer protection rules.
+**Check:** Inspect all randomized offers and timed banners; every random pack links or displays explicit percentages before purchase, and every countdown timer reflects a real, enforced expiry.
+**Wrong → Right:** "90% OFF — 02:59 left!" resetting every session on a mystery chest with hidden odds → clear probability table ("Epic 12%, Rare 38%, Common 50%") and honest non-repeating expiry dates.
+**Source:** https://commission.europa.eu/news-and-media/news/european-commission-hosts-stakeholders-talks-application-cpc-networks-key-principles-games-virtual-2025-06-03_en ; https://arxiv.org/abs/2412.05039
