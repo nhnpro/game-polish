@@ -25,7 +25,8 @@ class AuditScriptsTest(unittest.TestCase):
     def test_static_detects_emoji_and_clean_passes(self):
         d = tempfile.mkdtemp()
         bad = os.path.join(d, "bad.html")
-        open(bad, "w", encoding="utf-8").write("<button>⚔️ Attack</button><p>Lorem ipsum</p>")
+        with open(bad, "w", encoding="utf-8") as fh:
+            fh.write("<button>⚔️ Attack</button><p>Lorem ipsum</p>")
         r_bad = subprocess.run([sys.executable, STATIC, bad, "--json"], capture_output=True, text=True)
         self.assertEqual(r_bad.returncode, 1)
         rep = json.loads(r_bad.stdout)
@@ -34,11 +35,12 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertEqual(statuses["no_placeholder_copy"], "FAIL")
 
         good = os.path.join(d, "good.html")
-        open(good, "w", encoding="utf-8").write(
-            "<style>.n{font-variant-numeric:tabular-nums} button:focus-visible{outline:3px solid #fa0} "
-            "button:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){} "
-            "body{padding:env(safe-area-inset-top)}</style><script>let busy=false;</script>"
-        )
+        with open(good, "w", encoding="utf-8") as fh:
+            fh.write(
+                "<style>.n{font-variant-numeric:tabular-nums} button:focus-visible{outline:3px solid #fa0} "
+                "button:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){} "
+                "body{padding:env(safe-area-inset-top)}</style><script>let busy=false;</script>"
+            )
         r_good = subprocess.run([sys.executable, STATIC, good, "--json"], capture_output=True, text=True)
         self.assertEqual(r_good.returncode, 0, r_good.stdout)
 

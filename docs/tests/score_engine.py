@@ -34,11 +34,20 @@ def load(root):
             if f.endswith((".gd", ".tscn", ".godot", ".tres")):
                 out.append(open(os.path.join(d, f), encoding="utf-8", errors="replace").read())
     return "\n".join(out)
+def state_before_anim(src):
+    for m in re.finditer(r"func\s+\w*buy\w*\s*\([^)]*\)[^\n]*:\n((?:[ \t]+[^\n]*\n|\n)*)", src, re.I):
+        body = m.group(1)
+        mut = re.search(r"(coins|gold)\s*-=|\.buy\(", body)
+        anim = re.search(r"create_tween|drain_coins|\.play\(|await\s+", body)
+        if mut and (anim is None or mut.start() < anim.start()):
+            return True
+    return False
+
 def score(root):
     s = load(root); res = []
     for name, rx in CHECKS:
         if rx is None:
-            ok = bool(re.search(r"(coins|gold)\s*-=", s))
+            ok = state_before_anim(s)
         else:
             ok = bool(re.search(rx, s, re.I))
         res.append((name, ok))

@@ -32,5 +32,7 @@ jobs:
           assert src.index("</head>") < src.index("<body>"), "</head> must precede <body>"
           print("examples/index.html OK")
           EOF
+      - name: Run seeded-bug perturbation benchmark
+        run: python3 evals/perturbation/run_perturbation_eval.py
       - name: Smoke-test skill packaging
         run: python3 tools/package_skill.py --out /tmp/game-polish-pkg --zip
