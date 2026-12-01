@@ -152,6 +152,8 @@ v Copy is specific to the game; no generic or repeated lines | slop-tells 26
 l Squint test: the most important thing on the screen is the first thing seen | hierarchy-actions 12
 v Monospace type is kept to codes and aligned data, not used broadly for atmosphere | slop-tells 22
 l Screens use real game art where imagery is needed rather than abstract shapes drawn in code | slop-tells 25
+l Avatars, primary CTAs, corner action bars and badges share one declared geometric silhouette grammar (such as chamfered hexagons or beveled frames) rather than default rounded web boxes | visual-language 20
+l Recurring core stats pair distinct silhouettes with distinct colours, live spatial advantage glows on the leading side without extra banners, and unowned grid items desaturate into dark silhouettes | visual-language 21
 
 @ cross-cutting/no-overlap.md | No overlap, no clipping | always, for any screen. Overlap shows up at the extremes, so each check is run there.
 v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
@@ -283,6 +285,7 @@ l Hubs and primary screens include restrained ambient micro-life (subtle atmosph
 l Pressing a disabled, locked or unaffordable control responds with a crisp horizontal micro-shake (±4–6 px, 180–240 ms, tuning start), reason pulse and soft muted thud | tactile-ui-feel 12
 l Reward claims, purchases and contextual popovers connect origin to destination visually (flying tokens to wallet or unfolding from trigger edge, 250–450 ms, tuning start) | tactile-ui-feel 13
 l Every screen expresses a declared world-grounded tactile interaction signature rather than feeling like a generic static web form | tactile-ui-feel 14
+l Hero cards and collectible tiles separate artwork into multi-plane fake-3D parallax layers (recessed backdrop + foil, beveled frame, unclipped frame-break subject with live offset shadow, floating title and stat badges) driven by hover tilt (±10°–16°, tuning start) and drag velocity (±14°–22°, tuning start), flat under reduced motion | tactile-ui-feel 15
 
 @ cross-cutting/screen-budget.md | Screen budget, sizing balance and aspect-ratio proportion | always, for every UI screen in both prototype and ship profiles.
 v Every screen declares one Hero and an explicit 100% area budget (Hero, Primary Action, Supporting Chrome, Breathing Room) before layout begins | screen-budget-proportion 1
@@ -300,6 +303,7 @@ v Rendered area shares (Hero %, Chrome %, max button width) are audited across n
 v Three-choice game comparisons stay side-by-side in 3 equal columns down to standard portrait phone widths (~350–360 px, convention), switching to a 2-track aligned row card only below that threshold rather than raw horizontal flex children | screen-budget-proportion 13
 v Sibling cards lock internal zones (header band, emblem stage, identical-height recessed description well, bottom star/CTA strip) to shared X and Y rails within 2 px | screen-budget-proportion 14
 l Game choice and item cards communicate category/tier through colour-coded header bands, chunky multi-colour icons, recessed description boxes and star/pip tracks rather than SaaS uppercase rarity-pill soup | screen-budget-proportion 15
+l Wide-screen adaptations center-clamp vertical playfields with side-orbiting HUD anchors, dense 5-tab mobile docks expand only the active tab's label, and long shops pair 3-up colour-banded shelves with a sticky top section-jump icon bar | screen-budget-proportion 16
 
 @ cross-cutting/visual-qa.md | Visual QA, perceptual hierarchy, CVD and runtime regression | in ship profile and before signing off Stage B visual polish.
 l Eight-pixel blur squint-test contact sheet confirms the Hero and primary action remain the strongest luminance landmarks (squint focal contrast ≥ 18, tuning start) | visual-qa-protocol 1

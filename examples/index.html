@@ -251,6 +251,23 @@ td.n,th.n{text-align:right;padding-right:0}
 .qa-cta{width:100%;height:42px;border-radius:9px;border:0;font-weight:800;font-size:.82rem;letter-spacing:.04em;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#1a1002;box-shadow:0 3px 0 #92400e}
 .qa-sim.gb .qa-cta{background:#e5e5e5;color:#121212;box-shadow:none;border:2px solid #fff}
 .qa-stats{font-size:.72rem;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+/* v4.1 5-Layer Fake-3D Parallax & Frame-Break Card Exhibit */
+.p3d-wrap{--rx:0deg;--ry:0deg;--px:0;--py:0;--gx:50%;--gy:50%;--glare:0;width:154px;height:206px;position:relative;perspective:900px;cursor:grab}
+.p3d-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s ease-out}
+.p3d-flat{width:154px;height:206px;border-radius:10px;background:#1d2838;border:2px solid #475569;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;color:#e2e8f0;transition:transform .16s ease}
+.p3d-flat:hover{transform:translateY(-2px)}
+.p3d-bg{position:absolute;inset:5px;border-radius:11px;overflow:hidden;transform:translateZ(-12px);background:radial-gradient(circle at 50% 34%,#7e22ce,#0e071c 76%)}
+.p3d-bg-art{position:absolute;inset:-16%;transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-14px),0)}
+.p3d-foil{position:absolute;inset:0;opacity:.62;mix-blend-mode:color-dodge;pointer-events:none;background:repeating-linear-gradient(calc(115deg + var(--px)*45deg),rgba(255,0,128,.4),rgba(0,229,255,.4) 22%,rgba(255,230,0,.4) 44%,rgba(140,82,255,.45) 66%,rgba(0,255,163,.4) 88%);background-size:240% 240%;background-position:calc(50% + var(--px)*45%) calc(50% + var(--py)*45%)}
+.p3d-frame{position:absolute;inset:0;border-radius:13px;transform:translateZ(10px);border:4px solid #c084fc;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 22px rgba(168,85,247,.75);pointer-events:none}
+.p3d-hero{position:absolute;inset:4px;transform:translateZ(26px);overflow:visible;pointer-events:none}
+.p3d-hero svg{width:100%;height:100%;display:block;filter:drop-shadow(calc(var(--px)*-10px) calc(var(--py)*-8px + 6px) 7px rgba(0,0,0,.7));transform:translate3d(calc(var(--px)*14px),calc(var(--py)*12px - 6px),0) scale(1.14)}
+.p3d-glare{position:absolute;inset:3px;border-radius:11px;transform:translateZ(32px);mix-blend-mode:screen;opacity:var(--glare);background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.6),rgba(186,230,253,.2) 30%,transparent 65%);pointer-events:none}
+.p3d-hud{position:absolute;inset:0;transform:translateZ(40px);pointer-events:none}
+.p3d-cost{position:absolute;top:-6px;left:-6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.95rem;color:#fff;background:radial-gradient(circle at 35% 30%,#7dd3fc,#0284c7 65%,#075985);border:2px solid #e0f2fe}
+.p3d-pwr{position:absolute;top:-6px;right:-6px;width:33px;height:33px;display:grid;place-items:center;font-weight:900;font-size:.95rem;color:#fff;background:linear-gradient(180deg,#fbbf24,#ea580c);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.p3d-title{position:absolute;left:4px;right:4px;bottom:8px;text-align:center;font-family:var(--display);font-size:.82rem;font-weight:800;font-style:italic;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #090e1a,-1.5px -1.5px 0 #090e1a,1.5px -1.5px 0 #090e1a;transform:translate3d(calc(var(--px)*16px),calc(var(--py)*12px),0)}
+@media (prefers-reduced-motion:reduce){.p3d-card,.p3d-hero svg,.p3d-bg-art,.p3d-title{transform:none!important}.p3d-glare,.p3d-foil{display:none}}
 </style>
 </head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -261,20 +278,20 @@ td.n,th.n{text-align:right;padding-right:0}
 </svg>
 <div class="wrap">
 <header class="top">
-  <span class="ref">game-polish v4.0 · a skill for AI coding agents</span>
+  <span class="ref">game-polish v4.1 · a skill for AI coding agents</span>
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">611</b>sourced rules</span>
+    <span><b id="c-rules">615</b>sourced rules</span>
     <span><b id="c-lists">46</b>checklists by case</span>
-    <span><b id="c-items">717</b>pass/fail items</span>
+    <span><b id="c-items">722</b>pass/fail items</span>
   </div>
 </header>
 
 <section class="exhibit" id="v4-qa">
   <header><span class="ref">ui/greybox-gate · cross-cutting/visual-qa · greybox-workflow §1–§10 · visual-qa-protocol §1–§8</span>
     <h2>Two-Stage Greybox → Skinned Non-Regression &amp; Perceptual QA Simulator</h2>
-    <p>In v4.0, Stage A locks geometry in 5-value monochrome and exports W3C DTCG 2025.10 tokens; Stage B skins those exact slots without drifting Hero area (&le; 3%) or button ceilings. Toggle the perceptual filters below to run the live 8 px squint-test, greyscale value read, and Machado color-vision deficiency simulations.</p></header>
+    <p>In v4.0+, Stage A locks geometry in 5-value monochrome and exports W3C DTCG 2025.10 tokens; Stage B skins those exact slots without drifting Hero area (&le; 3%) or button ceilings. Toggle the perceptual filters below to run the live 8 px squint-test, greyscale value read, and Machado color-vision deficiency simulations.</p></header>
   <div class="controls">
     <button class="btn primary" data-qaf="normal" type="button">Normal Vision</button>
     <button class="btn" data-qaf="squint" type="button">8 px Squint Blur</button>
@@ -313,6 +330,35 @@ td.n,th.n{text-align:right;padding-right:0}
           </div>
         </div>
         <div class="qa-stats">lumaSpread=164 · squintContrast=91 · cvdRetention=1.03</div>
+      </div></div>
+  </div>
+</section>
+
+<section class="exhibit" id="parallax-3d">
+  <header><span class="ref">cross-cutting/tactile-feel · components/panel-card · tactile-ui-feel §15 · visual-language §20–§21</span>
+    <h2>Multi-plane fake-3D card parallax, frame-break &amp; dual shape+colour stats</h2>
+    <p>Hover across both cards below. Left: a flat single-plane rounded web box with identical pill stats. Right: a 5-plane Z-depth stack where the foil background recedes, the subject breaks past the beveled frame with a live offset drop shadow, specular glare tracks the pointer, and Cost (blue circle) vs Power (orange hexagon) stay distinct by both shape and colour.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Flat single-plane box + identical stat pills</span>
+      <div class="stage" style="padding:20px">
+        <div class="p3d-flat">
+          <div style="display:flex;justify-content:space-between;width:100%;font-size:.74rem;font-weight:700"><span style="background:#334155;padding:2px 8px;border-radius:999px">Cost 2</span><span style="background:#334155;padding:2px 8px;border-radius:999px">Pwr 5</span></div>
+          <svg viewBox="0 0 140 120" width="96" height="84"><path d="M70 10 L108 46 L94 106 L46 106 L32 46 Z" fill="#64748b"/></svg>
+          <div style="font-weight:700;font-size:.8rem">Void Weaver</div>
+        </div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5-plane fake-3D parallax + Frame Break + Foil (hover!)</span>
+      <div class="stage" style="padding:20px;flex-direction:column;gap:10px">
+        <div class="p3d-wrap" id="p3d-demo">
+          <div class="p3d-card">
+            <div class="p3d-bg"><div class="p3d-bg-art"><svg viewBox="0 0 154 206" width="100%" height="100%"><circle cx="77" cy="86" r="58" stroke="#e879f9" stroke-dasharray="8 6" stroke-width="3" fill="none" opacity=".45"/><circle cx="77" cy="86" r="34" fill="#a855f7" opacity=".32"/></svg></div><div class="p3d-foil"></div></div>
+            <div class="p3d-frame"></div>
+            <div class="p3d-hero"><svg viewBox="0 0 140 184"><defs><linearGradient id="exWg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0abfc"/><stop offset="55%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/></linearGradient></defs><path d="M70 6 C106 28 128 66 116 122 C106 156 84 166 70 170 C56 166 34 156 24 122 C12 66 34 28 70 6 Z" fill="url(#exWg)" stroke="#1e0536" stroke-width="3.5"/><path d="M40 72 Q70 46 100 72 Q70 98 40 72 Z" fill="#fdf4ff"/><circle cx="70" cy="72" r="11" fill="#ec4899"/><circle cx="70" cy="72" r="4.5" fill="#fff"/></svg></div>
+            <div class="p3d-glare"></div>
+            <div class="p3d-hud"><div class="p3d-cost">2</div><div class="p3d-pwr">5</div><div class="p3d-title">Void Weaver</div></div>
+          </div>
+        </div>
+        <span class="note mono" id="p3d-note">Hover card: 5 Z-planes · Cost (circle) vs Power (hex)</span>
       </div></div>
   </div>
 </section>
@@ -985,6 +1031,27 @@ document.querySelectorAll('[data-qaf]').forEach(btn=>btn.addEventListener('click
   });
   $('#qa-note').textContent=QA_NOTES[m]||QA_NOTES.normal;
 }));
+
+/* v4.1 5-plane fake-3D card parallax exhibit */
+const p3d=$('#p3d-demo');
+if(p3d&&!reduce){
+  p3d.addEventListener('pointermove',e=>{
+    const r=p3d.getBoundingClientRect();
+    const nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));
+    const ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1));
+    const rx=(-ny*16).toFixed(1), ry=(nx*16).toFixed(1);
+    p3d.style.setProperty('--rx',rx+'deg'); p3d.style.setProperty('--ry',ry+'deg');
+    p3d.style.setProperty('--px',nx.toFixed(3)); p3d.style.setProperty('--py',ny.toFixed(3));
+    p3d.style.setProperty('--gx',(50-nx*42).toFixed(1)+'%'); p3d.style.setProperty('--gy',(50-ny*42).toFixed(1)+'%');
+    p3d.style.setProperty('--glare','0.92');
+    $('#p3d-note').textContent=`tilt ${rx}° / ${ry}° · parallax ${(nx*14).toFixed(1)} px · 5 Z-planes active`;
+  });
+  p3d.addEventListener('pointerleave',()=>{
+    p3d.style.setProperty('--rx','0deg'); p3d.style.setProperty('--ry','0deg');
+    p3d.style.setProperty('--px','0'); p3d.style.setProperty('--py','0'); p3d.style.setProperty('--glare','0');
+    $('#p3d-note').textContent='Hover card: 5 Z-planes · Cost (circle) vs Power (hex)';
+  });
+}
 
 /* results, filled once tests are scored */
 const R=window.__RESULTS; if(R){ $('#results').hidden=false; $('#results-lede').textContent=R.lede; $('#results-note').textContent=R.note;

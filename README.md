@@ -1,11 +1,12 @@
-# game-polish (v4.0)
+# game-polish (v4.1)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It makes agents build game UI and gameplay feedback with
 the care of a senior game UI/UX designer and UI artist: greybox geometry
 first, 100% screen-area budgets, 4-band aspect-ratio redistribution,
 counters that never jitter, nothing overlapping, every state designed,
-focus always reachable, CVD-safe palettes, and every hit felt.
+focus always reachable, CVD-safe palettes, multi-plane fake-3D card
+parallax, and every hit felt.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with a unified
@@ -20,14 +21,15 @@ multi-engine Geometry Gate schema and drop-in adapters for **Web**,
   Stage B: Art & Tactile Pass → Non-Regression Diff, Perceptual Visual
   QA & Honest Report), three profiles (`greybox`, `prototype`, `ship`),
   17 non-negotiables, and the routing table.
-- `checklists/` — **46 deduplicated pass/fail checklists (717 items)**
+- `checklists/` — **46 deduplicated pass/fail checklists (722 items)**
   by case: screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
-  (**100% screen-area budgets & game-card anatomy**, **auto-responsive
-  compaction**, **tactile real-feel UI physics**, **perceptual visual &
-  CVD QA**, audio feedback, multiplayer/network UI, and handheld/console
+  (**100% screen-area budgets, game-card anatomy & wide-screen side-orbit
+  HUDs**, **auto-responsive compaction**, **tactile real-feel UI physics
+  & multi-plane 3D card parallax**, **perceptual visual & CVD QA**,
+  audio feedback, multiplayer/network UI, and handheld/console
   certification).
-- `references/` — **30 topic files (611 rules)** with compact tables of
+- `references/` — **30 topic files (615 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations.
 - `schemas/` — canonical machine-checkable JSON Schemas:
   - `schemas/geometry_gate.schema.json` (unified v4.0 gate contract

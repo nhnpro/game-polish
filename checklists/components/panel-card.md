@@ -20,3 +20,4 @@ Use when: you build any container: panel, card, tile, tooltip, dialog frame.
 - [ ] [look] Drop shadows combine a tight contact layer and a soft ambient layer (or baked art) rather than one flat blur. (radius-spacing §12)
 - [ ] [look] Sunken elements (inputs, bar tracks, slots, pressed buttons) reverse shading: dark top edge, light bottom edge. (visual-language §7)
 - [ ] [value] Each 9-slice fixed border is at least as large as the corner radius plus stroke and baked shadow. (visual-language §15)
+- [ ] [look] Hero cards and collectible tiles separate artwork into multi-plane fake-3D parallax layers (recessed backdrop + foil, beveled frame, unclipped frame-break subject with live offset shadow, floating title and stat badges) driven by hover tilt (±10°–16°, tuning start) and drag velocity (±14°–22°, tuning start), flat under reduced motion. (tactile-ui-feel §15)

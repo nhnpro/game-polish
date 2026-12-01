@@ -26,6 +26,8 @@ Much of this area is shipped-game convention with little written source; those r
 - §17 Bars and the main view are different surfaces, divided by a line
 - §18 Every element type has its own look, and the kit covers every state
 - §19 Decide the style once, as numbers, before the second screen
+- §20 Commit to one geometric shape grammar across every screen, not default rounded web boxes
+- §21 Encode core stats by distinct shape+colour, show live advantage with directional glow, and desaturate unowned items
 
 ## §1 Derive the UI from the game world
 **Rule:** Before building, write one sentence naming the UI's fictional substance (for example "carved wood with gilt metal trim") and take the UI's materials, shapes and palette from the game's art.
@@ -161,3 +163,18 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Find the written style values. Every line is a number, a colour value, a direction or a pair of reference images, with no adjective standing alone. Measure three built screens: the radius, outline weight, light direction and text sizes all come from that list. The tie-breaker is written down.
 **Wrong → Right:** "Style: cosy and soft", with radii of 8, 12 and 20 px across screens and five text sizes → "Radius 12 px, outline 3 px in the hue's dark tone, light from top-left, text 14/18/28 px at 600/800 weight, attention colour #FFC83D on one element per screen; readability beats style".
 **Source:** https://blog.makko.ai/game-art-bible-template/ ; https://blog.makko.ai/2d-game-ui-kit-checklist/
+
+## §20 Commit to one geometric shape grammar across every screen, not default rounded web boxes
+**Rule:** Declare one intentional **silhouette shape grammar** for the game's UI family—such as chamfered hexagons and opposing angled trapezoids (sci-fi/comic), beveled timber frames (fantasy), chunky outlined enamel capsules (arcade), or crisp tactical brackets—and carry it consistently across avatars, primary CTAs, corner action bars, location shields and badges instead of defaulting every control to uniform `8 px` rounded app rectangles.
+**Why:** Generic uniform rounded rectangles are the strongest visual tell of an unstyled web template; one shared geometric silhouette unifies HUD, lobby, shop and modals into an unmistakable game identity even in greyscale.
+**Check:** Inspect avatars, primary CTA, secondary corner buttons and badges across three screens: they share one coherent silhouette family rather than generic flat rounded boxes.
+**Wrong → Right:** Circular avatars, generic rounded-rectangle Play buttons and flat pill tabs copied from a web framework → chamfered hexagonal avatars, hexagonal primary CTAs, opposing inward-angled Retreat/End-Turn corner buttons and hexagonal shields sharing one unified silhouette language.
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.gameuidatabase.com
+
+## §21 Encode core stats by distinct shape+colour, show live advantage with directional glow, and desaturate unowned items
+**Rule:** Pair recurring high-frequency stats with **distinct silhouettes as well as distinct colours** (for example circular Cost badge vs hexagonal Power badge) so players never confuse them under motion or colour-vision deficiency; communicate live spatial advantage (such as winning a lane or holding an objective) through **directional glow and value brightness** on the winning side rather than extra text badges; and drop locked or unowned entries in dense collection grids into low-value monochrome silhouettes so owned items pop immediately by luminance.
+**Why:** Shape+colour encoding stays readable in peripheral vision and colourblindness, directional glow communicates board state in under 200 ms with zero text clutter, and value desaturation separates owned from locked inventory cleanly even in greyscale.
+**Check:** View cards, active play zones and collection grids in greyscale and deuteranopia simulation: primary stats remain distinguishable by shape, the winning side reads immediately without extra banners, and owned vs unowned grid entries separate cleanly by value alone.
+**Wrong → Right:** Two identical round pills for Cost and Power, a `"WINNING!"` text sticker cluttering every lane, and bright full-colour locked cards stamped with `"LOCKED"` banners → blue circle Cost vs orange hexagon Power, winning lane border glowing bright gold toward the leader, and unowned cards recessed into dark monochrome silhouettes.
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+

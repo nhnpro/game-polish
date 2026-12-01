@@ -21,6 +21,7 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 - §12 Answer blocked, locked and invalid presses physically instead of playing dead
 - §13 Bridge origin and destination visually for spatial continuity
 - §14 Build around one signature world-grounded interaction per screen, never a sterile web form
+- §15 Separate hero cards into multi-plane fake-3D parallax layers with frame-break depth and foil sheen
 
 ## §1 Drive interactive UI with spring physics rather than stiff linear curves
 **Rule:** Use damped springs for touchable, draggable, selectable and snapping UI elements—reasoning in two parameters: **response** (`0.15–0.32 s`, tuning start) and **damping ratio** (`0.72–0.88` for playful tactile rebound on buttons/cards/modals, `0.95–1.0` critically damped for crisp sheets/drawers/tabs, tuning start)—so mid-flight interruptions stay continuous and inherit gesture velocity.
@@ -119,3 +120,11 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 **Check:** Review the Declare brief and interact with every screen: buttons, tabs, modals and counters share one cohesive physical/material personality grounded in the game's theme, feeling lively and intentional on every tap and hover.
 **Wrong → Right:** A fantasy RPG shop that looks and behaves like a flat SaaS pricing table → parchment-and-brass panels, weighted stamp-press buy buttons, clinking coin bursts and card tilt when inspecting gear.
 **Source:** https://alexlavaee.me/blog/lessons-learned-designing-with-ai/ ; https://medium.com/@josephquick/persona-5-royal-a-masterclass-in-ux-ace6a4da5dda
+
+## §15 Separate hero cards into multi-plane fake-3D parallax layers with frame-break depth and foil sheen
+**Rule:** On collectible cards, featured heroes, upgrade reveals and draggable play pieces, go beyond flat single-plane tilt by separating artwork into **4–5 Z-depth parallax planes** inside one perspective stack: (1) deep counter-shifting background with angle-reactive foil or iridescent shimmer, (2) midground aura or halftone pattern, (3) beveled quality-tier border frame, (4) an unclipped **frame-break subject** that escapes the inner border and casts a live offset shadow onto the frame behind it, and (5) topmost floating title and stat badges. Drive all planes continuously from both hover/inspect pointer offset (`±10°–16°`, tuning start) and drag-and-drop movement velocity (`±14°–22°`, tuning start), collapsing cleanly to flat elevation and a sharp focus border under reduced motion.
+**Why:** Single-plane rotation looks like a rigid sticker; true multi-plane parallax with frame-break pop-out and dynamic shadow parallax makes digital cards feel like physical holographic collectibles in the player's hand.
+**Check:** Hover, tilt and drag hero cards across lanes or inspect views: background shifts opposite the tilt, the frame-break subject shifts forward with a live cast shadow, specular/foil sheen tracks the angle smoothly, stat numbers stay unclipped on the topmost plane, and reduced motion disables 3D tilt cleanly.
+**Wrong → Right:** A flat rectangular card sprite that rotates rigidly by 4° as one image → a 5-plane depth stack where the cosmic backdrop recedes, the hero breaks past the beveled border with a live drop shadow, holographic foil shifts across the tilt, and velocity banking keeps parallax alive during drag-and-drop.
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.youtube.com/watch?v=Zt98JSmptp8
+

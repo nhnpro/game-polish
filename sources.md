@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 204 unique URLs across 30 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 206 unique URLs across 30 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -365,6 +365,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 204 unique URLs across
 - https://www.nngroup.com/articles/golden-ratio-ui-design/
 - https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 - https://m3.material.io/foundations/layout/canonical-examples/feed
+- https://www.tiffanysmart.com/work/marvel-snap
+- https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
 
 ## Slop tells (`references/slop-tells.md`)
 
@@ -415,6 +417,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 204 unique URLs across
 - https://alexlavaee.me/blog/lessons-learned-designing-with-ai/
 - https://www.arcellasound.com/post/the-psychology-of-ui-ux-sound-design-architecting-feedback-in-aaa-games
 - https://medium.com/@josephquick/persona-5-royal-a-masterclass-in-ux-ace6a4da5dda
+- https://www.tiffanysmart.com/work/marvel-snap
 
 ## Touch and responsive layout (`references/touch-responsive.md`)
 
@@ -490,6 +493,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 204 unique URLs across
 - https://developer.apple.com/design/human-interface-guidelines/layout
 - https://blog.makko.ai/2d-game-ui-kit-checklist/
 - https://blog.makko.ai/game-art-bible-template/
+- https://www.tiffanysmart.com/work/marvel-snap
+- https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
 
 ## Visual QA & Perceptual Verification Protocol (`references/visual-qa-protocol.md`)
 

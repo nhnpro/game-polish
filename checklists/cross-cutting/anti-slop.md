@@ -28,3 +28,5 @@ Use when: always, last. This is the check for the recognisable marks of machine-
 - [ ] [look] Squint test: the most important thing on the screen is the first thing seen. (hierarchy-actions §12)
 - [ ] [value] Monospace type is kept to codes and aligned data, not used broadly for atmosphere. (slop-tells §22)
 - [ ] [look] Screens use real game art where imagery is needed rather than abstract shapes drawn in code. (slop-tells §25)
+- [ ] [look] Avatars, primary CTAs, corner action bars and badges share one declared geometric silhouette grammar (such as chamfered hexagons or beveled frames) rather than default rounded web boxes. (visual-language §20)
+- [ ] [look] Recurring core stats pair distinct silhouettes with distinct colours, live spatial advantage glows on the leading side without extra banners, and unowned grid items desaturate into dark silhouettes. (visual-language §21)

@@ -20,6 +20,7 @@ For progressive bar compaction see adaptive-responsive; for button fills and act
 - §13 Keep 3-choice game comparisons side-by-side on phones and wide screens; re-template cleanly only below 350 px
 - §14 Lock internal card zones to identical X and Y rails across all siblings
 - §15 Build game cards like games, not SaaS app widgets (colour-coded zones, chunky icons, zero pill soup)
+- §16 Center-clamp playfields with orbiting wide-screen HUD anchors, active-tab expanding docks, and shop section jump bars
 
 ## §1 Declare a 100% screen-area budget and one Hero per screen
 **Rule:** Every screen has exactly 100% of usable safe area; before placing widgets, name the **one Hero** of that scene (the live playfield, character/stage preview, featured offer or active decision cards) and allocate explicit percentage shares to **Hero**, **Primary Action**, **Supporting Chrome / Navigation**, and **Breathing Room** so the parts sum to 100% with the Hero unmistakably dominant.
@@ -141,3 +142,11 @@ For progressive bar compaction see adaptive-responsive; for button fills and act
 **Check:** Inspect every upgrade, skill, loot and shop card: category/tier is readable at a glance from colour band + icon silhouette without redundant text-pill clutter, icons are rich drawn game art (not tiny thin wireframes), reading flow is strictly single-column top-to-bottom (Title → Art → Recessed Description → Stars/Stat), and zero short labels wrap into multi-line word towers.
 **Wrong → Right:** A grey app modal listing `[RARE] [+1 / Orbit / Blade] [Orbit / Sawblade] [Spins...]` with no artwork → an open ribbon banner + live weapon/passive loadout bar above three bold side-by-side game cards with gold/green title banners, chunky multi-colour icons, matched recessed grey description boxes and 5-star upgrade tracks.
 **Source:** https://www.nngroup.com/articles/visual-hierarchy-ux-definition/ ; https://www.nngroup.com/articles/principles-visual-design/
+
+## §16 Center-clamp playfields with orbiting wide-screen HUD anchors, active-tab expanding docks, and shop section jump bars
+**Rule:** When adapting a vertical mobile-first playfield (such as a 3-lane card board or puzzle grid) to `16:9` or `21:9` landscape screens, **center-clamp the playfield as the Hero** instead of stretching lanes edge-to-edge, and **orbit compact HUD anchors** (such as energy orbs, turn/stakes cubes or side action triggers) into the left and right margins to reclaim vertical height for the board and hand. On dense 5-tab mobile bottom docks, expand **only the active tab** with a visible label and raised silhouette while keeping inactive tabs icon-only. In long multi-section vertical shops, pair 3-up colour-banded offer shelves with a **sticky icon section-jump bar** directly under the top currency header.
+**Why:** Stretching a portrait board horizontally flattens vertical card room and breaks spatial muscle memory; orbiting secondary anchors into wide margins preserves board ergonomics while making widescreen feel native. Expanding only the active tab saves precious portrait width, and sticky shop section jumps eliminate tedious scrolling.
+**Check:** Compare portrait (`390 × 844`) vs desktop (`1440 × 900` / `1920 × 820`): the playfield preserves its Hero proportions centered while floating HUD anchors orbit cleanly into side margins; dense 5-tab docks stay uncrowded with one labeled active tab; vertical shops provide instant section jumping across 3-up colour-banded shelves.
+**Wrong → Right:** Stretching a 3-lane board across 1,920 px with tiny squashed cards and 5 truncated bottom-nav labels colliding at 390 px → center-clamped playfield with left Energy Orb and right Stakes Cube on landscape, active-only labeled dock tab on portrait, and 3-up colour-banded shop shelves with a top icon jump strip.
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+

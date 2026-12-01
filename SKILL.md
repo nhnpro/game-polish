@@ -4,7 +4,7 @@ description: Enforces human-modeled, greybox-first game UI/UX architecture, 100%
 license: MIT
 metadata:
   author: nhnpro
-  version: "4.0"
+  version: "4.1"
 ---
 
 # game-polish
@@ -162,7 +162,7 @@ numbers, reasons or wrong-to-right examples.
 ## Non-negotiables
 
 1. **Greybox & Geometry Gate before art.** Resolve platform, triage empty screen, budget 100%, pass monochrome multi-screen + stress gate before skinning; never regress Stage A geometry in Stage B. (greybox-workflow §1–§5, §8, §10)
-2. **Budget all 100% around one Hero and redistribute across 4 `W/H` bands.** Match archetype splits (HUD ≤ 15–20%, lobby Hero 45–60%), 3 visual tiers, Fitts CTAs, `<0.75` / `0.75–1.25` / `1.25–1.9` / `>1.9` axis flips, wide-screen caps (`CTA ≤ 440 px`), 3-up game cards down to `~350 px` with locked X/Y rails & colour-coded headers, and 20–35% menu breathing room. (screen-budget-proportion §1–§5, §7, §8, §13–§15)
+2. **Budget all 100% around one Hero and redistribute across 4 `W/H` bands.** Match archetype splits (HUD ≤ 15–20%, lobby Hero 45–60%), 3 visual tiers, Fitts CTAs, `<0.75` / `0.75–1.25` / `1.25–1.9` / `>1.9` axis flips, wide-screen caps (`CTA ≤ 440 px`) & side-orbit HUDs, 3-up game cards down to `~350 px` with locked X/Y rails & colour-coded headers, and 20–35% menu breathing room. (screen-budget-proportion §1–§5, §7, §8, §13–§16)
 3. **Auto-responsive across every screen size.** 4-stage compaction (shrink, abbreviate, icon-only, fold), landscape side rails, portrait bottom sheets, tablet 2-pane, verified across 6 viewports. (adaptive-responsive §1, §2, §5, §12)
 4. **Centre by eye, not by box.** Cap-height text centring; centroid shift on triangles/arrows. (optical-alignment §1, §6)
 5. **Numbers that change do not move.** Fixed-width digits, reserved max slot, zero-padded time. (typography-numbers §1–§3)
@@ -176,8 +176,8 @@ numbers, reasons or wrong-to-right examples.
 13. **Every gameplay event has layered feedback sized to importance.** Big moments stay big because small ones stay small. (game-feel §2, §6)
 14. **Icons are drawn, one family, one stroke weight. No emoji.** (icons §1–§3)
 15. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
-16. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, magnetic card tilt/sheen, kinetic counters, reward bursts, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12)
-17. **It fits the device & looks like this game.** Safe areas, platform touch targets, dynamic viewport height, thumb zones, world-grounded direction. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1)
+16. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, multi-plane fake-3D card parallax + frame-break/foil, kinetic counters, reward bursts, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15)
+17. **It fits the device & looks like this game.** Safe areas, platform touch targets, dynamic viewport height, thumb zones, unified shape grammar, dual shape+colour stats & directional state glows. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20, §21)
 
 ## About the numbers
 
