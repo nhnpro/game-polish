@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "4.0",
+  "screen": "Aether Bastion Lobby",
+  "archetype": "lobby",
+  "hero": {
+    "id": "hero-stage",
+    "targetAreaPct": [35, 72],
+    "aspectRatio": "fluid-portrait-or-62-38"
+  },
+  "budget": {
+    "heroPct": 52,
+    "primaryCtaPct": 12,
+    "chromePct": 16,
+    "breathingRoomPct": 20
+  },
+  "aspectBands": {
+    "portrait": "vertical-stack: top resource bar, central Hero stage, bottom PLAY CTA + 4-tab dock",
+    "square": "balanced 2-zone vertical stage with wider Hero frame and capped 420px CTA",
+    "landscape": "asymmetric 62/38 split: Hero stage left, Mission Brief + Play CTA right",
+    "ultrawide": "center-clamped 1440px shell with landscape side rail on short heights"
+  },
+  "artSlots": [
+    { "id": "icon_gold", "kind": "icon", "widthDp": 18, "heightDp": 18 },
+    { "id": "icon_gems", "kind": "icon", "widthDp": 18, "heightDp": 18 },
+    { "id": "icon_ap", "kind": "icon", "widthDp": 18, "heightDp": 18 },
+    { "id": "portrait_vanguard", "kind": "portrait", "widthDp": 220, "heightDp": 240 },
+    { "id": "btn_play_9slice", "kind": "9slice", "widthDp": 322, "heightDp": 52, "sliceMarginsDp": [12, 14, 14, 14], "states": ["rest", "hover", "pressed", "focused", "disabled"] },
+    { "id": "card_relic_9slice", "kind": "9slice", "widthDp": 180, "heightDp": 220, "sliceMarginsDp": [10, 10, 10, 10] }
+  ],
+  "tokens": {
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "#0e1522" },
+      "surface": { "$value": "#162133" },
+      "card": { "$value": "#1e2c42" },
+      "border": { "$value": "#334b6d" },
+      "ink": { "$value": "#f1f5f9" },
+      "muted": { "$value": "#9cb0c9" },
+      "focus": { "$value": "#38bdf8" }
+    },
+    "semantic": {
+      "$type": "color",
+      "primary": { "$value": "#f59e0b" },
+      "success": { "$value": "#22c55e" },
+      "info": { "$value": "#38bdf8" },
+      "danger": { "$value": "#ef4444" }
+    },
+    "alias": {
+      "ctaBg": { "$value": "{semantic.primary}", "$type": "color" },
+      "panelBg": { "$value": "{color.surface}", "$type": "color" }
+    },
+    "space": {
+      "$type": "dimension",
+      "xs": { "$value": "4px" },
+      "sm": { "$value": "8px" },
+      "md": { "$value": "12px" },
+      "lg": { "$value": "18px" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": { "$value": "8px" },
+      "md": { "$value": "12px" },
+      "lg": { "$value": "16px" }
+    },
+    "size": {
+      "$type": "dimension",
+      "ctaHeight": { "$value": "52px" },
+      "ctaMaxWidth": { "$value": "420px" }
+    }
+  }
+}

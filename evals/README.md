@@ -51,16 +51,22 @@
    python3 evals/behavioral/run_greybox_pipeline_eval.py
    ```
 
-3. **Agent A/B & Multi-Model Rubric (Manual / Scheduled Runs)**
+3. **Multi-Model Compliance & 100-Point Automated Scorer (`evals/multi_model/`)**
+   - Six standardized blind scenarios (`evals/multi_model/scenarios.json`) test
+     both frontier and fast/economical models across `prototype` and `ship`
+     profiles.
+   - `evals/multi_model/score_submission.py` scores any submission on a
+     deterministic 100-point rubric: Static Audit (20), 6-Viewport `--stress`
+     Geometry Gate (30), Focus-Graph & Motion CLS Telemetry (15), Perceptual
+     Squint/Greyscale/CVD QA (15), Stage A → Stage B Non-Regression Diff (10),
+     and W3C DTCG 2025.10 Art-Handoff Validation (10).
    - Historical A/B baseline vs with-skill builds (HTML + Godot) and the five
      hand-played Match-3 runs are documented in [`docs/tests/results.md`](../docs/tests/results.md)
      and [`docs/tests/match3-judging.md`](../docs/tests/match3-judging.md).
-   - When benchmarking new models or skill revisions, test **both** a frontier
-     model and a fast/economical model on both `prototype` and `ship` profiles,
-     recording:
-     - **Static & Behavioral Pass Rate** (`scripts/check_static.py`,
-       `scripts/check_contrast.py`, `scripts/check_web_runtime.mjs`, `docs/tests/score_engine.py`)
-     - **Perturbation Detection Recall** (seeded bugs caught & fixed)
-     - **False-Pass Rate on `[look]` Items** (must be **0%** when the agent
-       cannot capture/inspect screenshots or play the build)
-     - **Audit Token Cost & Wall-Clock Time**
+
+   ```bash
+   python3 evals/multi_model/score_submission.py docs/tests/greybox-pipeline/index.html \
+     --hero "#hero-stage" --greybox docs/tests/greybox-pipeline/greybox.html \
+     --handoff docs/tests/greybox-pipeline/art-handoff.json --profile prototype
+   ```
+

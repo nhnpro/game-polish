@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Optional Playwright Geometry Gate & 6-point adaptive runtime auditor for web/HTML game builds.
+ * Optional Playwright Geometry Gate & 6-point adaptive runtime auditor for web/HTML game builds (v4.0).
  * Checks console/page errors, horizontal overflow, all-sibling overlaps (controls + leaf text),
  * text spill/clipping, off-screen controls, minimum font size, pointer <-> keyboard Tab layout
- * shift, live screen-budget telemetry, and optional --stress mode (1.45x strings + 999,999 digits).
+ * shift, live screen-budget telemetry, --stress, --zoom, --audit-focus, --audit-motion, and --report.
  *
  * Usage:
- *   node scripts/check_web_runtime.mjs <url-or-file-path> [--sizes WxH,...] [--hero SEL] [--stress] [--shots DIR]
+ *   node scripts/check_web_runtime.mjs <url-or-file-path> [--sizes WxH,...] [--hero SEL]
+ *        [--stress] [--zoom 200] [--audit-focus] [--audit-motion]
+ *        [--stage greybox|skinned] [--shots DIR] [--report FILE]
  *
  * Requires: playwright installed in Node (npm i -D playwright).
  */
@@ -16,20 +18,28 @@ import { pathToFileURL } from "node:url";
 
 const args = process.argv.slice(2);
 if (!args.length || args[0] === "-h" || args[0] === "--help") {
-  console.log("Usage: node scripts/check_web_runtime.mjs <url-or-html-path> [--sizes WxH,...] [--hero SEL] [--stress] [--shots DIR]");
+  console.log("Usage: node scripts/check_web_runtime.mjs <url-or-html-path> [--sizes WxH,...] [--hero SEL] [--stress] [--zoom 200] [--audit-focus] [--audit-motion] [--stage greybox|skinned] [--shots DIR] [--report FILE]");
   process.exit(0);
 }
 
-const target = /^https?:\/\//i.test(args[0]) ? args[0] : pathToFileURL(path.resolve(args[0])).href;
-const sizesIdx = args.indexOf("--sizes");
-const sizes = (sizesIdx >= 0 && args[sizesIdx + 1] ? args[sizesIdx + 1] : "320x568,390x844,844x390,768x1024,1440x900,1920x820")
+const getOpt = (flag, def = null) => {
+  const i = args.indexOf(flag);
+  return i >= 0 && args[i + 1] ? args[i + 1] : def;
+};
+
+const rawTarget = args[0];
+const target = /^https?:\/\//i.test(rawTarget) ? rawTarget : pathToFileURL(path.resolve(rawTarget)).href;
+const sizes = getOpt("--sizes", "320x568,390x844,844x390,768x1024,1440x900,1920x820")
   .split(",")
   .map((s) => s.split("x").map(Number));
-const heroIdx = args.indexOf("--hero");
-const heroSel = heroIdx >= 0 && args[heroIdx + 1] ? args[heroIdx + 1] : null;
+const heroSel = getOpt("--hero");
 const stress = args.includes("--stress");
-const shotsIdx = args.indexOf("--shots");
-const shotsDir = shotsIdx >= 0 ? args[shotsIdx + 1] : null;
+const zoomPct = Number(getOpt("--zoom", "100"));
+const auditFocus = args.includes("--audit-focus");
+const auditMotion = args.includes("--audit-motion");
+const stage = getOpt("--stage", "skinned");
+const shotsDir = getOpt("--shots") || getOpt("--capture-dir");
+const reportPath = getOpt("--report");
 if (shotsDir) fs.mkdirSync(shotsDir, { recursive: true });
 
 let chromium;
@@ -53,6 +63,33 @@ for (const [w, h] of sizes) {
 
   await page.goto(target, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
+
+  if (auditMotion) {
+    await page.evaluate(() => {
+      window.__gpMotion = { cls: 0, longTasks: 0, frameDeltas: [], lastTs: 0 };
+      try {
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries()) if (!e.hadRecentInput) window.__gpMotion.cls += e.value || 0;
+        }).observe({ type: "layout-shift", buffered: true });
+      } catch {}
+      try {
+        new PerformanceObserver((list) => {
+          window.__gpMotion.longTasks += list.getEntries().length;
+        }).observe({ type: "longtask", buffered: true });
+      } catch {}
+      const sample = (ts) => {
+        if (window.__gpMotion.lastTs > 0) window.__gpMotion.frameDeltas.push(ts - window.__gpMotion.lastTs);
+        window.__gpMotion.lastTs = ts;
+        if (window.__gpMotion.frameDeltas.length < 24) requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
+  }
+
+  if (zoomPct !== 100) {
+    await page.evaluate((z) => { document.documentElement.style.fontSize = `${z}%`; }, zoomPct);
+    await page.waitForTimeout(60);
+  }
 
   if (stress) {
     await page.evaluate(() => {
@@ -84,7 +121,7 @@ for (const [w, h] of sizes) {
       return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
     };
     const labelOf = (el) => el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/)[0] : "");
-    const interactive = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter(isVis);
+    const interactive = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => isVis(el) && !el.disabled);
     const leafText = [...document.querySelectorAll("h1,h2,h3,h4,p,label,span,strong,small,li,[role=status],[role=alert]")].filter((el) => {
       if (!isVis(el) || el.closest("svg")) return false;
       return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -140,11 +177,14 @@ for (const [w, h] of sizes) {
         heroPct = +(100 * Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vpArea).toFixed(1);
       }
     }
-    const btnWidths = [...document.querySelectorAll("button,[role=button]")].filter(isVis).map((el) => Math.round(el.getBoundingClientRect().width));
-    const maxBtnW = btnWidths.length ? Math.max(...btnWidths) : 0;
+    const visBtns = [...document.querySelectorAll("button,[role=button]")].filter(isVis);
+    const maxBtnW = visBtns.length ? Math.max(...visBtns.map((el) => Math.round(el.getBoundingClientRect().width))) : 0;
+    const maxBtnH = visBtns.length ? Math.max(...visBtns.map((el) => Math.round(el.getBoundingClientRect().height))) : 0;
     return {
-      ratio, ratioBand, overflowX, overlaps: overlaps.slice(0, 6), spills: spills.slice(0, 6), offscreen: offscreen.slice(0, 6),
-      minFont: isFinite(minFont) ? +minFont.toFixed(1) : null, chromePct, heroPct, maxBtnW,
+      width: vw, height: vh, ratio, ratioBand, overflowX,
+      overlaps: overlaps.slice(0, 6), spills: spills.slice(0, 6), offscreen: offscreen.slice(0, 6),
+      minFont: isFinite(minFont) ? +minFont.toFixed(1) : null, chromePct, heroPct, maxBtnW, maxBtnH,
+      interactiveCount: interactive.length,
       beforePositions: interactive.map((el) => el.getBoundingClientRect().top),
     };
   }, heroSel);
@@ -154,7 +194,7 @@ for (const [w, h] of sizes) {
   const maxShift = await page.evaluate((before) => {
     const vis = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => {
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
+      return !el.disabled && r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
     });
     let maxD = 0;
     for (let i = 0; i < Math.min(before.length, vis.length); i++) {
@@ -164,20 +204,86 @@ for (const [w, h] of sizes) {
     return +maxD.toFixed(1);
   }, metrics.beforePositions);
 
+  let focusAudit = null;
+  if (auditFocus) {
+    await page.evaluate(() => { window.__gpFocusIds = new WeakMap(); window.__gpFocusSeq = 1; window.__gpLastFocusEl = null; });
+    const steps = Math.min(Math.max(metrics.interactiveCount + 2, 4), 32);
+    const visited = new Set(), traps = [], obscured = [], missingRing = [];
+    let streak = 0;
+    for (let i = 0; i < steps; i++) {
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(20);
+      const info = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body || el === document.documentElement) return null;
+        if (!window.__gpFocusIds) { window.__gpFocusIds = new WeakMap(); window.__gpFocusSeq = 1; }
+        if (!window.__gpFocusIds.has(el)) window.__gpFocusIds.set(el, window.__gpFocusSeq++);
+        const uid = window.__gpFocusIds.get(el);
+        const sameAsPrev = window.__gpLastFocusEl === el;
+        window.__gpLastFocusEl = el;
+        const label = el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/)[0] : "") + "@" + uid;
+        const r = el.getBoundingClientRect();
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const hit = document.elementFromPoint(Math.min(vw - 1, Math.max(1, r.left + r.width / 2)), Math.min(vh - 1, Math.max(1, r.top + r.height / 2)));
+        const obs = (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) || (hit && hit !== el && !el.contains(hit) && !hit.contains(el));
+        const cs = getComputedStyle(el);
+        const hasRing = (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth || "0") > 0) || (cs.boxShadow && cs.boxShadow !== "none");
+        return { uid, label, sameAsPrev, obscured: !!obs, hasRing: !!hasRing };
+      });
+      if (!info) continue;
+      visited.add(info.uid);
+      if (info.obscured && !obscured.includes(info.label)) obscured.push(info.label);
+      if (!info.hasRing && !missingRing.includes(info.label)) missingRing.push(info.label);
+      if (metrics.interactiveCount > 1 && info.sameAsPrev) {
+        streak++;
+        if (streak >= 2 && !traps.includes(info.label)) traps.push(info.label);
+      } else {
+        streak = 0;
+      }
+    }
+    focusAudit = {
+      totalInteractive: metrics.interactiveCount, visitedCount: visited.size,
+      traps: traps.slice(0, 6), obscured: obscured.slice(0, 6), missingRing: missingRing.slice(0, 6),
+      ok: traps.length === 0 && obscured.length === 0 && (metrics.interactiveCount === 0 || visited.size > 0),
+    };
+  }
+
+  let motionAudit = null;
+  if (auditMotion) {
+    await page.waitForTimeout(240);
+    motionAudit = await page.evaluate(() => {
+      const m = window.__gpMotion || { cls: 0, longTasks: 0, frameDeltas: [] };
+      const deltas = m.frameDeltas.slice(1);
+      const maxFrameMs = deltas.length ? +Math.max(...deltas).toFixed(1) : 16.7;
+      const cls = +m.cls.toFixed(4);
+      return { cls, maxFrameMs, longTasks: m.longTasks, ok: cls <= 0.05 };
+    });
+  }
+
   if (shotsDir) {
     await page.screenshot({ path: path.join(shotsDir, `${w}x${h}.png`), fullPage: false });
   }
 
-  const ok = errors.length === 0 && !metrics.overflowX && metrics.overlaps.length === 0 && metrics.spills.length === 0 && metrics.offscreen.length === 0 && maxShift <= 1;
+  const ok = errors.length === 0 && !metrics.overflowX && metrics.overlaps.length === 0 && metrics.spills.length === 0
+    && metrics.offscreen.length === 0 && maxShift <= 1
+    && (!focusAudit || focusAudit.ok) && (!motionAudit || motionAudit.ok);
   if (!ok) anyFail = true;
   summary.push({
-    viewport: `${w}x${h}`, ratio: metrics.ratio, ratioBand: metrics.ratioBand, stress, ok, errors,
-    overflowX: metrics.overflowX, overlaps: metrics.overlaps, spills: metrics.spills, offscreen: metrics.offscreen,
-    minFontPx: metrics.minFont, tabLayoutShiftPx: maxShift, chromePct: metrics.chromePct, heroPct: metrics.heroPct, maxBtnW: metrics.maxBtnW,
+    viewport: `${w}x${h}`, width: w, height: h, ratio: metrics.ratio, ratioBand: metrics.ratioBand,
+    stress, zoomPct, ok, errors, overflowX: metrics.overflowX, overlaps: metrics.overlaps,
+    spills: metrics.spills, offscreen: metrics.offscreen, minFontPx: metrics.minFont,
+    tabLayoutShiftPx: maxShift, chromePct: metrics.chromePct, heroPct: metrics.heroPct,
+    maxBtnW: metrics.maxBtnW, maxBtnH: metrics.maxBtnH, focusAudit, motionAudit,
   });
   await ctx.close();
 }
 
 await browser.close();
+if (reportPath) {
+  fs.mkdirSync(path.dirname(path.resolve(reportPath)), { recursive: true });
+  fs.writeFileSync(reportPath, JSON.stringify({
+    schemaVersion: "4.0", engine: "web", stage, target: rawTarget, pass: !anyFail, viewports: summary,
+  }, null, 2));
+}
 console.log(JSON.stringify(summary, null, 2));
 process.exit(anyFail ? 1 : 0);

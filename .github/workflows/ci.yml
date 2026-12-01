@@ -13,26 +13,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Pillow for visual/CVD unit tests
+        run: python3 -m pip install --quiet Pillow
       - name: Check checklist generation drift
         run: python3 tools/build_checklists.py --check
       - name: Check TOCs and sources.md sync
         run: python3 tools/sync_docs.py --check
-      - name: Run skill format & integrity lint
-        run: python3 tools/lint.py . --check-orphans
-      - name: Run tool & audit script unit tests
+      - name: Run skill format, orphan & security lint
+        run: python3 tools/lint.py . --check-orphans --check-security
+      - name: Run tool & v4.0 audit script unit tests
         run: python3 -m unittest discover -s tools -p "test_*.py" -v
       - name: Verify examples/index.html head/body structure
         run: |
           python3 - << 'EOF'
-          from html.parser import HTMLParser
           src = open("examples/index.html", encoding="utf-8").read()
           assert "claude:viewport-fit-sides" not in src, "stray tool meta tag"
           assert src.index("<title>") < src.index("</head>"), "<title> must be in <head>"
           assert src.index("<link ") < src.index("</head>"), "<link> must be in <head>"
           assert src.index("</head>") < src.index("<body>"), "</head> must precede <body>"
+          assert 'id="v4-qa"' in src, "v4.0 perceptual simulator exhibit missing"
           print("examples/index.html OK")
           EOF
       - name: Run seeded-bug perturbation benchmark
         run: python3 evals/perturbation/run_perturbation_eval.py
-      - name: Smoke-test skill packaging
+      - name: Smoke-test v4.0 skill packaging
         run: python3 tools/package_skill.py --out /tmp/game-polish-pkg --zip
+
+  behavioral-and-visual-evals:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright Chromium & Pillow
+        run: |
+          python3 -m pip install --quiet playwright Pillow
+          python3 -m playwright install chromium
+      - name: Run Survivor.io behavioral Playwright eval (26 checks)
+        run: python3 evals/behavioral/run_survivor_eval.py
+      - name: Run Two-Stage Greybox-First pipeline eval (15 checks)
+        run: python3 evals/behavioral/run_greybox_pipeline_eval.py
+      - name: Run v4.0 100-point Multi-Model Scorer on Aether Bastion
+        run: |
+          python3 evals/multi_model/score_submission.py docs/tests/greybox-pipeline/index.html \
+            --hero "#hero-stage" \
+            --greybox docs/tests/greybox-pipeline/greybox.html \
+            --handoff docs/tests/greybox-pipeline/art-handoff.json \
+            --profile prototype

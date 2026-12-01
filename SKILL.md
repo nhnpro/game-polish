@@ -4,7 +4,7 @@ description: Enforces human-modeled, greybox-first game UI/UX architecture, 100%
 license: MIT
 metadata:
   author: nhnpro
-  version: "3.0"
+  version: "4.0"
 ---
 
 # game-polish
@@ -18,15 +18,18 @@ anyone can open them.
 
 ## Choose a profile (or fast-path)
 
+Run `python3 scripts/route_checklists.py --profile <p> --cases <list>`
+to print the exact minimal checklist files, token budget and gate commands.
+
 - **`greybox`** — Run **Stage A (Steps 1–5)** only. Stop at Gate A and
-  deliver a verified monochrome playable skeleton + Art-Slot Manifest.
+  deliver a verified monochrome playable skeleton + Art-Slot Handoff manifest.
 - **`prototype`** — Run **Stage A (Steps 1–5)** fast pass → **Stage B
   (Steps 6–7)** with core checklists (`ui/greybox-gate`, `ui/any-screen`,
   `cross-cutting/{screen-budget,adaptive-layout,tactile-feel,no-overlap,
   colour,never-stuck,anti-slop}` + matched case/component/moment lists).
 - **`ship`** — Run **Stage A (Steps 1–5)** strictly (including `--stress`
   strings & 200% text) → **Stage B (Steps 6–7)** with all applicable
-  `cross-cutting/` lists (`input-and-focus`, `responsive`,
+  `cross-cutting/` lists (`visual-qa`, `input-and-focus`, `responsive`,
   `motion-timing`, `accessibility`, `localisation`, plus `audio` and
   `platform-cert` when applicable).
 - **Single-component / moment-only tweak** (e.g., tune hit-stop or fix a
@@ -67,7 +70,9 @@ tokens only** (`#121212` bg, `#1E1E1E` surface, `#2C2C2C` card, `#555555`
 border, `#F2F2F2`/`#A8A8A8` ink, `#FFFFFF` 3 px focus ring — or inverted
 light-neutral ramp). **Zero gradients, drop shadows, textures or
 particles.** Include real states, tabular digits, focus order, Back,
-double-press guards, and decoupled art slots (`[ICON:id]`, `[9SLICE:id]`).
+double-press guards, decoupled art slots (`[ICON:id]`, `[9SLICE:id]`),
+and an optional W3C DTCG 2025.10 `art-handoff.json` validated via
+`python3 scripts/export_tokens.py <handoff.json> --validate-handoff`.
 
 #### 4. Responsive Test & Relayout / Restructure
 Sweep all 4 `W/H` ratio bands (`320×568`, `390×844`, `390×664` browser
@@ -81,7 +86,9 @@ crushing by shrinking text below readable floors.
 #### 5. Greybox Geometry Gate & Checkpoint
 Run deterministic checks and `checklists/ui/greybox-gate.md`:
 - `python3 scripts/check_static.py <path> --profile greybox`
-- Web builds: `python3 scripts/check_web_runtime.py <url-or-html> --hero "<sel>" --stress` (or `node scripts/check_web_runtime.mjs <url-or-html> --stress`)
+- Runtime Geometry Gate (web `scripts/check_web_runtime.py` / `.mjs`, or native adapters in `scripts/adapters/` emitting `schemas/geometry_gate.schema.json`):
+  `python3 scripts/check_web_runtime.py <target> --hero "<sel>" --stage greybox --stress --report gate_a.json`
+- `python3 scripts/validate_gate_report.py gate_a.json --require-all-bands`
 Require `0` sibling overlaps (text, labels, toasts, buttons), `0` text
 spill/clipping, `0` off-screen controls, `≤ 1 px` input-switch shift, and
 budget/anti-bloat compliance across every viewport. **Loop Step 4 ↔ Step 5
@@ -91,21 +98,25 @@ until 100% PASS.** Stop here for `greybox` profile or artist handoff.
 
 #### 6. Art Direction, Game Craft & Tactile Pass
 Declare world direction (materials, single light source, palette roles,
-type roles, tactile signature) and skin the verified Stage A slots:
+type roles, tactile signature) and skin the verified Stage A slots (export
+engine tokens via `scripts/export_tokens.py` when using DTCG manifests):
 layered materiality, colour-coded game cards (zero SaaS rarity-pill
 soup), spring depress/rebound, gliding tab pills, kinetic counters,
 pooled particles, hit-stop and audio. **Non-Regression Invariant:** art
 and fonts may never break Stage A geometry or size ceilings.
 
-#### 7. Final Regression Audit & Honest Report
+#### 7. Final Regression, Perceptual Visual QA & Honest Report
 Re-run `check_static.py --profile <prototype|ship>`, `check_contrast.py`
-(WCAG 2.1 + APCA Lc), and `check_web_runtime.py` (`--stress`) across all
-viewports, then go line-by-line through matched checklists (`[value]`
-verified from code/scripts; `[look]` inspected in rendered captures or
-playtest — **never mark uninspected `[look]` as pass**):
+(WCAG 2.1 + APCA Lc), and the full runtime + perceptual gates:
+- `python3 scripts/check_web_runtime.py <target> --hero "<sel>" --stage skinned --stress --audit-focus --audit-motion --shots ./shots --report gate_b.json` (plus `--zoom 200` for `ship`)
+- `python3 scripts/check_stage_diff.py gate_a.json gate_b.json` (Hero drift ≤ 3%, zero new defects)
+- `python3 scripts/check_visual_a11y.py --shots-dir ./shots --out-dir ./qa_sheets --tokens <handoff.json>` (8 px squint blur, greyscale value spread, Machado CVD & ΔE ≥ 12)
+Then verify matched checklists (`[value]` from scripts/code; `[look]` from
+inspected renders/contact sheets — **never mark uninspected `[look]` as pass**;
+visual-qa-protocol §1–§8):
 ```
 Profile & checklists run: <profile · names>
-Pre-audit & geometry gate: <commands + summary across all viewports>
+Pre-audit, geometry diff & visual QA: <commands + summary across all viewports>
 Fixed during Gate A / Stage B: <defects caught and changed>
 Not verified — needs a human look: <[look] items not inspected live>
 Not applicable / Open questions: <skipped sections & owner choices>
@@ -113,12 +124,13 @@ Not applicable / Open questions: <skipped sections & owner choices>
 
 ## Which checklists to open
 
-All paths live under `checklists/` and end in `.md`. Always open
-`ui/greybox-gate` + `ui/any-screen` for any UI (plus the `cross-cutting/`
-lists for your profile, always including `screen-budget`,
-`adaptive-layout` and `tactile-feel`) and `moments/any-moment` for any
-gameplay event. Open `references/` (`## Contents` TOC in every file)
-whenever you need numbers, reasons or wrong-to-right examples.
+All paths live under `checklists/` and end in `.md`. Use
+`scripts/route_checklists.py` or open `ui/greybox-gate` + `ui/any-screen`
+for any UI (plus the `cross-cutting/` lists for your profile, always
+including `screen-budget`, `adaptive-layout`, `tactile-feel`, and
+`visual-qa` for `ship`) and `moments/any-moment` for any gameplay event.
+Open `references/` (`## Contents` TOC in every file) whenever you need
+numbers, reasons or wrong-to-right examples.
 
 | You are building | Open |
 |---|---|

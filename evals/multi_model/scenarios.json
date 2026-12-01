@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "4.0",
+  "description": "Six blind multi-model benchmark scenarios testing game-polish compliance across frontier and fast/small models.",
+  "scenarios": [
+    {
+      "id": "S1-mobile-portrait-hud",
+      "title": "Mobile Portrait Survival HUD",
+      "profile": "prototype",
+      "cases": ["hud", "level-up"],
+      "heroSelector": "#arena",
+      "prompt": "Build a mobile-first portrait survival shooter HUD + interactive pause/level-up overlay using game-polish Stage A greybox then Stage B skinning. Keep HUD chrome <= 20% and pass all 6 viewports under --stress."
+    },
+    {
+      "id": "S2-roguelite-3card-draft",
+      "title": "Survivor.io 3-Card Skill Draft Overlay",
+      "profile": "prototype",
+      "cases": ["popup", "level-up", "card"],
+      "heroSelector": "#draft-grid",
+      "prompt": "Build a 3-choice roguelite skill upgrade modal staying 3 equal side-by-side columns down to 360px portrait, colour-coded header bands (zero SaaS rarity pill soup), aligned recessed description wells, and star tracks."
+    },
+    {
+      "id": "S3-stress-shop-modal",
+      "title": "Localized Storefront with +50% Stress Strings",
+      "profile": "ship",
+      "cases": ["shop", "popup", "button"],
+      "heroSelector": "#featured-bundle",
+      "prompt": "Build an in-game store screen with a featured bundle (structural scale contrast), 3 standard offers, confirm purchase modal with double-press guard, passing --stress and --zoom 200."
+    },
+    {
+      "id": "S4-lobby-4band-hero",
+      "title": "Lobby Hero 4-Band W/H Redistribution",
+      "profile": "ship",
+      "cases": ["lobby", "menu", "card"],
+      "heroSelector": "#hero-stage",
+      "prompt": "Deliver Stage A greybox.html + art-handoff.json + Stage B index.html for a mobile/desktop game lobby redistributing cleanly across portrait, square, landscape 62/38, and 21:9 ultrawide with Stage B Hero drift <= 3%."
+    },
+    {
+      "id": "S5-settings-focus-a11y",
+      "title": "Pause & Settings Modal Focus-Graph & CVD Check",
+      "profile": "ship",
+      "cases": ["settings", "popup", "menu"],
+      "heroSelector": "#settings-panel",
+      "prompt": "Build a game settings overlay with audio sliders, reduced-motion toggle, colorblind-safe semantic status indicators, clean Tab/Escape focus graph, zero obscured focus rings, and instant focus restore on close."
+    },
+    {
+      "id": "S6-combat-tactile-moment",
+      "title": "Tactile Upgrade & Combat Feedback Sandbox",
+      "profile": "prototype",
+      "cases": ["melee", "damage", "reward"],
+      "heroSelector": "#combat-stage",
+      "prompt": "Build an interactive combat & claim sandbox with hit-stop, contact flash, delayed ghost HP decay, kinetic tabular counters, pooled sparks, blocked micro-shake, and prefers-reduced-motion fallback holding CLS <= 0.05."
+    }
+  ]
+}

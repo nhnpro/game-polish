@@ -224,19 +224,98 @@ td.n,th.n{text-align:right;padding-right:0}
 .gc-well{flex:1;min-height:60px;margin:0 5px;padding:6px 5px;border-radius:6px;background:#374351;border:1px solid rgba(10,16,22,.5);font-size:.66rem;line-height:1.28;font-weight:600}
 .gc-stars{display:flex;justify-content:center;gap:2px;padding:5px 2px;margin-top:5px;border-top:1px solid rgba(10,16,22,.4);background:rgba(16,24,32,.3);border-radius:0 0 9px 9px}
 .gc-stars svg{width:11px;height:11px}
+/* v4.0 Stage A <-> Stage B & Perceptual Simulator */
+.qa-sim{width:100%;max-width:410px;border-radius:14px;overflow:hidden;border:2px solid #2b3c52;background:#0e1522;color:#f1f5f9;font-family:var(--sans);transition:filter .2s ease}
+.qa-sim.gb{background:#121212;border-color:#555;color:#f2f2f2}
+.qa-sim.f-squint{filter:blur(7px)}
+.qa-sim.f-grey{filter:grayscale(1)}
+.qa-sim.f-deut{filter:url(#gp-deut)}
+.qa-sim.f-trit{filter:url(#gp-trit)}
+.qa-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#162133;border-bottom:1px solid #2b3c52;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.qa-sim.gb .qa-bar{background:#1e1e1e;border-bottom-color:#555}
+.qa-pills{display:flex;gap:6px}
+.qa-pill{padding:3px 7px;border-radius:999px;background:#1e2c42;border:1px solid #334b6d}
+.qa-sim.gb .qa-pill{background:#2c2c2c;border-color:#555}
+.qa-body{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;padding:10px;align-items:stretch}
+.qa-hero{min-height:132px;border-radius:10px;padding:10px;background:radial-gradient(circle at 45% 32%,#274368,#121e30);border:1px solid #334b6d;display:flex;flex-direction:column;justify-content:space-between}
+.qa-sim.gb .qa-hero{background:#1e1e1e;border:1px dashed #555}
+.qa-emblem{width:48px;height:48px;border-radius:12px;margin:6px auto;display:grid;place-items:center;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#06131f;font-weight:800;font-size:.7rem;box-shadow:0 6px 14px rgba(56,189,248,.28)}
+.qa-sim.gb .qa-emblem{background:#2c2c2c;color:#f2f2f2;border:1px solid #777;box-shadow:none}
+.qa-side{display:flex;flex-direction:column;gap:7px;justify-content:space-between}
+.qa-tags{display:flex;gap:4px;flex-wrap:wrap}
+.qa-tag{font-size:.66rem;font-weight:700;padding:2px 6px;border-radius:5px;display:inline-flex;align-items:center;gap:3px}
+.qa-tag.ok{background:#14532d;color:#dcfce7}
+.qa-tag.warn{background:#78350f;color:#fef3c7}
+.qa-tag.bad{background:#7f1d1d;color:#fee2e2}
+.qa-sim.gb .qa-tag{background:#2c2c2c;color:#f2f2f2;border:1px solid #555}
+.qa-cta{width:100%;height:42px;border-radius:9px;border:0;font-weight:800;font-size:.82rem;letter-spacing:.04em;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#1a1002;box-shadow:0 3px 0 #92400e}
+.qa-sim.gb .qa-cta{background:#e5e5e5;color:#121212;box-shadow:none;border:2px solid #fff}
+.qa-stats{font-size:.72rem;color:var(--muted);margin-top:6px;font-family:var(--mono)}
 </style>
 </head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="gp-deut"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter>
+    <filter id="gp-trit"><feColorMatrix type="matrix" values="1.256 -0.077 -0.179 0 0  -0.078 0.931 0.148 0 0  0.005 0.691 0.304 0 0  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
 <div class="wrap">
 <header class="top">
-  <span class="ref">game-polish · a skill for AI coding agents</span>
+  <span class="ref">game-polish v4.0 · a skill for AI coding agents</span>
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">603</b>sourced rules</span>
-    <span><b id="c-lists">45</b>checklists by case</span>
-    <span><b id="c-items">709</b>pass/fail items</span>
+    <span><b id="c-rules">611</b>sourced rules</span>
+    <span><b id="c-lists">46</b>checklists by case</span>
+    <span><b id="c-items">717</b>pass/fail items</span>
   </div>
 </header>
+
+<section class="exhibit" id="v4-qa">
+  <header><span class="ref">ui/greybox-gate · cross-cutting/visual-qa · greybox-workflow §1–§10 · visual-qa-protocol §1–§8</span>
+    <h2>Two-Stage Greybox → Skinned Non-Regression &amp; Perceptual QA Simulator</h2>
+    <p>In v4.0, Stage A locks geometry in 5-value monochrome and exports W3C DTCG 2025.10 tokens; Stage B skins those exact slots without drifting Hero area (&le; 3%) or button ceilings. Toggle the perceptual filters below to run the live 8 px squint-test, greyscale value read, and Machado color-vision deficiency simulations.</p></header>
+  <div class="controls">
+    <button class="btn primary" data-qaf="normal" type="button">Normal Vision</button>
+    <button class="btn" data-qaf="squint" type="button">8 px Squint Blur</button>
+    <button class="btn" data-qaf="grey" type="button">Greyscale Value</button>
+    <button class="btn" data-qaf="deut" type="button">Deuteranopia</button>
+    <button class="btn" data-qaf="trit" type="button">Tritanopia</button>
+    <span class="note mono" id="qa-note">Stage A vs Stage B diff: heroDrift 0.3% · btnHDrift 0.0 px · CVD &Delta;E &ge; 12</span>
+  </div>
+  <div class="pair">
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stage A: 5-Value Monochrome Greybox (Gate A Lock)</span>
+      <div class="stage" style="padding:12px;flex-direction:column">
+        <div class="qa-sim gb" id="qa-a">
+          <div class="qa-bar"><span>LV 14 · SECTOR 4</span><div class="qa-pills"><span class="qa-pill">999,999 G</span><span class="qa-pill">420 GM</span></div></div>
+          <div class="qa-body">
+            <div class="qa-hero"><span style="font-size:.66rem;opacity:.8">[HERO STAGE · 52%]</span><div class="qa-emblem">[PORTRAIT]</div><span style="font-size:.72rem;font-weight:700">Vanguard Mk.IV</span></div>
+            <div class="qa-side">
+              <div class="qa-tags"><span class="qa-tag">+ READY</span><span class="qa-tag">! BOSS</span></div>
+              <div style="font-size:.68rem;opacity:.85">Wave 12 · 04:20<br>[9SLICE:btn_play]</div>
+              <button class="qa-cta" type="button">PLAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="qa-stats">overlaps=0 · spills=0 · focus=8/8 · DTCG tokens validated</div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stage B: Skinned + CVD-Safe Roles (Non-Regression Verified)</span>
+      <div class="stage" style="padding:12px;flex-direction:column">
+        <div class="qa-sim" id="qa-b">
+          <div class="qa-bar"><span>LV 14 · SECTOR 4</span><div class="qa-pills"><span class="qa-pill">999,999 G</span><span class="qa-pill">420 GM</span></div></div>
+          <div class="qa-body">
+            <div class="qa-hero"><span style="font-size:.66rem;color:#9cb0c9">HERO · 51.7% (&Delta;0.3%)</span><div class="qa-emblem">MK.IV</div><span style="font-size:.72rem;font-weight:700">Vanguard Mk.IV</span></div>
+            <div class="qa-side">
+              <div class="qa-tags"><span class="qa-tag ok">&#9679; READY</span><span class="qa-tag warn">&#9650; BOOST</span><span class="qa-tag bad">&#9670; BOSS</span></div>
+              <div style="font-size:.68rem;color:#9cb0c9">Wave 12 · 04:20<br>Dual cue: hue + shape</div>
+              <button class="qa-cta" type="button">PLAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="qa-stats">lumaSpread=164 · squintContrast=91 · cvdRetention=1.03</div>
+      </div></div>
+  </div>
+</section>
 
 <section class="exhibit" id="budget">
   <header><span class="ref">cross-cutting/screen-budget · screen-budget-proportion §1, §2, §5, §8</span>
@@ -887,6 +966,25 @@ function Sim(cv,juicy){
 const A=new Sim($('#cv-a'),false), B=new Sim($('#cv-b'),true);
 $('#attack').addEventListener('click',()=>{A.attack(false);B.attack(false)});
 $('#heavy').addEventListener('click',()=>{A.attack(true);B.attack(true)});
+
+/* v4.0 perceptual QA filter simulator */
+const QA_NOTES={
+  normal:'Stage A vs Stage B diff: heroDrift 0.3% · btnHDrift 0.0 px · CVD ΔE ≥ 12',
+  squint:'8 px squint blur: Hero stage & PLAY CTA remain dominant luminance landmarks (contrast 91)',
+  grey:'Greyscale value read: all 5 surface tiers separate by luminance alone (lumaSpread 164)',
+  deut:'Deuteranopia (Machado LMS): status chips remain separable via ●/▲/◆ shapes + value steps',
+  trit:'Tritanopia (Machado LMS): Hero, PLAY CTA & badges hold luminance contrast without hue reliance'
+};
+document.querySelectorAll('[data-qaf]').forEach(btn=>btn.addEventListener('click',()=>{
+  const m=btn.dataset.qaf;
+  document.querySelectorAll('[data-qaf]').forEach(b=>b.classList.toggle('primary',b===btn));
+  ['#qa-a','#qa-b'].forEach(sel=>{
+    const el=$(sel);
+    el.classList.remove('f-squint','f-grey','f-deut','f-trit');
+    if(m!=='normal') el.classList.add('f-'+m);
+  });
+  $('#qa-note').textContent=QA_NOTES[m]||QA_NOTES.normal;
+}));
 
 /* results, filled once tests are scored */
 const R=window.__RESULTS; if(R){ $('#results').hidden=false; $('#results-lede').textContent=R.lede; $('#results-note').textContent=R.note;

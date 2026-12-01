@@ -3,6 +3,30 @@ import json, os, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTRAST = os.path.join(ROOT, "scripts", "check_contrast.py")
 STATIC = os.path.join(ROOT, "scripts", "check_static.py")
+VISUAL = os.path.join(ROOT, "scripts", "check_visual_a11y.py")
+EXPORT_TOK = os.path.join(ROOT, "scripts", "export_tokens.py")
+VALIDATE_GATE = os.path.join(ROOT, "scripts", "validate_gate_report.py")
+STAGE_DIFF = os.path.join(ROOT, "scripts", "check_stage_diff.py")
+ROUTER = os.path.join(ROOT, "scripts", "route_checklists.py")
+LINT = os.path.join(ROOT, "tools", "lint.py")
+HANDOFF_SAMPLE = os.path.join(ROOT, "docs", "tests", "greybox-pipeline", "art-handoff.json")
+
+
+def sample_gate(engine="godot", stage="greybox", hero_pct=52.0, overlaps=None, max_btn_w=320, max_btn_h=52, ok=True):
+    overlaps = overlaps or []
+    return {
+        "schemaVersion": "4.0",
+        "engine": engine,
+        "stage": stage,
+        "target": f"{engine}://Lobby",
+        "pass": ok and not overlaps,
+        "viewports": [
+            {"viewport": "390x844", "width": 390, "height": 844, "ratio": 0.46, "ratioBand": "portrait", "stress": True, "zoomPct": 100, "ok": ok and not overlaps, "errors": [], "overflowX": False, "overlaps": overlaps, "spills": [], "offscreen": [], "minFontPx": 12, "tabLayoutShiftPx": 0.0, "chromePct": 15.0, "heroPct": hero_pct, "maxBtnW": max_btn_w, "maxBtnH": max_btn_h},
+            {"viewport": "768x1024", "width": 768, "height": 1024, "ratio": 0.75, "ratioBand": "square", "stress": True, "zoomPct": 100, "ok": True, "errors": [], "overflowX": False, "overlaps": [], "spills": [], "offscreen": [], "minFontPx": 13, "tabLayoutShiftPx": 0.0, "chromePct": 13.0, "heroPct": 65.0, "maxBtnW": 400, "maxBtnH": 52},
+            {"viewport": "1440x900", "width": 1440, "height": 900, "ratio": 1.60, "ratioBand": "landscape", "stress": True, "zoomPct": 100, "ok": True, "errors": [], "overflowX": False, "overlaps": [], "spills": [], "offscreen": [], "minFontPx": 14, "tabLayoutShiftPx": 0.0, "chromePct": 14.0, "heroPct": 48.0, "maxBtnW": 320, "maxBtnH": 52},
+            {"viewport": "1920x820", "width": 1920, "height": 820, "ratio": 2.34, "ratioBand": "ultrawide", "stress": True, "zoomPct": 100, "ok": True, "errors": [], "overflowX": False, "overlaps": [], "spills": [], "offscreen": [], "minFontPx": 14, "tabLayoutShiftPx": 0.0, "chromePct": 15.0, "heroPct": 38.0, "maxBtnW": 320, "maxBtnH": 52},
+        ],
+    }
 
 
 class AuditScriptsTest(unittest.TestCase):
@@ -58,6 +82,130 @@ class AuditScriptsTest(unittest.TestCase):
         ids = {f["id"] for f in json.loads(r.stdout)["findings"]}
         self.assertNotIn("no_pure_black_white_bg", ids)
         self.assertIn("focus_indicator", ids)
+
+    def test_visual_a11y_palette_and_images(self):
+        # Distinct semantic roles pass CVD Delta-E
+        r_ok = subprocess.run(
+            [sys.executable, VISUAL, "--palette", "gold:#f59e0b,sky:#38bdf8,danger:#ef4444,ink:#f1f5f9", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_ok.returncode, 0, r_ok.stdout)
+        # Near-identical red/olive fails under deuteranopia
+        r_bad = subprocess.run(
+            [sys.executable, VISUAL, "--palette", "heal:#689f38,hazard:#b87028", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
+        # Synthetic high-contrast vs flat image
+        from PIL import Image, ImageDraw
+        d = tempfile.mkdtemp()
+        good_img = os.path.join(d, "good.png")
+        im = Image.new("RGB", (320, 480), (16, 22, 34))
+        ImageDraw.Draw(im).rectangle([40, 80, 280, 320], fill=(240, 200, 90))
+        im.save(good_img)
+        out_dir = os.path.join(d, "sheets")
+        r_im = subprocess.run([sys.executable, VISUAL, good_img, "--out-dir", out_dir, "--json"], capture_output=True, text=True)
+        self.assertEqual(r_im.returncode, 0, r_im.stdout)
+        self.assertTrue(os.path.exists(os.path.join(out_dir, "good_qa_sheet.png")))
+
+        flat_img = os.path.join(d, "flat.png")
+        Image.new("RGB", (200, 200), (110, 110, 110)).save(flat_img)
+        r_flat = subprocess.run([sys.executable, VISUAL, flat_img, "--json"], capture_output=True, text=True)
+        self.assertEqual(r_flat.returncode, 1, r_flat.stdout)
+
+    def test_export_tokens_dtcg_and_handoff(self):
+        for target, expect in (
+            ("greybox-css", "#121212"),
+            ("css", "--gp-alias-cta-bg: #f59e0b"),
+            ("godot-tres", "[gd_resource type=\"Theme\" format=3]"),
+            ("unity-uss", "--gp-size-cta-height: 52px"),
+            ("unity-cs", "public static class GamePolishTokens"),
+        ):
+            r = subprocess.run(
+                [sys.executable, EXPORT_TOK, HANDOFF_SAMPLE, "--validate-handoff", "--target", target],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn(expect, r.stdout)
+
+        # Invalid budget (sums to 80%) and dangling alias must fail
+        d = tempfile.mkdtemp()
+        bad_h = os.path.join(d, "bad.json")
+        with open(HANDOFF_SAMPLE, encoding="utf-8") as fh:
+            bad_data = json.load(fh)
+        bad_data["budget"]["heroPct"] = 30
+        with open(bad_h, "w", encoding="utf-8") as fh:
+            json.dump(bad_data, fh)
+        r_b = subprocess.run([sys.executable, EXPORT_TOK, bad_h, "--validate-handoff"], capture_output=True, text=True)
+        self.assertEqual(r_b.returncode, 1)
+
+        bad_alias = os.path.join(d, "alias.json")
+        with open(bad_alias, "w", encoding="utf-8") as fh:
+            json.dump({"a": {"$value": "{missing.tok}", "$type": "color"}}, fh)
+        r_a = subprocess.run([sys.executable, EXPORT_TOK, bad_alias], capture_output=True, text=True)
+        self.assertEqual(r_a.returncode, 1)
+
+    def test_validate_gate_report_multi_engine(self):
+        d = tempfile.mkdtemp()
+        for eng in ("web", "godot", "unity", "unreal"):
+            p = os.path.join(d, f"{eng}.json")
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(sample_gate(engine=eng), fh)
+            r = subprocess.run([sys.executable, VALIDATE_GATE, p, "--require-all-bands"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+        bad_p = os.path.join(d, "bad.json")
+        with open(bad_p, "w", encoding="utf-8") as fh:
+            json.dump(sample_gate(engine="unity", overlaps=["BtnA x BtnB"], ok=False), fh)
+        r_bad = subprocess.run([sys.executable, VALIDATE_GATE, bad_p, "--require-all-bands"], capture_output=True, text=True)
+        self.assertEqual(r_bad.returncode, 1)
+
+    def test_stage_diff_pass_and_regressions(self):
+        d = tempfile.mkdtemp()
+        pa, pb, pb_drift, pb_ov = [os.path.join(d, f) for f in ("a.json", "b.json", "b_drift.json", "b_ov.json")]
+        for path, payload in (
+            (pa, sample_gate(stage="greybox", hero_pct=52.0)),
+            (pb, sample_gate(stage="skinned", hero_pct=51.2)),
+            (pb_drift, sample_gate(stage="skinned", hero_pct=44.0)),
+            (pb_ov, sample_gate(stage="skinned", hero_pct=52.0, overlaps=["A x B"], ok=False)),
+        ):
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(payload, fh)
+
+        self.assertEqual(subprocess.run([sys.executable, STAGE_DIFF, pa, pb], capture_output=True).returncode, 0)
+        self.assertEqual(subprocess.run([sys.executable, STAGE_DIFF, pa, pb_drift], capture_output=True).returncode, 1)
+        self.assertEqual(subprocess.run([sys.executable, STAGE_DIFF, pa, pb_ov], capture_output=True).returncode, 1)
+
+    def test_route_checklists_profiles_and_errors(self):
+        r_gb = subprocess.run([sys.executable, ROUTER, "--profile", "greybox", "--cases", "hud,level-up", "--json"], capture_output=True, text=True)
+        self.assertEqual(r_gb.returncode, 0, r_gb.stderr)
+        gb = json.loads(r_gb.stdout)
+        paths = [c["path"] for c in gb["checklists"]]
+        self.assertIn("checklists/ui/greybox-gate.md", paths)
+        self.assertFalse(any("moments/" in p for p in paths))
+
+        r_sh = subprocess.run([sys.executable, ROUTER, "--profile", "ship", "--cases", "lobby,shop", "--audio", "--console", "--json"], capture_output=True, text=True)
+        self.assertEqual(r_sh.returncode, 0, r_sh.stderr)
+        sh_paths = [c["path"] for c in json.loads(r_sh.stdout)["checklists"]]
+        self.assertIn("checklists/cross-cutting/visual-qa.md", sh_paths)
+        self.assertIn("checklists/cross-cutting/audio.md", sh_paths)
+        self.assertIn("checklists/cross-cutting/platform-cert.md", sh_paths)
+
+        r_bad = subprocess.run([sys.executable, ROUTER, "--cases", "nonexistent_case"], capture_output=True, text=True)
+        self.assertEqual(r_bad.returncode, 2)
+
+    def test_security_lint_catches_unsafe_scripts(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "scripts"))
+        os.makedirs(os.path.join(d, "references"))
+        os.makedirs(os.path.join(d, "checklists"))
+        with open(os.path.join(d, "scripts", "unsafe.py"), "w", encoding="utf-8") as fh:
+            fh.write("import requests, subprocess\neval('1+1')\nsubprocess.run('ls', shell=True)\n")
+        r = subprocess.run([sys.executable, LINT, d, "--check-security"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("SEC-NET", r.stdout)
+        self.assertIn("SEC-EXEC", r.stdout)
+        self.assertIn("SEC-SHELL", r.stdout)
 
 
 if __name__ == "__main__":

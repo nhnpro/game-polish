@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python Playwright Geometry Gate & 6-point adaptive runtime auditor for web/HTML game builds.
+"""Python Playwright Geometry Gate & 6-point adaptive runtime auditor for web/HTML game builds (v4.0).
 
 Sweeps all four width-to-height aspect-ratio bands
 (320x568, 390x844, 844x390, 768x1024, 1440x900, 1920x820) and checks:
@@ -10,11 +10,17 @@ Sweeps all four width-to-height aspect-ratio bands
   - zero off-screen visible interactive controls
   - minimum rendered font size
   - zero layout shift (<= 1 px) on pointer -> keyboard Tab
-  - live screen-budget telemetry (chrome %, optional --hero %, max button width)
+  - live screen-budget telemetry (chrome %, optional --hero %, max button width/height)
   - optional --stress mode (expands visible strings ~1.45x and counters to 999,999)
+  - optional --zoom <pct> (e.g. --zoom 200 for WCAG 200% text-scale verification)
+  - optional --audit-focus (keyboard focus-graph, trap detection & WCAG 2.2 focus-not-obscured)
+  - optional --audit-motion (CLS layout-shift & requestAnimationFrame frame-time telemetry)
+  - optional --report <path> (writes unified v4.0 geometry_gate.schema.json envelope)
 
 Usage:
-  python3 scripts/check_web_runtime.py <url-or-html-path> [--sizes WxH,...] [--hero SEL] [--stress] [--shots DIR] [--json]
+  python3 scripts/check_web_runtime.py <url-or-html-path> [--sizes WxH,...] [--hero SEL]
+      [--stress] [--zoom 200] [--audit-focus] [--audit-motion]
+      [--stage greybox|skinned] [--shots DIR] [--report FILE] [--json]
 """
 import argparse, json, os, pathlib, sys
 
@@ -50,6 +56,42 @@ STRESS_JS = """() => {
   }
 }"""
 
+ZOOM_JS = """(zoomPct) => {
+  document.documentElement.style.fontSize = zoomPct + "%";
+}"""
+
+MOTION_INIT_JS = """() => {
+  window.__gpMotion = { cls: 0, longTasks: 0, frameDeltas: [], lastTs: 0 };
+  try {
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) {
+        if (!e.hadRecentInput) window.__gpMotion.cls += e.value || 0;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  } catch (_) {}
+  try {
+    new PerformanceObserver((list) => {
+      window.__gpMotion.longTasks += list.getEntries().length;
+    }).observe({ type: "longtask", buffered: true });
+  } catch (_) {}
+  const sample = (ts) => {
+    if (window.__gpMotion.lastTs > 0) {
+      window.__gpMotion.frameDeltas.push(ts - window.__gpMotion.lastTs);
+    }
+    window.__gpMotion.lastTs = ts;
+    if (window.__gpMotion.frameDeltas.length < 24) requestAnimationFrame(sample);
+  };
+  requestAnimationFrame(sample);
+}"""
+
+MOTION_READ_JS = """() => {
+  const m = window.__gpMotion || { cls: 0, longTasks: 0, frameDeltas: [] };
+  const deltas = m.frameDeltas.slice(1); // skip first settle frame
+  const maxFrameMs = deltas.length ? +Math.max(...deltas).toFixed(1) : 16.7;
+  const cls = +m.cls.toFixed(4);
+  return { cls, maxFrameMs, longTasks: m.longTasks, ok: cls <= 0.05 };
+}"""
+
 AUDIT_JS = """(heroSel) => {
   const vw = window.innerWidth, vh = window.innerHeight, vpArea = Math.max(1, vw * vh);
   const ratio = +(vw / Math.max(1, vh)).toFixed(2);
@@ -63,13 +105,12 @@ AUDIT_JS = """(heroSel) => {
   };
   const labelOf = (el) => el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\\s+/)[0] : "");
 
-  const interactive = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter(isVis);
+  const interactive = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => isVis(el) && !el.disabled);
   const leafText = [...document.querySelectorAll("h1,h2,h3,h4,p,label,span,strong,small,li,[role=status],[role=alert]")].filter((el) => {
     if (!isVis(el)) return false;
     if (el.closest("svg")) return false;
     return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   });
-  // Deduplicate: keep interactive elements + non-descendant leaf text nodes for sibling overlap sweep
   const checkEls = [...interactive];
   for (const t of leafText) {
     if (!interactive.some((b) => b === t || b.contains(t))) checkEls.push(t);
@@ -88,7 +129,6 @@ AUDIT_JS = """(heroSel) => {
     }
   }
 
-  // Off-screen visible interactive controls
   const offscreen = [];
   for (const el of interactive) {
     const r = el.getBoundingClientRect();
@@ -97,7 +137,6 @@ AUDIT_JS = """(heroSel) => {
     }
   }
 
-  // Text spill / clipped content on non-scrollable text containers
   const spills = [];
   let minFont = Infinity;
   for (const el of document.querySelectorAll("*")) {
@@ -116,7 +155,6 @@ AUDIT_JS = """(heroSel) => {
     }
   }
 
-  // Screen-budget telemetry: chrome area %, optional hero area %, and max button width
   const chromeEls = [...document.querySelectorAll("header,nav,footer,[role=tablist]")].filter(isVis);
   const topLevelChrome = chromeEls.filter((el) => !chromeEls.some((other) => other !== el && other.contains(el)));
   const chromeArea = topLevelChrome.reduce((sum, el) => {
@@ -133,15 +171,17 @@ AUDIT_JS = """(heroSel) => {
       heroPct = +(100 * area / vpArea).toFixed(1);
     }
   }
-  const btnWidths = [...document.querySelectorAll("button,[role=button]")].filter(isVis).map((el) => Math.round(el.getBoundingClientRect().width));
-  const maxBtnW = btnWidths.length ? Math.max(...btnWidths) : 0;
+  const visBtns = [...document.querySelectorAll("button,[role=button]")].filter(isVis);
+  const maxBtnW = visBtns.length ? Math.max(...visBtns.map((el) => Math.round(el.getBoundingClientRect().width))) : 0;
+  const maxBtnH = visBtns.length ? Math.max(...visBtns.map((el) => Math.round(el.getBoundingClientRect().height))) : 0;
   return {
-    ratio, ratioBand, overflowX,
+    width: vw, height: vh, ratio, ratioBand, overflowX,
     overlaps: overlaps.slice(0, 6),
     spills: spills.slice(0, 6),
     offscreen: offscreen.slice(0, 6),
     minFontPx: isFinite(minFont) ? +minFont.toFixed(1) : null,
-    chromePct, heroPct, maxBtnW,
+    chromePct, heroPct, maxBtnW, maxBtnH,
+    interactiveCount: interactive.length,
     beforeTops: interactive.map((el) => el.getBoundingClientRect().top),
   };
 }"""
@@ -150,7 +190,7 @@ SHIFT_JS = """(before) => {
   const vis = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => {
     const r = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
-    return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
+    return !el.disabled && r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
   });
   let maxD = 0;
   for (let i = 0; i < Math.min(before.length, vis.length); i++) {
@@ -160,14 +200,77 @@ SHIFT_JS = """(before) => {
   return +maxD.toFixed(1);
 }"""
 
+ACTIVE_FOCUS_JS = """() => {
+  const el = document.activeElement;
+  if (!el || el === document.body || el === document.documentElement) return null;
+  if (!window.__gpFocusIds) { window.__gpFocusIds = new WeakMap(); window.__gpFocusSeq = 1; }
+  if (!window.__gpFocusIds.has(el)) window.__gpFocusIds.set(el, window.__gpFocusSeq++);
+  const uid = window.__gpFocusIds.get(el);
+  const sameAsPrev = window.__gpLastFocusEl === el;
+  window.__gpLastFocusEl = el;
+  const label = el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\\s+/)[0] : "") + "@" + uid;
+  const r = el.getBoundingClientRect();
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const cx = Math.min(vw - 1, Math.max(1, r.left + r.width / 2));
+  const cy = Math.min(vh - 1, Math.max(1, r.top + r.height / 2));
+  const hit = document.elementFromPoint(cx, cy);
+  const obscured = (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) || (hit && hit !== el && !el.contains(hit) && !hit.contains(el));
+  const cs = getComputedStyle(el);
+  const hasOutline = cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth || "0") > 0;
+  const hasShadow = cs.boxShadow && cs.boxShadow !== "none";
+  return { uid, label, sameAsPrev, obscured: !!obscured, hasRing: !!(hasOutline || hasShadow) };
+}"""
+
+
+def run_focus_audit(page, total_interactive):
+    page.evaluate("() => { window.__gpFocusIds = new WeakMap(); window.__gpFocusSeq = 1; window.__gpLastFocusEl = null; }")
+    steps = min(max(total_interactive + 2, 4), 32)
+    visited = set()
+    traps = []
+    obscured = []
+    missing_ring = []
+    same_streak = 0
+    for _ in range(steps):
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(20)
+        info = page.evaluate(ACTIVE_FOCUS_JS)
+        if not info:
+            continue
+        lbl = info["label"]
+        visited.add(info["uid"])
+        if info["obscured"] and lbl not in obscured:
+            obscured.append(lbl)
+        if not info["hasRing"] and lbl not in missing_ring:
+            missing_ring.append(lbl)
+        if total_interactive > 1 and info["sameAsPrev"]:
+            same_streak += 1
+            if same_streak >= 2 and lbl not in traps:
+                traps.append(lbl)
+        else:
+            same_streak = 0
+    ok = (not traps) and (not obscured) and (total_interactive == 0 or len(visited) > 0)
+    return {
+        "totalInteractive": total_interactive,
+        "visitedCount": len(visited),
+        "traps": traps[:6],
+        "obscured": obscured[:6],
+        "missingRing": missing_ring[:6],
+        "ok": ok,
+    }
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
     ap.add_argument("--sizes", default="320x568,390x844,844x390,768x1024,1440x900,1920x820")
     ap.add_argument("--hero", default=None, help="Optional selector for the scene Hero to measure heroPct")
-    ap.add_argument("--stress", action="store_true", help="Inflate visible strings (~1.45x) and counters (999,999) before checking geometry")
-    ap.add_argument("--shots", default=None)
+    ap.add_argument("--stress", action="store_true", help="Inflate visible strings (~1.45x) and counters (999,999)")
+    ap.add_argument("--zoom", type=int, default=100, help="Root text zoom percentage (e.g. 200 for WCAG 200%% text scale)")
+    ap.add_argument("--audit-focus", action="store_true", help="Audit keyboard Tab focus-graph, traps & focus-not-obscured")
+    ap.add_argument("--audit-motion", action="store_true", help="Audit CLS layout-shift and rAF frame timing")
+    ap.add_argument("--stage", choices=("greybox", "skinned"), default="skinned")
+    ap.add_argument("--shots", "--capture-dir", dest="shots", default=None)
+    ap.add_argument("--report", default=None, help="Write unified v4.0 geometry_gate.schema.json report to FILE")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -195,6 +298,13 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
             page.wait_for_timeout(150)
 
+            if args.audit_motion:
+                page.evaluate(MOTION_INIT_JS)
+
+            if args.zoom != 100:
+                page.evaluate(ZOOM_JS, args.zoom)
+                page.wait_for_timeout(60)
+
             if args.stress:
                 page.evaluate(STRESS_JS)
                 page.wait_for_timeout(60)
@@ -203,6 +313,12 @@ def main():
             page.keyboard.press("Tab")
             page.wait_for_timeout(80)
             shift = page.evaluate(SHIFT_JS, metrics["beforeTops"])
+
+            focus_audit = run_focus_audit(page, metrics["interactiveCount"]) if args.audit_focus else None
+            motion_audit = None
+            if args.audit_motion:
+                page.wait_for_timeout(240)
+                motion_audit = page.evaluate(MOTION_READ_JS)
 
             if args.shots:
                 page.screenshot(path=os.path.join(args.shots, f"{w}x{h}.png"))
@@ -214,32 +330,67 @@ def main():
                 and (not metrics["spills"])
                 and (not metrics["offscreen"])
                 and (shift <= 1.0)
+                and (focus_audit["ok"] if focus_audit else True)
+                and (motion_audit["ok"] if motion_audit else True)
             )
             if not ok:
                 any_fail = True
-            summary.append({
-                "viewport": f"{w}x{h}", "ratio": metrics["ratio"], "ratioBand": metrics["ratioBand"],
-                "stress": args.stress, "ok": ok, "errors": errors,
+            row = {
+                "viewport": f"{w}x{h}", "width": w, "height": h,
+                "ratio": metrics["ratio"], "ratioBand": metrics["ratioBand"],
+                "stress": args.stress, "zoomPct": args.zoom, "ok": ok, "errors": errors,
                 "overflowX": metrics["overflowX"], "overlaps": metrics["overlaps"],
                 "spills": metrics["spills"], "offscreen": metrics["offscreen"],
                 "minFontPx": metrics["minFontPx"], "tabLayoutShiftPx": shift,
-                "chromePct": metrics["chromePct"], "heroPct": metrics["heroPct"], "maxBtnW": metrics["maxBtnW"],
-            })
+                "chromePct": metrics["chromePct"], "heroPct": metrics["heroPct"],
+                "maxBtnW": metrics["maxBtnW"], "maxBtnH": metrics["maxBtnH"],
+                "focusAudit": focus_audit, "motionAudit": motion_audit,
+            }
+            summary.append(row)
             ctx.close()
         browser.close()
+
+    if args.report:
+        os.makedirs(os.path.dirname(os.path.abspath(args.report)), exist_ok=True)
+        envelope = {
+            "schemaVersion": "4.0",
+            "engine": "web",
+            "stage": args.stage,
+            "target": args.target,
+            "pass": not any_fail,
+            "viewports": summary,
+        }
+        with open(args.report, "w", encoding="utf-8") as fh:
+            json.dump(envelope, fh, indent=2)
 
     if args.json:
         print(json.dumps(summary, indent=2))
     else:
-        mode = " [STRESS]" if args.stress else ""
+        tags = []
+        if args.stress:
+            tags.append("STRESS")
+        if args.zoom != 100:
+            tags.append(f"ZOOM {args.zoom}%")
+        mode = f" [{' '.join(tags)}]" if tags else ""
         for row in summary:
             st = "PASS" if row["ok"] else "FAIL"
             hero_s = f" | hero={row['heroPct']}%" if row["heroPct"] is not None else ""
-            print(f"  [{st}]{mode} {row['viewport']:9s} ({row['ratioBand']:9s} {row['ratio']:.2f}) | overflowX={row['overflowX']} | overlaps={len(row['overlaps'])} | spills={len(row['spills'])} | offscreen={len(row['offscreen'])} | minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px | chrome={row['chromePct']}%{hero_s} | maxBtn={row['maxBtnW']}px | errors={len(row['errors'])}")
+            foc_s = f" | focus={row['focusAudit']['visitedCount']}/{row['focusAudit']['totalInteractive']}" if row["focusAudit"] else ""
+            mot_s = f" | cls={row['motionAudit']['cls']} maxMs={row['motionAudit']['maxFrameMs']}" if row["motionAudit"] else ""
+            print(
+                f"  [{st}]{mode} {row['viewport']:9s} ({row['ratioBand']:9s} {row['ratio']:.2f}) "
+                f"| overflowX={row['overflowX']} | overlaps={len(row['overlaps'])} | spills={len(row['spills'])} "
+                f"| offscreen={len(row['offscreen'])} | minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px "
+                f"| chrome={row['chromePct']}%{hero_s} | maxBtn={row['maxBtnW']}x{row['maxBtnH']}px{foc_s}{mot_s} | errors={len(row['errors'])}"
+            )
             if not row["ok"]:
                 for k in ("overlaps", "spills", "offscreen", "errors"):
                     if row[k]:
                         print(f"      {k}: {row[k]}")
+                if row["focusAudit"] and not row["focusAudit"]["ok"]:
+                    print(f"      focusAudit: {row['focusAudit']}")
+                if row["motionAudit"] and not row["motionAudit"]["ok"]:
+                    print(f"      motionAudit: {row['motionAudit']}")
     return 1 if any_fail else 0
 
 

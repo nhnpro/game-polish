@@ -12,7 +12,7 @@ import argparse, os, shutil, subprocess, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INCLUDE_FILES = ["SKILL.md", "LICENSE", "sources.md"]
-INCLUDE_DIRS = ["checklists", "references", "scripts", "examples"]
+INCLUDE_DIRS = ["checklists", "references", "scripts", "schemas", "examples"]
 
 
 def main():
@@ -25,7 +25,7 @@ def main():
     for cmd in (
         [sys.executable, os.path.join(ROOT, "tools", "build_checklists.py"), "--check"],
         [sys.executable, os.path.join(ROOT, "tools", "sync_docs.py"), "--check"],
-        [sys.executable, os.path.join(ROOT, "tools", "lint.py"), ROOT],
+        [sys.executable, os.path.join(ROOT, "tools", "lint.py"), ROOT, "--check-orphans", "--check-security"],
     ):
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0:

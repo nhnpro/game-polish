@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nhnpro/game-polish/schemas/art_handoff.schema.json",
+  "title": "game-polish Stage A to Stage B Art-Slot & W3C DTCG 2025.10 Handoff Manifest",
+  "description": "Machine-checkable contract handed off from Stage A monochrome greybox to Stage B art skinning across Web, Godot 4, Unity, and Unreal.",
+  "type": "object",
+  "required": ["schemaVersion", "screen", "archetype", "hero", "budget", "aspectBands", "artSlots", "tokens"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "4.0" },
+    "screen": { "type": "string", "minLength": 1 },
+    "archetype": {
+      "type": "string",
+      "enum": ["hud", "lobby", "shop", "inventory", "dialog", "result", "menu"]
+    },
+    "hero": {
+      "type": "object",
+      "required": ["id", "targetAreaPct"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "targetAreaPct": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 1, "maximum": 100 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "aspectRatio": { "type": "string" }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": ["heroPct", "primaryCtaPct", "chromePct", "breathingRoomPct"],
+      "properties": {
+        "heroPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "primaryCtaPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "chromePct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "breathingRoomPct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "aspectBands": {
+      "type": "object",
+      "required": ["portrait", "square", "landscape", "ultrawide"],
+      "properties": {
+        "portrait": { "type": "string", "minLength": 1 },
+        "square": { "type": "string", "minLength": 1 },
+        "landscape": { "type": "string", "minLength": 1 },
+        "ultrawide": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artSlots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "widthDp", "heightDp"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["icon", "9slice", "portrait", "badge", "vfx", "panel"] },
+          "widthDp": { "type": "number", "exclusiveMinimum": 0 },
+          "heightDp": { "type": "number", "exclusiveMinimum": 0 },
+          "sliceMarginsDp": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0 },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "states": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "W3C Design Tokens Community Group (DTCG) 2025.10 token tree ($value, $type, {alias} references)."
+    }
+  }
+}

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Format and integrity lint for the game-polish skill.
+"""Format, integrity and script security lint for the game-polish skill.
 
 Usage:
-  python3 tools/lint.py [root] [--check-orphans]
+  python3 tools/lint.py [root] [--check-orphans] [--check-security]
 """
-import glob, os, re, sys
+import ast, glob, os, re, sys
 
 ITEM = re.compile(r"^- \[ \] \[(value|look)\] .+\. \(([a-z0-9-]+) §(\d+)\)$")
 SECTION = re.compile(r"^## §(\d+) \S")
@@ -35,7 +35,7 @@ def parse_frontmatter(lines):
     return fm
 
 
-def main(root, check_orphans=False):
+def main(root, check_orphans=False, check_security=False):
     out = []
     err = lambda path, line, code, msg: out.append(f"{os.path.relpath(path, root)}:{line}: {code} {msg}")
     read = lambda p: open(p, encoding="utf-8").read().split("\n")
@@ -149,8 +149,52 @@ def main(root, check_orphans=False):
                     err(skill, 1, "SKILL-REF", f"dead pointer in SKILL.md: {stem} §{sec}")
         banned(skill, lines, err)
 
+    if check_security:
+        check_security_scripts(root, err)
+
     print("\n".join(out) if out else "OK")
     return 1 if out else 0
+
+
+def check_security_scripts(root, err):
+    """AST-level security & supply-chain hygiene scan for bundled scripts/ and tools/."""
+    banned_calls = {"eval", "exec", "compile", "__import__"}
+    banned_net = {"urllib", "urllib.request", "http.client", "requests", "httpx", "aiohttp", "socket"}
+    mjs_banned = re.compile(r"\b(eval|Function)\s*\(|\bchild_process\b|\bfetch\s*\(")
+
+    for folder in ("scripts", "tools"):
+        for p in sorted(glob.glob(os.path.join(root, folder, "*.py"))):
+            src = open(p, encoding="utf-8").read()
+            try:
+                tree = ast.parse(src, filename=p)
+            except SyntaxError as exc:
+                err(p, exc.lineno or 1, "SEC-SYNTAX", str(exc))
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    if isinstance(node.func, ast.Name) and node.func.id in banned_calls:
+                        err(p, node.lineno, "SEC-EXEC", f"banned dynamic call {node.func.id}()")
+                    elif isinstance(node.func, ast.Attribute):
+                        if node.func.attr in ("system", "popen") and isinstance(node.func.value, ast.Name) and node.func.value.id == "os":
+                            err(p, node.lineno, "SEC-SHELL", f"banned os.{node.func.attr}()")
+                        for kw in node.keywords:
+                            if kw.arg == "shell" and isinstance(kw.value, ast.Constant) and kw.value.value is True:
+                                err(p, node.lineno, "SEC-SHELL", "subprocess shell=True is forbidden")
+                elif folder == "scripts" and isinstance(node, ast.Import):
+                    for alias in node.names:
+                        if alias.name in banned_net or alias.name.split(".")[0] in banned_net:
+                            err(p, node.lineno, "SEC-NET", f"outbound network import '{alias.name}' forbidden in scripts/")
+                elif folder == "scripts" and isinstance(node, ast.ImportFrom) and node.module:
+                    if node.module in banned_net or node.module.split(".")[0] in banned_net:
+                        err(p, node.lineno, "SEC-NET", f"outbound network import '{node.module}' forbidden in scripts/")
+
+    for p in sorted(glob.glob(os.path.join(root, "scripts", "*.mjs"))):
+        for i, l in enumerate(open(p, encoding="utf-8").read().splitlines(), 1):
+            if l.strip().startswith(("//", "*")):
+                continue
+            m = mjs_banned.search(l)
+            if m:
+                err(p, i, "SEC-JS", f"disallowed pattern in JS script: {m.group(0).strip()}")
 
 
 def banned(path, lines, err):
@@ -176,5 +220,6 @@ def section_has_bullet(lines, title):
 if __name__ == "__main__":
     args = sys.argv[1:]
     check_orphans = "--check-orphans" in args
+    check_security_flag = "--check-security" in args
     pos = [a for a in args if not a.startswith("-")]
-    sys.exit(main(os.path.abspath(pos[0] if pos else "."), check_orphans=check_orphans))
+    sys.exit(main(os.path.abspath(pos[0] if pos else "."), check_orphans=check_orphans, check_security=check_security_flag))

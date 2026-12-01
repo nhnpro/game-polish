@@ -300,3 +300,14 @@ v Rendered area shares (Hero %, Chrome %, max button width) are audited across n
 v Three-choice game comparisons stay side-by-side in 3 equal columns down to standard portrait phone widths (~350–360 px, convention), switching to a 2-track aligned row card only below that threshold rather than raw horizontal flex children | screen-budget-proportion 13
 v Sibling cards lock internal zones (header band, emblem stage, identical-height recessed description well, bottom star/CTA strip) to shared X and Y rails within 2 px | screen-budget-proportion 14
 l Game choice and item cards communicate category/tier through colour-coded header bands, chunky multi-colour icons, recessed description boxes and star/pip tracks rather than SaaS uppercase rarity-pill soup | screen-budget-proportion 15
+
+@ cross-cutting/visual-qa.md | Visual QA, perceptual hierarchy, CVD and runtime regression | in ship profile and before signing off Stage B visual polish.
+l Eight-pixel blur squint-test contact sheet confirms the Hero and primary action remain the strongest luminance landmarks (squint focal contrast ≥ 18, tuning start) | visual-qa-protocol 1
+v Greyscale value-hierarchy check confirms distinct surface tiers without hue and a 5th-to-95th percentile luminance spread of at least 35 units (tuning start) | visual-qa-protocol 2
+v Semantic and rarity palettes pass Machado deuteranopia, protanopia and tritanopia simulation with ΔE ≥ 12 (tuning start) or a verified non-colour cue, and ≥ 0.75 deuteranopia luminance retention | visual-qa-protocol 3
+v Every primary screen passes the runtime geometry gate at 200% text scaling with zero overflow, overlaps, clipped spills or off-screen controls | visual-qa-protocol 4
+v Programmatic focus-graph walk proves zero keyboard/directional focus traps, 100% reachability of visible controls and zero obscured focused elements | visual-qa-protocol 5
+v Runtime motion telemetry holds cumulative layout shift CLS ≤ 0.05 with ≤ 1 px displacement across input switches and overlays | visual-qa-protocol 6
+l Every passed [look] checklist item cites a directly inspected render, contact sheet or live playtest; uninspected [look] items are listed honestly as unverified | visual-qa-protocol 7
+v Stage B skinned geometry gate diffs cleanly against Stage A greybox with zero new defects, Hero area drift ≤ 3.0 percentage points (tuning start) and intact button ceilings | visual-qa-protocol 8
+

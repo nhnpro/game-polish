@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 197 unique URLs across 29 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 204 unique URLs across 30 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -490,3 +490,18 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 197 unique URLs across
 - https://developer.apple.com/design/human-interface-guidelines/layout
 - https://blog.makko.ai/2d-game-ui-kit-checklist/
 - https://blog.makko.ai/game-art-bible-template/
+
+## Visual QA & Perceptual Verification Protocol (`references/visual-qa-protocol.md`)
+
+- https://www.learnui.design/blog/7-rules-for-creating-gorgeous-ui-part-1.html
+- https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103
+- https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+- https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
+- https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/108
+- https://web.dev/articles/cls
+- https://arxiv.org/abs/2604.26148
+- https://arxiv.org/abs/2408.08396
+- https://www.designtokens.org/tr/2025.10/format/
