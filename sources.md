@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 187 unique URLs across 27 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 195 unique URLs across 28 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -341,6 +341,18 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 187 unique URLs across
 - https://vercel.com/design/guidelines
 - https://www.nngroup.com/articles/animation-duration/
 - https://www.gamedeveloper.com/programming/programming-responsiveness
+
+## Screen budget, visual weight and aspect-ratio proportion (`references/screen-budget-proportion.md`)
+
+- https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- https://www.nngroup.com/articles/principles-visual-design/
+- https://generalistprogrammer.com/tutorials/game-ui-design-complete-interface-guide-2025
+- https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts
+- https://www.nngroup.com/articles/fitts-law/
+- https://us.ktcplay.com/blogs/technology-hub/stretched-ui-21-9-ultrawide-monitors
+- https://www.nngroup.com/articles/golden-ratio-ui-design/
+- https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- https://m3.material.io/foundations/layout/canonical-examples/feed
 
 ## Slop tells (`references/slop-tells.md`)
 

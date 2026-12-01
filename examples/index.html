@@ -195,6 +195,35 @@ td.n,th.n{text-align:right;padding-right:0}
 @keyframes nope{0%,100%{transform:translateX(0)}22%{transform:translateX(-5px)}48%{transform:translateX(5px)}74%{transform:translateX(-3px)}}
 .tac-lock.shake{animation:nope .22s ease-out;border-color:#ff8d84;color:#ffd0cc}
 .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe07a;pointer-events:none;z-index:10}
+/* v2.2 screen budget & aspect-ratio redistribution exhibit */
+.sb-frame{background:#121b26;border:2px solid var(--line);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#f3f6f9;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:width .24s ease,height .24s ease;max-width:100%;font-size:.68rem;font-weight:700;font-variant-numeric:tabular-nums}
+.sb-z{display:grid;place-items:center;border-radius:6px;padding:3px 5px;text-align:center;line-height:1.15;overflow:hidden}
+.sb-top{background:#233548;color:#c9d8e6;border:1px solid rgba(255,255,255,.1)}
+.sb-hero{background:radial-gradient(circle at 50% 42%,#365470,#1a2b3d);color:#fff;border:1.5px solid rgba(87,176,255,.45)}
+.sb-cta{background:linear-gradient(180deg,#ffd45a,#f0b429);color:#231600;border:1px solid rgba(0,0,0,.35)}
+.sb-nav{background:#1c2a3a;color:#9eb3c7;border:1px solid rgba(255,255,255,.08)}
+.sb-banner{background:#5c2d35;color:#ffd0d6;border:1px dashed rgba(255,140,140,.45)}
+.sb-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:10px;background:var(--surface);border:1px solid var(--line)}
+.sb-bar span{display:block;height:100%;transition:width .24s ease}
+.sb-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sb-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+/* v2.2 game card anatomy exhibit */
+.gc-bad-stack{display:grid;gap:8px;width:100%;max-width:390px}
+.gc-bad-row{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:#222e3a;border:1px solid #3c4b5c;color:#e6eef5;font-size:.72rem;text-align:left}
+.gc-bad-pill{font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;text-transform:uppercase;background:#274463;color:#9fd3ff;flex:none}
+.gc-bad-pill.ep{background:#43285c;color:#e6bcff}
+.gc-bad-pill.cm{background:#34414f;color:#d6e0ea}
+.gc-good-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;max-width:390px;align-items:stretch}
+.gc-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#5b6b7c,#475564);border:2px solid #0e141c;border-radius:12px;overflow:visible;position:relative;box-shadow:0 4px 0 #141c24;color:#eef4fa}
+.gc-new{position:absolute;top:-9px;right:4px;font-family:var(--display);font-size:.66rem;font-weight:700;color:#9cff3d;text-shadow:0 1.5px 0 #0d1608,-1px -1px 0 #0d1608,1px -1px 0 #0d1608}
+.gc-hd{padding:6px 4px;min-height:30px;display:grid;place-items:center;text-align:center;border-radius:9px 9px 0 0;border-bottom:2px solid #0e141c;font-family:var(--display);font-size:.72rem;font-weight:700;color:#fff;text-shadow:0 1.5px 0 #121820,-1px -1px 0 #121820,1px -1px 0 #121820}
+.gc-hd.w{background:linear-gradient(180deg,#ffe042,#ee9f0a)}
+.gc-hd.p{background:linear-gradient(180deg,#7ee62e,#41a816)}
+.gc-ico{height:52px;display:grid;place-items:center}
+.gc-ico svg{width:38px;height:38px}
+.gc-well{flex:1;min-height:60px;margin:0 5px;padding:6px 5px;border-radius:6px;background:#374351;border:1px solid rgba(10,16,22,.5);font-size:.66rem;line-height:1.28;font-weight:600}
+.gc-stars{display:flex;justify-content:center;gap:2px;padding:5px 2px;margin-top:5px;border-top:1px solid rgba(10,16,22,.4);background:rgba(16,24,32,.3);border-radius:0 0 9px 9px}
+.gc-stars svg{width:11px;height:11px}
 </style>
 </head><body>
 <div class="wrap">
@@ -203,11 +232,63 @@ td.n,th.n{text-align:right;padding-right:0}
   <h1>The details players notice when a machine built the game</h1>
   <p class="lede">Each exhibit below shows one mistake AI makes by default and the fix the skill enforces, with the measurement that separates them. Change the controls and compare.</p>
   <div class="counts">
-    <span><b id="c-rules">578</b>sourced rules</span>
-    <span><b id="c-lists">43</b>checklists by case</span>
-    <span><b id="c-items">684</b>pass/fail items</span>
+    <span><b id="c-rules">593</b>sourced rules</span>
+    <span><b id="c-lists">44</b>checklists by case</span>
+    <span><b id="c-items">699</b>pass/fail items</span>
   </div>
 </header>
+
+<section class="exhibit" id="budget">
+  <header><span class="ref">cross-cutting/screen-budget · screen-budget-proportion §1, §2, §5, §8</span>
+    <h2>100% screen-area budget and aspect-ratio redistribution</h2>
+    <p>Every screen has 100% area and one Hero. Switch between all four width-to-height aspect-ratio bands below: the left screen lets banners bloat chrome and stretches one vertical stack across wide screens, while the right screen protects the Hero's share, caps CTA widths, and flips axes as W/H changes.</p></header>
+  <div class="controls">
+    <button class="btn primary" data-sb="portrait" type="button">Portrait 9:19.5 (0.46)</button>
+    <button class="btn" data-sb="tablet" type="button">Tablet 3:4 (0.75)</button>
+    <button class="btn" data-sb="landscape" type="button">Desktop 16:10 (1.60)</button>
+    <button class="btn" data-sb="mobileland" type="button">Phone Land 19.5:9 (2.16)</button>
+    <button class="btn" data-sb="ultrawide" type="button">Ultrawide 21:9 (2.34)</button>
+    <span class="note mono" id="sb-note"></span>
+  </div>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Unbudgeted: bloated chrome, stretched stack</span>
+      <div class="stage" style="padding:12px;flex-direction:column">
+        <div class="sb-frame" id="sb-bad"></div>
+        <div class="sb-bar" id="sb-bar-bad" style="width:100%"></div>
+        <div class="sb-legend" id="sb-leg-bad"></div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>100% budgeted Hero + W/H redistribution</span>
+      <div class="stage" style="padding:12px;flex-direction:column">
+        <div class="sb-frame" id="sb-good"></div>
+        <div class="sb-bar" id="sb-bar-good" style="width:100%"></div>
+        <div class="sb-legend" id="sb-leg-good"></div>
+      </div></div>
+  </div>
+</section>
+
+<section class="exhibit" id="gamecards">
+  <header><span class="ref">cross-cutting/screen-budget · screen-budget-proportion §13–§15</span>
+    <h2>Game choice cards, not SaaS app pill soup</h2>
+    <p>Compare how AI defaults collapse a 3-choice level-up draft into uneven horizontal text columns with jagged rarity pills against true game cards: 3 side-by-side equal columns down to portrait phone width, colour-coded category headers (gold weapon vs green passive), chunky icons, identical recessed grey description wells, and locked 5-star rank rails.</p></header>
+  <div class="pair">
+    <div class="side"><span class="tag bad"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>App card soup: jagged columns, no icons</span>
+      <div class="stage" style="padding:14px">
+        <div class="gc-bad-stack">
+          <div class="gc-bad-row"><span class="gc-bad-pill">RARE</span><span style="color:#4ee09c;width:44px;line-height:1.15">+1 Orbit Blade</span><b style="width:62px;line-height:1.15">Orbit Sawblade</b><span style="color:#9eb1c4;flex:1">Spins a steel blade around you.</span></div>
+          <div class="gc-bad-row"><span class="gc-bad-pill ep">EPIC</span><span style="color:#4ee09c;width:48px;line-height:1.15">New Chain Weapon</span><b style="width:62px;line-height:1.15">Arc Tesla Coil</b><span style="color:#9eb1c4;flex:1">Zaps nearby cluster every 2.2s.</span></div>
+          <div class="gc-bad-row"><span class="gc-bad-pill cm">COMMON</span><span style="color:#4ee09c;width:50px;line-height:1.15">+30% Damage</span><b style="width:62px;line-height:1.15">Tungsten Slugs</b><span style="color:#9eb1c4;flex:1">Boosts all weapon damage by 30%.</span></div>
+        </div>
+      </div></div>
+    <div class="side"><span class="tag good"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Game cards: 3-up, colour bands, locked rails</span>
+      <div class="stage" style="padding:16px 12px">
+        <div class="gc-good-grid">
+          <div class="gc-card"><span class="gc-new">New!</span><div class="gc-hd p">Field Medkit</div><div class="gc-ico"><svg viewBox="0 0 48 48"><rect x="7" y="12" width="34" height="28" rx="6" fill="#eef6fc" stroke="#0e141c" stroke-width="2.6"/><path d="M18 12V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4" fill="none" stroke="#0e141c" stroke-width="2.8"/><path d="M20 18h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#46d448" stroke="#0e141c" stroke-width="2.2"/></svg></div><div class="gc-well">Max HP +20 &amp; heals 35%</div><div class="gc-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#ffd43b" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg></div></div>
+          <div class="gc-card"><span class="gc-new">New!</span><div class="gc-hd w">Tesla Coil</div><div class="gc-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#1d4469" stroke="#0e141c" stroke-width="2.6"/><path d="M27 6L13 26h10l-2 16 14-20H25z" fill="#5ce1ff" stroke="#0e141c" stroke-width="2.6"/></svg></div><div class="gc-well">Zaps nearby raiders with lightning</div><div class="gc-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#ffd43b" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg></div></div>
+          <div class="gc-card"><span class="gc-new">New!</span><div class="gc-hd w">Orbit Saw</div><div class="gc-ico"><svg viewBox="0 0 48 48"><path d="M24 4l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="#ffe14d" stroke="#0e141c" stroke-width="2.6"/><circle cx="24" cy="24" r="9.5" fill="#7d90a3" stroke="#0e141c" stroke-width="2.4"/></svg></div><div class="gc-well">Summons spinning blades around you</div><div class="gc-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#ffd43b" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.5 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 9l6.5-1z" fill="#222c36" stroke="#0e141c" stroke-width="2"/></svg></div></div>
+        </div>
+      </div></div>
+  </div>
+</section>
 
 <section class="exhibit" id="adaptive">
   <header><span class="ref">cross-cutting/adaptive-layout · adaptive-responsive §1, §2, §6, §12</span>
@@ -483,6 +564,108 @@ window.__RESULTS={
 <script>
 (function(){
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* v2.2 screen budget & aspect-ratio redistribution simulator */
+(function(){
+  const PRESETS={
+    portrait:{w:210,h:340,note:'W/H = 0.46 (Tall Portrait) · vertical stack, Hero 56%, CTA in lower thumb zone',
+      bad:{splits:[['Hero',28,'#4fa8ff'],['Chrome/Banners',54,'#d95f66'],['CTA',18,'#f0b429']],
+        html:`<div style="display:flex;flex-direction:column;gap:4px;padding:6px;height:100%">
+          <div class="sb-z sb-top" style="height:16%">Header + 2-Row Wallet (16%)</div>
+          <div class="sb-z sb-banner" style="height:22%">Promo Banner + Ticker (22%)</div>
+          <div class="sb-z sb-hero" style="flex:1">Cramped Hero (28%)</div>
+          <div class="sb-z sb-cta" style="height:18%">Tall Stacked Buttons (18%)</div>
+          <div class="sb-z sb-nav" style="height:16%">Tall Bottom Nav (16%)</div></div>`},
+      good:{splits:[['Hero',56,'#4fa8ff'],['CTA',14,'#f0b429'],['Chrome/Nav',20,'#5b748f'],['Breathing',10,'#3b8c6e']],
+        html:`<div style="display:flex;flex-direction:column;gap:6px;padding:8px;height:100%">
+          <div class="sb-z sb-top" style="height:10%">Slim Status (10%)</div>
+          <div class="sb-z sb-hero" style="flex:1">HERO STAGE (56%)</div>
+          <div class="sb-z sb-cta" style="height:14%">PLAY CTA (14%)</div>
+          <div class="sb-z sb-nav" style="height:10%">Thumb Dock (10%)</div></div>`}},
+    tablet:{w:260,h:330,note:'W/H = 0.75 (Near-Square Tablet) · centered Hero + capped CTA, zero stretched ribbons',
+      bad:{splits:[['Hero',34,'#4fa8ff'],['Chrome/Banners',44,'#d95f66'],['Stretched CTA',22,'#f0b429']],
+        html:`<div style="display:flex;flex-direction:column;gap:4px;padding:6px;height:100%">
+          <div class="sb-z sb-top" style="height:14%">Wide Header (14%)</div>
+          <div class="sb-z sb-banner" style="height:18%">Wide Banner (18%)</div>
+          <div class="sb-z sb-hero" style="flex:1">Hero (34%)</div>
+          <div class="sb-z sb-cta" style="height:22%">100%-Wide Giant CTA (22%)</div>
+          <div class="sb-z sb-nav" style="height:12%">Nav (12%)</div></div>`},
+      good:{splits:[['Hero',58,'#4fa8ff'],['Capped CTA',13,'#f0b429'],['Chrome/Nav',18,'#5b748f'],['Breathing',11,'#3b8c6e']],
+        html:`<div style="display:flex;flex-direction:column;gap:8px;padding:10px;height:100%;align-items:center">
+          <div class="sb-z sb-top" style="width:100%;height:9%">Slim Status (9%)</div>
+          <div class="sb-z sb-hero" style="width:100%;flex:1">HERO STAGE (58%)</div>
+          <div class="sb-z sb-cta" style="width:68%;height:13%">Capped PLAY CTA (13%)</div>
+          <div class="sb-z sb-nav" style="width:82%;height:9%">Centered Dock (9%)</div></div>`}},
+    landscape:{w:380,h:238,note:'W/H = 1.60 (Desktop Landscape) · axis flips to 62/38 horizontal asymmetric split',
+      bad:{splits:[['Hero',30,'#4fa8ff'],['Chrome/Dead Void',52,'#d95f66'],['Stretched CTA',18,'#f0b429']],
+        html:`<div style="display:flex;flex-direction:column;gap:4px;padding:6px;height:100%">
+          <div class="sb-z sb-top" style="height:16%">Full-Width Header (16%)</div>
+          <div class="sb-z sb-hero" style="flex:1;width:54%;margin:0 auto">Tiny Vertical Stack (30%)</div>
+          <div class="sb-z sb-cta" style="height:18%">1,200 px Stretched CTA (18%)</div>
+          <div class="sb-z sb-nav" style="height:16%">Wide Bottom Bar (16%)</div></div>`},
+      good:{splits:[['Hero (62% W)',52,'#4fa8ff'],['Command CTA (34% W)',20,'#f0b429'],['Chrome/Nav',16,'#5b748f'],['Breathing',12,'#3b8c6e']],
+        html:`<div style="display:flex;flex-direction:column;gap:6px;padding:8px;height:100%">
+          <div class="sb-z sb-top" style="height:11%">Top Status (11%)</div>
+          <div style="flex:1;display:flex;gap:8px;min-height:0">
+            <div class="sb-z sb-hero" style="flex:1.62">HERO STAGE · 62% W</div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;background:rgba(255,255,255,.04);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,.08)">
+              <div style="color:#9eb3c7;font-size:.62rem">Mission Brief</div>
+              <div class="sb-z sb-cta" style="height:34px">DEPLOY (capped)</div>
+            </div>
+          </div>
+          <div class="sb-z sb-nav" style="height:11%;width:68%;margin:0 auto">Centered Nav</div></div>`}},
+    mobileland:{w:390,h:180,note:'W/H = 2.16 (Short Phone Landscape) · bottom bar morphs to left thumb rail, Hero 58% W',
+      bad:{splits:[['Crushed Hero',24,'#4fa8ff'],['Stacked Bars',56,'#d95f66'],['CTA',20,'#f0b429']],
+        html:`<div style="display:flex;flex-direction:column;gap:3px;padding:5px;height:100%">
+          <div class="sb-z sb-top" style="height:24%">Top Bar (24%)</div>
+          <div class="sb-z sb-hero" style="flex:1">Crushed Slit Hero (24%)</div>
+          <div class="sb-z sb-cta" style="height:20%">CTA (20%)</div>
+          <div class="sb-z sb-nav" style="height:24%">Bottom Bar (24%)</div></div>`},
+      good:{splits:[['Hero (84% H)',56,'#4fa8ff'],['Right Thumb CTA',22,'#f0b429'],['Left Rail + Top',14,'#5b748f'],['Breathing',8,'#3b8c6e']],
+        html:`<div style="display:flex;flex-direction:column;gap:4px;padding:5px;height:100%">
+          <div class="sb-z sb-top" style="height:15%">Slim Top Status</div>
+          <div style="flex:1;display:flex;gap:6px;min-height:0">
+            <div class="sb-z sb-nav" style="width:13%">Rail</div>
+            <div class="sb-z sb-hero" style="flex:1">HERO (84% H)</div>
+            <div style="width:28%;display:flex;flex-direction:column;justify-content:center;gap:4px">
+              <div class="sb-z sb-cta" style="height:40px">DEPLOY</div>
+            </div>
+          </div></div>`}},
+    ultrawide:{w:420,h:180,note:'W/H = 2.34 (21:9 Ultrawide) · world bleeds edge-to-edge, HUD/menus clamp inside ergonomic centre',
+      bad:{splits:[['Stretched UI',42,'#d95f66'],['Hero',26,'#4fa8ff'],['Edge Drift',32,'#f0b429']],
+        html:`<div style="display:flex;flex-direction:column;gap:4px;padding:6px;height:100%">
+          <div class="sb-z sb-banner" style="height:18%;display:flex;justify-content:space-between"><span>Far-Left HP</span><span>Far-Right Gold (34" apart!)</span></div>
+          <div class="sb-z sb-hero" style="flex:1">Stretched 21:9 Oval UI</div>
+          <div class="sb-z sb-cta" style="height:20%">Full-Width Stretched Button</div></div>`},
+      good:{splits:[['Hero + World Bleed',58,'#4fa8ff'],['Clamped CTA',16,'#f0b429'],['Clamped Chrome',12,'#5b748f'],['Peripheral World',14,'#3b8c6e']],
+        html:`<div style="display:flex;height:100%;padding:6px;gap:6px;background:radial-gradient(circle at 50% 50%,#1d2e40,#0d151f)">
+          <div style="width:13%;display:grid;place-items:center;color:#5a738c;font-size:.58rem">World bleed</div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0">
+            <div class="sb-z sb-top" style="height:15%">Clamped Top Frame</div>
+            <div style="flex:1;display:flex;gap:6px;min-height:0">
+              <div class="sb-z sb-hero" style="flex:1.62">HERO · 62%</div>
+              <div style="flex:1;display:grid;place-items:center;background:rgba(255,255,255,.04);border-radius:6px;padding:4px"><div class="sb-z sb-cta" style="width:100%;height:34px">DEPLOY</div></div>
+            </div>
+          </div>
+          <div style="width:13%;display:grid;place-items:center;color:#5a738c;font-size:.58rem">World bleed</div>
+        </div>`}}
+  };
+  function renderBar(barEl,legEl,splits){
+    barEl.innerHTML=splits.map(([l,p,c])=>`<span style="width:${p}%;background:${c}" title="${l}: ${p}%"></span>`).join('');
+    legEl.innerHTML=splits.map(([l,p,c])=>`<span><i style="background:${c}"></i>${l} <b>${p}%</b></span>`).join('');
+  }
+  function setSB(key){
+    const pr=PRESETS[key];
+    document.querySelectorAll('[data-sb]').forEach(b=>b.classList.toggle('primary',b.dataset.sb===key));
+    for(const [id,data,bar,leg] of [['#sb-bad',pr.bad,'#sb-bar-bad','#sb-leg-bad'],['#sb-good',pr.good,'#sb-bar-good','#sb-leg-good']]){
+      const f=$(id); f.style.width=pr.w+'px'; f.style.height=pr.h+'px'; f.innerHTML=data.html;
+      renderBar($(bar),$(leg),data.splits);
+    }
+    $('#sb-note').textContent=pr.note;
+  }
+  document.querySelectorAll('[data-sb]').forEach(b=>b.addEventListener('click',()=>setSB(b.dataset.sb)));
+  setSB('portrait');
+})();
 
 /* adaptive shell simulator */
 document.querySelectorAll('[data-vp]').forEach(btn=>{

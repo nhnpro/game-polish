@@ -23,8 +23,11 @@ def launch_browser(p):
     raise RuntimeError("Could not launch Chromium/Chrome via Playwright")
 
 
-AUDIT_JS = """() => {
-  const overflowX = document.documentElement.scrollWidth > window.innerWidth + 1;
+AUDIT_JS = """(heroSel) => {
+  const vw = window.innerWidth, vh = window.innerHeight, vpArea = Math.max(1, vw * vh);
+  const ratio = +(vw / Math.max(1, vh)).toFixed(2);
+  const ratioBand = ratio < 0.75 ? "portrait" : ratio <= 1.25 ? "square" : ratio <= 1.9 ? "landscape" : "ultrawide";
+  const overflowX = document.documentElement.scrollWidth > vw + 1;
   const vis = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => {
     const r = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
@@ -52,10 +55,36 @@ AUDIT_JS = """() => {
     const fsPx = parseFloat(cs.fontSize);
     if (fsPx > 0 && fsPx < minFont) minFont = fsPx;
   }
+  // Screen-budget telemetry: chrome area %, optional hero area %, and max button width
+  const chromeEls = [...document.querySelectorAll("header,nav,footer,[role=tablist]")].filter((el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width > 1 && r.height > 1 && cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0";
+  });
+  const topLevelChrome = chromeEls.filter((el) => !chromeEls.some((other) => other !== el && other.contains(el)));
+  const chromeArea = topLevelChrome.reduce((sum, el) => {
+    const r = el.getBoundingClientRect();
+    return sum + Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+  }, 0);
+  const chromePct = +(100 * chromeArea / vpArea).toFixed(1);
+  let heroPct = null;
+  if (heroSel) {
+    const hEl = document.querySelector(heroSel);
+    if (hEl) {
+      const r = hEl.getBoundingClientRect();
+      const area = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      heroPct = +(100 * area / vpArea).toFixed(1);
+    }
+  }
+  const btnWidths = [...document.querySelectorAll("button,[role=button]")].map((el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return (r.width > 1 && r.height > 1 && cs.display !== "none" && cs.visibility !== "hidden") ? Math.round(r.width) : 0;
+  });
+  const maxBtnW = btnWidths.length ? Math.max(...btnWidths) : 0;
   return {
-    overflowX,
+    ratio, ratioBand, overflowX,
     overlaps: overlaps.slice(0, 6),
     minFontPx: isFinite(minFont) ? +minFont.toFixed(1) : null,
+    chromePct, heroPct, maxBtnW,
     beforeTops: vis.map((el) => el.getBoundingClientRect().top),
   };
 }"""
@@ -78,7 +107,8 @@ SHIFT_JS = """(before) => {
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
-    ap.add_argument("--sizes", default="320x568,390x844,844x390,768x1024,1440x900")
+    ap.add_argument("--sizes", default="320x568,390x844,844x390,768x1024,1440x900,1920x820")
+    ap.add_argument("--hero", default=None, help="Optional selector for the scene Hero to measure heroPct")
     ap.add_argument("--shots", default=None)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -107,7 +137,7 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
             page.wait_for_timeout(150)
 
-            metrics = page.evaluate(AUDIT_JS)
+            metrics = page.evaluate(AUDIT_JS, args.hero)
             page.keyboard.press("Tab")
             page.wait_for_timeout(80)
             shift = page.evaluate(SHIFT_JS, metrics["beforeTops"])
@@ -119,9 +149,11 @@ def main():
             if not ok:
                 any_fail = True
             summary.append({
-                "viewport": f"{w}x{h}", "ok": ok, "errors": errors,
+                "viewport": f"{w}x{h}", "ratio": metrics["ratio"], "ratioBand": metrics["ratioBand"],
+                "ok": ok, "errors": errors,
                 "overflowX": metrics["overflowX"], "overlaps": metrics["overlaps"],
                 "minFontPx": metrics["minFontPx"], "tabLayoutShiftPx": shift,
+                "chromePct": metrics["chromePct"], "heroPct": metrics["heroPct"], "maxBtnW": metrics["maxBtnW"],
             })
             ctx.close()
         browser.close()
@@ -131,7 +163,8 @@ def main():
     else:
         for row in summary:
             st = "PASS" if row["ok"] else "FAIL"
-            print(f"  [{st}] {row['viewport']:9s} | overflowX={row['overflowX']} | overlaps={len(row['overlaps'])} | minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px | errors={len(row['errors'])}")
+            hero_s = f" | hero={row['heroPct']}%" if row["heroPct"] is not None else ""
+            print(f"  [{st}] {row['viewport']:9s} ({row['ratioBand']:9s} {row['ratio']:.2f}) | overflowX={row['overflowX']} | overlaps={len(row['overlaps'])} | minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px | chrome={row['chromePct']}%{hero_s} | maxBtn={row['maxBtnW']}px | errors={len(row['errors'])}")
     return 1 if any_fail else 0
 
 

@@ -16,22 +16,25 @@
    ```
 
 2. **Web Runtime & Behavioral Evals (`scripts/check_web_runtime.py`, `scripts/check_web_runtime.mjs`, `evals/behavioral/`)**
-   - Playwright sweep across the 5-point adaptive matrix (`320×568`, `390×844`,
-     `844×390`, `768×1024`, `1440×900`) checking console/page errors,
-     horizontal overflow, interactive element bounding-box overlap, minimum
-     rendered font size, and layout shift (`y` delta) when switching between
-     pointer and keyboard (`Tab`) input.
-   - `evals/behavioral/run_survivor_eval.py` runs 22 end-to-end assertions
-     against the v2.1 Survivor.io pressure test (`docs/tests/survivor/index.html`):
+   - Playwright sweep across all four width-to-height aspect-ratio bands
+     (`320×568`, `390×844`, `844×390`, `768×1024`, `1440×900`, `1920×820`
+     ultrawide) checking console/page errors, horizontal overflow, interactive
+     element bounding-box overlap, minimum rendered font size, layout shift
+     (`y` delta) on pointer → keyboard `Tab`, plus live screen-budget metrics
+     (`chromePct`, `--hero` `heroPct`, and `maxBtnW`).
+   - `evals/behavioral/run_survivor_eval.py` runs 26 end-to-end assertions
+     against the Survivor.io pressure test (`docs/tests/survivor/index.html`):
      static + WCAG/APCA contrast, 6-viewport matrix, 320 px Stage-2 icon-only
      compaction, 844×390 landscape thumb-rail morphing, tablet/desktop 2-pane
-     master-detail, portrait bottom-sheet presentation, gliding tab pill, rapid
-     double-tap buy guard, locked-action micro-shake, stale-toast dismissal on
-     modal/combat transitions, live combat loop + Dash cooldown wipe, and safe
-     Pause/Retreat default focus.
+     master-detail, 1440×900 & 1920×820 62/38 horizontal redistribution + CTA
+     width cap (`<= 440 px`), portrait bottom-sheet presentation, gliding tab
+     pill, rapid double-tap buy guard, locked-action micro-shake, stale-toast
+     dismissal, live combat + Dash cooldown wipe, safe Pause/Retreat focus, and
+     3-up Level-Up Skill Choice game-card zone alignment (`<= 2 px` rail drift,
+     multi-colour icons, zero SaaS rarity-pill soup).
 
    ```bash
-   python3 scripts/check_web_runtime.py docs/tests/survivor/index.html
+   python3 scripts/check_web_runtime.py docs/tests/survivor/index.html --hero "#hero-stage"
    python3 evals/behavioral/run_survivor_eval.py
    ```
 

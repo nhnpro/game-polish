@@ -279,10 +279,68 @@ def main():
         snap(page, "combat-844x390-landscape")
         ctx.close()
 
+        # --- 3. v2.2 Screen-Budget & Aspect-Ratio Redistribution (1440x900 landscape + 1920x820 21:9 ultrawide) ---
+        for label, vw, vh in (("1440x900_landscape", 1440, 900), ("1920x820_ultrawide", 1920, 820)):
+            ctx = browser.new_context(viewport={"width": vw, "height": vh})
+            page = ctx.new_page()
+            page.goto(url, wait_until="domcontentloaded")
+            page.wait_for_timeout(160)
+            b_info = page.evaluate("""() => {
+              const h = document.getElementById('hero-stage').getBoundingClientRect();
+              const f = document.querySelector('.deploy-footer').getBoundingClientRect();
+              const cta = document.getElementById('btn-deploy').getBoundingClientRect();
+              return {
+                sideBySide: f.left > h.right - 4 && f.top >= h.top - 2 && f.bottom <= h.bottom + 2,
+                heroW: Math.round(h.width), footerW: Math.round(f.width),
+                ctaW: Math.round(cta.width),
+                heroSharePct: +(100 * h.width / (h.width + f.width)).toFixed(1),
+              };
+            }""")
+            if label == "1920x820_ultrawide":
+                snap(page, "hub-1920x820_ultrawide")
+            ok_budget = b_info["sideBySide"] and b_info["ctaW"] <= 440 and 55.0 <= b_info["heroSharePct"] <= 75.0
+            record(f"screen_budget_62_38_{label}", ok_budget,
+                   f"sideBySide={b_info['sideBySide']}, heroSplit={b_info['heroSharePct']}%, ctaW={b_info['ctaW']}px (<=440)")
+            ctx.close()
+
+        # --- 4. v2.2 Game Card Anatomy & Shared Y-Rail Alignment (Level-Up Skill Choice at 390x844 phone & 560x700 mid) ---
+        for label, vw, vh in (("390x844_phone", 390, 844), ("560x700_mid", 560, 700)):
+            ctx = browser.new_context(viewport={"width": vw, "height": vh})
+            page = ctx.new_page()
+            page.goto(url, wait_until="domcontentloaded")
+            page.wait_for_timeout(140)
+            page.click("#btn-deploy")
+            page.wait_for_timeout(200)
+            page.evaluate("() => window.__SURVIVOR_OPEN_DRAFT()")
+            page.wait_for_timeout(320)
+            draft_check = page.evaluate("""() => {
+              const cards = [...document.querySelectorAll('.draft-card')];
+              if (cards.length !== 3) return { ok: false, reason: 'count=' + cards.length };
+              const rects = cards.map(c => c.getBoundingClientRect());
+              const wells = cards.map(c => c.querySelector('.draft-desc-well').getBoundingClientRect());
+              const stars = cards.map(c => c.querySelector('.draft-stars').getBoundingClientRect());
+              const topSpread = +(Math.max(...rects.map(r => r.top)) - Math.min(...rects.map(r => r.top))).toFixed(1);
+              const hSpread = +(Math.max(...rects.map(r => r.height)) - Math.min(...rects.map(r => r.height))).toFixed(1);
+              const wellTopSpread = +(Math.max(...wells.map(r => r.top)) - Math.min(...wells.map(r => r.top))).toFixed(1);
+              const wellBotSpread = +(Math.max(...wells.map(r => r.bottom)) - Math.min(...wells.map(r => r.bottom))).toFixed(1);
+              const starSpread = +(Math.max(...stars.map(r => r.top)) - Math.min(...stars.map(r => r.top))).toFixed(1);
+              const iconsOk = cards.every(c => c.querySelector('.draft-stage svg'));
+              const noRarityPills = cards.every(c => !c.querySelector('.rarity'));
+              const horizontal3Up = rects[1].left > rects[0].right && rects[2].left > rects[1].right;
+              return {
+                ok: horizontal3Up && topSpread <= 2 && hSpread <= 2 && wellTopSpread <= 2 && wellBotSpread <= 2 && starSpread <= 2 && iconsOk && noRarityPills,
+                horizontal3Up, topSpread, hSpread, wellTopSpread, wellBotSpread, starSpread, iconsOk, noRarityPills
+              };
+            }""")
+            snap(page, f"skill-choice-{label}")
+            record(f"game_card_3up_aligned_rails_{label}", draft_check["ok"],
+                   f"3up={draft_check.get('horizontal3Up')}, cardH_drift={draft_check.get('hSpread')}px, descBox_drift={draft_check.get('wellTopSpread')}/{draft_check.get('wellBotSpread')}px, stars_drift={draft_check.get('starSpread')}px, icons={draft_check.get('iconsOk')}, noPillSoup={draft_check.get('noRarityPills')}")
+            ctx.close()
+
         browser.close()
 
     passed = sum(1 for _, ok, _ in results if ok)
-    print(f"\nSurvivor v2.1 behavioral eval: {passed}/{len(results)} PASS")
+    print(f"\nSurvivor v2.2 behavioral eval: {passed}/{len(results)} PASS")
     return 0 if passed == len(results) else 1
 
 

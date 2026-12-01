@@ -4,15 +4,15 @@ description: Enforces real-feel, tactile, auto-responsive game UI and gameplay-f
 license: MIT
 metadata:
   author: nhnpro
-  version: "2.1"
+  version: "2.2"
 ---
 
 # game-polish
 
 The craft rules a skilled game UI/UX designer applies without thinking:
-measurements, ratios, progressive responsive reflow, tactile spring feel,
-timings and behaviours valid in any engine or language. `examples/` are
-web pages only because anyone can open them.
+measurements, ratios, 100% screen-area budgets, progressive responsive
+reflow, tactile spring feel, timings and behaviours valid in any engine
+or language. `examples/` are web pages only because anyone can open them.
 
 ## The workflow
 
@@ -29,7 +29,8 @@ Profile: prototype | ship
 Cases: <screens, components and moments, by checklist name>
 Direction: <world, materials, light direction, palette roles, type roles; one feel sentence>
 Targets: <devices, aspect ratios, input devices, languages>
-Responsive plan: <Tier-1/2/3 data · what shrinks, collapses to icon-only, reorders to rail/sheet across 320px, 390×844, 844×390, tablet, desktop>
+Screen budget: <one Hero per screen · 100% area split (Hero / CTA / Chrome / Breathing space) · aspect-ratio redistribution across W/H <0.75, 0.75–1.25, 1.25–1.9, >1.9>
+Responsive plan: <Tier-1/2/3 data · what shrinks, collapses to icon-only, reorders to rail/sheet across 320px, 390×844, 844×390, tablet, desktop, 21:9>
 Tactile feel: <signature interaction · button depress/rebound, gliding tabs, card tilt/sheen, counter/burst response, restrained ambient life>
 Per screen: primary action · states (loading, empty, partial, error, offline, ideal) · default focus · back
 Per element: applicable states (rest, hover, pressed, focused, selected, disabled, loading), and why any is omitted
@@ -55,15 +56,15 @@ First run the bundled deterministic pre-audit scripts where available:
 
 - `python3 scripts/check_static.py <path> --profile <prototype|ship>`
 - `python3 scripts/check_contrast.py "#fg:#bg" ...` (checks WCAG 2.1 + APCA Lc)
-- Web builds (optional): `python3 scripts/check_web_runtime.py <url-or-html>` or `node scripts/check_web_runtime.mjs <url-or-html>` (sweeps 5-point adaptive matrix)
+- Web builds (optional): `python3 scripts/check_web_runtime.py <url-or-html>` or `node scripts/check_web_runtime.mjs <url-or-html>` (sweeps adaptive matrix + screen-budget metrics)
 
 Then open each matching checklist and go line by line. Mark **pass**,
 **fail**, or **not applicable** with brief evidence. Fix every fail and
 re-check it.
 
 - **Profiles:** `prototype` runs `ui/any-screen`, `cross-cutting/`
-  (`adaptive-layout`, `tactile-feel`, `no-overlap`, `colour`,
-  `never-stuck`, `anti-slop`), plus your matched case/component/moment
+  (`screen-budget`, `adaptive-layout`, `tactile-feel`, `no-overlap`,
+  `colour`, `never-stuck`, `anti-slop`), plus your matched case/component/moment
   lists, and records heavy release items (200% text scaling, full
   remapping, localisation, certification) as open questions. `ship` runs
   all applicable `cross-cutting/` lists too (`input-and-focus`,
@@ -102,8 +103,8 @@ Never report a check you did not perform.
 
 All paths live under `checklists/` and end in `.md`. Always open
 `ui/any-screen` for any UI (plus the `cross-cutting/` lists for your
-profile, always including `adaptive-layout` and `tactile-feel`) and
-`moments/any-moment` for any gameplay event.
+profile, always including `screen-budget`, `adaptive-layout` and
+`tactile-feel`) and `moments/any-moment` for any gameplay event.
 
 | You are building | Open |
 |---|---|
@@ -149,10 +150,11 @@ The failures players notice first. The checklists catch the rest.
 10. **Every gameplay event has layered feedback sized to importance.** Big moments stay big because small ones stay small. (game-feel §2, §6)
 11. **Icons are drawn, one family, one stroke weight. No emoji.** (icons §1–§3)
 12. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
-13. **Auto-responsive across every screen size.** Progressive compaction (shrink panels, abbreviate, collapse secondary labels to icon-only, fold overflow), morph portrait bars to slim landscape side rails, bottom sheets on phones, 2-pane on tablets, verified across 5 breakpoints. (adaptive-responsive §1, §2, §5, §12)
-14. **Real-feel tactile UI, never a dead flat form.** Layered physical materiality from one light source, spring-damped button depress/rebound, gliding tab pills, magnetic card tilt/sheen, kinetic counters, micro-particles on rewards, micro-shake on blocked taps, and subtle ambient life. (tactile-ui-feel §1–§4, §8–§12)
-15. **It fits the device.** Safe areas, platform touch targets, dynamic viewport height, thumb-zone reachability. (touch-responsive §1, §4, §21; adaptive-responsive §7, §10)
-16. **It looks like this game.** State a world-grounded direction and tactile signature first; a list of things to avoid is not a design. (slop-tells §1, visual-language §1, tactile-ui-feel §14)
+13. **Budget all 100% of screen area around one Hero and redistribute by aspect ratio.** Match area split to screen archetype (HUD chrome ≤ 15–20%, lobby Hero 45–60%), size on 3 tiers (Hero/Supporting/Ambient) with Fitts-weighted CTAs, flip axes across 4 `W/H` ratio bands (`<0.75`, `0.75–1.25`, `1.25–1.9`, `>1.9`), cap wide-screen component growth, keep 3-choice comparisons side-by-side (or cleanly 2-track stacked with aligned X/Y rails and drawn emblems), and preserve 20–35% menu breathing room. (screen-budget-proportion §1–§5, §7, §8, §13–§15)
+14. **Auto-responsive across every screen size.** Progressive compaction (shrink panels, abbreviate, collapse secondary labels to icon-only, fold overflow), morph portrait bars to slim landscape side rails, bottom sheets on phones, 2-pane on tablets, verified across 5+ breakpoints. (adaptive-responsive §1, §2, §5, §12)
+15. **Real-feel tactile UI, never a dead flat form.** Layered physical materiality from one light source, spring-damped button depress/rebound, gliding tab pills, magnetic card tilt/sheen, kinetic counters, micro-particles on rewards, micro-shake on blocked taps, and subtle ambient life. (tactile-ui-feel §1–§4, §8–§12)
+16. **It fits the device.** Safe areas, platform touch targets, dynamic viewport height, thumb-zone reachability. (touch-responsive §1, §4, §21; adaptive-responsive §7, §10)
+17. **It looks like this game.** State a world-grounded direction and tactile signature first; a list of things to avoid is not a design. (slop-tells §1, visual-language §1, tactile-ui-feel §14)
 
 ## About the numbers
 

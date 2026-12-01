@@ -12,21 +12,24 @@ behaviours valid in any engine or framework.
 ## What is in it
 
 - `SKILL.md` — the 4-step workflow (`Declare → Build → Audit → Report`),
-  `prototype` vs `ship` audit profiles, 16 non-negotiables, and the
+  `prototype` vs `ship` audit profiles, 17 non-negotiables, and the
   routing table.
-- `checklists/` — 43 deduplicated pass/fail checklists (684 items) by
+- `checklists/` — 44 deduplicated pass/fail checklists (699 items) by
   case: screens, components, gameplay moments, and cross-cutting concerns
-  (including **auto-responsive mobile/multi-screen compaction**, **tactile
-  real-feel UI physics & micro-interactions**, audio feedback,
-  multiplayer/network UI, and handheld/console certification).
-- `references/` — 27 topic files (578 rules) with compact tables of
+  (including **100% screen-area budgets, 4-band aspect-ratio space
+  redistribution & real game card anatomy**, **auto-responsive
+  mobile/multi-screen compaction**, **tactile real-feel UI physics &
+  micro-interactions**, audio feedback, multiplayer/network UI, and
+  handheld/console certification).
+- `references/` — 28 topic files (593 rules) with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations.
 - `scripts/` — deterministic pre-audit validators agents run directly:
   - `check_contrast.py` (WCAG 2.1 + APCA Lc hex pair checker)
   - `check_static.py` (engine-agnostic static slop & craft scanner)
   - `check_web_runtime.py` / `check_web_runtime.mjs` (optional Playwright
-    5-point adaptive matrix auditor: overflow, overlap, font size and
-    input-switch layout shift)
+    6-point adaptive & screen-budget auditor: overflow, overlap, font size,
+    input-switch layout shift, chrome/hero area %, and wide-screen button
+    width caps across portrait, tablet, landscape and 21:9 ultrawide)
 - `examples/` — interactive wrong-vs-right gallery; open `index.html`.
 - `sources.md` — deduplicated index of every cited URL.
 
