@@ -35,9 +35,20 @@
      3-up Level-Up Skill Choice game-card zone alignment (`<= 2 px` rail drift,
      multi-colour icons, zero SaaS rarity-pill soup).
 
+   - `evals/behavioral/run_greybox_pipeline_eval.py` runs 15 end-to-end
+     assertions proving the v3.0 Two-Stage Greybox-First workflow on *Aether
+     Bastion* (`docs/tests/greybox-pipeline/greybox.html` → `index.html`):
+     Stage A `--profile greybox` static check, Stage B `--profile ship` +
+     WCAG/APCA contrast, 6-viewport Geometry Gate (normal + `--stress`) on both
+     stages, the **Stage B Non-Regression Invariant** (`heroPct` and `maxBtnW`
+     matching locked Stage A bounds), 3-up Relic Draft card rail alignment,
+     empty-state & error-state recovery, double-tap buy guard, and locked
+     micro-shake.
+
    ```bash
    python3 scripts/check_web_runtime.py docs/tests/survivor/index.html --hero "#hero-stage" --stress
    python3 evals/behavioral/run_survivor_eval.py
+   python3 evals/behavioral/run_greybox_pipeline_eval.py
    ```
 
 3. **Agent A/B & Multi-Model Rubric (Manual / Scheduled Runs)**

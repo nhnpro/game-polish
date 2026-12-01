@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aether Bastion — Stage A Monochrome Greybox (v3.0)</title>
+<style>
+/* ==========================================================================
+   STAGE A: 5-VALUE MONOCHROME GREYBOX TOKENS ONLY (greybox-workflow §5, §6)
+   Zero gradients, zero drop shadows, zero decorative motion, zero art.
+   Layout geometry is decoupled from visual tokens for Stage B skinning.
+   ========================================================================== */
+:root{
+  --gb-bg:#121212;
+  --gb-surface:#1E1E1E;
+  --gb-card:#2C2C2C;
+  --gb-border:#555555;
+  --gb-ink:#F2F2F2;
+  --gb-muted:#A8A8A8;
+  --gb-focus:#FFFFFF;
+  --gb-active:#3E3E3E;
+  --r-s:6px; --r-m:10px; --r-l:14px; --r-pill:999px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--gb-bg);color:var(--gb-ink);font:500 15px/1.4 var(--font);overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gb-focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* LAYOUT SHELL — Flow-Tree Only, Zero Sibling Absolute Coordinates (greybox-workflow §3) */
+#app{
+  position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+.topbar{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;background:var(--gb-surface);border-bottom:1px solid var(--gb-border);
+  min-height:54px;
+}
+.top-group{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;
+  background:var(--gb-card);border:1px solid var(--gb-border);border-radius:var(--r-pill);
+  font-size:13px;font-weight:700;white-space:nowrap;min-width:0;
+}
+.pill .slot-val{min-width:4ch;text-align:right}
+.icon-btn{
+  min-width:44px;min-height:44px;padding:0 10px;border-radius:var(--r-m);
+  background:var(--gb-card);border:1px solid var(--gb-border);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+}
+.icon-btn:active{background:var(--gb-active)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.shell-body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.main-stage{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px;overflow-y:auto;overflow-x:hidden}
+.screen[hidden]{display:none!important}
+
+/* NAVIGATION DOCK (Bottom portrait <-> Left rail short landscape) */
+.nav-dock{
+  flex:none;background:var(--gb-surface);border-top:1px solid var(--gb-border);
+  padding:6px 10px;display:flex;justify-content:center;
+}
+.dock-track{
+  width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.dock-btn{
+  min-height:46px;padding:4px 6px;border-radius:var(--r-m);
+  background:var(--gb-bg);border:1px solid var(--gb-border);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:12px;font-weight:700;color:var(--gb-muted);
+}
+.dock-btn[aria-selected="true"]{background:var(--gb-active);color:var(--gb-ink);border-width:2px}
+.dock-btn:active{background:var(--gb-card)}
+.dock-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.nav-lbl{white-space:nowrap}
+
+/* BUTTONS — Anti-Bloat Caps (height 44-56px, width <= 420px) */
+.btn{
+  min-height:46px;max-height:56px;padding:0 16px;border-radius:var(--r-m);
+  border:1px solid var(--gb-border);background:var(--gb-card);color:var(--gb-ink);
+  font-weight:700;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+}
+.btn:active{background:var(--gb-active)}
+.btn.primary{
+  min-height:52px;max-height:56px;background:var(--gb-ink);color:var(--gb-bg);
+  border:2px solid var(--gb-ink);font-size:16px;
+}
+.btn.primary:active{opacity:.85}
+.btn.locked{background:var(--gb-surface);color:var(--gb-muted);border-style:dashed}
+.btn.danger{background:var(--gb-surface);color:var(--gb-ink);border:2px solid var(--gb-ink)}
+
+/* ART-SLOT PLACEHOLDERS (greybox-workflow §6) */
+.art-slot{
+  border:1px dashed var(--gb-border);background:var(--gb-surface);color:var(--gb-muted);
+  display:grid;place-items:center;font:600 12px/1.2 var(--mono);text-align:center;padding:6px;
+}
+
+/* TAB 0: CAMPAIGN / DEPLOY — 100% Space Budget Around Hero */
+#scr-home{justify-content:space-between;align-items:center;overflow:hidden}
+.hero-stage{
+  flex:1;min-height:140px;width:100%;max-width:860px;
+  border:2px solid var(--gb-border);border-radius:var(--r-l);background:var(--gb-surface);
+  display:flex;flex-direction:column;justify-content:space-between;padding:12px;gap:8px;
+}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hero-title{margin:0;font-size:clamp(16px,2.5vw,22px);line-height:1.15}
+.hero-art{flex:1;min-height:64px;border-radius:var(--r-m)}
+.command-panel{
+  flex:none;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;
+}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stage-goal{flex:1;text-align:center;font-size:13px;color:var(--gb-muted)}
+.cta-row{display:flex;gap:8px}
+.cta-row .btn.primary{flex:1}
+
+/* TAB 1 & 2: ROSTER & SHOP — Adaptive 1-Pane -> 2-Pane Master-Detail */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:18px;line-height:1.2}
+.sec-head p{margin:0;font-size:13px;color:var(--gb-muted)}
+.split-pane{display:grid;grid-template-columns:1fr;gap:12px;flex:1;min-height:0}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;align-content:start}
+.card{
+  display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-m);
+  background:var(--gb-card);border:1px solid var(--gb-border);
+}
+.card[data-selected="true"]{border:2px solid var(--gb-focus)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-title{margin:0;font-size:15px;font-weight:700}
+.card-desc{margin:0;font-size:13px;color:var(--gb-muted)}
+.card-act{margin-top:auto;display:flex;gap:8px}
+.card-act .btn{flex:1}
+.detail-pane{
+  display:none;flex-direction:column;gap:10px;padding:14px;border-radius:var(--r-l);
+  background:var(--gb-surface);border:1px solid var(--gb-border);align-self:start;
+}
+.empty-box{
+  padding:24px 16px;border:1px dashed var(--gb-border);border-radius:var(--r-l);
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+
+/* TAB 3: SETTINGS */
+.settings-wrap{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;background:var(--gb-card);border:1px solid var(--gb-border);border-radius:var(--r-m);
+}
+.set-row small{display:block;color:var(--gb-muted);font-size:12px}
+
+/* MODAL / BOTTOM SHEET + 3-UP RELIC DRAFT */
+.backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);
+  display:flex;align-items:center;justify-content:center;padding:12px;
+}
+.backdrop[hidden]{display:none!important}
+.dialog{
+  width:min(100%,520px);max-height:88dvh;overflow-y:auto;
+  background:var(--gb-surface);border:2px solid var(--gb-border);border-radius:var(--r-l);
+  padding:16px;display:flex;flex-direction:column;gap:12px;
+}
+.dialog.wide{width:min(100%,660px)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dialog-head h2{margin:0;font-size:18px}
+.draft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.draft-card{
+  padding:0;border:2px solid var(--gb-border);border-radius:var(--r-m);background:var(--gb-card);
+  cursor:pointer;display:flex;flex-direction:column;align-items:stretch;text-align:left;
+}
+.draft-card:active{background:var(--gb-active)}
+.draft-head{
+  padding:8px 6px;min-height:40px;display:flex;align-items:center;justify-content:center;
+  text-align:center;border-bottom:1px solid var(--gb-border);background:var(--gb-active);
+  font-weight:700;font-size:13px;
+}
+.draft-stage{height:68px;display:grid;place-items:center;padding:6px}
+.draft-stage .art-slot{width:54px;height:54px;border-radius:8px;font-size:10px;overflow:hidden;line-height:1.1;padding:2px}
+.draft-desc-well{
+  flex:1;min-height:76px;margin:0 6px;padding:7px;border-radius:6px;
+  background:var(--gb-surface);border:1px solid var(--gb-border);font-size:12px;line-height:1.3;
+}
+.draft-stars{
+  display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;margin-top:6px;
+  border-top:1px solid var(--gb-border);font:700 12px/1 var(--mono);
+}
+
+/* TOAST — Dedicated Top-Centre Lane, Cleared on Every Transition (layout-overlap §12) */
+#toast{
+  position:fixed;left:50%;top:calc(62px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  z-index:60;background:var(--gb-ink);color:var(--gb-bg);border:2px solid var(--gb-bg);
+  padding:6px 14px;border-radius:var(--r-pill);font-weight:700;font-size:13px;white-space:nowrap;
+  pointer-events:none;
+}
+#toast[hidden]{display:none!important}
+
+/* ==========================================================================
+   4-BAND ASPECT-RATIO REDISTRIBUTION & PROGRESSIVE COMPACTION
+   ========================================================================== */
+/* Stage 1-2 Compact Phone (<= 420px): hide Tier-2 AP pill so Rank + 999,999 Gold never spill */
+@media (max-width:420px){
+  .tier2-hide{display:none}
+  .pill{padding:0 8px;font-size:12px}
+}
+/* Stage 2 Narrow Phone (<= 360px): compact secondary nav labels to icon-only */
+@media (max-width:360px){
+  .topbar{padding:6px 10px}
+  .pill{height:30px;padding:0 7px;font-size:12px}
+  .dock-btn .nav-lbl{display:none}
+  .dock-btn[data-primary="1"] .nav-lbl{display:inline}
+}
+/* Portrait Phone Contextual Bottom Sheet */
+@media (max-width:600px) and (orientation:portrait){
+  .backdrop.as-sheet{align-items:flex-end;padding:0}
+  .backdrop.as-sheet .dialog{width:100%;max-width:100%;border-radius:16px 16px 0 0;border-bottom:0}
+}
+/* Ultra-Narrow (< 350px): 2-track aligned stack fallback for 3-card draft */
+@media (max-width:349px){
+  .draft-grid{grid-template-columns:1fr}
+  .draft-card{display:grid;grid-template-columns:64px minmax(0,1fr)}
+  .draft-head{grid-column:1 / -1;min-height:30px;justify-content:flex-start}
+  .draft-stage{height:auto}
+  .draft-desc-well{min-height:48px;margin:6px 6px 6px 0}
+  .draft-stars{grid-column:1 / -1;margin-top:0}
+}
+/* Band 4a: Short Landscape Phone (W/H > 1.9, H <= 480px): Left Thumb Rail + Side-by-Side Hero */
+@media (max-height:480px) and (orientation:landscape){
+  .topbar{min-height:46px;padding:4px 10px}
+  .pill{height:28px;font-size:12px;padding:0 8px}
+  .icon-btn{min-width:40px;min-height:40px}
+  .shell-body{flex-direction:row}
+  .nav-dock{order:-1;border-top:0;border-right:1px solid var(--gb-border);width:66px;padding:6px 5px;align-items:center}
+  .dock-track{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+  .dock-btn{min-height:44px}
+  .dock-btn .nav-lbl{display:none}
+  #scr-home{flex-direction:row;align-items:stretch;padding:8px 12px}
+  .command-panel{width:230px;align-self:center}
+}
+/* Band 2 & 3: Tablet & Desktop (>= 760px, H >= 500px): 2-Pane Master-Detail */
+@media (min-width:760px) and (min-height:500px){
+  .split-pane{grid-template-columns:1.35fr .85fr}
+  .detail-pane{display:flex}
+}
+/* Band 3 & 4b: Desktop Landscape & 21:9 Ultrawide (W/H > 1.25, W >= 960px, H >= 500px): 62/38 Split */
+@media (min-aspect-ratio:5/4) and (min-width:960px) and (min-height:500px){
+  #scr-home{
+    flex-direction:row;align-items:stretch;justify-content:center;gap:24px;
+    padding:18px 24px;max-width:1280px;margin:0 auto;width:100%;
+  }
+  .hero-stage{flex:1.62;max-width:860px;height:100%}
+  .command-panel{
+    flex:0 0 min(360px,34%);max-width:360px;align-self:center;
+    padding:20px 18px;background:var(--gb-surface);border:1px solid var(--gb-border);border-radius:var(--r-l);
+  }
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar" aria-label="Player resources">
+    <div class="top-group">
+      <span class="pill num" id="p-rank">RK <span>12</span></span>
+      <span class="pill num tier2-hide" id="p-ap">AP <span>18/20</span></span>
+    </div>
+    <div class="top-group">
+      <span class="pill num" id="p-gold">GOLD <span class="slot-val" id="val-gold">1,250</span></span>
+      <button class="icon-btn" id="btn-draft" type="button" aria-label="Open Relic Draft">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="16" rx="1"/><rect x="14" y="4" width="6" height="16" rx="1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell-body">
+    <main class="main-stage">
+      <!-- TAB 0: CAMPAIGN HUB -->
+      <section class="screen" id="scr-home" aria-label="Campaign">
+        <div class="hero-stage" id="hero-stage">
+          <div class="hero-row">
+            <h1 class="hero-title" id="st-title">Act 1 · Sunken Spire</h1>
+            <span class="pill num" id="st-pwr">PWR <span>2,480</span></span>
+          </div>
+          <div class="art-slot hero-art" data-slot="ART:HERO_SQUAD">[ART:HERO_SQUAD · 16:9 / Fluid Safe Frame]</div>
+          <div class="hero-row">
+            <span class="pill" id="st-squad">Squad: 3/3 Ready</span>
+            <span class="pill num" id="st-wave">Stages 4/10</span>
+          </div>
+        </div>
+
+        <div class="command-panel">
+          <div class="stage-nav">
+            <button class="icon-btn" id="act-prev" type="button" aria-label="Previous act">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <span class="stage-goal" id="act-goal">Clear Wave 10 to unlock Act 2</span>
+            <button class="icon-btn" id="act-next" type="button" aria-label="Next act">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="cta-row">
+            <button class="btn primary" id="btn-deploy" type="button">DEPLOY SQUAD</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: ROSTER / BAG (supports ideal + empty state) -->
+      <section class="screen" id="scr-roster" aria-label="Roster" hidden>
+        <div class="sec-head">
+          <div><h2>Squad Roster</h2><p>Select a unit to inspect or upgrade.</p></div>
+          <button class="btn" id="btn-toggle-empty" type="button">Toggle Empty State</button>
+        </div>
+        <div class="split-pane">
+          <div class="item-grid" id="roster-grid"></div>
+          <aside class="detail-pane" id="roster-detail" aria-label="Unit details"></aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: SUPPLY SHOP -->
+      <section class="screen" id="scr-shop" aria-label="Supply Shop" hidden>
+        <div class="sec-head">
+          <div><h2>Bastion Supply</h2><p>Drop odds and shortfall shown up front.</p></div>
+        </div>
+        <div class="split-pane">
+          <div class="item-grid" id="shop-grid"></div>
+          <aside class="detail-pane" id="shop-detail" aria-label="Offer details"></aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section class="screen" id="scr-settings" aria-label="Settings" hidden>
+        <div class="settings-wrap">
+          <div class="sec-head"><h2>Settings</h2><button class="btn" id="btn-reset-set" type="button">Reset Defaults</button></div>
+          <div class="set-row"><div><strong>Audio Foley</strong><small>UI ticks and battle audio</small></div><button class="btn" id="opt-sfx" type="button" aria-pressed="true">ON</button></div>
+          <div class="set-row"><div><strong>Reduced Motion</strong><small>Disable springs and shake</small></div><button class="btn" id="opt-rm" type="button" aria-pressed="false">OFF</button></div>
+          <div class="set-row"><div><strong>Simulate Error State</strong><small>Verify error recovery path</small></div><button class="btn" id="btn-sim-err" type="button">Trigger Error</button></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav-dock" id="nav-dock" aria-label="Primary navigation">
+      <div class="dock-track" role="tablist">
+        <button class="dock-btn" role="tab" data-tab="0" data-primary="1" aria-selected="true" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span class="nav-lbl">Campaign</span>
+        </button>
+        <button class="dock-btn" role="tab" data-tab="1" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7z"/></svg><span class="nav-lbl">Roster</span>
+        </button>
+        <button class="dock-btn" role="tab" data-tab="2" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav-lbl">Shop</span>
+        </button>
+        <button class="dock-btn" role="tab" data-tab="3" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="nav-lbl">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<div class="backdrop" id="modal-host" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+const ACTS = [
+  { name: "Act 1 · Sunken Spire", unlocked: true, goal: "Clear Wave 10 to unlock Act 2" },
+  { name: "Act 2 · Cinder Vault", unlocked: false, goal: "Locked — Clear Act 1 first" },
+];
+const UNITS = [
+  { id: "vanguard", name: "Iron Vanguard", role: "Tank", lv: 4, pwr: 920, cost: 220, desc: "Frontline shieldbearer absorbing incoming volleys." },
+  { id: "arcanist", name: "Bolt Arcanist", role: "DPS", lv: 5, pwr: 1040, cost: 260, desc: "Chains lightning across clustered enemies." },
+  { id: "medic", name: "Aether Weaver", role: "Support", lv: 3, pwr: 520, cost: 180, desc: "Restores squad shields every 4 seconds." },
+];
+const OFFERS = [
+  { id: "crate", name: "Tactical Supply", price: 200, usd: "$0.99", odds: "Rare 60% · Epic 35% · Mythic 5%", desc: "Immediate +120 Squad Power." },
+  { id: "shards", name: "Aether Shards", price: 350, usd: "$1.99", odds: "Guaranteed 30 Unit Shards", desc: "Promotes any Vanguard or Arcanist." },
+  { id: "vault", name: "Overlord Chest", price: 2400, usd: "$9.99", odds: "Epic 70% · Mythic 30%", desc: "High-tier relic bundle." },
+];
+const RELICS = [
+  { id: "aegis", name: "Aegis Plate", kind: "passive", desc: "Squad Max HP +25% & shield start", rank: 1 },
+  { id: "lance", name: "Solar Lance", kind: "weapon", desc: "Fires piercing beam every 3 s", rank: 0 },
+  { id: "nova", name: "Storm Nova", kind: "weapon", desc: "Shocks all nearby foes on dash", rank: 0 },
+];
+
+let state = { tab: 0, act: 0, gold: 1250, selUnit: "vanguard", selOffer: "crate", emptyRoster: false, busy: false };
+let toastTimer = null, openerEl = null;
+
+function clearToast() { clearTimeout(toastTimer); $("#toast").hidden = true; }
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  const el = $("#toast"); el.textContent = msg; el.hidden = false;
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+}
+function fmt(n) { return n.toLocaleString("en-US"); }
+
+function renderHome() {
+  const a = ACTS[state.act];
+  $("#val-gold").textContent = fmt(state.gold);
+  $("#st-title").textContent = a.name;
+  $("#act-goal").textContent = a.goal;
+  const btn = $("#btn-deploy");
+  btn.textContent = a.unlocked ? "DEPLOY SQUAD" : "LOCKED · CLEAR ACT 1";
+  btn.className = "btn " + (a.unlocked ? "primary" : "locked");
+  btn.setAttribute("aria-disabled", a.unlocked ? "false" : "true");
+}
+
+function setTab(i) {
+  clearToast();
+  state.tab = i;
+  const ids = ["#scr-home", "#scr-roster", "#scr-shop", "#scr-settings"];
+  ids.forEach((sel, idx) => { $(sel).hidden = idx !== i; });
+  $$(".dock-btn").forEach((b, idx) => b.setAttribute("aria-selected", idx === i ? "true" : "false"));
+  if (i === 1) renderRoster();
+  if (i === 2) renderShop();
+}
+$$(".dock-btn").forEach((b) => b.addEventListener("click", () => setTab(Number(b.dataset.tab))));
+
+$("#act-prev").addEventListener("click", () => { state.act = (state.act + ACTS.length - 1) % ACTS.length; renderHome(); });
+$("#act-next").addEventListener("click", () => { state.act = (state.act + 1) % ACTS.length; renderHome(); });
+$("#btn-deploy").addEventListener("click", () => {
+  const a = ACTS[state.act];
+  if (!a.unlocked) { showToast("Clear Act 1 Wave 10 to unlock Act 2"); return; }
+  openRelicDraft();
+});
+$("#btn-draft").addEventListener("click", () => openRelicDraft());
+
+function isTwoPane() { return window.innerWidth >= 760 && window.innerHeight >= 500; }
+
+function renderRoster() {
+  const grid = $("#roster-grid"), det = $("#roster-detail");
+  grid.innerHTML = "";
+  if (state.emptyRoster) {
+    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1"><strong>No Units Assigned</strong><p class="card-desc">Recruit or restore your starter squad to enter the Spire.</p><button class="btn primary" id="btn-restore-sq" type="button">Restore Starter Squad</button></div>`;
+    $("#btn-restore-sq").addEventListener("click", () => { state.emptyRoster = false; renderRoster(); });
+    det.innerHTML = `<p class="card-desc">No unit selected.</p>`;
+    return;
+  }
+  for (const u of UNITS) {
+    const card = document.createElement("div");
+    card.className = "card"; card.dataset.selected = u.id === state.selUnit ? "true" : "false";
+    card.innerHTML = `
+      <div class="card-top"><span class="pill">${u.role}</span><span class="num" style="font-size:12px">LV ${u.lv}</span></div>
+      <div class="art-slot" style="height:56px;border-radius:6px">[ICON:${u.id}]</div>
+      <h3 class="card-title">${u.name}</h3>
+      <p class="card-desc num">PWR ${fmt(u.pwr)}</p>
+      <div class="card-act"><button class="btn" data-unit="${u.id}" type="button">Inspect</button></div>`;
+    card.querySelector("[data-unit]").addEventListener("click", (e) => {
+      state.selUnit = u.id; renderRoster();
+      if (!isTwoPane()) openSheet(u.name, (body) => renderUnitDetail(body, u, true), e.currentTarget);
+    });
+    grid.append(card);
+  }
+  renderUnitDetail(det, UNITS.find((u) => u.id === state.selUnit) || UNITS[0], false);
+}
+function renderUnitDetail(el, u, inModal) {
+  const afford = state.gold >= u.cost;
+  el.innerHTML = `
+    ${inModal ? "" : `<h3 class="card-title">${u.name}</h3>`}
+    <div class="art-slot" style="height:84px;border-radius:8px">[PORTRAIT:${u.id} · 4:3]</div>
+    <p class="card-desc">${u.desc}</p>
+    <button class="btn ${afford ? "primary" : "locked"}" id="upg-unit" type="button" aria-disabled="${!afford}">
+      ${afford ? `Upgrade · ${fmt(u.cost)} Gold` : `Need ${fmt(u.cost - state.gold)} more`}
+    </button>`;
+  el.querySelector("#upg-unit").addEventListener("click", () => {
+    if (!afford) { showToast(`Need ${fmt(u.cost - state.gold)} more Gold`); return; }
+    if (state.busy) return; state.busy = true;
+    state.gold -= u.cost; u.lv += 1; u.pwr += 110;
+    renderHome(); renderRoster(); if (inModal) renderUnitDetail(el, u, true);
+    showToast(`${u.name} upgraded to LV ${u.lv}`);
+    setTimeout(() => { state.busy = false; }, 260);
+  });
+}
+$("#btn-toggle-empty").addEventListener("click", () => { state.emptyRoster = !state.emptyRoster; renderRoster(); });
+
+function renderShop() {
+  const grid = $("#shop-grid"), det = $("#shop-detail");
+  grid.innerHTML = "";
+  for (const o of OFFERS) {
+    const afford = state.gold >= o.price;
+    const card = document.createElement("div");
+    card.className = "card"; card.dataset.selected = o.id === state.selOffer ? "true" : "false";
+    card.innerHTML = `
+      <div class="card-top"><span class="num" style="font-weight:700">${fmt(o.price)} Gold</span><span class="num" style="font-size:12px;color:var(--gb-muted)">~${o.usd}</span></div>
+      <div class="art-slot" style="height:56px;border-radius:6px">[ICON:${o.id}]</div>
+      <h3 class="card-title">${o.name}</h3>
+      <p class="card-desc">${o.odds}</p>
+      <div class="card-act"><button class="btn ${afford ? "" : "locked"}" data-buy="${o.id}" type="button" aria-disabled="${!afford}">${afford ? "Buy" : `Need ${fmt(o.price - state.gold)}`}</button></div>`;
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-buy]")) return;
+      state.selOffer = o.id; renderShop();
+    });
+    card.querySelector("[data-buy]").addEventListener("click", () => buyOffer(o));
+    grid.append(card);
+  }
+  const cur = OFFERS.find((x) => x.id === state.selOffer) || OFFERS[0];
+  const afford = state.gold >= cur.price;
+  det.innerHTML = `
+    <h3 class="card-title">${cur.name}</h3>
+    <p class="card-desc">${cur.desc}</p>
+    <p class="card-desc">${cur.odds}</p>
+    <button class="btn ${afford ? "primary" : "locked"}" id="det-buy" type="button" aria-disabled="${!afford}">
+      ${afford ? `Buy for ${fmt(cur.price)} Gold` : `Need ${fmt(cur.price - state.gold)} more`}
+    </button>`;
+  det.querySelector("#det-buy").addEventListener("click", () => buyOffer(cur));
+}
+function buyOffer(o) {
+  if (state.gold < o.price) { showToast(`Need ${fmt(o.price - state.gold)} more Gold`); return; }
+  if (state.busy) return; state.busy = true;
+  state.gold -= o.price; renderHome(); renderShop();
+  showToast(`Purchased ${o.name}`);
+  setTimeout(() => { state.busy = false; }, 260);
+}
+
+/* Modal / Sheet + 3-Up Relic Draft */
+function closeModal() {
+  $("#modal-host").hidden = true; $("#modal-host").innerHTML = "";
+  if (openerEl && openerEl.focus) openerEl.focus();
+}
+function openSheet(title, build, opener, wide = false) {
+  clearToast();
+  openerEl = opener || document.activeElement;
+  const host = $("#modal-host");
+  host.className = "backdrop" + (wide ? "" : " as-sheet");
+  host.innerHTML = `<div class="dialog${wide ? " wide" : ""}" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialog-head"><h2>${title}</h2><button class="icon-btn" id="dlg-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="dlg-body" style="display:flex;flex-direction:column;gap:12px"></div></div>`;
+  host.hidden = false;
+  build($("#dlg-body"));
+  $("#dlg-x").addEventListener("click", closeModal);
+  const first = host.querySelector("[data-default-focus]") || $("#dlg-x");
+  if (first) first.focus();
+}
+function openRelicDraft() {
+  const star = (lit) => `<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9z" fill="${lit ? "#F2F2F2" : "none"}" stroke="#F2F2F2" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  openSheet("Relic Choice — Greybox", (body) => {
+    const grid = document.createElement("div"); grid.className = "draft-grid";
+    RELICS.forEach((r, idx) => {
+      const card = document.createElement("button");
+      card.type = "button"; card.className = "draft-card";
+      if (idx === 0) card.dataset.defaultFocus = "1";
+      const pips = Array.from({ length: 5 }, (_, i) => star(i <= r.rank)).join("");
+      card.innerHTML = `
+        <div class="draft-head">${r.name}</div>
+        <div class="draft-stage"><div class="art-slot">ICON<br>${r.id}</div></div>
+        <div class="draft-desc-well">${r.desc}</div>
+        <div class="draft-stars" aria-label="Rank ${r.rank + 1} of 5">${pips}</div>`;
+      card.addEventListener("click", () => { r.rank = Math.min(4, r.rank + 1); closeModal(); showToast(`Equipped ${r.name}`); });
+      grid.append(card);
+    });
+    body.append(grid);
+  }, document.activeElement, true);
+}
+
+$("#opt-sfx").addEventListener("click", (e) => { const v = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(v)); e.currentTarget.textContent = v ? "ON" : "OFF"; });
+$("#opt-rm").addEventListener("click", (e) => { const v = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(v)); e.currentTarget.textContent = v ? "ON" : "OFF"; });
+$("#btn-reset-set").addEventListener("click", () => { $("#opt-sfx").setAttribute("aria-pressed","true"); $("#opt-sfx").textContent="ON"; $("#opt-rm").setAttribute("aria-pressed","false"); $("#opt-rm").textContent="OFF"; showToast("Settings reset"); });
+$("#btn-sim-err").addEventListener("click", () => {
+  openSheet("Sync Connection Lost", (body) => {
+    body.innerHTML = `<p class="card-desc">Could not reach Bastion cloud save. Local progress is safe.</p><div class="cta-row"><button class="btn primary" id="err-retry" data-default-focus="1" type="button">Retry Sync</button><button class="btn" id="err-back" type="button">Play Offline</button></div>`;
+    $("#err-retry").addEventListener("click", () => { closeModal(); showToast("Reconnected"); });
+    $("#err-back").addEventListener("click", closeModal);
+  });
+});
+window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal-host").hidden) closeModal(); });
+
+window.__PIPELINE_STATE = () => ({ ...state });
+window.__PIPELINE_OPEN_DRAFT = () => openRelicDraft();
+renderHome();
+})();
+</script>
+</body>
+</html>
