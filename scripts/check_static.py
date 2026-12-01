@@ -5,7 +5,7 @@ Scans a game file or directory for mechanical [value] checks (slop tells and
 required craft mechanisms) and prints pass/fail evidence with file:line citations.
 
 Usage:
-  python3 scripts/check_static.py <file-or-dir> [--json] [--profile prototype|ship]
+  python3 scripts/check_static.py <file-or-dir> [--json] [--profile greybox|prototype|ship]
 """
 import json, os, re, sys
 
@@ -83,15 +83,16 @@ def scan(target, profile="ship"):
         "none found" if not emoji_hits else f"emoji found at {', '.join(emoji_hits[:5])}")
     add("no_placeholder_copy", "slop-tells §5", not lorem_hits,
         "none found" if not lorem_hits else f"placeholder text at {', '.join(lorem_hits[:5])}")
-    add("no_default_indigo_slop", "slop-tells §6", not indigo_hits,
-        "none found" if not indigo_hits else f"default indigo/gradient at {', '.join(indigo_hits[:5])}")
-    add("no_pure_black_white_bg", "slop-tells §23", not bw_hits,
-        "none found" if not bw_hits else f"pure black/white background at {', '.join(bw_hits[:5])}",
-        severity="warn")
+    if profile != "greybox":
+        add("no_default_indigo_slop", "slop-tells §6", not indigo_hits,
+            "none found" if not indigo_hits else f"default indigo/gradient at {', '.join(indigo_hits[:5])}")
+        add("no_pure_black_white_bg", "slop-tells §23", not bw_hits,
+            "none found" if not bw_hits else f"pure black/white background at {', '.join(bw_hits[:5])}",
+            severity="warn")
 
     full = "\n".join(corpus)
     for cid, ref, tier, rx in PRESENCE_CHECKS:
-        if profile == "prototype" and tier == "ship":
+        if profile in ("greybox", "prototype") and tier == "ship":
             continue
         m = re.search(rx, full, re.I)
         add(cid, ref, bool(m),

@@ -44,6 +44,21 @@ class AuditScriptsTest(unittest.TestCase):
         r_good = subprocess.run([sys.executable, STATIC, good, "--json"], capture_output=True, text=True)
         self.assertEqual(r_good.returncode, 0, r_good.stdout)
 
+    def test_static_greybox_profile(self):
+        d = tempfile.mkdtemp()
+        gb = os.path.join(d, "greybox.html")
+        with open(gb, "w", encoding="utf-8") as fh:
+            fh.write(
+                "<style>body{background:#000}.n{font-variant-numeric:tabular-nums}"
+                "button:focus-visible{outline:3px solid #fff}button:active{opacity:.8}</style>"
+                "<script>let busy=false;</script>"
+            )
+        r = subprocess.run([sys.executable, STATIC, gb, "--profile", "greybox", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        ids = {f["id"] for f in json.loads(r.stdout)["findings"]}
+        self.assertNotIn("no_pure_black_white_bg", ids)
+        self.assertIn("focus_indicator", ids)
+
 
 if __name__ == "__main__":
     unittest.main()

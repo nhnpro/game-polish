@@ -15,13 +15,15 @@
    python3 evals/perturbation/run_perturbation_eval.py
    ```
 
-2. **Web Runtime & Behavioral Evals (`scripts/check_web_runtime.py`, `scripts/check_web_runtime.mjs`, `evals/behavioral/`)**
-   - Playwright sweep across all four width-to-height aspect-ratio bands
-     (`320×568`, `390×844`, `844×390`, `768×1024`, `1440×900`, `1920×820`
-     ultrawide) checking console/page errors, horizontal overflow, interactive
-     element bounding-box overlap, minimum rendered font size, layout shift
-     (`y` delta) on pointer → keyboard `Tab`, plus live screen-budget metrics
-     (`chromePct`, `--hero` `heroPct`, and `maxBtnW`).
+2. **Web Runtime Geometry Gate & Behavioral Evals (`scripts/check_web_runtime.py`, `scripts/check_web_runtime.mjs`, `evals/behavioral/`)**
+   - Playwright Geometry Gate sweeping all four width-to-height aspect-ratio
+     bands (`320×568`, `390×844`, `844×390`, `768×1024`, `1440×900`, `1920×820`
+     ultrawide) checking console/page errors, horizontal overflow, **all-sibling
+     overlaps** (interactive controls + leaf text/labels/toasts), **text spill /
+     clipping**, **off-screen interactive controls**, minimum rendered font size,
+     layout shift (`y` delta) on pointer → keyboard `Tab`, live screen-budget
+     metrics (`chromePct`, `--hero` `heroPct`, `maxBtnW`), and optional
+     `--stress` mode (`1.45×` strings + `999,999` digits).
    - `evals/behavioral/run_survivor_eval.py` runs 26 end-to-end assertions
      against the Survivor.io pressure test (`docs/tests/survivor/index.html`):
      static + WCAG/APCA contrast, 6-viewport matrix, 320 px Stage-2 icon-only
@@ -34,7 +36,7 @@
      multi-colour icons, zero SaaS rarity-pill soup).
 
    ```bash
-   python3 scripts/check_web_runtime.py docs/tests/survivor/index.html --hero "#hero-stage"
+   python3 scripts/check_web_runtime.py docs/tests/survivor/index.html --hero "#hero-stage" --stress
    python3 evals/behavioral/run_survivor_eval.py
    ```
 

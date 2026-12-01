@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 195 unique URLs across 28 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 197 unique URLs across 29 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -126,6 +126,18 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 195 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117
 - https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/
+
+## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
+
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout
+- https://arxiv.org/abs/2505.09904
+- https://generalistprogrammer.com/tutorials/game-ui-design-complete-interface-guide-2025
+- https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- https://arxiv.org/abs/2603.14724
+- https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
+- https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts
+- https://web.dev/articles/cls
 
 ## Hierarchy and actions (`references/hierarchy-actions.md`)
 
