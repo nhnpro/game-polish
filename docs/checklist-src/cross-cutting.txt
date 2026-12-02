@@ -154,6 +154,7 @@ v Monospace type is kept to codes and aligned data, not used broadly for atmosph
 l Screens use real game art where imagery is needed rather than abstract shapes drawn in code | slop-tells 25
 l Avatars, primary CTAs, corner action bars and badges share one declared geometric silhouette grammar (such as chamfered hexagons or beveled frames) rather than default rounded web boxes | visual-language 20
 l Recurring core stats pair distinct silhouettes with distinct colours, live spatial advantage glows on the leading side without extra banners, and unowned grid items desaturate into dark silhouettes | visual-language 21
+l Puzzle and tactical boards use low-chroma neutral checkerboard trays with silhouette-distinct pieces, frame-break reactive HUD crests where thematic, shape-separated utility gears and 3-state consumable tool badges (`Free` / stock count / `+` top-up) | visual-language 22
 
 @ cross-cutting/no-overlap.md | No overlap, no clipping | always, for any screen. Overlap shows up at the extremes, so each check is run there.
 v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
@@ -286,6 +287,7 @@ l Pressing a disabled, locked or unaffordable control responds with a crisp hori
 l Reward claims, purchases and contextual popovers connect origin to destination visually (flying tokens to wallet or unfolding from trigger edge, 250–450 ms, tuning start) | tactile-ui-feel 13
 l Every screen expresses a declared world-grounded tactile interaction signature rather than feeling like a generic static web form | tactile-ui-feel 14
 l Hero cards and collectible tiles separate artwork into multi-plane fake-3D parallax layers (recessed backdrop + foil, beveled frame, unclipped frame-break subject with live offset shadow, floating title and stat badges) driven by hover tilt (±10°–16°, tuning start) and drag velocity (±14°–22°, tuning start), flat under reduced motion | tactile-ui-feel 15
+l Board swaps hand off with zero dead pause into match clears and gravity cascades, power-ups show crisp inward anticipation before impact, and multi-hit obstacles telegraph remaining layers diegetically on the piece rather than via numeric HP bars | tactile-ui-feel 16
 
 @ cross-cutting/screen-budget.md | Screen budget, sizing balance and aspect-ratio proportion | always, for every UI screen in both prototype and ship profiles.
 v Every screen declares one Hero and an explicit 100% area budget (Hero, Primary Action, Supporting Chrome, Breathing Room) before layout begins | screen-budget-proportion 1

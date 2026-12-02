@@ -10,6 +10,7 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 - §4 Keep meta screen-edge effects readable and non-obstructive
 - §5 Deliver a 10-second play-first FTUE using spotlight signifiers, never text walls
 - §6 Cap active combat HUD cognitive load to <= 4 simultaneous urgent reads
+- §7 Teach new mechanics via a two-beat in-board spotlight and surgical cell cutout
 
 ## §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
 
@@ -86,3 +87,16 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 **Wrong → Right:** Packing 9 separate live telemetry widgets (FPS, DPS graph, 6-row buff log, mini quest tracker, chat box, 12-slot bag, XP %, HP, timer) onto a live combat screen → 3–4 calm, glanceable clusters during action with detailed breakdowns behind Pause/Tab.
 
 **Source:** https://www.uichallenges.design/guides/game-ui-design ; https://www.nngroup.com/articles/short-term-memory-and-web-usability/
+
+## §7 Teach new mechanics via a two-beat in-board spotlight and surgical cell cutout
+
+**Rule:** Whenever introducing a new obstacle, enemy or counter-play mechanic mid-progression, deliver it in **two brief in-board beats** rather than a multi-paragraph modal: (1) a dimmed-screen center reveal (`~75%` scrim, tuning start) spotlighting the single new element with an arched title and a **one-sentence callout card** highlighting only the mechanic noun and action verb in a bold accent colour; followed immediately by (2) a **surgical cutout mask** isolating only the `3–5` playable tiles (tuning start) plus any reactive character portrait, guided by an animated pointer hand with the concise 1–2 line caution card placed in the non-overlapping half of the board.
+
+**Why:** Players skip explanatory modals and forget rules they only read; pairing a 2-second visual reveal with a forced, zero-clutter live move cements active threats (such as blockers that destroy or trap power-ups) through muscle memory in one turn.
+
+**Check:** Trigger every mid-game mechanic unlock: Beat 1 fits on one scannable line with bold keyword emphasis, Beat 2 unmasks only the active move and reactive portrait, the hint card never overlaps the highlighted tiles, and executing the move dismisses the overlay seamlessly (`[look]`).
+
+**Wrong → Right:** Popping up a 4-bullet `"New Obstacle Rules!"` text dialog with an `"OK"` button before returning to an unhighlighted board → dimmed center reveal (`"Hit LASER 3 times with Power-Ups!"`) followed by a surgical 5-tile cutout + pointing hand that lets the player fire their first counter-move immediately.
+
+**Source:** https://www.theexperimentation.group/our-work/field-notes ; https://www.nngroup.com/articles/onboarding-tutorials/
+

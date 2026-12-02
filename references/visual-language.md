@@ -28,6 +28,7 @@ Much of this area is shipped-game convention with little written source; those r
 - §19 Decide the style once, as numbers, before the second screen
 - §20 Commit to one geometric shape grammar across every screen, not default rounded web boxes
 - §21 Encode core stats by distinct shape+colour, show live advantage with directional glow, and desaturate unowned items
+- §22 Ground playfields on low-chroma checkerboard trays, separate tools from utility by shape, and use 3-state consumable badges
 
 ## §1 Derive the UI from the game world
 **Rule:** Before building, write one sentence naming the UI's fictional substance (for example "carved wood with gilt metal trim") and take the UI's materials, shapes and palette from the game's art.
@@ -177,4 +178,12 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** View cards, active play zones and collection grids in greyscale and deuteranopia simulation: primary stats remain distinguishable by shape, the winning side reads immediately without extra banners, and owned vs unowned grid entries separate cleanly by value alone.
 **Wrong → Right:** Two identical round pills for Cost and Power, a `"WINNING!"` text sticker cluttering every lane, and bright full-colour locked cards stamped with `"LOCKED"` banners → blue circle Cost vs orange hexagon Power, winning lane border glowing bright gold toward the leader, and unowned cards recessed into dark monochrome silhouettes.
 **Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+
+## §22 Ground playfields on low-chroma checkerboard trays, separate tools from utility by shape, and use 3-state consumable badges
+**Rule:** Keep dense puzzle or tactical board backgrounds in **two subtle low-saturation checkerboard values** so high-chroma pieces pop cleanly, giving every interactive piece family a **distinct geometric silhouette** (round fruit, pentagonal crest, vertical book, flared flask) that survives greyscale and red-green colour-vision collapse; crown compact top HUD wells with overlapping header tabs and a **frame-break reactive character crest** where personality matters; and separate **gameplay tool buttons** from **utility controls** by both shape and colour while encoding consumable tool states with three actionable micro-badges — a full-width **`Free`** ribbon, a corner stock **count** pill, or a bright **`+` top-up** pill when empty (never leaving empty boosters looking broken or disabled).
+**Why:** Low-chroma neutral boards eliminate figure-ground fatigue, silhouette-distinct pieces stay 100% playable under deuteranopia, shape-separated utility gears prevent accidental pause taps in the thumb zone, and 3-state badges turn empty boosters into clear next actions.
+**Check:** Inspect the playfield under greyscale and deuteranopia simulation and check the bottom action tray: every piece family stays distinct by outline alone, board background never competes with pieces, tools differ from utility controls in shape and colour, and empty boosters display an active `+` top-up badge (`[look]`).
+**Wrong → Right:** Four identically shaped coloured gems on a busy dark gradient beside five identical grey square buttons where empty boosters are dimmed out → low-chroma lilac checkerboard tray, four silhouette-distinct pieces, four glossy square-rounded green boosters (`Free` / red `8` / green `+`) paired with one circular purple utility gear.
+**Source:** https://www.artstation.com/artwork/6L01Vn ; https://www.theexperimentation.group/our-work/field-notes
+
 

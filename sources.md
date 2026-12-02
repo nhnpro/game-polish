@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across 34 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across 34 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -163,8 +163,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across
 - https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
 - https://www.gamedeveloper.com/design/user-interface-design-in-video-games
 - https://www.gameuidatabase.com
-- https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
-- https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
+- https://www.theexperimentation.group/our-work/field-notes
+- https://naavik.co/digest/why-good-job-games-skipped-hybridcasual/
+- https://www.artstation.com/artwork/6L01Vn
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
 - https://partner.steamgames.com/doc/steamdeck/recommendations
 
@@ -206,6 +207,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across
 - https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
 - https://www.nngroup.com/articles/onboarding-tutorials/
 - https://www.nngroup.com/articles/short-term-memory-and-web-usability/
+- https://www.theexperimentation.group/our-work/field-notes
 
 ## HUD (`references/hud.md`)
 
@@ -471,6 +473,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across
 - https://www.arcellasound.com/post/the-psychology-of-ui-ux-sound-design-architecting-feedback-in-aaa-games
 - https://medium.com/@josephquick/persona-5-royal-a-masterclass-in-ux-ace6a4da5dda
 - https://www.tiffanysmart.com/work/marvel-snap
+- https://www.theexperimentation.group/our-work/field-notes
+- https://www.artstation.com/artwork/6L01Vn
 
 ## Touch and responsive layout (`references/touch-responsive.md`)
 
@@ -548,6 +552,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across
 - https://blog.makko.ai/game-art-bible-template/
 - https://www.tiffanysmart.com/work/marvel-snap
 - https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+- https://www.artstation.com/artwork/6L01Vn
+- https://www.theexperimentation.group/our-work/field-notes
 
 ## Visual QA & Perceptual Verification Protocol (`references/visual-qa-protocol.md`)
 

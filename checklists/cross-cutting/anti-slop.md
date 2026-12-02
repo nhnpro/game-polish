@@ -30,3 +30,4 @@ Use when: always, last. This is the check for the recognisable marks of machine-
 - [ ] [look] Screens use real game art where imagery is needed rather than abstract shapes drawn in code. (slop-tells §25)
 - [ ] [look] Avatars, primary CTAs, corner action bars and badges share one declared geometric silhouette grammar (such as chamfered hexagons or beveled frames) rather than default rounded web boxes. (visual-language §20)
 - [ ] [look] Recurring core stats pair distinct silhouettes with distinct colours, live spatial advantage glows on the leading side without extra banners, and unowned grid items desaturate into dark silhouettes. (visual-language §21)
+- [ ] [look] Puzzle and tactical boards use low-chroma neutral checkerboard trays with silhouette-distinct pieces, frame-break reactive HUD crests where thematic, shape-separated utility gears and 3-state consumable tool badges (`Free` / stock count / `+` top-up). (visual-language §22)

@@ -22,6 +22,7 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 - §13 Bridge origin and destination visually for spatial continuity
 - §14 Build around one signature world-grounded interaction per screen, never a sterile web form
 - §15 Separate hero cards into multi-plane fake-3D parallax layers with frame-break depth and foil sheen
+- §16 Keep board swaps zero-lag into cascades and encode multi-hit obstacle durability diegetically
 
 ## §1 Drive interactive UI with spring physics rather than stiff linear curves
 **Rule:** Use damped springs for touchable, draggable, selectable and snapping UI elements—reasoning in two parameters: **response** (`0.15–0.32 s`, tuning start) and **damping ratio** (`0.72–0.88` for playful tactile rebound on buttons/cards/modals, `0.95–1.0` critically damped for crisp sheets/drawers/tabs, tuning start)—so mid-flight interruptions stay continuous and inherit gesture velocity.
@@ -127,4 +128,12 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 **Check:** Hover, tilt and drag hero cards across lanes or inspect views: background shifts opposite the tilt, the frame-break subject shifts forward with a live cast shadow, specular/foil sheen tracks the angle smoothly, stat numbers stay unclipped on the topmost plane, and reduced motion disables 3D tilt cleanly.
 **Wrong → Right:** A flat rectangular card sprite that rotates rigidly by 4° as one image → a 5-plane depth stack where the cosmic backdrop recedes, the hero breaks past the beveled border with a live drop shadow, holographic foil shifts across the tilt, and velocity banking keeps parallax alive during drag-and-drop.
 **Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.youtube.com/watch?v=Zt98JSmptp8
+
+## §16 Keep board swaps zero-lag into cascades and encode multi-hit obstacle durability diegetically
+**Rule:** On high-touch puzzle and tactical boards, eliminate dead pauses between input confirmation, match resolution and gravity cascade refill — hand off directly from swap to clear to fall with snappy, readable micro-anticipation on power-ups (inward energy pull before detonation, brief impact haze) rather than merely cranking global animation speed; and communicate multi-hit blocker durability **diegetically on the piece itself** (such as physical bulbs remaining in a vault case, cracked glass tiers, or unlatched gates) instead of stamping tiny numeric HP bars across every tile.
+**Why:** Even a 120 ms dead pause between swap and refill makes a board feel sticky and sluggish, whereas blindly accelerating everything erases impact weight; diegetic multi-layer piece states let players read remaining hits in peripheral vision without visual noise.
+**Check:** Execute rapid consecutive swaps, power-up chains and multi-layer blocker hits: cascades begin on the resolution frame with zero sticky hesitation, power-ups show crisp inward anticipation + impact clarity, and every multi-hit obstacle telegraphs its exact remaining layers physically (`[look]`).
+**Wrong → Right:** A stiff swap that waits 250 ms before pieces disappear, drops tiles linearly, and stamps `"3/4"` health bars onto every crate → zero-lag switch-to-cascade handoff, inward-charging power-up bursts, and vault cases whose 4 physical bulbs extinguish one by one on impact.
+**Source:** https://www.theexperimentation.group/our-work/field-notes ; https://www.artstation.com/artwork/6L01Vn
+
 

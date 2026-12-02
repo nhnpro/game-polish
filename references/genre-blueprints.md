@@ -49,15 +49,15 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 
 ## §4 Casual Puzzle / Match-3 Blueprint
 
-**Rule:** Structure Puzzle & Match-3 games around a **centered square or near-square Hero board (`55–68%` viewport area, tuning start)** framed by a high-contrast chunky top Goal & Moves counter (`<= 15%`) and a compact bottom Booster tray (`<= 12%`) with large, unmistakable tap targets; keep the Meta Home screen focused on **1 central world-renovation or level-map Hero + 1 oversized `PLAY` CTA** (`launch -> play = 1` tap from hub) and clear red-dot counts on claimable chests/events.
+**Rule:** Structure Puzzle & Match-3 games around a **centered square or near-square Hero board (`55–68%` viewport area, tuning start)** on a low-chroma neutral checkerboard tray framed by a **3-cluster top HUD (`<= 15%`)** (recessed Moves & Goals wells with overlapping header tabs + an optional frame-break reactive character shield) and a thumb-zone **bottom Booster tray (`<= 12%`)** separating glossy square-rounded gameplay tools (`Free` / stock count / `+` top-up badges) from a distinct circular utility gear; keep the Meta Home screen focused on **passive auto-rewarded scene/poster progression** (so ignoring manual decoration never leaves the hub center stagnant) + **1 oversized `PLAY` CTA** (`launch -> play = 1` tap) and integrate high-frequency daily events directly into core level progress.
 
-**Why:** Casual puzzle players play one-handed in 2-minute sessions; oversized moves/goals read instantly at thumb glance, and zero-friction 1-tap level entry drives session flow.
+**Why:** Casual puzzle players play one-handed in 2-minute sessions; oversized moves/goals read instantly at thumb glance, passive visual progression keeps the lobby Hero alive without chore friction, and active counter-play blockers paired with zero-lag cascades sustain long-term retention.
 
-**Check:** Verify board occupies `55–68%` cleanly with intact square tile aspect ratios (`<= 2%` distortion), moves/goals sit top-center with tabular digits, and boosters never crowd tile edges (`[value]`).
+**Check:** Verify board occupies `55–68%` cleanly with intact square tile aspect ratios (`<= 2%` distortion) and silhouette-distinct pieces, moves/goals sit top-center with tabular digits, boosters display clear 3-state badges without crowding tile edges, and hub progression advances cleanly without dead center space (`[value]`).
 
-**Wrong → Right:** Shrinking a Match-3 board to 35% of the screen beneath giant promotional headers and cramped booster icons → dominant centered board Hero with chunky top goals/moves and generous thumb-zone boosters.
+**Wrong → Right:** Shrinking a Match-3 board to 35% beneath promotional banners, forcing tedious manual room-tapping to advance the lobby, and greying out empty boosters → dominant centered neutral-checkerboard Hero, overlapping Moves/Goals + reactive portrait crest, 3-state `Free`/`count`/`+` boosters, and passive auto-rewarded heist/scene progression.
 
-**Source:** https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design ; https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
+**Source:** https://www.theexperimentation.group/our-work/field-notes ; https://naavik.co/digest/why-good-job-games-skipped-hybridcasual/ ; https://www.artstation.com/artwork/6L01Vn
 
 ## §5 Live-Ops Storefront, Season Pass & Progression Track Blueprint
 

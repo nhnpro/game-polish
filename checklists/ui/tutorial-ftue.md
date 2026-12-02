@@ -13,3 +13,4 @@ Also run: any-screen, popup-dialog.
 - [ ] [value] Hint text has a plate or scrim over gameplay. (typography-numbers §17)
 - [ ] [value] Prompts show the glyph for the active input device and current bindings. (focus-navigation §22)
 - [ ] [value] The first-use empty state explains the feature and offers the first action. (states §10)
+- [ ] [look] Mid-game mechanic unlocks teach in two in-board beats: a dimmed (~75% scrim, tuning start) single-line reveal with bold keyword accent followed by a surgical 3–5 cell cutout (tuning start) with animated pointer hand and non-overlapping caution card. (hud-planes-cognition §7)

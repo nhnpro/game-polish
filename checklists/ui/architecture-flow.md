@@ -16,3 +16,4 @@ Use when: always when creating a game UI/UX from scratch or adding new screens a
 - [ ] [look] Meta screen-edge status effects stay within the outer 10–15% perimeter (tuning start), leaving central sightlines clear and offering a reduced-motion toggle. (hud-planes-cognition §4)
 - [ ] [look] Fresh-profile onboarding puts the player into an interactive core action within 10 seconds using spotlight/gesture signifiers instead of upfront text walls. (hud-planes-cognition §5)
 - [ ] [value] Active combat HUD limits simultaneous high-urgency clusters to <= 4 (tuning start), moving detailed breakdowns to pause or toggle views. (hud-planes-cognition §6)
+- [ ] [look] Mid-game mechanic unlocks teach in two in-board beats: a dimmed (~75% scrim, tuning start) single-line reveal with bold keyword accent followed by a surgical 3–5 cell cutout (tuning start) with animated pointer hand and non-overlapping caution card. (hud-planes-cognition §7)
