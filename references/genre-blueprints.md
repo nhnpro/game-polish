@@ -10,6 +10,7 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 - §4 Casual Puzzle / Match-3 Blueprint
 - §5 Live-Ops Storefront, Season Pass & Progression Track Blueprint
 - §6 PC & Console 10-Foot Action / Shooter Blueprint
+- §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
 
 ## §1 Action Roguelite / Survivor Blueprint
 
@@ -82,3 +83,16 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 **Wrong → Right:** Shipping a tiny `12 px` mouse-only inventory screen and edge-hugging HUD straight to console/handheld → 5% safe margin, `>= 28 px` 1080p typography, reticle-adjacent cues, radial wheel and instant bumper/D-pad flow.
 
 **Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101 ; https://partner.steamgames.com/doc/steamdeck/recommendations
+
+## §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
+
+**Rule:** Structure landscape mobile arena brawlers around a **centered 3D Hero Lobby (`45–60%` unobstructed character stage, tuning start)** orbited cleanly by compact left/right navigation rails, an active Mode Selector pill and an oversized bottom-right tilted **`PLAY`** CTA (`launch -> play = 1` tap); during live 2–3 minute matches, keep corner chrome ultra-minimal (`<= 12%`) by placing **Name + HP + segmented ammo + carrier badge + diegetic Super foot-ring** directly on characters in world space, controlled via a **floating left move stick** and a **right-thumb curved frequency arc** (`Attack` tap-auto/drag-aim/center-cancel → `Super` → `Gadget`/`Hypercharge`); and gate advanced build slots progressively across character levels (displaying locked future slots with unlock levels on the hero sheet rather than cluttering early combat HUD).
+
+**Why:** Landscape two-thumb play puts both lower corners directly under thumbs and leaves the center arena wide open; world-space character telemetry eliminates corner-glancing, and progressive mastery slots keep Hour-1 onboarding effortless while sustaining multi-year depth.
+
+**Check:** Verify lobby Hero stays centered with orbiting edge controls and 1-tap `PLAY`, live combat keeps `>= 85%` unobstructed arena with world-anchored HP/ammo/foot-ring telegraphs, right-thumb ability arc fits natural reach without overlapping safe edges, and locked mastery slots show clear unlock levels on the character screen (`[value]`).
+
+**Wrong → Right:** Crowding a landscape brawler lobby with 12 overlapping popups, hiding ammo in the top-left corner and dumping 5 active ability buttons on a Level-1 newcomer → uncluttered 3D Hero center stage + tilted `PLAY`, world-space HP/3-pip ammo/Super foot-ring, dual-mode aim stick with center-cancel, and progressively unlocked mastery slots.
+
+**Source:** https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars ; https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://medium.com/@matt.sullivan28/a-brief-look-brawl-stars-ux-ui-562f6225b7e3
+

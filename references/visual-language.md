@@ -29,6 +29,7 @@ Much of this area is shipped-game convention with little written source; those r
 - §20 Commit to one geometric shape grammar across every screen, not default rounded web boxes
 - §21 Encode core stats by distinct shape+colour, show live advantage with directional glow, and desaturate unowned items
 - §22 Ground playfields on low-chroma checkerboard trays, separate tools from utility by shape, and use 3-state consumable badges
+- §23 Show inline `+Delta` upgrade previews with a `TRY` sandbox, magazine-grid mode tiles, and horizontal landscape passes
 
 ## §1 Derive the UI from the game world
 **Rule:** Before building, write one sentence naming the UI's fictional substance (for example "carved wood with gilt metal trim") and take the UI's materials, shapes and palette from the game's art.
@@ -185,5 +186,13 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Inspect the playfield under greyscale and deuteranopia simulation and check the bottom action tray: every piece family stays distinct by outline alone, board background never competes with pieces, tools differ from utility controls in shape and colour, and empty boosters display an active `+` top-up badge (`[look]`).
 **Wrong → Right:** Four identically shaped coloured gems on a busy dark gradient beside five identical grey square buttons where empty boosters are dimmed out → low-chroma lilac checkerboard tray, four silhouette-distinct pieces, four glossy square-rounded green boosters (`Free` / red `8` / green `+`) paired with one circular purple utility gear.
 **Source:** https://www.artstation.com/artwork/6L01Vn ; https://www.theexperimentation.group/our-work/field-notes
+
+## §23 Show inline `+Delta` upgrade previews with a `TRY` sandbox, magazine-grid mode tiles, and horizontal landscape passes
+**Rule:** On character and gear upgrade screens, display exact **inline green `+Delta` stat gains** (such as `HEALTH 6240 +480 ⬆`) directly beside current values *before* the player taps `UPGRADE`, paired with a live **`TRY`** sandbox button next to `SELECT` so players can test-drive characters or skins before spending currency; organize multi-mode event selectors as an **asymmetric magazine grid** (full-height featured mode tiles beside 2-row colour-coded compact mode cards topped with dark rotation countdown strips and `(i)` rule icons); and on landscape Season Passes, pin a **left Season Hero card** beside a **horizontal dual-track timeline** (Premium top row, numbered milestone spine with current-tier pointer in the center, Free bottom row).
+**Why:** Inline deltas eliminate blind upgrade anxiety, `TRY` buttons boost conversion through hands-on feel, asymmetric colour-coded mode grids communicate rotation urgency and hierarchy faster than text lists, and horizontal dual-track passes match wide landscape ergonomics naturally.
+**Check:** Inspect character upgrade, mode selector and landscape pass screens: upgrade gains preview inline before spending, a test-drive option sits cleanly beside select, mode tiles differentiate featured vs. secondary events by both scale and colour with visible timers, and landscape passes scroll smoothly along one horizontal axis (`[look]`).
+**Wrong → Right:** A blind `"Upgrade Lv 4 -> 5"` button with hidden stat numbers, a plain text list of 6 game modes and a cramped vertical pass on a landscape phone → inline green `+480` stat previews + `TRY` CTA, asymmetric colour-coded mode grid with countdown strips, and a horizontal dual-track pass pinned beside the Season Hero.
+**Source:** https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+
 
 

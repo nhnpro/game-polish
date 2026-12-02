@@ -1,13 +1,13 @@
-# game-polish (v5.2)
+# game-polish (v5.3)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
 UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
-art bibles, reusable component kits and genre blueprints; Stage A
+art bibles, reusable component kits and 7 genre blueprints; Stage A
 monochrome greyboxing, 100% screen-area budgets and 4-band aspect-ratio
 geometry gates; Stage B layered game-art craft, multi-plane fake-3D card
-parallax, tactile puzzle/board physics and perceptual/CVD QA.
+parallax, tactile puzzle/brawler controls and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
@@ -24,11 +24,11 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
   Gate; **Stage B:** Game-Art Assets & Tactile Pass → Non-Regression Diff,
   Perceptual Visual QA & Honest Report), three profiles (`greybox`,
   `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **48 deduplicated pass/fail checklists (753 items)**
+- `checklists/` — **48 deduplicated pass/fail checklists (757 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns.
-- `references/` — **34 topic files (645 rules)** with compact tables of
+- `references/` — **34 topic files (649 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-ui-architecture`, `hud-planes-cognition`,
   `art-bible-assets`, and `genre-blueprints`).

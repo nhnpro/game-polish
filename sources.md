@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across 34 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across 34 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -168,6 +168,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across
 - https://www.artstation.com/artwork/6L01Vn
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
 - https://partner.steamgames.com/doc/steamdeck/recommendations
+- https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+- https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
+- https://medium.com/@matt.sullivan28/a-brief-look-brawl-stars-ux-ui-562f6225b7e3
 
 ## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
 
@@ -208,6 +211,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across
 - https://www.nngroup.com/articles/onboarding-tutorials/
 - https://www.nngroup.com/articles/short-term-memory-and-web-usability/
 - https://www.theexperimentation.group/our-work/field-notes
+- https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+- https://pixune.com/blog/best-examples-mobile-game-ui-design/
 
 ## HUD (`references/hud.md`)
 
@@ -475,6 +480,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across
 - https://www.tiffanysmart.com/work/marvel-snap
 - https://www.theexperimentation.group/our-work/field-notes
 - https://www.artstation.com/artwork/6L01Vn
+- https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
+- https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
 
 ## Touch and responsive layout (`references/touch-responsive.md`)
 
@@ -554,6 +561,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 225 unique URLs across
 - https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
 - https://www.artstation.com/artwork/6L01Vn
 - https://www.theexperimentation.group/our-work/field-notes
+- https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
+- https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
 
 ## Visual QA & Perceptual Verification Protocol (`references/visual-qa-protocol.md`)
 

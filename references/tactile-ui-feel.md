@@ -23,6 +23,7 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 - §14 Build around one signature world-grounded interaction per screen, never a sterile web form
 - §15 Separate hero cards into multi-plane fake-3D parallax layers with frame-break depth and foil sheen
 - §16 Keep board swaps zero-lag into cascades and encode multi-hit obstacle durability diegetically
+- §17 Pair dual-mode touch aiming (tap auto-aim / drag preview / center cancel) with multi-tap escalating reward reveals
 
 ## §1 Drive interactive UI with spring physics rather than stiff linear curves
 **Rule:** Use damped springs for touchable, draggable, selectable and snapping UI elements—reasoning in two parameters: **response** (`0.15–0.32 s`, tuning start) and **damping ratio** (`0.72–0.88` for playful tactile rebound on buttons/cards/modals, `0.95–1.0` critically damped for crisp sheets/drawers/tabs, tuning start)—so mid-flight interruptions stay continuous and inherit gesture velocity.
@@ -135,5 +136,13 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 **Check:** Execute rapid consecutive swaps, power-up chains and multi-layer blocker hits: cascades begin on the resolution frame with zero sticky hesitation, power-ups show crisp inward anticipation + impact clarity, and every multi-hit obstacle telegraphs its exact remaining layers physically (`[look]`).
 **Wrong → Right:** A stiff swap that waits 250 ms before pieces disappear, drops tiles linearly, and stamps `"3/4"` health bars onto every crate → zero-lag switch-to-cascade handoff, inward-charging power-up bursts, and vault cases whose 4 physical bulbs extinguish one by one on impact.
 **Source:** https://www.theexperimentation.group/our-work/field-notes ; https://www.artstation.com/artwork/6L01Vn
+
+## §17 Pair dual-mode touch aiming (tap auto-aim / drag preview / center cancel) with multi-tap escalating reward reveals
+**Rule:** On landscape touch action controls, pair a **floating left movement stick** (anchoring dynamically at touch-down) with a **right-thumb curved ability arc** ordered by frequency × consequence (`Primary Attack` largest at thumb rest → `Super` glowing upper-left → `Gadget`/`Hypercharge` along the outer arc), supporting **three seamless aiming states on one control**: quick **tap** fires instant auto-aim for low-friction accessibility, **hold-and-drag** projects a live world-space trajectory cone/arc for mastery, and **dragging back to stick center** highlights red and cancels with zero wasted ammo; on milestone/daily reward openings, use brief **multi-tap escalation reveals** (`3–4` tactile taps, tuning start) with squash-stretch impact, rising pitch and live colour-tier flashes while keeping fast tap-through for veterans.
+**Why:** Dual-mode aiming delivers "easy to learn, hard to master" in a single thumb gesture while center-cancel eliminates accidental misfires; tactile multi-tap reveals turn routine daily rewards into joyful anticipation without locking out direct progression.
+**Check:** Test tap, drag-aim, and drag-center-cancel on attack and super sticks (confirming zero ammo spent on cancel) and open a reward drop (confirming escalating squash/tier feedback + smooth fast-tap completion and reduced-motion safety) (`[look]`).
+**Wrong → Right:** A rigid fixed joystick with separate Auto-Aim and Aim buttons that misfire on release, paired with a silent static `"You got +50 Gold"` toast → floating move stick, one Attack stick supporting tap auto-aim / drag cone preview / red center-cancel, and a snappy 4-tap escalating reward reveal.
+**Source:** https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+
 
 

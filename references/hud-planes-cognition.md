@@ -11,6 +11,7 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 - §5 Deliver a 10-second play-first FTUE using spotlight signifiers, never text walls
 - §6 Cap active combat HUD cognitive load to <= 4 simultaneous urgent reads
 - §7 Teach new mechanics via a two-beat in-board spotlight and surgical cell cutout
+- §8 Anchor combat HP, segmented ammo, carrier count and ultimate readiness directly to characters in world space
 
 ## §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
 
@@ -99,4 +100,17 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 **Wrong → Right:** Popping up a 4-bullet `"New Obstacle Rules!"` text dialog with an `"OK"` button before returning to an unhighlighted board → dimmed center reveal (`"Hit LASER 3 times with Power-Ups!"`) followed by a surgical 5-tile cutout + pointing hand that lets the player fire their first counter-move immediately.
 
 **Source:** https://www.theexperimentation.group/our-work/field-notes ; https://www.nngroup.com/articles/onboarding-tutorials/
+
+## §8 Anchor combat HP, segmented ammo, carrier count and ultimate readiness directly to characters in world space
+
+**Rule:** In top-down or isometric real-time arena combat, eliminate corner-glancing by stacking the player's highest-frequency reads directly on the character in world space: a compact overhead plate (**Name** colour-coded by team → **Numeric HP + HP bar** → **segmented ammo pips** directly underneath + **objective carrier counter** right below), paired with a **diegetic ground ring around the character's feet** that telegraphs ultimate/super readiness (such as a glowing pulsing yellow ring) and powered-up state (flaming aura) to both the player and opponents, plus brief high-contrast **non-verbal emote bubbles** for quick social communication without chat-log clutter.
+
+**Why:** In fast 2–3 minute mobile arena fights, glancing to a corner HUD bar costs reaction frames and breaks spatial awareness; keeping HP, ammo, objective count and ultimate readiness inside the foveal action zone lets players track every combatant at once.
+
+**Check:** Observe live multi-unit combat in normal vision and colour-vision deficiency simulation: self vs. ally vs. enemy plates read cleanly, segmented ammo refills visibly under HP, ultimate readiness is unmistakable via the foot-ring pattern/glow, and carried objective counts never collide with corner HUD (`[look]`).
+
+**Wrong → Right:** Putting player HP in the top-left corner, ammo in the bottom-right, gem counts in a top scoreboard and hiding enemy ultimate readiness → tight overhead Name + HP + 3-pip ammo + carrier badge paired with a glowing ground ring around any character holding a ready Super.
+
+**Source:** https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars ; https://pixune.com/blog/best-examples-mobile-game-ui-design/
+
 

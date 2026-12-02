@@ -218,4 +218,5 @@ l Meta screen-edge status effects stay within the outer 10–15% perimeter (tuni
 l Fresh-profile onboarding puts the player into an interactive core action within 10 seconds using spotlight/gesture signifiers instead of upfront text walls | hud-planes-cognition 5
 v Active combat HUD limits simultaneous high-urgency clusters to <= 4 (tuning start), moving detailed breakdowns to pause or toggle views | hud-planes-cognition 6
 l Mid-game mechanic unlocks teach in two in-board beats: a dimmed (~75% scrim, tuning start) single-line reveal with bold keyword accent followed by a surgical 3–5 cell cutout (tuning start) with animated pointer hand and non-overlapping caution card | hud-planes-cognition 7
+l Top-down and arena combat stacks Name, numeric HP, segmented ammo and carrier count directly above characters with a diegetic foot-ring telegraphing ultimate readiness and compact non-verbal emote bubbles | hud-planes-cognition 8
 
