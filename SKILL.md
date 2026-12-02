@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.1"
+  version: "7.2"
 ---
 
 # game-polish
@@ -112,12 +112,13 @@ containers** (bleed painted environments & characters edge-to-edge behind
 floating chrome with BMS 70/30 areas of rest and `<= 2` portrait lower
 control layers), author or generate cohesive **real painted art** for
 characters, bosses, cards and equipment (never primitive vector clipart),
-apply subtle surface patina, two-temperature lighting, sculpted filigree/
-riveted frames, frame-breaking silhouettes, arced physical card hands,
-spring depress, pooled particles and audio (game-art-craft §1–§11;
-art-bible-assets §4–§7; visual-language §20–§24; tactile-ui-feel §15–§18).
-**Non-Regression Invariant:** art and fonts may never break Stage A geometry
-or size ceilings.
+apply subtle surface patina, two-temperature lighting, intact sculpted
+rims (zero forced border-clipped shapes or blended tab corners), quiet
+receding secondary chrome behind one focal point with real Z-depth,
+arced physical card hands, spring depress, pooled particles and audio
+(game-art-craft §1–§12; art-bible-assets §4–§7; visual-language §20–§24;
+tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may
+never break Stage A geometry or size ceilings.
 
 #### 7. Final Regression, Perceptual Visual QA & Honest Report
 Re-run `check_static.py --profile <prototype|ship>`, `check_contrast.py`,
@@ -178,7 +179,7 @@ All paths live under `checklists/` and end in `.md`. Use
 15. **Real painted game art, never primitive vector clipart or emoji.** Cohesive painted characters, scenes, cards and icons sharing one Style Anchor. (icons §1–§3; art-bible-assets §4, §7; game-art-craft §3, §10)
 16. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
 17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D parallax, zero-lag puzzle cascades, dual-stick brawler & camera-cut tabs, kinetic counters, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15–§18)
-18. **Full-bleed world craft, balanced Home & zero AI web-box slop.** Kill boxed Hero containers, BMS 70/30 rest space, `<= 2` portrait bottom control layers (zero stat dumps or duplicate nav rows), patina, sculpted chrome & fanned cards. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§11)
+18. **Full-bleed world craft, true Z-depth, single focus & natural sculpted forms.** Kill boxed Hero containers, forced clipped borders and blended tab corners; keep `<= 2` portrait lower layers, quiet secondary borders, creative diegetic framing & fanned cards. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§12)
 
 ## About the numbers
 

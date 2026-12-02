@@ -15,6 +15,7 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 - §9 Full-body armory paper-doll and illuminated collection framing
 - §10 Unified style anchor and cross-asset cohesion pass
 - §11 Home-screen vertical balance and bottom-stack discipline
+- §12 Natural sculpted geometry, true Z-depth, single focus and diegetic creativity
 
 ## §1 Full-bleed living world canvas (kill the boxed Hero)
 
@@ -167,4 +168,19 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 **Wrong → Right:** Seven stacked lower layers (act banner + large heading + subtitle + 4 RPG stat chips + full-width Play CTA + duplicate Armory/Grimoire button row + bottom dock) burying the Hero's lower half → compact top bar + upper chapter crest, 65–70% unobstructed full-body Hero, one focused sculpted Play CTA (with a single short enemy/floor caption), and one bottom dock.
 
 **Source:** Game Developer (*6 Game UI You Should Study — Restrained Framing*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; ArtStation (*BMS & 70/30 Balance in Concept Design*): https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design
+
+---
+
+## §12 Natural sculpted geometry, true Z-depth, single focus and diegetic creativity
+
+**Rule:** Never force non-rectangular button shapes by clipping borders or shadows with raw polygon masks, never mix conflicting corner shapes (square tabs inside rounded bars) on navigation rails, mute `>= 80%` (tuning start) of secondary chrome borders so bright luminance concentrates on **one unmistakable focal point per screen**, separate planes with real atmospheric Z-depth (foreground vignette, volumetric rim glow, deep cast shadows), and break generic mobile-app templates with genre-native diegetic forms (hanging pennants, curved armory arcs, bookmark tabs, circular wax-seal End-Turn coins).
+
+**Why:** Chopped-off polygon borders look visibly broken and "forced", square boxes poking out of rounded tab bars read as layout bugs, and outlining every secondary element in the same bright gold flattens depth so every screen looks identically AI-generated. Real studio game UI uses intact sculpted vector/9-slice frames, quiet receding secondary chrome, deep atmospheric planes, and inventive world-native silhouettes.
+
+**Check:** Inspect every primary CTA, tab bar, and screen composition: confirm zero broken or clipped borders on shaped buttons, zero square-vs-rounded collisions inside tab rows, `<= 1` bright focal contrast anchor per screen while secondary edges recede quietly, visible foreground/midground/background depth separation, and genre-native framing instead of a generic web navbar + rounded-box stack.
+
+**Wrong → Right:** A polygon-clipped yellow rectangle button with missing side borders above a square active tab sticking out of a rounded bar and identical bright gold borders on every panel → an intact sculpted gold crest button with continuous metallic rim and drop-shadow, a seamless carved-stone dock with a warm glowing hearth-light active indicator, muted dark-iron secondary edges, hanging heraldic quest pennant, curved armory sockets, and a circular hammered-gold End-Turn medallion.
+
+**Source:** Game Developer (*6 Game UI You Should Study*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; ArtStation (*Design Principles in Concept Art and Design — Silhouette & Focus*): https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design; Pixune (*Atmospheric Perspective & Visual Hierarchy*): https://pixune.com/blog/principles-of-game-art-design/
+
 
