@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "6.0"
+  version: "7.0"
 ---
 
 # game-polish
@@ -12,9 +12,10 @@ metadata:
 The full craft workflow a principal game UI/UX director and UI artist apply
 in order: **Stage 0 system architecture, flow graph & art bible** (when
 creating from scratch); **Stage A monochrome greybox, 100% space budgets &
-multi-screen geometry**; **Stage B reusable component kit, layered game art,
-tactile springs & perceptual/CVD QA**. Engine-agnostic rules valid in any
-engine or language; `examples/` are web pages only because anyone can open them.
+multi-screen geometry**; **Stage B real painted game art, full-bleed world
+framing, sculpted diegetic chrome, tactile springs & perceptual/CVD QA**.
+Engine-agnostic rules valid in any engine or language; `examples/` are web
+pages only because anyone can open them.
 
 ## Choose a profile (or fast-path)
 
@@ -52,14 +53,15 @@ Enforce `launch -> corePlay <= 2` taps, `0` unreachable/dead-end screens,
 `maxSimultaneousBlocking == 1`, confirm guards on destructive edges,
 unidirectional state-store binding, pooled burst UI and clean red-dot rules.
 
-#### 0B. 4-Plane HUD Allocation, 60-30-10 Art Bible & Component Kit
+#### 0B. 4-Plane HUD Allocation, 60-30-10 Art Bible & Style Anchor
 Assign every gameplay cue to its optimal Fagerholt & Lorentzon plane
 (**Diegetic / Spatial / Meta / Non-Diegetic**) and foveal vs. peripheral
 vision zone (`<= 4` active combat clusters; 10-second play-first FTUE;
 world-anchored brawler & chunked hero-shooter HUD patterns)
-(hud-planes-cognition §1–§9). Lock the **60-30-10 palette**, **shape
-grammar**, **3-role typography** (Display / Body / Tabular Numeric) and
-**8-part Reusable Component Kit** in `art-handoff.json` (art-bible-assets §1–§3).
+(hud-planes-cognition §1–§9). Lock the **60-30-10 palette**, **unified Style
+Anchor** (medium, two-temperature light, patina), **shape grammar**,
+**3-role typography** and **8-part Component Kit** in `art-handoff.json`
+(art-bible-assets §1–§3; game-art-craft §10).
 
 ### Stage A — UX, 100% Space Budget & Greybox Skeleton (Monochrome Only)
 
@@ -102,15 +104,17 @@ Run deterministic gates and `checklists/ui/greybox-gate.md`:
 Require `0` overlaps, `0` spills/clips, `0` off-screen controls and `≤ 1 px`
 input-switch shift across every viewport. **Loop Step 4 ↔ 5 until 100% PASS.**
 
-### Stage B — Game Art Skinning, Component Kit, Feel & Final Audit
+### Stage B — Painted Game Art, Sculpted Framing, Feel & Final Audit
 
-#### 6. Component Kit Skinning, Game-Art Assets & Tactile Pass
-Export engine tokens (`scripts/export_tokens.py`), skin the 8-part Component
-Kit and Stage A slots with layered game icons (2–3 px dark contour +
-material gradients), ornamental 9-slice frames, colour-coded game cards
-(zero SaaS pill soup), 5-plane fake-3D card parallax, unified shape motifs,
-spring depress/rebound, gliding tabs, kinetic counters, pooled particles,
-hit-stop and audio (art-bible-assets §4–§7; visual-language §20–§24;
+#### 6. Painted Game Art, Full-Bleed Composition & Tactile Pass
+Export engine tokens (`scripts/export_tokens.py`), **kill boxed web Hero
+containers** (bleed painted environments & characters edge-to-edge behind
+floating chrome with BMS 70/30 areas of rest), author or generate cohesive
+**real painted art** for characters, bosses, cards and equipment (never
+primitive vector clipart), apply subtle surface patina, two-temperature
+lighting, sculpted filigree/riveted frames, frame-breaking silhouettes,
+arced physical card hands, spring depress, pooled particles and audio
+(game-art-craft §1–§10; art-bible-assets §4–§7; visual-language §20–§24;
 tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may
 never break Stage A geometry or size ceilings.
 
@@ -156,7 +160,7 @@ All paths live under `checklists/` and end in `.md`. Use
 
 ## Non-negotiables
 
-1. **Architect multi-screen IA, HUD planes & Component Kit before Screen #1.** Map core loop to screens (`launch -> play <= 2`), pass `check_flow_graph.py`, assign 4 HUD planes (`<= 4` urgent clusters), lock 60-30-10 palette + 8-part Component Kit. (game-ui-architecture §1–§8; hud-planes-cognition §1–§9; art-bible-assets §1–§3; genre-blueprints §1–§7)
+1. **Architect multi-screen IA, HUD planes & Component Kit before Screen #1.** Map core loop to screens (`launch -> play <= 2`), pass `check_flow_graph.py`, assign 4 HUD planes (`<= 4` urgent clusters), lock 60-30-10 palette + Style Anchor + 8-part Component Kit. (game-ui-architecture §1–§8; hud-planes-cognition §1–§9; art-bible-assets §1–§3; genre-blueprints §1–§7)
 2. **Greybox & Geometry Gate before art.** Triage empty screen, budget 100%, pass monochrome multi-screen + stress gate before skinning; never regress Stage A geometry in Stage B. (greybox-workflow §1–§5, §8, §10)
 3. **Budget all 100% around one Hero across 4 `W/H` bands.** Archetype splits, 3 tiers, Fitts CTAs, wide caps (`CTA ≤ 440 px`) & side-orbit HUDs, 3-up game cards with locked X/Y rails & colour-coded headers, 20–35% menu breathing room. (screen-budget-proportion §1–§5, §7, §8, §13–§16)
 4. **Auto-responsive across every screen size.** 4-stage compaction, landscape side rails, portrait bottom sheets, tablet 2-pane, verified across 6 viewports. (adaptive-responsive §1, §2, §5, §12)
@@ -170,10 +174,10 @@ All paths live under `checklists/` and end in `.md`. Use
 12. **One primary action per screen**; destructive actions require confirm or undo. (hierarchy-actions §1, §5)
 13. **The player never feels stuck.** Answers within 100 ms; waits show progress; busy buttons ignore repeats; bursts pool objects. (responsiveness §1–§5, §13)
 14. **Every gameplay event has layered feedback sized to importance.** (game-feel §2, §6)
-15. **Icons are drawn, multi-layer game art, one family, no emoji.** (icons §1–§3; art-bible-assets §4, §7)
+15. **Real painted game art, never primitive vector clipart or emoji.** Cohesive painted characters, scenes, cards and icons sharing one Style Anchor. (icons §1–§3; art-bible-assets §4, §7; game-art-craft §3, §10)
 16. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
 17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D parallax, zero-lag puzzle cascades, dual-stick brawler & camera-cut tabs, kinetic counters, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15–§18)
-18. **It fits the device & looks like this game.** Safe areas, touch targets, thumb zones, unified shape grammar & atomic shards, dual shape+colour stats, curved rosters & directional glows. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24)
+18. **Full-bleed world craft, sculpted chrome & zero AI web-box slop.** Kill boxed Hero containers, BMS 70/30 rest space, curated surface patina, two-temperature light, sculpted filigree/wax seals, fanned cards and unified shape grammar. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§9)
 
 ## About the numbers
 

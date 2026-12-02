@@ -1,13 +1,14 @@
-# game-polish (v6.0)
+# game-polish (v7.0)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
 UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
-art bibles, reusable component kits and 7 genre blueprints; Stage A
-monochrome greyboxing, 100% screen-area budgets and 4-band aspect-ratio
-geometry gates; Stage B layered game-art craft, multi-plane fake-3D card
-parallax, tactile puzzle/brawler/hero-shooter controls and perceptual/CVD QA.
+art bibles, unified Style Anchors, reusable component kits and 7 genre
+blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and
+4-band aspect-ratio geometry gates; Stage B real painted game art,
+full-bleed world framing, sculpted diegetic chrome, multi-plane fake-3D
+cards, tactile puzzle/brawler/hero-shooter controls and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
@@ -19,20 +20,21 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
 
 - `SKILL.md` — the **Three-Stage From-Scratch Pipeline** (**Stage 0:**
   Core Loop → Screen Flow Graph, 4-Plane HUD & 60-30-10 Art Bible /
-  Component Kit; **Stage A:** Triage → 100% Space Budget → Monochrome
-  Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout → Geometry
-  Gate; **Stage B:** Game-Art Assets & Tactile Pass → Non-Regression Diff,
+  Style Anchor / Component Kit; **Stage A:** Triage → 100% Space Budget →
+  Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout →
+  Geometry Gate; **Stage B:** Real Painted Game Art, Full-Bleed World
+  Composition, Sculpted Chrome & Tactile Pass → Non-Regression Diff,
   Perceptual Visual QA & Honest Report), three profiles (`greybox`,
   `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (762 items)**
+- `checklists/` — **49 deduplicated pass/fail checklists (772 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **34 topic files (652 rules)** with compact tables of
+- `references/` — **35 topic files (662 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
-  (including `game-ui-architecture`, `hud-planes-cognition`,
-  `art-bible-assets`, and `genre-blueprints`).
+  (including `game-art-craft`, `game-ui-architecture`,
+  `hud-planes-cognition`, `art-bible-assets`, and `genre-blueprints`).
 - `schemas/` — canonical machine-checkable JSON Schemas:
   - `schemas/screen_flow.schema.json` (Stage 0 Navigation Graph, Z-layer
     stack `L0–L6`, modal queue policy & 4-plane HUD allocation)

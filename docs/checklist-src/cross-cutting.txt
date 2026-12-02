@@ -340,6 +340,17 @@ l Recurring core stats pair distinct silhouettes with distinct colours, live spa
 l Puzzle and tactical boards use low-chroma neutral checkerboard trays with silhouette-distinct pieces, frame-break reactive HUD crests where thematic, shape-separated utility gears and 3-state consumable tool badges (`Free` / stock count / `+` top-up) | visual-language 22
 l Upgrade screens show inline `+Delta` stat previews beside a `TRY` sandbox CTA, multi-mode selectors use asymmetric colour-coded magazine grids with rotation timers, and landscape Season Passes pin a left Hero card beside a horizontal dual-track timeline | visual-language 23
 l One reusable atomic shape motif (~10° shard, tuning start) unifies panels and badges, large rosters (>= 18 heroes, convention) curve along a screen edge keeping >= 65% of the 3D stage open, and featured store art breaks cleanly above slanted card borders | visual-language 24
+l Home hubs, Hero stages and Battle arenas bleed painted world art edge-to-edge behind floating chrome rather than trapping the Hero inside a bordered rounded-rectangle web box | game-art-craft 1
+l Screens apply Big-Medium-Small detail hierarchy (~60–70% calm resting space, ~20–30% medium framing, ~10% high-contrast focal detail, tuning start) rather than uniform borders and texture density everywhere | game-art-craft 2
+l Characters, bosses, environments, card illustrations and hero equipment use real painted or illustrated game art rather than primitive geometric vector clipart | game-art-craft 3
+l Metal, stone, wood, leather and parchment UI surfaces carry subtle curated patina or micro-texture (~4–12% opacity, tuning start) to eliminate sterile flat digital fills while preserving >= 4.5:1 text contrast | game-art-craft 4
+l Scenes and UI panels use two-temperature lighting (warm focal key vs. cool ambient shadow), crisp rim separation and grounded cast contact shadows beneath characters, cards and modals | game-art-craft 5
+l Major chrome, headers and badges use sculpted genre-authentic framing (filigree corners, rivets, notched shields, heraldic ribbons, wax seals) while keeping interior text wells clean and uncluttered | game-art-craft 6
+l Focal silhouettes break rectangular boundaries deliberately (Hero overlapping arches, active dock crest rising above rim, stat medallions straddling card corners) without obscuring text or overlapping hit targets | game-art-craft 7
+l Playable battle cards render as physical fanned objects (±6°–14° arc, tuning start) with top-left readable cost medallions, painted illustration windows (>= 45–55% card height, tuning start), distinct type frames and separated text wells | game-art-craft 8
+l Hero Equipment floats ornate metallic gear sockets directly beside a full-body in-world character (no boxed Hero), and Inventory frames painted item portraits in sculpted rarity bezels with dark silhouettes for unowned items | game-art-craft 9
+l Every backdrop, character portrait, card illustration, equipment icon and UI frame follows one written Style Anchor (medium, lighting angle, colour temperature and vignette) verified in a multi-screen cohesion sheet | game-art-craft 10
+
 
 
 
