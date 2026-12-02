@@ -273,6 +273,31 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertIn("checklists/cross-cutting/art-bible-kit.md", paths)
         self.assertTrue(len(data["stage0Commands"]) >= 3)
 
+    def test_v51_cli_aliases_and_wide_summary(self):
+        init_cli = os.path.join(ROOT, "scripts", "init_game_ui.py")
+        d = tempfile.mkdtemp()
+        r_init = subprocess.run(
+            [sys.executable, init_cli, "--title", "Alias Quest", "--genre", "card-battler", "--style", "sci-fi-glass", "--out", d],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_init.returncode, 0, r_init.stderr)
+        with open(os.path.join(d, "greybox.html"), encoding="utf-8") as fh:
+            gb = fh.read()
+        self.assertIn("Alias Quest", gb)
+        self.assertIn("wide-summary", gb)
+
+        r_alias = subprocess.run(
+            [sys.executable, ROUTER, "--profile", "ship", "--from-scratch", "--cases", "hub,cards,modal,deck,onboarding", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_alias.returncode, 0, r_alias.stderr)
+        data = json.loads(r_alias.stdout)
+        self.assertEqual(data["unknownCases"], [])
+        paths = [c["path"] for c in data["checklists"]]
+        self.assertIn("checklists/components/panel-card.md", paths)
+        self.assertIn("checklists/ui/popup-dialog.md", paths)
+        self.assertIn("checklists/ui/tutorial-ftue.md", paths)
+
 
 if __name__ == "__main__":
     unittest.main()

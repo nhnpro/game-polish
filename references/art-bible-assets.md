@@ -7,8 +7,8 @@ Practical rules for building a game's visual identity from zero — 60-30-10 val
 - §1 Lock a 60-30-10 surface, value and saturation budget before picking accent colours
 - §2 Pair a 3-role game typography matrix (Display, Body, Tabular Numeric)
 - §3 Build and verify the 8-part Reusable Component Kit before assembling Screen #1
-- §4 Craft multi-layer illustrated game icons and emblems, never flat 1 px wireframes
-- §5 Frame major panels with ornamental 9-slice silhouettes and subtle surface texture
+- §4 Craft multi-layer illustrated game icons, emblems and hero portraits, never flat wireframes
+- §5 Frame major panels with ornamental 9-slice silhouettes, subtle texture and Hero Stage atmosphere
 - §6 Layer restrained procedural UI shaders and micro-VFX on signature beats
 - §7 Enforce strict asset-pipeline hygiene on generated or commissioned UI sprites
 
@@ -48,27 +48,27 @@ Practical rules for building a game's visual identity from zero — 60-30-10 val
 
 **Source:** https://uipeeps.com/resources/game-ui-style-guide-template ; https://blog.makko.ai/2d-game-ui-kit-checklist/
 
-## §4 Craft multi-layer illustrated game icons and emblems, never flat 1 px wireframes
+## §4 Craft multi-layer illustrated game icons, emblems and hero portraits, never flat wireframes
 
-**Rule:** Draw gameplay-facing icons (currencies, weapons, skills, chests, badges, status emblems) as **layered game art** — a crisp dark outer silhouette contour (`2–3 px`, tuning start), subtle inner highlight stroke, 2–3 stop material gradient fill, directional specular glint matching the scene light, and grounded drop shadow — reserving minimal monochrome glyphs strictly for low-tier utility controls (close cross, gear, volume, back arrow).
+**Rule:** Draw gameplay-facing icons and hero portraits (currencies, weapons, skills, chests, champion silhouettes, status emblems) as **layered game art** — a crisp dark outer silhouette contour (`2–3 px`, tuning start), subtle inner highlight stroke, 2–3 stop material/metallic gradient fill, directional **rim-light and specular glint** matching the single scene light, and a grounded cast shadow — reserving minimal monochrome glyphs strictly for low-tier utility controls (close cross, gear, volume, back arrow).
 
-**Why:** Thin 1 px monochrome vector outlines feel clinical and invisible against rich game art; bold outlined, shaded emblems read instantly at 24–48 px on mobile screens and immediately signal "real game".
+**Why:** Thin 1 px monochrome vector outlines or unshaded geometric cutouts feel clinical and flat; bold outlined, rim-lit emblems and portraits read instantly at 24–48 px on mobile screens and give the Hero Stage unmistakable game craft.
 
-**Check:** Compare gameplay item/skill/currency icons against utility icons across Lobby, HUD and Cards: gameplay emblems have strong silhouettes, multi-tone depth and crisp dark contours (`[look]`).
+**Check:** Compare gameplay item/skill/currency icons and hero portraits against utility icons across Lobby, HUD and Cards: focal game art shows multi-tone shading, crisp dark contours and consistent rim lighting (`[look]`).
 
-**Wrong → Right:** Using thin grey stroke-only wireframe icons inside shiny skill cards and currency pills → chunky multi-colour illustrated emblems with dark outer strokes and top-left highlights.
+**Wrong → Right:** Using thin grey stroke-only wireframe icons or flat single-colour geometric silhouettes inside hero cards → chunky multi-colour illustrated emblems and rim-lit metallic portraits with dark outer strokes and top-left highlights.
 
 **Source:** https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System ; https://blog.makko.ai/2d-game-ui-kit-checklist/
 
-## §5 Frame major panels with ornamental 9-slice silhouettes and subtle surface texture
+## §5 Frame major panels with ornamental 9-slice silhouettes, subtle texture and Hero Stage atmosphere
 
-**Rule:** Give primary containers, dialogs and banners tactile world presence through **9-slice framing** — intentional corner chamfers or brackets, a crisp inner top rim, a darker hue-tinted bottom bevel lip, and subtle low-contrast surface texture (such as paper grain, brushed alloy or comic halftone dots at `<= 15%` opacity, tuning start) — keeping fixed slice margins wide enough to protect corners from stretching across aspect ratios.
+**Rule:** Give primary containers, dialogs and banners tactile world presence through **9-slice framing** — intentional corner chamfers or brackets, a crisp inner top rim, a darker hue-tinted bottom bevel lip, and subtle low-contrast surface texture (such as paper grain, brushed alloy or comic halftone dots at `<= 15%` opacity, tuning start) — while backing the **Hero Stage** with layered atmospheric depth (soft radial key-light halo behind the focal subject, restrained edge vignette, and low-contrast environmental framing) and keeping fixed slice margins wide enough to protect corners from stretching across aspect ratios.
 
-**Why:** Plain single-colour boxes with `1 px` borders immediately betray a hastily coded app prototype; subtle texture and proper 9-slice corner craft ground every menu inside the game's physical world without hurting text contrast.
+**Why:** Plain single-colour boxes with `1 px` borders and void-empty hero backdrops immediately betray a hastily coded app prototype; subtle texture, radial spotlight depth and proper 9-slice corner craft ground every menu inside the game's physical world without hurting text contrast.
 
-**Check:** Resize panels from narrow portrait (`320 px`) to desktop (`1440 px`): corners stay razor-sharp with zero distortion, textures stay subordinate to text legibility, and every panel shares one light angle (`[look]`).
+**Check:** Resize panels from narrow portrait (`320 px`) to desktop (`1440 px`): corners stay razor-sharp with zero distortion, the Hero Stage separates the focal subject with atmospheric depth, textures stay subordinate to text legibility, and every panel shares one light angle (`[look]`).
 
-**Wrong → Right:** Flat `#1e293b` rectangles with `1 px` grey strokes stretched across every screen → chamfered 9-slice alloy frames with top rim highlight, recessed inner wells and subtle comic halftone depth.
+**Wrong → Right:** Flat `#1e293b` rectangles with `1 px` grey strokes over an empty solid backdrop → chamfered 9-slice alloy frames with top rim highlight, subtle halftone depth, and a soft radial spotlight framing the Hero Stage.
 
 **Source:** https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html ; https://www.tiffanysmart.com/work/marvel-snap
 

@@ -72,6 +72,49 @@ CASE_MAP = {
 }
 
 
+CASE_ALIASES = {
+    "from-scratch": "scratch",
+    "ia": "architecture",
+    "flow": "architecture",
+    "wireflow": "architecture",
+    "art": "art-bible",
+    "tokens": "art-bible",
+    "huds": "hud",
+    "menus": "menu",
+    "modals": "popup",
+    "modal": "popup",
+    "dialogs": "popup",
+    "toasts": "toast",
+    "shops": "shop",
+    "store": "shop",
+    "storefront": "shop",
+    "inventories": "inventory",
+    "lists": "inventory",
+    "list": "inventory",
+    "deck": "inventory",
+    "collection": "inventory",
+    "lobbies": "lobby",
+    "hub": "lobby",
+    "rewards": "reward",
+    "results": "result",
+    "tutorials": "tutorial",
+    "ftue": "tutorial",
+    "onboarding": "tutorial",
+    "empty": "loading",
+    "error": "loading",
+    "errors": "loading",
+    "buttons": "button",
+    "cards": "card",
+    "panel": "card",
+    "panels": "card",
+    "combat": "melee",
+    "abilities": "ability",
+    "skills": "ability",
+    "pickups": "pickup",
+    "purchases": "purchase",
+}
+
+
 def route(profile, cases, audio=False, console=False, from_scratch=False, root=ROOT):
     selected = []
 
@@ -100,8 +143,9 @@ def route(profile, cases, audio=False, console=False, from_scratch=False, root=R
         key = raw.strip().lower()
         if not key:
             continue
+        key = CASE_ALIASES.get(key, key)
         if key not in CASE_MAP:
-            unknown.append(key)
+            unknown.append(raw.strip().lower())
             continue
         for rel in CASE_MAP[key]:
             if profile == "greybox" and rel.startswith("moments/"):

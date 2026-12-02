@@ -430,9 +430,19 @@ def build_greybox_html(name, genre_key, flow):
   .hero p {{ margin: 0; font-size: 12px; color: var(--muted); max-width: 46ch; }}
 
   .side-panel {{
-    min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   }}
+  .wide-summary {{
+    display: none; width: 100%; max-width: 420px; gap: 8px;
+    padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  }}
+  .wide-summary-hd {{ display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; min-width: 0; }}
+  .wide-summary-hd span {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .wide-metrics {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }}
+  .wide-metric {{ padding: 6px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; min-width: 0; }}
+  .wide-metric .k {{ display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .wide-metric .v {{ display: block; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
   .cta {{
     width: 100%; max-width: 420px; height: 52px; font-size: 15px; font-weight: 800;
     background: #e6e6e6; color: #121212; border: 2px solid #ffffff;
@@ -483,9 +493,10 @@ def build_greybox_html(name, genre_key, flow):
     .nav-btn:not(.active) .lbl {{ display: none; }}
     .pill.tier2 {{ display: none; }}
   }}
-  /* Wide Landscape (1.25-1.9 & 21:9): 62/38 split */
+  /* Wide Landscape (1.25-1.9 & 21:9): 62/38 split + Tier-2 desktop telemetry slot */
   @media (min-width: 900px) and (min-height: 520px) {{
     main.stage {{ grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr; }}
+    .wide-summary {{ display: grid; }}
   }}
   /* Short Mobile Landscape (844x390): Left thumb rail + 62/38 split */
   @media (max-height: 460px) and (min-width: 600px) {{
@@ -517,6 +528,13 @@ def build_greybox_html(name, genre_key, flow):
       <p>Stage A monochrome greybox · Genre: {genre_key} · Verified Screen Stack &amp; 4-band layout</p>
     </section>
     <aside class="side-panel">
+      <div class="wide-summary" aria-label="Active Season Summary">
+        <div class="wide-summary-hd"><span>Season 01 · Ready</span><span class="num">Tier 2</span></div>
+        <div class="wide-metrics">
+          <div class="wide-metric"><span class="k">Rank</span><span class="v num">IV · 68%</span></div>
+          <div class="wide-metric"><span class="k">Daily Goal</span><span class="v num">2 / 3</span></div>
+        </div>
+      </div>
       <button class="cta" id="btn-play" type="button">{g['playLabel']}</button>
       <div class="sub-row">
         <button id="btn-claim" type="button">Claim +100</button>
@@ -687,7 +705,7 @@ def scaffold(name, genre, style, platform, out_dir, export_engine=None):
 
 def main():
     ap = argparse.ArgumentParser(description="Bootstrap a complete Stage 0 + Stage A game UI/UX starter kit")
-    ap.add_argument("--name", required=True, help="Game title (e.g. 'Starforge Tactics')")
+    ap.add_argument("--name", "--title", dest="name", required=True, help="Game title (e.g. 'Starforge Tactics')")
     ap.add_argument("--genre", choices=sorted(GENRES.keys()), default="card-battler")
     ap.add_argument("--style", choices=sorted(STYLES.keys()), default="sci-fi-glass")
     ap.add_argument("--platform", choices=("mobile-portrait", "mobile-landscape", "pc-console", "cross-platform"), default="mobile-portrait")
