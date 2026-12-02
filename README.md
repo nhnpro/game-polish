@@ -16,6 +16,26 @@ schemas, a **from-scratch project scaffolder**, and drop-in native
 Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
 **Unreal Engine 5**.
 
+## Showcase
+
+### 4-Screen Medieval Portrait RPG Card Battle (`v7.2` · `100/100` Ship Gate)
+
+Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow graph → `Stage A` monochrome greybox → `Stage B` painted game art, sculpted diegetic chrome, seamless carved stone rail & perceptual QA):
+
+![Ironcrown Oath 4-screen showcase: Home Keep, Hero Armory, Grimoire, and Battle HUD](docs/images/showcase-4screens.jpg)
+
+### From Greybox & Generic AI Clipart to Handcrafted Game Art
+
+Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and **before (`v6.0` boxed AI web-app layout)** against **`v7.2` game-art-craft** (full-bleed painted worlds, hanging heraldic pennant dropdown, single focal point per screen, intact sculpted rims, curved armory arc, and circular hammered-gold End-Turn coin):
+
+![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to v7.2 painted game art](docs/images/pipeline-progression.jpg)
+
+### Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
+
+Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy spread, and Machado color-vision deficiency simulation (`lumaSpread=133.0`, `squintContrast=76.0`, `cvdRetention=1.06`):
+
+![Automated 5-panel perceptual QA contact sheet: Original, 8px Squint, Greyscale, Deuteranopia, and Tritanopia](docs/images/perceptual-qa-sheet.jpg)
+
 ## What is in it
 
 - `SKILL.md` — the **Three-Stage From-Scratch Pipeline** (**Stage 0:**
