@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.0"
+  version: "7.1"
 ---
 
 # game-polish
@@ -109,14 +109,15 @@ input-switch shift across every viewport. **Loop Step 4 ↔ 5 until 100% PASS.**
 #### 6. Painted Game Art, Full-Bleed Composition & Tactile Pass
 Export engine tokens (`scripts/export_tokens.py`), **kill boxed web Hero
 containers** (bleed painted environments & characters edge-to-edge behind
-floating chrome with BMS 70/30 areas of rest), author or generate cohesive
-**real painted art** for characters, bosses, cards and equipment (never
-primitive vector clipart), apply subtle surface patina, two-temperature
-lighting, sculpted filigree/riveted frames, frame-breaking silhouettes,
-arced physical card hands, spring depress, pooled particles and audio
-(game-art-craft §1–§10; art-bible-assets §4–§7; visual-language §20–§24;
-tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may
-never break Stage A geometry or size ceilings.
+floating chrome with BMS 70/30 areas of rest and `<= 2` portrait lower
+control layers), author or generate cohesive **real painted art** for
+characters, bosses, cards and equipment (never primitive vector clipart),
+apply subtle surface patina, two-temperature lighting, sculpted filigree/
+riveted frames, frame-breaking silhouettes, arced physical card hands,
+spring depress, pooled particles and audio (game-art-craft §1–§11;
+art-bible-assets §4–§7; visual-language §20–§24; tactile-ui-feel §15–§18).
+**Non-Regression Invariant:** art and fonts may never break Stage A geometry
+or size ceilings.
 
 #### 7. Final Regression, Perceptual Visual QA & Honest Report
 Re-run `check_static.py --profile <prototype|ship>`, `check_contrast.py`,
@@ -177,7 +178,7 @@ All paths live under `checklists/` and end in `.md`. Use
 15. **Real painted game art, never primitive vector clipart or emoji.** Cohesive painted characters, scenes, cards and icons sharing one Style Anchor. (icons §1–§3; art-bible-assets §4, §7; game-art-craft §3, §10)
 16. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
 17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D parallax, zero-lag puzzle cascades, dual-stick brawler & camera-cut tabs, kinetic counters, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15–§18)
-18. **Full-bleed world craft, sculpted chrome & zero AI web-box slop.** Kill boxed Hero containers, BMS 70/30 rest space, curated surface patina, two-temperature light, sculpted filigree/wax seals, fanned cards and unified shape grammar. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§9)
+18. **Full-bleed world craft, balanced Home & zero AI web-box slop.** Kill boxed Hero containers, BMS 70/30 rest space, `<= 2` portrait bottom control layers (zero stat dumps or duplicate nav rows), patina, sculpted chrome & fanned cards. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§11)
 
 ## About the numbers
 

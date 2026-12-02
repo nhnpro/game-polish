@@ -1,4 +1,4 @@
-# game-polish (v7.0)
+# game-polish (v7.1)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
@@ -26,12 +26,12 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
   Composition, Sculpted Chrome & Tactile Pass → Non-Regression Diff,
   Perceptual Visual QA & Honest Report), three profiles (`greybox`,
   `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (772 items)**
+- `checklists/` — **49 deduplicated pass/fail checklists (773 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **35 topic files (662 rules)** with compact tables of
+- `references/` — **35 topic files (663 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-art-craft`, `game-ui-architecture`,
   `hud-planes-cognition`, `art-bible-assets`, and `genre-blueprints`).

@@ -505,7 +505,7 @@ def build_greybox_html(name, genre_key, flow):
     width: 100%; max-width: 420px; height: 52px; font-size: 15px; font-weight: 800;
     background: #e6e6e6; color: #121212; border: 2px solid #ffffff;
   }}
-  .sub-row {{ display: flex; gap: 8px; width: 100%; max-width: 420px; min-width: 0; }}
+  .sub-row {{ display: none; gap: 8px; width: 100%; max-width: 420px; min-width: 0; }}
   .sub-row button {{ flex: 1; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 
   /* Secondary Views (Deck/Gear, Shop, Tasks, Live Play) */
@@ -555,6 +555,7 @@ def build_greybox_html(name, genre_key, flow):
   @media (min-width: 900px) and (min-height: 520px) {{
     main.stage {{ grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr; }}
     .wide-summary {{ display: grid; }}
+    .sub-row {{ display: flex; }}
   }}
   /* Short Mobile Landscape (844x390): Left thumb rail + 62/38 split */
   @media (max-height: 460px) and (min-width: 600px) {{

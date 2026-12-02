@@ -14,6 +14,7 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 - §8 Physical card-hand craft (arced fanning, top-left mana and full art windows)
 - §9 Full-body armory paper-doll and illuminated collection framing
 - §10 Unified style anchor and cross-asset cohesion pass
+- §11 Home-screen vertical balance and bottom-stack discipline
 
 ## §1 Full-bleed living world canvas (kill the boxed Hero)
 
@@ -152,3 +153,18 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 **Wrong → Right:** A realistic painted backdrop paired with flat cartoon vector icons and bright neon web buttons → every backdrop, hero portrait, card artwork, equipment icon, and iron/brass UI frame sharing the same painterly dark-medieval brushwork, warm amber torchlight key, cool indigo shadow fill, and aged patina.
 
 **Source:** Pixune (*Cohesive Art Style & Emotional Tone*): https://pixune.com/blog/principles-of-game-art-design/; Innovecs (*Unified Style Guide & Review Pass*): https://www.innovecsgames.com/blog/character-concept-for-your-game/
+
+---
+
+## §11 Home-screen vertical balance and bottom-stack discipline
+
+**Rule:** On portrait Home screens, stack at most **2 interactive control layers** in the lower thumb zone (one focused Primary Play CTA plus one Bottom Navigation Dock—never insert a third redundant row of secondary navigation buttons between them), limit lower Hero copy to **1–2 concise lines** (keeping RPG stat dumps on Hero/Inventory screens), and anchor chapter/mode crests cleanly in the upper zone so `>= 60–70%` (tuning start) of the full-bleed Hero breathes unobstructed.
+
+**Why:** Piling a banner, title, subtitle, stat pill strip, wall-to-wall Play CTA, duplicate shortcut buttons, and a 4-tab bottom dock into the bottom 45% of a portrait phone crushes the Hero artwork, creates a heavy bottom-anchored "AI dashboard" silhouette, and forces players to parse redundant routes. Balancing top chapter framing against one focused Play CTA lets the painted character own the screen.
+
+**Check:** Inspect the portrait Home render (`390×844`): count interactive control rows below the Hero (`<= 2`: Primary CTA + Dock), verify zero buttons duplicate destinations already in the bottom dock, confirm no multi-stat RPG breakdown sits on the Home stage, and verify vertical mass is balanced between the upper header/chapter anchor and lower Play CTA.
+
+**Wrong → Right:** Seven stacked lower layers (act banner + large heading + subtitle + 4 RPG stat chips + full-width Play CTA + duplicate Armory/Grimoire button row + bottom dock) burying the Hero's lower half → compact top bar + upper chapter crest, 65–70% unobstructed full-body Hero, one focused sculpted Play CTA (with a single short enemy/floor caption), and one bottom dock.
+
+**Source:** Game Developer (*6 Game UI You Should Study — Restrained Framing*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; ArtStation (*BMS & 70/30 Balance in Concept Design*): https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design
+
