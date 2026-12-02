@@ -74,15 +74,15 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 
 ## §6 PC & Console 10-Foot Action / Shooter Blueprint
 
-**Rule:** Structure PC, Console and Handheld-PC (`1280×800` Steam Deck to `4K` living-room TV) games around a **5% TV overscan safe margin**, **reticle-adjacent spatial cues** (ammo arc, hit marker, directional damage indicator) for foveal combat reads, a **radial quick-wheel** for multi-item selection via analog stick, and **100% controller-native navigation** (bumper/shoulder tab switching, thick high-contrast focus frames, `>= 28 px` at `1080p` readable text, and live dynamic Xbox/PlayStation/Keyboard glyph swapping).
+**Rule:** Structure PC, Console and Handheld-PC (`1280×800` Steam Deck to `4K` living-room TV) shooters around a **5% TV overscan safe margin**, **`>= 85–90%` unobstructed combat sightline** (tuning start) with **chunked bottom-center HP/shield bars**, **keycap-paired ability cooldown wipes + corner Ultimate charge meter**, **reticle-adjacent spatial cues** (ammo arc, hit marker, directional damage indicator), a **radial ping/quick-wheel** for instant selection, an **optional persistent compact ally alive/critical-HP strip** in team modes, and **100% controller-native navigation** (bumper/shoulder tab switching, thick high-contrast focus frames, `>= 28 px` at `1080p` readable text, and live dynamic Xbox/PlayStation/Keyboard glyph swapping).
 
-**Why:** Couch viewing distances (2–3 m) and gamepad navigation punish mouse-centric small menus, tiny corner text and linear lists of 12 weapons.
+**Why:** Couch viewing distances (2–3 m) and high-speed team firefights punish mouse-centric small menus, heavy dark HUD boxes and hidden teammate vitals.
 
-**Check:** Navigate every screen using keyboard/controller only with zero mouse touches, verify 5% safe-zone insets, test live input-glyph switching, and verify radial/bumper ergonomics (`[value]`).
+**Check:** Navigate every screen using keyboard/controller only with zero mouse touches, verify 5% safe-zone insets and `>= 85%` open combat sightline, verify chunked HP + radial ping wheel + optional ally status strip, test live input-glyph switching, and verify bumper/D-pad ergonomics (`[value]`).
 
-**Wrong → Right:** Shipping a tiny `12 px` mouse-only inventory screen and edge-hugging HUD straight to console/handheld → 5% safe margin, `>= 28 px` 1080p typography, reticle-adjacent cues, radial wheel and instant bumper/D-pad flow.
+**Wrong → Right:** Shipping a tiny `12 px` mouse-only inventory screen, heavy opaque HUD boxes and teammate health hidden only behind `Tab` → 5% safe margin, `>= 28 px` 1080p typography, chunked bottom-center HP, reticle-adjacent cues, radial ping wheel, optional corner ally strip and instant glyph switching.
 
-**Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101 ; https://partner.steamgames.com/doc/steamdeck/recommendations
+**Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101 ; https://partner.steamgames.com/doc/steamdeck/recommendations ; https://interfaceingame.com/games/marvel-rivals/
 
 ## §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
 

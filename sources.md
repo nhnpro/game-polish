@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across 34 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 233 unique URLs across 34 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -168,6 +168,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across
 - https://www.artstation.com/artwork/6L01Vn
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
 - https://partner.steamgames.com/doc/steamdeck/recommendations
+- https://interfaceingame.com/games/marvel-rivals/
 - https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
 - https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
 - https://medium.com/@matt.sullivan28/a-brief-look-brawl-stars-ux-ui-562f6225b7e3
@@ -213,6 +214,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across
 - https://www.theexperimentation.group/our-work/field-notes
 - https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
 - https://pixune.com/blog/best-examples-mobile-game-ui-design/
+- https://interfaceingame.com/games/marvel-rivals/
+- https://esportsinsider.com/marvel-rivals-vs-overwatch-2
 
 ## HUD (`references/hud.md`)
 
@@ -482,6 +485,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across
 - https://www.artstation.com/artwork/6L01Vn
 - https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
 - https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+- https://interfaceingame.com/games/marvel-rivals/
+- https://www.youtube.com/watch?v=X8ypdty6dW0
 
 ## Touch and responsive layout (`references/touch-responsive.md`)
 
@@ -563,6 +568,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 229 unique URLs across
 - https://www.theexperimentation.group/our-work/field-notes
 - https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
 - https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+- https://interfaceingame.com/games/marvel-rivals/
+- https://www.reddit.com/r/gamedev/comments/1havqyq/how_good_does_marvel_rivals_look_ive_made_some/
 
 ## Visual QA & Perceptual Verification Protocol (`references/visual-qa-protocol.md`)
 

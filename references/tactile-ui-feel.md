@@ -24,6 +24,7 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 - §15 Separate hero cards into multi-plane fake-3D parallax layers with frame-break depth and foil sheen
 - §16 Keep board swaps zero-lag into cascades and encode multi-hit obstacle durability diegetically
 - §17 Pair dual-mode touch aiming (tap auto-aim / drag preview / center cancel) with multi-tap escalating reward reveals
+- §18 Choreograph hub transitions over live 3D stages while restraining high-luminance flash frames
 
 ## §1 Drive interactive UI with spring physics rather than stiff linear curves
 **Rule:** Use damped springs for touchable, draggable, selectable and snapping UI elements—reasoning in two parameters: **response** (`0.15–0.32 s`, tuning start) and **damping ratio** (`0.72–0.88` for playful tactile rebound on buttons/cards/modals, `0.95–1.0` critically damped for crisp sheets/drawers/tabs, tuning start)—so mid-flight interruptions stay continuous and inherit gesture velocity.
@@ -143,6 +144,14 @@ For timing ceilings and interruption rules see motion-feedback; for audio cues s
 **Check:** Test tap, drag-aim, and drag-center-cancel on attack and super sticks (confirming zero ammo spent on cancel) and open a reward drop (confirming escalating squash/tier feedback + smooth fast-tap completion and reduced-motion safety) (`[look]`).
 **Wrong → Right:** A rigid fixed joystick with separate Auto-Aim and Aim buttons that misfire on release, paired with a silent static `"You got +50 Gold"` toast → floating move stick, one Attack stick supporting tap auto-aim / drag cone preview / red center-cancel, and a snappy 4-tap escalating reward reveal.
 **Source:** https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+
+## §18 Choreograph hub transitions over live 3D stages while restraining high-luminance flash frames
+**Rule:** On PC, console and high-spec mobile lobbies, connect top-level hub tabs (`Home → Play → Heroes → Season → Store`) via **smooth camera transitions across a shared live 3D hero/world stage** (staying fast, `250–400 ms`, tuning start, and never blocking input) rather than cutting through flat black loading screens; at the same time, **strictly reserve bright full-screen flash wipes** (high-luminance yellow/white bursts) for rare milestone beats (`Match Found`, `Ultimate Ready`, `MVP`), never firing repetitive bright flashes on routine tab switches or hover changes, and collapse all camera sweeps cleanly under reduced motion.
+**Why:** Continuous 3D camera cuts make a live-service lobby feel like one cohesive, electric blockbuster world; restraining full-screen luminance flashes prevents eye strain, fatigue and photosensitivity triggers during repeated menu browsing.
+**Check:** Click rapidly across all top hub tabs and hover multiple hero cards in normal and reduced-motion modes: transitions flow smoothly without input lock or black cuts, routine hovers/tabs emit zero harsh full-screen luminance flashes, and reduced motion replaces sweeps with crisp cross-fades (`[look]`).
+**Wrong → Right:** Flashing a blinding 100%-brightness yellow screen wipe on every single menu tab click and hero hover → smooth 3D camera cuts across hub views with restrained accent highlights on routine navigation and bold energy bursts saved strictly for signature combat/victory beats.
+**Source:** https://interfaceingame.com/games/marvel-rivals/ ; https://www.youtube.com/watch?v=X8ypdty6dW0
+
 
 
 

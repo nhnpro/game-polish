@@ -290,6 +290,7 @@ l Every screen expresses a declared world-grounded tactile interaction signature
 l Hero cards and collectible tiles separate artwork into multi-plane fake-3D parallax layers (recessed backdrop + foil, beveled frame, unclipped frame-break subject with live offset shadow, floating title and stat badges) driven by hover tilt (±10°–16°, tuning start) and drag velocity (±14°–22°, tuning start), flat under reduced motion | tactile-ui-feel 15
 l Board swaps hand off with zero dead pause into match clears and gravity cascades, power-ups show crisp inward anticipation before impact, and multi-hit obstacles telegraph remaining layers diegetically on the piece rather than via numeric HP bars | tactile-ui-feel 16
 l Landscape touch action controls pair a floating left move stick with a right-thumb frequency arc supporting tap auto-aim, drag trajectory preview and red center-cancel, and milestone reward drops use snappy 3–4 tap (tuning start) escalating reveals with fast tap-through | tactile-ui-feel 17
+l Top-level hub tabs flow across live 3D hero stages via smooth camera cuts (250–400 ms, tuning start) without input lock, while full-screen high-luminance flash wipes are strictly reserved for rare milestone beats rather than routine hovers or tab hops | tactile-ui-feel 18
 
 @ cross-cutting/screen-budget.md | Screen budget, sizing balance and aspect-ratio proportion | always, for every UI screen in both prototype and ship profiles.
 v Every screen declares one Hero and an explicit 100% area budget (Hero, Primary Action, Supporting Chrome, Breathing Room) before layout begins | screen-budget-proportion 1
@@ -332,7 +333,8 @@ l Collectible Card Battlers center-clamp the board with side-orbiting landscape 
 l Action RPG inventory screens pair spatial combat cues with a unified paper-doll and filterable grid showing instant side-by-side Equipped vs. Inspected stat deltas | genre-blueprints 3
 v Casual Puzzle / Match-3 builds center a 55–68% (tuning start) square Hero board (<= 2% aspect distortion) framed by chunky top goals/moves and thumb-zone boosters | genre-blueprints 4
 l Live-Ops Shops and Season Passes pair 3-up colour-banded offer shelves with sticky section-jump icons, featured scale contrast and spotlighted free-vs-premium milestone tracks | genre-blueprints 5
-v PC and Console 10-foot builds enforce a 5% overscan safe margin, >= 28 px text at 1080p, reticle-adjacent cues, radial selection and full controller-native glyph switching | genre-blueprints 6
+v PC and Console 10-foot builds enforce a 5% overscan safe margin, >= 85–90% open sightline (tuning start), >= 28 px text at 1080p, chunked HP, reticle-adjacent cues, radial ping wheel, optional ally status strip and full controller-native glyph switching | genre-blueprints 6
 v Landscape Mobile Action Brawlers pair an uncluttered 45–60% (tuning start) 3D Hero lobby and 1-tap tilted Play CTA with >= 85% unobstructed combat, world-anchored HP/ammo/Super foot-rings, dual-stick controls and progressively unlocked mastery slots | genre-blueprints 7
+l One reusable atomic shape motif (~10° shard, tuning start) unifies panels and badges, large rosters (>= 18 heroes, convention) curve along a screen edge keeping >= 65% of the 3D stage open, and featured store art breaks cleanly above slanted card borders | visual-language 24
 
 

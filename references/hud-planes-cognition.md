@@ -12,6 +12,7 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 - §6 Cap active combat HUD cognitive load to <= 4 simultaneous urgent reads
 - §7 Teach new mechanics via a two-beat in-board spotlight and surgical cell cutout
 - §8 Anchor combat HP, segmented ammo, carrier count and ultimate readiness directly to characters in world space
+- §9 Pair ability screens with live preview clips, chunk HP into fixed ticks, and expose persistent ally status in team games
 
 ## §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
 
@@ -112,5 +113,18 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 **Wrong → Right:** Putting player HP in the top-left corner, ammo in the bottom-right, gem counts in a top scoreboard and hiding enemy ultimate readiness → tight overhead Name + HP + 3-pip ammo + carrier badge paired with a glowing ground ring around any character holding a ready Super.
 
 **Source:** https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars ; https://pixune.com/blog/best-examples-mobile-game-ui-design/
+
+## §9 Pair ability screens with live preview clips, chunk HP into fixed ticks, and expose persistent ally status in team games
+
+**Rule:** On hero or class ability screens, group skills cleanly by role (`Normal`, `Active`, `Passive`, `Team-Up`) with exact input glyphs beside a **live looping in-engine preview clip** + one-sentence summary rather than multi-paragraph prose walls; divide hero health bars into **fixed numeric chunks** (e.g., `25` or `100` HP segments, convention) with distinct bonus-shield colour so burst damage reads quantitatively at a glance; and in team-based PvP or co-op shooters, provide an **optional persistent compact ally alive/critical-HP HUD strip** alongside the full `Tab` Scoreboard (which highlights the player's own row and isolates detailed hero-specific metrics in a personal footer) so support players never have to block their view just to see who needs healing.
+
+**Why:** Watching a 3-second ability loop teaches timing and hitbox reach ten times faster than reading 80 words; chunked HP bars communicate exact kill thresholds without mental math; and forcing healers to hold Scoreboard mid-fight just to check teammate vitals is a high-friction competitive defect.
+
+**Check:** Inspect ability screens, combat HP bars and team HUDs: every skill shows a live demonstration + crisp key glyph, HP ticks reflect fixed damage units cleanly, the Scoreboard separates personal deep telemetry into a footer, and a toggleable compact squad-status strip keeps ally vitals readable without blocking combat (`[look]`).
+
+**Wrong → Right:** A text-only 600-word hero skill sheet, an unsegmented flat HP bar and teammate death/health hidden exclusively inside a full-screen Scoreboard → structured glyph list + live looping skill preview, 25-HP chunked white health bar + cyan bonus shield, and an optional compact corner ally strip complementing the `Tab` Scoreboard.
+
+**Source:** https://interfaceingame.com/games/marvel-rivals/ ; https://esportsinsider.com/marvel-rivals-vs-overwatch-2
+
 
 

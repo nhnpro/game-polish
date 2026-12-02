@@ -30,6 +30,7 @@ Much of this area is shipped-game convention with little written source; those r
 - §21 Encode core stats by distinct shape+colour, show live advantage with directional glow, and desaturate unowned items
 - §22 Ground playfields on low-chroma checkerboard trays, separate tools from utility by shape, and use 3-state consumable badges
 - §23 Show inline `+Delta` upgrade previews with a `TRY` sandbox, magazine-grid mode tiles, and horizontal landscape passes
+- §24 Derive an atomic geometric motif across screens, curve large rosters to the edge, and frame-break storefront heroes
 
 ## §1 Derive the UI from the game world
 **Rule:** Before building, write one sentence naming the UI's fictional substance (for example "carved wood with gilt metal trim") and take the UI's materials, shapes and palette from the game's art.
@@ -193,6 +194,14 @@ Much of this area is shipped-game convention with little written source; those r
 **Check:** Inspect character upgrade, mode selector and landscape pass screens: upgrade gains preview inline before spending, a test-drive option sits cleanly beside select, mode tiles differentiate featured vs. secondary events by both scale and colour with visible timers, and landscape passes scroll smoothly along one horizontal axis (`[look]`).
 **Wrong → Right:** A blind `"Upgrade Lv 4 -> 5"` button with hidden stat numbers, a plain text list of 6 game modes and a cramped vertical pass on a landscape phone → inline green `+480` stat previews + `TRY` CTA, asymmetric colour-coded mode grid with countdown strips, and a horizontal dual-track pass pinned beside the Season Hero.
 **Source:** https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
+
+## §24 Derive an atomic geometric motif across screens, curve large rosters to the edge, and frame-break storefront heroes
+**Rule:** Extract **one reusable atomic shape motif** from the game's logo or world (such as an angled `~10°` triangular shard, tuning start) and repeat it as a modular building block across nav indicators, portrait frames, ability tiles, speech wedges and bundle cards; on large character-select rosters (`>= 18` heroes, convention), arrange portraits along a **curved edge-hugging radial arc** (with role filters along the outer rim and live synergy badges on eligible icons) so `>= 65%` of the center 3D entrance stage stays unobstructed; and in cosmetic storefronts, let featured characters **break cleanly above slanted card borders** over high-contrast dark price footers showing struck-through base prices and rarity glyphs.
+**Why:** One modular shape motif unifies twenty complex screens at a glance, an edge-hugging arc prevents 30+ hero tiles from swallowing the 3D character showcase, and frame-break store silhouettes elevate cosmetic desire without adding visual clutter.
+**Check:** Inspect Hub, Hero Select and Store side by side: all three reuse one unmistakable geometric motif, Hero Select keeps `>= 65%` of the 3D showcase clear with readable synergy badges, and featured store art breaks cleanly above card edges without obscuring prices (`[look]`).
+**Wrong → Right:** Covering the bottom 60% of a hero-select screen with a generic flat rectangle of 35 identical boxes and trapping store skins inside cramped square thumbnails → a quarter-circle right-edge hero arc preserving 70% of the 3D stage and slanted frame-break bundle cards anchored by crisp dark price bars.
+**Source:** https://interfaceingame.com/games/marvel-rivals/ ; https://www.reddit.com/r/gamedev/comments/1havqyq/how_good_does_marvel_rivals_look_ive_made_some/
+
 
 
 
