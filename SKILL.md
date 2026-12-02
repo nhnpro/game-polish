@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "5.0"
+  version: "6.0"
 ---
 
 # game-polish
@@ -18,8 +18,8 @@ engine or language; `examples/` are web pages only because anyone can open them.
 
 ## Choose a profile (or fast-path)
 
-Run `python3 scripts/route_checklists.py --profile <p> --cases <list> [--from-scratch]`
-to print the exact minimal checklist files, token budget and gate commands.
+Run `python3 scripts/route_checklists.py --profile <p> --cases <list> [--from-scratch] [--stage 0|A|B]`
+to load ONLY the active stage's checklists (~550–700 tokens for Stage 0/A) and gate commands.
 
 - **`greybox`** — Run **Stage 0** (if starting from scratch) + **Stage A
   (Steps 1–5)** only. Stop at Gate A and deliver verified `screen_flow.json`,
@@ -28,7 +28,7 @@ to print the exact minimal checklist files, token budget and gate commands.
   pass → **Stage B** with core checklists (`ui/architecture-flow`,
   `cross-cutting/art-bible-kit`, `ui/greybox-gate`, `ui/any-screen`,
   `cross-cutting/{screen-budget,adaptive-layout,tactile-feel,no-overlap,
-  colour,never-stuck,anti-slop}` + matched case/component/moment lists).
+  colour,never-stuck,visual-craft,anti-slop}` + matched case/component/moment lists).
 - **`ship`** — Run **Stage 0 → Stage A → Stage B** strictly (including
   `--stress`, `--zoom 200`, `--audit-focus`, `--audit-motion`, and all
   `cross-cutting/` lists including `visual-qa`, `input-and-focus`,
@@ -43,9 +43,9 @@ to print the exact minimal checklist files, token budget and gate commands.
 
 #### 0A. Core Loop → Screen Flow Graph & Modal Stack
 Map the core play, session and meta loops into the smallest viable screen
-inventory (game-ui-architecture §1–§8; genre-blueprints §1–§6). Bootstrap
+inventory (game-ui-architecture §1–§8; genre-blueprints §1–§7). Bootstrap
 or author `screen_flow.json` (`schemas/screen_flow.schema.json`) and verify:
-- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter> --style <preset> --out <dir>`
+- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter> --style <preset> --out <dir>`
 - `python3 scripts/check_flow_graph.py <screen_flow.json>`
 Enforce `launch -> corePlay <= 2` taps, `0` unreachable/dead-end screens,
 `<= 5` Day-1 hub tabs (progressive unlocks), strict `L0–L6` Z-layers with
@@ -55,8 +55,9 @@ unidirectional state-store binding, pooled burst UI and clean red-dot rules.
 #### 0B. 4-Plane HUD Allocation, 60-30-10 Art Bible & Component Kit
 Assign every gameplay cue to its optimal Fagerholt & Lorentzon plane
 (**Diegetic / Spatial / Meta / Non-Diegetic**) and foveal vs. peripheral
-vision zone (`<= 4` active combat clusters; 10-second play-first FTUE)
-(hud-planes-cognition §1–§6). Lock the **60-30-10 palette**, **shape
+vision zone (`<= 4` active combat clusters; 10-second play-first FTUE;
+world-anchored brawler & chunked hero-shooter HUD patterns)
+(hud-planes-cognition §1–§9). Lock the **60-30-10 palette**, **shape
 grammar**, **3-role typography** (Display / Body / Tabular Numeric) and
 **8-part Reusable Component Kit** in `art-handoff.json` (art-bible-assets §1–§3).
 
@@ -107,9 +108,10 @@ input-switch shift across every viewport. **Loop Step 4 ↔ 5 until 100% PASS.**
 Export engine tokens (`scripts/export_tokens.py`), skin the 8-part Component
 Kit and Stage A slots with layered game icons (2–3 px dark contour +
 material gradients), ornamental 9-slice frames, colour-coded game cards
-(zero SaaS pill soup), 5-plane fake-3D card parallax, spring depress/rebound,
-gliding tabs, kinetic counters, pooled particles, hit-stop and audio
-(art-bible-assets §4–§7). **Non-Regression Invariant:** art and fonts may
+(zero SaaS pill soup), 5-plane fake-3D card parallax, unified shape motifs,
+spring depress/rebound, gliding tabs, kinetic counters, pooled particles,
+hit-stop and audio (art-bible-assets §4–§7; visual-language §20–§24;
+tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may
 never break Stage A geometry or size ceilings.
 
 #### 7. Final Regression, Perceptual Visual QA & Honest Report
@@ -125,9 +127,9 @@ visual-qa-protocol §1–§8) and report honestly.
 ## Which checklists to open
 
 All paths live under `checklists/` and end in `.md`. Use
-`scripts/route_checklists.py` or open `ui/architecture-flow` +
-`cross-cutting/art-bible-kit` (when creating from scratch), `ui/greybox-gate`
-+ `ui/any-screen` (plus profile `cross-cutting/` lists), and
+`scripts/route_checklists.py --stage 0|A|B` or open `ui/architecture-flow` +
+`cross-cutting/art-bible-kit` (Stage 0), `ui/greybox-gate` (Stage A),
+`ui/any-screen` + `cross-cutting/visual-craft` (Stage B), and
 `moments/any-moment` for gameplay events.
 
 | You are building | Open |
@@ -154,7 +156,7 @@ All paths live under `checklists/` and end in `.md`. Use
 
 ## Non-negotiables
 
-1. **Architect multi-screen IA, HUD planes & Component Kit before Screen #1.** Map core loop to screens (`launch -> play <= 2`), pass `check_flow_graph.py`, assign 4 HUD planes (`<= 4` urgent clusters), lock 60-30-10 palette + 8-part Component Kit. (game-ui-architecture §1–§8; hud-planes-cognition §1–§6; art-bible-assets §1–§3)
+1. **Architect multi-screen IA, HUD planes & Component Kit before Screen #1.** Map core loop to screens (`launch -> play <= 2`), pass `check_flow_graph.py`, assign 4 HUD planes (`<= 4` urgent clusters), lock 60-30-10 palette + 8-part Component Kit. (game-ui-architecture §1–§8; hud-planes-cognition §1–§9; art-bible-assets §1–§3; genre-blueprints §1–§7)
 2. **Greybox & Geometry Gate before art.** Triage empty screen, budget 100%, pass monochrome multi-screen + stress gate before skinning; never regress Stage A geometry in Stage B. (greybox-workflow §1–§5, §8, §10)
 3. **Budget all 100% around one Hero across 4 `W/H` bands.** Archetype splits, 3 tiers, Fitts CTAs, wide caps (`CTA ≤ 440 px`) & side-orbit HUDs, 3-up game cards with locked X/Y rails & colour-coded headers, 20–35% menu breathing room. (screen-budget-proportion §1–§5, §7, §8, §13–§16)
 4. **Auto-responsive across every screen size.** 4-stage compaction, landscape side rails, portrait bottom sheets, tablet 2-pane, verified across 6 viewports. (adaptive-responsive §1, §2, §5, §12)
@@ -170,8 +172,8 @@ All paths live under `checklists/` and end in `.md`. Use
 14. **Every gameplay event has layered feedback sized to importance.** (game-feel §2, §6)
 15. **Icons are drawn, multi-layer game art, one family, no emoji.** (icons §1–§3; art-bible-assets §4, §7)
 16. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
-17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D card parallax + frame-break/foil, kinetic counters, reward bursts, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15)
-18. **It fits the device & looks like this game.** Safe areas, touch targets, thumb zones, unified shape grammar, dual shape+colour stats & directional state glows. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20, §21)
+17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D parallax, zero-lag puzzle cascades, dual-stick brawler & camera-cut tabs, kinetic counters, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15–§18)
+18. **It fits the device & looks like this game.** Safe areas, touch targets, thumb zones, unified shape grammar & atomic shards, dual shape+colour stats, curved rosters & directional glows. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24)
 
 ## About the numbers
 

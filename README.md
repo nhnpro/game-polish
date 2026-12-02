@@ -1,4 +1,4 @@
-# game-polish (v5.4)
+# game-polish (v6.0)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
@@ -24,10 +24,11 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
   Gate; **Stage B:** Game-Art Assets & Tactile Pass → Non-Regression Diff,
   Perceptual Visual QA & Honest Report), three profiles (`greybox`,
   `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **48 deduplicated pass/fail checklists (760 items)**
+- `checklists/` — **49 deduplicated pass/fail checklists (762 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
-  etc.), components, gameplay moments, and cross-cutting concerns.
+  etc.), components, gameplay moments, and cross-cutting concerns
+  (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
 - `references/` — **34 topic files (652 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-ui-architecture`, `hud-planes-cognition`,
@@ -40,8 +41,8 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
   - `schemas/art_handoff.schema.json` (Stage A → Stage B Hero/budget,
     art-slot bounds, and W3C DTCG 2025.10 token manifest)
 - `scripts/` — deterministic, security-linted creation & verification tools:
-  - `init_game_ui.py` — **one-command from-scratch scaffolder** (5 genres
-    × 4 CVD-verified 60-30-10 style presets × 4 platforms; emits
+  - `init_game_ui.py` — **one-command from-scratch scaffolder** (7 genres
+    × 6 CVD-verified 60-30-10 style presets × 4 platforms; emits
     `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
     Gate-A-passing multi-screen `greybox.html`, and Godot/Unity tokens)
   - `check_flow_graph.py` — Stage 0 navigation graph validator (`launch ->
@@ -49,7 +50,8 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
     edges, `<= 5` Day-1 hub tabs, `maxSimultaneousBlocking == 1`, Mermaid
     wireflow export)
   - `route_checklists.py` — deterministic checklist micro-router & token
-    budget calculator (supports `--from-scratch`)
+    budget calculator (supports `--from-scratch` and `--stage 0|A|B` to
+    keep per-stage context ultra-lean)
   - `check_contrast.py` — WCAG 2.1 + APCA Lc hex pair checker
   - `check_static.py` — static slop & structural craft scanner
     (`--profile greybox|prototype|ship`)
@@ -68,12 +70,14 @@ Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
     Invariant gate (Hero area drift ≤ 3%, zero new defects, CTA ceilings)
   - `validate_gate_report.py` — universal multi-engine gate validator
   - `scripts/adapters/{godot,unity,unreal}/` — drop-in native Geometry
-    Gate adapters emitting `geometry_gate.schema.json`
+    Gate adapters emitting `geometry_gate.schema.json` (including a
+    runnable UE5 Python/UMG adapter with `--self-test` CI verification)
 - `examples/` — interactive wrong-vs-right gallery with live Stage A ↔
   Stage B & Squint/Greyscale/CVD simulator; open `examples/index.html`.
 - `evals/` — seeded-bug perturbation benchmark, Playwright behavioral
-  evals (`survivor`, `greybox-pipeline`), and 6-scenario 100-point
-  multi-model compliance harness (`evals/multi_model/`).
+  evals (`survivor`, `greybox-pipeline`), and 9-scenario 100-point
+  multi-model compliance harness (`evals/multi_model/`, with `--flow`
+  Stage 0 scoring).
 - `sources.md` — deduplicated index of every cited URL.
 
 ## Install
@@ -100,7 +104,7 @@ python3 tools/package_skill.py --zip
 python3 tools/build_checklists.py                         # rebuild checklists/ from docs/checklist-src/
 python3 tools/sync_docs.py                                # sync reference TOCs and deduplicated sources.md
 python3 tools/lint.py . --check-orphans --check-security  # format, spec, orphan & AST script-security lint
-python3 -m unittest discover -s tools -p "test_*.py" -v   # 35 unit tests
+python3 -m unittest discover -s tools -p "test_*.py" -v   # 42 unit tests
 python3 evals/perturbation/run_perturbation_eval.py       # 13/13 seeded-bug perturbation eval
 python3 evals/behavioral/run_survivor_eval.py             # 26/26 Survivor.io Playwright eval
 python3 evals/behavioral/run_greybox_pipeline_eval.py     # 15/15 Greybox-First Playwright eval

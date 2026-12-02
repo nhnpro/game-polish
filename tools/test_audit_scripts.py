@@ -247,8 +247,10 @@ class AuditScriptsTest(unittest.TestCase):
             ("card-battler", "sci-fi-glass"),
             ("survivor", "arcade-chunky"),
             ("action-rpg", "fantasy-parchment"),
-            ("puzzle", "arcade-chunky"),
+            ("puzzle", "gothic-heist"),
             ("shooter", "tactical-clean"),
+            ("brawler", "arcade-chunky"),
+            ("hero-shooter", "comic-shard"),
         )
         for genre, style in combos:
             d = tempfile.mkdtemp()
@@ -271,6 +273,7 @@ class AuditScriptsTest(unittest.TestCase):
         paths = [c["path"] for c in data["checklists"]]
         self.assertIn("checklists/ui/architecture-flow.md", paths)
         self.assertIn("checklists/cross-cutting/art-bible-kit.md", paths)
+        self.assertIn("checklists/cross-cutting/visual-craft.md", paths)
         self.assertTrue(len(data["stage0Commands"]) >= 3)
 
     def test_v51_cli_aliases_and_wide_summary(self):
@@ -297,6 +300,77 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertIn("checklists/components/panel-card.md", paths)
         self.assertIn("checklists/ui/popup-dialog.md", paths)
         self.assertIn("checklists/ui/tutorial-ftue.md", paths)
+
+    def test_v60_stage_scoped_routing_token_savings(self):
+        base = [sys.executable, ROUTER, "--profile", "ship", "--from-scratch", "--cases", "lobby,card,shop,hud", "--json"]
+        d0 = json.loads(subprocess.run(base + ["--stage", "0"], capture_output=True, text=True, check=True).stdout)
+        dA = json.loads(subprocess.run(base + ["--stage", "A"], capture_output=True, text=True, check=True).stdout)
+        dB = json.loads(subprocess.run(base + ["--stage", "B"], capture_output=True, text=True, check=True).stdout)
+        dAll = json.loads(subprocess.run(base + ["--stage", "all"], capture_output=True, text=True, check=True).stdout)
+
+        self.assertEqual(d0["stage"], "0")
+        self.assertEqual([c["path"] for c in d0["checklists"]], [
+            "checklists/ui/architecture-flow.md",
+            "checklists/cross-cutting/art-bible-kit.md",
+        ])
+        self.assertTrue(d0["stage0Commands"] and not d0["stageACommands"] and not d0["stageBCommands"])
+        self.assertLess(d0["estimatedTokens"], 1000)
+
+        self.assertEqual(dA["stage"], "A")
+        self.assertEqual(len(dA["checklists"]), 3)
+        self.assertTrue(dA["stageACommands"] and not dA["stage0Commands"] and not dA["stageBCommands"])
+        self.assertLess(dA["estimatedTokens"], 1200)
+
+        self.assertEqual(dB["stage"], "B")
+        self.assertIn("checklists/cross-cutting/visual-craft.md", [c["path"] for c in dB["checklists"]])
+        self.assertNotIn("checklists/ui/architecture-flow.md", [c["path"] for c in dB["checklists"]])
+        self.assertTrue(dB["stageBCommands"] and not dB["stage0Commands"] and not dB["stageACommands"])
+        self.assertLess(d0["estimatedTokens"] + dA["estimatedTokens"], dAll["estimatedTokens"] * 0.25)
+
+    def test_v60_unreal_python_gate_adapter_and_defects(self):
+        ue_cli = os.path.join(ROOT, "scripts", "adapters", "unreal", "unreal_geometry_gate.py")
+        val_cli = os.path.join(ROOT, "scripts", "validate_gate_report.py")
+        d = tempfile.mkdtemp()
+        out_json = os.path.join(d, "ue_gate.json")
+        r_ue = subprocess.run([sys.executable, ue_cli, "--self-test", "--out", out_json], capture_output=True, text=True)
+        self.assertEqual(r_ue.returncode, 0, r_ue.stdout + r_ue.stderr)
+        r_val = subprocess.run(
+            [sys.executable, val_cli, out_json, "--require-all-bands", "--require-focus", "--require-motion", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_val.returncode, 0, r_val.stdout + r_val.stderr)
+        res = json.loads(r_val.stdout)
+        self.assertEqual(res["engine"], "unreal")
+        self.assertEqual(res["viewportCount"], 6)
+
+        # Verify evaluator detects sibling overlap + offscreen defect
+        sys.path.insert(0, os.path.dirname(ue_cli))
+        import unreal_geometry_gate as ue_gate  # noqa: E402
+        bad_widgets = [
+            {"name": "Btn_A", "role": "interactive", "x": 10, "y": 10, "w": 120, "h": 48},
+            {"name": "Btn_B", "role": "interactive", "x": 60, "y": 20, "w": 120, "h": 48},
+            {"name": "Btn_Off", "role": "interactive", "x": 350, "y": 10, "w": 100, "h": 48},
+        ]
+        bad_row = ue_gate.evaluate_viewport_widgets(bad_widgets, 390, 844)
+        self.assertFalse(bad_row["ok"])
+        self.assertTrue(bad_row["overlaps"])
+        self.assertIn("Btn_Off", bad_row["offscreen"])
+
+    def test_v60_scenarios_and_scorer_flow_flag(self):
+        scen_path = os.path.join(ROOT, "evals", "multi_model", "scenarios.json")
+        with open(scen_path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        self.assertEqual(data["schemaVersion"], "6.0")
+        ids = [s["id"] for s in data["scenarios"]]
+        self.assertEqual(len(ids), 9)
+        self.assertIn("S7-match3-puzzle-board", ids)
+        self.assertIn("S8-landscape-brawler-hud", ids)
+        self.assertIn("S9-hero-shooter-select-hud", ids)
+
+        scorer = os.path.join(ROOT, "evals", "multi_model", "score_submission.py")
+        r_help = subprocess.run([sys.executable, scorer, "--help"], capture_output=True, text=True)
+        self.assertEqual(r_help.returncode, 0)
+        self.assertIn("--flow", r_help.stdout)
 
 
 if __name__ == "__main__":

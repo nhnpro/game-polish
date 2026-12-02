@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Deterministic Multi-Model Submission Scorer for game-polish v4.0.
+"""Deterministic Multi-Model Submission Scorer for game-polish v6.0.
 
-Scores any model's generated web game UI build (and optional Stage A greybox + DTCG handoff)
-on a transparent 100-point rubric using the live v4.0 verification suite:
+Scores any model's generated web game UI build (and optional Stage 0 screen_flow.json,
+Stage A greybox & DTCG handoff) on a transparent normalized 100-point rubric:
   - 20 pts: Static craft & hygiene audit (check_static.py)
   - 30 pts: 6-viewport Geometry Gate + --stress (check_web_runtime.py)
   - 15 pts: Focus-graph & Motion CLS telemetry (--audit-focus --audit-motion)
   - 15 pts: Perceptual Visual QA & CVD gate (check_visual_a11y.py)
+  - 10 pts: Stage 0 Screen Flow Graph validation (check_flow_graph.py, if --flow provided)
   - 10 pts: Stage A -> Stage B Non-Regression Diff (check_stage_diff.py, if --greybox provided)
   - 10 pts: W3C DTCG 2025.10 Art-Handoff validation (export_tokens.py, if --handoff provided)
-    (If --greybox / --handoff are omitted for single-stage prototypes, score normalizes to 100.)
+    (Score normalizes cleanly to 100 across whichever optional stages are provided.)
 
 Usage:
   python3 evals/multi_model/score_submission.py <skinned.html>
-      [--hero "#hero-stage"] [--greybox greybox.html] [--handoff art-handoff.json]
+      [--hero "#hero-stage"] [--flow screen_flow.json]
+      [--greybox greybox.html] [--handoff art-handoff.json]
       [--profile prototype|ship] [--json]
 """
 import argparse
@@ -33,9 +35,10 @@ def run_cmd(cmd):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score a model submission against game-polish v4.0 gates")
+    ap = argparse.ArgumentParser(description="Score a model submission against game-polish v6.0 gates")
     ap.add_argument("target", help="Path to Stage B (skinned) HTML build")
     ap.add_argument("--hero", default=None)
+    ap.add_argument("--flow", default=None, help="Optional Stage 0 screen_flow.json for IA flow-graph scoring")
     ap.add_argument("--greybox", default=None, help="Optional Stage A greybox HTML for stage-diff scoring")
     ap.add_argument("--handoff", default=None, help="Optional W3C DTCG art-handoff.json")
     ap.add_argument("--profile", choices=("prototype", "ship"), default="prototype")
@@ -100,7 +103,15 @@ def main():
     earned += va_pts
     breakdown["visualAndCvd"] = {"points": va_pts, "max": 15, "pass": rc_va == 0}
 
-    # 5. Optional Stage A -> Stage B Non-Regression Diff (10 pts)
+    # 5. Optional Stage 0 Screen Flow Graph validation (10 pts)
+    if args.flow:
+        possible += 10
+        rc_flow, _, _ = run_cmd([sys.executable, os.path.join(SCRIPTS, "check_flow_graph.py"), args.flow, "--json"])
+        flow_pts = 10 if rc_flow == 0 else 0
+        earned += flow_pts
+        breakdown["stage0Flow"] = {"points": flow_pts, "max": 10, "pass": rc_flow == 0}
+
+    # 6. Optional Stage A -> Stage B Non-Regression Diff (10 pts)
     if args.greybox:
         possible += 10
         ga_cmd = [sys.executable, os.path.join(SCRIPTS, "check_web_runtime.py"), args.greybox, "--stage", "greybox", "--stress", "--report", rep_a]
@@ -112,7 +123,7 @@ def main():
         earned += sd_pts
         breakdown["stageDiff"] = {"points": sd_pts, "max": 10, "pass": sd_pts == 10}
 
-    # 6. Optional W3C DTCG 2025.10 Handoff validation (10 pts)
+    # 7. Optional W3C DTCG 2025.10 Handoff validation (10 pts)
     if args.handoff:
         possible += 10
         rc_tok, _, _ = run_cmd([sys.executable, os.path.join(SCRIPTS, "export_tokens.py"), args.handoff, "--validate-handoff", "--target", "css"])
@@ -122,7 +133,7 @@ def main():
 
     pct = round(100.0 * earned / max(1.0, possible), 1)
     report = {
-        "schemaVersion": "4.0",
+        "schemaVersion": "6.0",
         "target": args.target,
         "profile": args.profile,
         "score": pct,

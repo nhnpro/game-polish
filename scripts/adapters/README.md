@@ -42,8 +42,16 @@ python3 scripts/validate_gate_report.py gate_stage_a.json --require-all-bands
    - `GamePolishGeometryGate.AuditUIToolkit(uiDocument, heroName: "hero-stage", stress: true)` (for UI Toolkit).
 4. Call `GamePolishGeometryGate.WriteReport("gate_stage_a.json", "MainMenu", "greybox", rows)` and verify with `validate_gate_report.py`.
 
-## 4. Unreal Engine 5 Slate / UMG / CommonUI (`scripts/adapters/unreal/GamePolishSlateGateSpec.h`)
+## 4. Unreal Engine 5 Slate / UMG / CommonUI
 
-1. Copy `GamePolishSlateGateSpec.h` into `Source/<YourGame>/Tests/`.
-2. From your Automation Spec (`DEFINE_SPEC`), call `FGamePolishSlateGate::WriteViewportAuditJson(Window, TEXT("WBP_Lobby"), TEXT("greybox"), OutPath)`.
-3. Verify the output with `scripts/validate_gate_report.py` and `scripts/check_stage_diff.py`.
+Choose either the **Python UMG Editor/PIE adapter** (`scripts/adapters/unreal/unreal_geometry_gate.py`) or the **C++ Slate Automation Spec** (`scripts/adapters/unreal/GamePolishSlateGateSpec.h`):
+
+```bash
+# Offline CI self-test & schema verification (no Unreal install required)
+python3 scripts/adapters/unreal/unreal_geometry_gate.py --self-test --out gate_ue.json
+python3 scripts/validate_gate_report.py gate_ue.json --require-all-bands --require-focus --require-motion
+```
+
+- **UE5 Python / UMG (`unreal_geometry_gate.py`):** In Unreal Editor or PIE Python, call `run_in_unreal(widget, target_name="WBP_Lobby", stage="greybox", hero_name="HeroStage", out_path="gate_stage_a.json")`.
+- **UE5 C++ Slate (`GamePolishSlateGateSpec.h`):** Copy into `Source/<YourGame>/Tests/`, call `FGamePolishSlateGate::WriteViewportAuditJson(Window, TEXT("WBP_Lobby"), TEXT("greybox"), OutPath)`, and verify with `validate_gate_report.py` + `check_stage_diff.py`.
+

@@ -163,7 +163,7 @@ def check_security_scripts(root, err):
     mjs_banned = re.compile(r"\b(eval|Function)\s*\(|\bchild_process\b|\bfetch\s*\(")
 
     for folder in ("scripts", "tools"):
-        for p in sorted(glob.glob(os.path.join(root, folder, "*.py"))):
+        for p in sorted(glob.glob(os.path.join(root, folder, "**", "*.py"), recursive=True)):
             src = open(p, encoding="utf-8").read()
             try:
                 tree = ast.parse(src, filename=p)

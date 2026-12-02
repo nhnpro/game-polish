@@ -2,8 +2,6 @@
 
 Use when: always, last. This is the check for the recognisable marks of machine-made UI.
 
-- [ ] [look] Each element type (button, tab, toast, tooltip, modal, panel, slot) has its own look; none stands in for another. (visual-language §18)
-- [ ] [value] Radius, outline weight, light direction, text sizes (about 3) and weights (2) and the attention colour are written values, used on every screen. (visual-language §19)
 - [ ] [value] A design direction was written down before building: the world, the materials, the palette roles, the type roles. (slop-tells §1)
 - [ ] [look] The screen could not pass as a business dashboard or a generic app. (slop-tells §3)
 - [ ] [value] No emoji or text symbols stand in for icons. (slop-tells §2)
@@ -28,7 +26,3 @@ Use when: always, last. This is the check for the recognisable marks of machine-
 - [ ] [look] Squint test: the most important thing on the screen is the first thing seen. (hierarchy-actions §12)
 - [ ] [value] Monospace type is kept to codes and aligned data, not used broadly for atmosphere. (slop-tells §22)
 - [ ] [look] Screens use real game art where imagery is needed rather than abstract shapes drawn in code. (slop-tells §25)
-- [ ] [look] Avatars, primary CTAs, corner action bars and badges share one declared geometric silhouette grammar (such as chamfered hexagons or beveled frames) rather than default rounded web boxes. (visual-language §20)
-- [ ] [look] Recurring core stats pair distinct silhouettes with distinct colours, live spatial advantage glows on the leading side without extra banners, and unowned grid items desaturate into dark silhouettes. (visual-language §21)
-- [ ] [look] Puzzle and tactical boards use low-chroma neutral checkerboard trays with silhouette-distinct pieces, frame-break reactive HUD crests where thematic, shape-separated utility gears and 3-state consumable tool badges (`Free` / stock count / `+` top-up). (visual-language §22)
-- [ ] [look] Upgrade screens show inline `+Delta` stat previews beside a `TRY` sandbox CTA, multi-mode selectors use asymmetric colour-coded magazine grids with rotation timers, and landscape Season Passes pin a left Hero card beside a horizontal dual-track timeline. (visual-language §23)

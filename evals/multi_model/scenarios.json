@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "4.0",
-  "description": "Six blind multi-model benchmark scenarios testing game-polish compliance across frontier and fast/small models.",
+  "schemaVersion": "6.0",
+  "description": "Nine blind multi-model benchmark scenarios testing game-polish v6.0 compliance across genres, form factors, and Stage 0->A->B craft.",
   "scenarios": [
     {
       "id": "S1-mobile-portrait-hud",
@@ -32,7 +32,7 @@
       "profile": "ship",
       "cases": ["lobby", "menu", "card"],
       "heroSelector": "#hero-stage",
-      "prompt": "Deliver Stage A greybox.html + art-handoff.json + Stage B index.html for a mobile/desktop game lobby redistributing cleanly across portrait, square, landscape 62/38, and 21:9 ultrawide with Stage B Hero drift <= 3%."
+      "prompt": "Deliver Stage 0 screen_flow.json + Stage A greybox.html + art-handoff.json + Stage B index.html for a mobile/desktop game lobby redistributing cleanly across portrait, square, landscape 62/38, and 21:9 ultrawide with Stage B Hero drift <= 3%."
     },
     {
       "id": "S5-settings-focus-a11y",
@@ -49,6 +49,30 @@
       "cases": ["melee", "damage", "reward"],
       "heroSelector": "#combat-stage",
       "prompt": "Build an interactive combat & claim sandbox with hit-stop, contact flash, delayed ghost HP decay, kinetic tabular counters, pooled sparks, blocked micro-shake, and prefers-reduced-motion fallback holding CLS <= 0.05."
+    },
+    {
+      "id": "S7-match3-puzzle-board",
+      "title": "Match-3 Puzzle Board with Diegetic Blockers & 3-State Boosters",
+      "profile": "ship",
+      "cases": ["hud", "puzzle", "craft"],
+      "heroSelector": "#puzzle-board",
+      "prompt": "Build a portrait-first Match-3 puzzle HUD with a low-chroma neutral checkerboard tray (55-68% Hero area, <=2% square distortion), silhouette-distinct pieces, diegetic multi-layer blockers, top goals/moves plaque, and bottom 3-state booster badges (Free / stock / + top-up)."
+    },
+    {
+      "id": "S8-landscape-brawler-hud",
+      "title": "Landscape Action Brawler HUD & Dual-Mode Aim Stick",
+      "profile": "prototype",
+      "cases": ["hud", "ability", "reward"],
+      "heroSelector": "#brawl-arena",
+      "prompt": "Build a landscape mobile action brawler combat HUD with >=85% unobstructed arena, world-anchored HP/3-pip-ammo/Super foot-ring, floating left move stick, right-thumb aim/Super/Gadget/Hypercharge arc with drag trajectory and red center-cancel, plus muted Pin chat bubble."
+    },
+    {
+      "id": "S9-hero-shooter-select-hud",
+      "title": "6v6 Hero Shooter HUD, Curved Roster Select & Angled Shards",
+      "profile": "ship",
+      "cases": ["hud", "lobby", "ability", "craft"],
+      "heroSelector": "#hero-stage",
+      "prompt": "Build a 6v6 third-person hero shooter HUD + hero-select overlay unified by one ~10-degree angled shard motif: curved-edge roster leaving >=65% 3D stage open, >=85% open combat sightline, chunked 25-HP bar, keycap ability cluster + Q Ultimate shard, radial ping wheel, and optional ally status strip."
     }
   ]
 }

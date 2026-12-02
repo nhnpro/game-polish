@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""From-Scratch Game UI/UX Stage 0 + Stage A Scaffolder for game-polish (v5.0).
+"""From-Scratch Game UI/UX Stage 0 + Stage A Scaffolder for game-polish (v6.0).
 
 Bootstraps a complete, verified multi-screen game UI foundation from a blank page:
   1. screen_flow.json    — Stage 0 Navigation Graph, Z-layer stack, Modal Queue & 4-Plane HUD
@@ -108,6 +108,36 @@ GENRES = {
             {"id": "score_minimap", "data": "Match score, timer & radar", "plane": "non-diegetic", "visionZone": "peripheral"},
         ],
     },
+    "brawler": {
+        "archetype": "lobby",
+        "coreLoop": "1-Tap Tilted Play CTA -> 2-Min 3v3 Arena Brawl -> Earn Trophies & Starr Drops -> Upgrade Brawler (+Delta & TRY) -> Swap Mode -> Play",
+        "signature": "Uncluttered 3D Hero lobby with tilted 1-tap Play CTA, >=85% open combat arena with world-anchored HP/ammo/Super foot-rings, and right-thumb aim/Super/Gadget/Hypercharge arc",
+        "tabs": [("hub", "Play"), ("brawlers", "Heroes"), ("shop", "Shop"), ("pass", "Pass")],
+        "playLabel": "BRAWL",
+        "heroTitle": "3D BRAWLER HERO",
+        "budget": {"heroPct": 54, "primaryCtaPct": 12, "chromePct": 14, "breathingRoomPct": 20},
+        "hudPlanes": [
+            {"id": "foot_ring_ammo", "data": "World-anchored HP, 3-pip ammo & Super foot-ring", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "aim_trajectory", "data": "Dual-mode drag trajectory & red center-cancel ring", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "super_edge_pulse", "data": "Charged Super/Hypercharge rim pulse", "plane": "meta", "visionZone": "foveal"},
+            {"id": "match_timer_pins", "data": "Top match score/timer & muted Pin chat bubble", "plane": "non-diegetic", "visionZone": "peripheral"},
+        ],
+    },
+    "hero-shooter": {
+        "archetype": "lobby",
+        "coreLoop": "Curved-Edge Hero Select -> 6v6 Objective Teamfight -> Role-Aware Scoreboard & Highlights -> Cosmetics / Season Pass -> Queue Next",
+        "signature": "Reusable ~10-deg angled shard motif, >=85% open combat sightline, chunked 25-HP bar, bottom-right keycap ability cluster + Q Ultimate shard, radial ping wheel and live 3D camera-cut tabs",
+        "tabs": [("hub", "Play"), ("heroes", "Heroes"), ("shop", "Store"), ("season", "Season")],
+        "playLabel": "PLAY 6V6",
+        "heroTitle": "SQUAD HERO STAGE",
+        "budget": {"heroPct": 58, "primaryCtaPct": 10, "chromePct": 12, "breathingRoomPct": 20},
+        "hudPlanes": [
+            {"id": "reticle_charge", "data": "Reticle hit-confirm, reload arc & team-up cue", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "ally_world_chevrons", "data": "Through-wall ally role/health silhouettes", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "low_hp_damage_arc", "data": "Directional incoming fire arc & low-HP rim", "plane": "meta", "visionZone": "foveal"},
+            {"id": "chunked_hp_abilities", "data": "Chunked HP bar, keycap abilities, Q Ult & optional ally strip", "plane": "non-diegetic", "visionZone": "peripheral"},
+        ],
+    },
 }
 
 
@@ -163,6 +193,34 @@ STYLES = {
         },
         "semantic": {
             "primary": "#f97316", "info": "#22d3ee", "danger": "#dc2626", "accent": "#e2e8f0",
+        },
+    },
+    "comic-shard": {
+        "label": "Comic Editorial & Angled Shards",
+        "shapeGrammar": "10-degree parallelogram shards, ink outlines & frame-breaking store art",
+        "displayFont": "Italic Heavy Condensed Editorial Display",
+        "bodyFont": "Crisp Geometric Grotesque Sans",
+        "colors": {
+            "bg": "#0c1020", "surface": "#171e36", "card": "#232d4f", "border": "#3a4b7d",
+            "ink": "#f4f6fb", "muted": "#9eb0d6", "focus": "#facc15",
+        },
+        # Pre-verified for WCAG >= 4.5 & Machado CVD Delta-E >= 12
+        "semantic": {
+            "primary": "#facc15", "info": "#38bdf8", "danger": "#dc2626", "accent": "#7c3aed",
+        },
+    },
+    "gothic-heist": {
+        "label": "Whimsical Gothic Heist & Porcelain",
+        "shapeGrammar": "chunky dark-outlined porcelain plaques, arched crests & faceted gem badges",
+        "displayFont": "Playful Heavy Serif Display with crisp dark contour",
+        "bodyFont": "Friendly Rounded Humanist Sans",
+        "colors": {
+            "bg": "#141122", "surface": "#211b38", "card": "#302652", "border": "#52418a",
+            "ink": "#f7f4ff", "muted": "#b8aed6", "focus": "#fbbf24",
+        },
+        # Pre-verified for WCAG >= 4.5 & Machado CVD Delta-E >= 12
+        "semantic": {
+            "primary": "#fbbf24", "info": "#38bdf8", "danger": "#be123c", "accent": "#6d28d9",
         },
     },
 }
