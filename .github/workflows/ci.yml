@@ -62,3 +62,9 @@ jobs:
             --greybox docs/tests/greybox-pipeline/greybox.html \
             --handoff docs/tests/greybox-pipeline/art-handoff.json \
             --profile prototype
+      - name: Verify v5.0 From-Scratch Scaffolder (Stage 0 -> Gate A 6-Viewport Stress)
+        run: |
+          python3 scripts/init_game_ui.py --name "CI Quest" --genre card-battler --style sci-fi-glass --out /tmp/gp-ci-starter --export-engine all
+          python3 scripts/check_flow_graph.py /tmp/gp-ci-starter/screen_flow.json
+          python3 scripts/check_web_runtime.py /tmp/gp-ci-starter/greybox.html --hero "#hero-stage" --stage greybox --stress --audit-focus --audit-motion --report /tmp/gp-ci-starter/gate_a.json
+          python3 scripts/validate_gate_report.py /tmp/gp-ci-starter/gate_a.json --require-all-bands --require-focus --require-motion

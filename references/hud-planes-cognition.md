@@ -1,0 +1,88 @@
+# HUD Presentation Planes, Cognitive Load & Play-First FTUE
+
+Stage 0 cognitive UX rules for deciding where each piece of gameplay information lives (Diegetic, Spatial, Meta, or Non-Diegetic), respecting foveal vs. peripheral vision, and teaching players through interactive play instead of text walls.
+
+## Contents
+
+- §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
+- §2 Match foveal vs. peripheral vision to combat check frequency
+- §3 Clamp spatial off-screen threats and objectives to safe edge pointers
+- §4 Keep meta screen-edge effects readable and non-obstructive
+- §5 Deliver a 10-second play-first FTUE using spotlight signifiers, never text walls
+- §6 Cap active combat HUD cognitive load to <= 4 simultaneous urgent reads
+
+## §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
+
+**Rule:** Before drawing a single HUD widget, classify each gameplay cue across the four Fagerholt & Lorentzon planes by player task urgency:
+- **Diegetic** *(in-fiction, in-world)* for atmospheric or embodied state (ammo readout on weapon, stamina glow on gear);
+- **Spatial** *(outside fiction, in-world)* for fast combat anchors tied to actors (enemy health bars, floating damage, target rings, world interact prompts);
+- **Meta** *(in-fiction, on-screen)* for immediate visceral status without reading digits (low-health edge pulse, hit-direction arc, frost/burn rim);
+- **Non-Diegetic** *(outside fiction, on-screen)* for precise quantitative metrics read between beats (match timer, minimap, score, ability cooldown tray).
+
+**Why:** Dumping every status into flat corner widgets breaks immersion and forces constant eye travel; forcing tiny diegetic text for high-speed combat stats hurts legibility and accessibility.
+
+**Check:** Inspect `hudPlanes[]` in `screen_flow.json` or `ui_architecture.md`: every gameplay datum declares a justified plane and preserves accessibility scaling/contrast (`[value]`).
+
+**Wrong → Right:** Putting enemy HP, reload progress, incoming grenade direction and weapon heat all as tiny text rows in the top-left corner → spatial enemy bar + reload arc beside reticle, meta red hit-direction arc, and clean non-diegetic timer/score at edges.
+
+**Source:** https://publications.lib.chalmers.se/records/fulltext/111921.pdf ; https://www.gamedeveloper.com/design/user-interface-design-in-video-games
+
+## §2 Match foveal vs. peripheral vision to combat check frequency
+
+**Rule:** Place high-frequency action cues checked every 1–3 seconds (reload progress, dash/parry readiness, low-health warning, active combo/charge) inside or immediately adjacent to the player's **foveal focus zone** (reticle, character feet, or active board lane); relegate calm strategic data (wave timer, minimap, match score, settings pause) to the **peripheral corners**.
+
+**Why:** Human foveal vision covers only ~2°–5° of sharp detail; forcing eyes to jump 800 px from the action center to a screen corner during combat causes missed dodges and unnecessary player deaths.
+
+**Check:** During live gameplay, trace eye travel for the top 3 combat checks: critical urgent states read near the focal action without requiring corner-staring (`[look]`).
+
+**Wrong → Right:** Hiding dash cooldown and low-HP warnings exclusively in opposite outer corners of an ultrawide screen → crisp radial dash pip near the avatar/reticle + peripheral cooldown tray for exact seconds.
+
+**Source:** https://publications.lib.chalmers.se/records/fulltext/111921.pdf ; https://www.uichallenges.design/guides/game-ui-design
+
+## §3 Clamp spatial off-screen threats and objectives to safe edge pointers
+
+**Rule:** Whenever an active objective, teammate, boss, or incoming off-screen threat leaves the visible camera frame, project a compact **directional edge indicator** clamped strictly inside the screen safe area, scaling opacity or pulse intensity with proximity and collapsing cleanly once the target enters view.
+
+**Why:** Players lose spatial orientation quickly in fast top-down, arena or 3D games when objectives vanish off-screen without directional signifiers.
+
+**Check:** Move the camera or spawn threats beyond every screen edge: directional pointers hug the inner safe-area margin without clipping behind notches, HUD bars or rounded screen corners (`[look]`).
+
+**Wrong → Right:** Letting off-screen bosses or quest targets disappear completely (or letting markers draw underneath the top status bar) → clamped safe-area edge chevrons that transition smoothly into world-space markers upon entering view.
+
+**Source:** https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want ; https://developer.apple.com/design/human-interface-guidelines/layout
+
+## §4 Keep meta screen-edge effects readable and non-obstructive
+
+**Rule:** Restrict meta-plane overlays (low-health pulse vignette, speed lines, freeze/poison borders, hit-direction arcs) strictly to the outer **10–15% screen perimeter** (tuning start), keeping the central sightline and interactive controls 100% unobstructed and offering a clean intensity or reduced-motion toggle in Settings.
+
+**Why:** Heavy blood-splatter or full-screen blur overlays punish already-injured players by blinding them right when precision matters most and can trigger motion sensitivity.
+
+**Check:** Trigger low-HP and status effects in play: central playfield clarity stays intact, interactive HUD remains legible over the vignette, and reduced-motion tones down pulsing cleanly (`[look]`).
+
+**Wrong → Right:** Covering 60% of the screen in opaque red blood haze when HP drops below 25% → clean 12% perimeter pulse vignette + subtle heartbeat audio cue leaving center visibility sharp.
+
+**Source:** https://www.uichallenges.design/guides/game-ui-design ; https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102
+
+## §5 Deliver a 10-second play-first FTUE using spotlight signifiers, never text walls
+
+**Rule:** Put new players into a real interactive gameplay beat within **10 seconds** of launch, teaching **one mechanic at a time** via live spotlight masks, animated gesture pointers and safe early victories—never blocking first contact behind multi-paragraph tutorial popups, forced lore walls or five consecutive tip cards.
+
+**Why:** Working memory is tiny during novel tasks; players retain mechanics learned through immediate physical action with instant feedback, whereas upfront walls of text are skipped blindly and forgotten immediately.
+
+**Check:** Start a fresh profile from Launch: the player performs their first meaningful core action within 10 seconds with at most one concise prompt (≤ 10 words) active at once (`[look]`).
+
+**Wrong → Right:** Opening a fresh launch with a 4-page "How To Play" modal before showing the board → dropping straight into a 1-lane guided turn with a glowing card spotlight, animated drag arrow, and instant victory celebration.
+
+**Source:** https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction ; https://www.nngroup.com/articles/onboarding-tutorials/
+
+## §6 Cap active combat HUD cognitive load to <= 4 simultaneous urgent reads
+
+**Rule:** During active real-time or timed play, display at most **3–4 concurrent high-urgency HUD clusters** (tuning start, e.g., Health/Shield, Primary Resource/Cooldown, Wave/Timer, Active Threat/Score), hiding secondary inventory, chat logs, build stats and meta progress until paused or explicitly toggled.
+
+**Why:** Human working memory holds roughly 3–4 active chunks under stress; exceeding that ceiling forces visual scanning overhead and degrades both decision speed and immersion.
+
+**Check:** Count independent HUD groups visible during peak gameplay action: total active urgent clusters stay `<= 4` (`[value]`).
+
+**Wrong → Right:** Packing 9 separate live telemetry widgets (FPS, DPS graph, 6-row buff log, mini quest tracker, chat box, 12-slot bag, XP %, HP, timer) onto a live combat screen → 3–4 calm, glanceable clusters during action with detailed breakdowns behind Pause/Tab.
+
+**Source:** https://www.uichallenges.design/guides/game-ui-design ; https://www.nngroup.com/articles/short-term-memory-and-web-usability/

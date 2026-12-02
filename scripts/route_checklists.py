@@ -37,6 +37,9 @@ SHIP_EXTRA_CROSS = [
 ]
 
 CASE_MAP = {
+    "scratch": ["ui/architecture-flow.md", "cross-cutting/art-bible-kit.md", "ui/greybox-gate.md"],
+    "architecture": ["ui/architecture-flow.md"],
+    "art-bible": ["cross-cutting/art-bible-kit.md"],
     "greybox": ["ui/greybox-gate.md", "cross-cutting/screen-budget.md", "cross-cutting/adaptive-layout.md"],
     "hud": ["ui/hud.md", "components/bar-meter-timer.md", "components/text-and-numbers.md", "components/icon.md"],
     "menu": ["ui/menus.md", "components/button.md"],
@@ -69,7 +72,7 @@ CASE_MAP = {
 }
 
 
-def route(profile, cases, audio=False, console=False, root=ROOT):
+def route(profile, cases, audio=False, console=False, from_scratch=False, root=ROOT):
     selected = []
 
     def add(rel):
@@ -77,6 +80,10 @@ def route(profile, cases, audio=False, console=False, root=ROOT):
             selected.append(rel)
 
     unknown = []
+    if from_scratch:
+        add("ui/architecture-flow.md")
+        add("cross-cutting/art-bible-kit.md")
+
     if profile == "greybox":
         for rel in ("ui/greybox-gate.md", "cross-cutting/screen-budget.md", "cross-cutting/adaptive-layout.md"):
             add(rel)
@@ -119,6 +126,13 @@ def route(profile, cases, audio=False, console=False, root=ROOT):
         total_items += items
         files.append({"path": f"checklists/{rel}", "lines": len(lines), "items": items})
 
+    stage_0_cmds = []
+    if from_scratch or "scratch" in cases or "architecture" in cases:
+        stage_0_cmds = [
+            "python3 scripts/init_game_ui.py --name \"<Game>\" --genre <card-battler|survivor|action-rpg|puzzle|shooter> --style <sci-fi-glass|arcade-chunky|fantasy-parchment|tactical-clean> --out ./ui-starter",
+            "python3 scripts/check_flow_graph.py ./ui-starter/screen_flow.json",
+            "python3 scripts/export_tokens.py ./ui-starter/art-handoff.json --validate-handoff --target greybox-css",
+        ]
     stage_a_cmds = [
         "python3 scripts/check_static.py <stage_a_path> --profile greybox",
         "python3 scripts/check_web_runtime.py <stage_a_html> --hero \"<sel>\" --stage greybox --stress --report gate_a.json",
@@ -138,12 +152,14 @@ def route(profile, cases, audio=False, console=False, root=ROOT):
     return {
         "profile": profile,
         "cases": cases,
+        "fromScratch": from_scratch,
         "unknownCases": unknown,
         "checklistCount": len(files),
         "totalItems": total_items,
         "totalLines": total_lines,
         "estimatedTokens": int(total_lines * 14),
         "checklists": files,
+        "stage0Commands": stage_0_cmds,
         "stageACommands": stage_a_cmds,
         "stageBCommands": stage_b_cmds,
     }
@@ -153,6 +169,7 @@ def main():
     ap = argparse.ArgumentParser(description="Deterministic checklist micro-router for game-polish")
     ap.add_argument("--profile", choices=("greybox", "prototype", "ship"), default="prototype")
     ap.add_argument("--cases", default="", help="Comma-separated case names (see --list-cases)")
+    ap.add_argument("--from-scratch", action="store_true", help="Include Stage 0 multi-screen IA, Art Bible & scaffolding commands")
     ap.add_argument("--audio", action="store_true", help="Include cross-cutting/audio.md")
     ap.add_argument("--console", action="store_true", help="Include cross-cutting/platform-cert.md")
     ap.add_argument("--list-cases", action="store_true", help="Print supported case keys and exit")
@@ -164,7 +181,7 @@ def main():
         return 0
 
     cases = [c.strip() for c in args.cases.split(",") if c.strip()]
-    res = route(args.profile, cases, audio=args.audio, console=args.console)
+    res = route(args.profile, cases, audio=args.audio, console=args.console, from_scratch=args.from_scratch)
     if res["unknownCases"]:
         sys.stderr.write(f"Unknown case(s): {', '.join(res['unknownCases'])}\n")
         return 2
@@ -176,6 +193,10 @@ def main():
         print("Open:")
         for f in res["checklists"]:
             print(f"  - {f['path']} ({f['items']} items)")
+        if res["stage0Commands"]:
+            print("Stage 0 (From Scratch):")
+            for c in res["stage0Commands"]:
+                print(f"  $ {c}")
         print("Stage A Gate:")
         for c in res["stageACommands"]:
             print(f"  $ {c}")

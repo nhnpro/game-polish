@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 206 unique URLs across 30 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 222 unique URLs across 34 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -41,6 +41,18 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 206 unique URLs across
 - https://gamedevcheatsheet.com/screen-reference
 - https://developer.android.com/blog/posts/google-play-adaptive-quality-standards
 - https://www.nngroup.com/articles/icon-usability/
+
+## From-Scratch UI Art Bible, Component Kit & Game-Art Asset Craft (`references/art-bible-assets.md`)
+
+- https://uipeeps.com/resources/game-ui-style-guide-template
+- https://www.wayline.io/blog/mastering-art-direction-video-games-tutorial
+- https://practicaltypography.com/summary-of-key-rules.html
+- https://blog.makko.ai/2d-game-ui-kit-checklist/
+- https://www.behance.net/gallery/255154601/Spinner-Evolution-Game-UI-Component-System
+- https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html
+- https://www.tiffanysmart.com/work/marvel-snap
+- https://www.madvfx.com/blogs/vfx-art-style-guide
+- https://www.ixiegaming.com/blog/high-performance-game-art-pipelines-from-style-guide-to-engine-ready/
 
 ## Audio feedback (`references/audio-feedback.md`)
 
@@ -127,6 +139,35 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 206 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117
 - https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/
 
+## Game UI System Architecture & Multi-Screen Information Architecture (`references/game-ui-architecture.md`)
+
+- https://www.gamedeveloper.com/design/user-interface-design-in-video-games
+- https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+- https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- https://www.tiffanysmart.com/work/marvel-snap
+- https://m3.material.io/components/dialogs/guidelines
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/108
+- https://developer.apple.com/design/human-interface-guidelines/navigation-and-search
+- https://www.nngroup.com/articles/progressive-disclosure/
+- https://uipeeps.com/resources/game-ui-style-guide-template
+- https://gameprogrammingpatterns.com/observer.html
+- https://gameprogrammingpatterns.com/object-pool.html
+- https://web.dev/articles/cls
+- https://www.nngroup.com/articles/indicators-validations-notifications/
+
+## Complete Genre UI/UX Starter Blueprints (`references/genre-blueprints.md`)
+
+- https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- https://www.tiffanysmart.com/work/marvel-snap
+- https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+- https://www.gamedeveloper.com/design/user-interface-design-in-video-games
+- https://www.gameuidatabase.com
+- https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
+- https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
+- https://partner.steamgames.com/doc/steamdeck/recommendations
+
 ## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
 
 - https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout
@@ -153,6 +194,18 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 206 unique URLs across
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/116
 - https://www.w3.org/TR/WCAG22/
 - https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design
+
+## HUD Presentation Planes, Cognitive Load & Play-First FTUE (`references/hud-planes-cognition.md`)
+
+- https://publications.lib.chalmers.se/records/fulltext/111921.pdf
+- https://www.gamedeveloper.com/design/user-interface-design-in-video-games
+- https://www.uichallenges.design/guides/game-ui-design
+- https://www.gamedeveloper.com/design/game-ui-discoveries-what-players-want
+- https://developer.apple.com/design/human-interface-guidelines/layout
+- https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102
+- https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+- https://www.nngroup.com/articles/onboarding-tutorials/
+- https://www.nngroup.com/articles/short-term-memory-and-web-usability/
 
 ## HUD (`references/hud.md`)
 

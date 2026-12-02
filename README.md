@@ -1,54 +1,63 @@
-# game-polish (v4.1)
+# game-polish (v5.0)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
-coding agents. It makes agents build game UI and gameplay feedback with
-the care of a senior game UI/UX designer and UI artist: greybox geometry
-first, 100% screen-area budgets, 4-band aspect-ratio redistribution,
-counters that never jitter, nothing overlapping, every state designed,
-focus always reachable, CVD-safe palettes, multi-plane fake-3D card
-parallax, and every hit felt.
+coding agents. It takes agents **from a blank page to shippable game
+UI/UX and gameplay feedback**: Stage 0 multi-screen information
+architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
+art bibles, reusable component kits and genre blueprints; Stage A
+monochrome greyboxing, 100% screen-area budgets and 4-band aspect-ratio
+geometry gates; Stage B layered game-art craft, multi-plane fake-3D card
+parallax, tactile physics and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
-behaviours valid in any engine or framework), paired with a unified
-multi-engine Geometry Gate schema and drop-in adapters for **Web**,
-**Godot 4**, **Unity 6/7**, and **Unreal Engine 5**.
+behaviours valid in any engine or framework), paired with unified
+schemas, a **from-scratch project scaffolder**, and drop-in native
+Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
+**Unreal Engine 5**.
 
 ## What is in it
 
-- `SKILL.md` — the **Two-Stage Greybox-First Pipeline** (Stage A: Frame
-  & Triage → 100% Space Budget & Blueprint → Monochrome Greybox + W3C
-  DTCG 2025.10 Art-Slot Handoff → Responsive Relayout → Geometry Gate;
-  Stage B: Art & Tactile Pass → Non-Regression Diff, Perceptual Visual
-  QA & Honest Report), three profiles (`greybox`, `prototype`, `ship`),
-  17 non-negotiables, and the routing table.
-- `checklists/` — **46 deduplicated pass/fail checklists (722 items)**
-  by case: screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
-  etc.), components, gameplay moments, and cross-cutting concerns
-  (**100% screen-area budgets, game-card anatomy & wide-screen side-orbit
-  HUDs**, **auto-responsive compaction**, **tactile real-feel UI physics
-  & multi-plane 3D card parallax**, **perceptual visual & CVD QA**,
-  audio feedback, multiplayer/network UI, and handheld/console
-  certification).
-- `references/` — **30 topic files (615 rules)** with compact tables of
-  contents, reasons, checks, wrong-to-right examples and citations.
+- `SKILL.md` — the **Three-Stage From-Scratch Pipeline** (**Stage 0:**
+  Core Loop → Screen Flow Graph, 4-Plane HUD & 60-30-10 Art Bible /
+  Component Kit; **Stage A:** Triage → 100% Space Budget → Monochrome
+  Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout → Geometry
+  Gate; **Stage B:** Game-Art Assets & Tactile Pass → Non-Regression Diff,
+  Perceptual Visual QA & Honest Report), three profiles (`greybox`,
+  `prototype`, `ship`), 18 non-negotiables, and the routing table.
+- `checklists/` — **48 deduplicated pass/fail checklists (749 items)**
+  by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
+  screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
+  etc.), components, gameplay moments, and cross-cutting concerns.
+- `references/` — **34 topic files (642 rules)** with compact tables of
+  contents, reasons, checks, wrong-to-right examples and citations
+  (including `game-ui-architecture`, `hud-planes-cognition`,
+  `art-bible-assets`, and `genre-blueprints`).
 - `schemas/` — canonical machine-checkable JSON Schemas:
-  - `schemas/geometry_gate.schema.json` (unified v4.0 gate contract
-    shared across Web, Godot 4, Unity, and Unreal)
+  - `schemas/screen_flow.schema.json` (Stage 0 Navigation Graph, Z-layer
+    stack `L0–L6`, modal queue policy & 4-plane HUD allocation)
+  - `schemas/geometry_gate.schema.json` (unified multi-engine Geometry
+    Gate contract shared across Web, Godot 4, Unity, and Unreal)
   - `schemas/art_handoff.schema.json` (Stage A → Stage B Hero/budget,
     art-slot bounds, and W3C DTCG 2025.10 token manifest)
-- `scripts/` — deterministic, security-linted verification & handoff tools:
+- `scripts/` — deterministic, security-linted creation & verification tools:
+  - `init_game_ui.py` — **one-command from-scratch scaffolder** (5 genres
+    × 4 CVD-verified 60-30-10 style presets × 4 platforms; emits
+    `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
+    Gate-A-passing multi-screen `greybox.html`, and Godot/Unity tokens)
+  - `check_flow_graph.py` — Stage 0 navigation graph validator (`launch ->
+    play <= 2` taps, 0 unreachable/dead-end screens, guarded destructive
+    edges, `<= 5` Day-1 hub tabs, `maxSimultaneousBlocking == 1`, Mermaid
+    wireflow export)
   - `route_checklists.py` — deterministic checklist micro-router & token
-    budget calculator (prevents fast/small models from skipping Stage A
-    or over-loading checklists)
+    budget calculator (supports `--from-scratch`)
   - `check_contrast.py` — WCAG 2.1 + APCA Lc hex pair checker
   - `check_static.py` — static slop & structural craft scanner
     (`--profile greybox|prototype|ship`)
   - `check_web_runtime.py` / `check_web_runtime.mjs` — Playwright 6-point
     Geometry Gate across all 4 `W/H` bands: all-sibling overlaps, text
     spill/clipping, off-screen controls, font floors, `--stress` (`1.45×`
-    strings + `999,999` digits), `--zoom 200` (WCAG 200% text scale),
-    `--audit-focus` (focus-graph, trap & WCAG 2.2 focus-not-obscured),
-    `--audit-motion` (CLS & rAF timing), and `--report` JSON envelope
+    strings + `999,999` digits), `--zoom 200`, `--audit-focus`,
+    `--audit-motion`, and `--report` JSON envelope
   - `check_visual_a11y.py` — pure Python + Pillow perceptual QA gate:
     8 px blur squint-test, greyscale value-hierarchy spread, Machado
     deuteranopia/protanopia/tritanopia CVD simulation, 5-panel contact

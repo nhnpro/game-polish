@@ -207,6 +207,72 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertIn("SEC-EXEC", r.stdout)
         self.assertIn("SEC-SHELL", r.stdout)
 
+    def test_flow_graph_validator_and_defects(self):
+        flow_cli = os.path.join(ROOT, "scripts", "check_flow_graph.py")
+        init_cli = os.path.join(ROOT, "scripts", "init_game_ui.py")
+        d = tempfile.mkdtemp()
+        r_init = subprocess.run(
+            [sys.executable, init_cli, "--name", "Test Quest", "--genre", "card-battler", "--style", "sci-fi-glass", "--out", d],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_init.returncode, 0, r_init.stderr)
+        flow_path = os.path.join(d, "screen_flow.json")
+        r_ok = subprocess.run([sys.executable, flow_cli, flow_path, "--json"], capture_output=True, text=True)
+        self.assertEqual(r_ok.returncode, 0, r_ok.stdout)
+        rep = json.loads(r_ok.stdout)
+        self.assertEqual(rep["launchToPlayDepth"], 1)
+
+        # Inject 3 defects: orphan screen, unguarded destructive transition, and >5 Day-1 hub tabs
+        with open(flow_path, encoding="utf-8") as fh:
+            bad = json.load(fh)
+        bad["screens"].append({"id": "orphan_scr", "name": "Orphan", "layer": "L2", "role": "menu", "unlockStage": 0, "transitions": []})
+        bad["screens"][0]["transitions"].append({"to": "result", "label": "Nuke Save", "destructive": True})
+        for k in range(3):
+            bad["screens"].append({"id": f"extra_{k}", "name": f"Extra {k}", "layer": "L2", "role": "menu", "unlockStage": 0, "isHubTab": True, "backTarget": "hub", "transitions": []})
+            bad["screens"][0]["transitions"].append({"to": f"extra_{k}", "label": f"Extra {k}"})
+        bad_path = os.path.join(d, "bad_flow.json")
+        with open(bad_path, "w", encoding="utf-8") as fh:
+            json.dump(bad, fh)
+        r_bad = subprocess.run([sys.executable, flow_cli, bad_path, "--json"], capture_output=True, text=True)
+        self.assertEqual(r_bad.returncode, 1)
+        errs = "\n".join(json.loads(r_bad.stdout)["errors"])
+        self.assertIn("orphan_scr", errs)
+        self.assertIn("destructive", errs)
+        self.assertIn("Too many Day-1/Hour-1 hub tabs", errs)
+
+    def test_init_game_ui_all_genres_and_styles(self):
+        init_cli = os.path.join(ROOT, "scripts", "init_game_ui.py")
+        flow_cli = os.path.join(ROOT, "scripts", "check_flow_graph.py")
+        combos = (
+            ("card-battler", "sci-fi-glass"),
+            ("survivor", "arcade-chunky"),
+            ("action-rpg", "fantasy-parchment"),
+            ("puzzle", "arcade-chunky"),
+            ("shooter", "tactical-clean"),
+        )
+        for genre, style in combos:
+            d = tempfile.mkdtemp()
+            for cmd in (
+                [sys.executable, init_cli, "--name", "Demo", "--genre", genre, "--style", style, "--out", d, "--export-engine", "all"],
+                [sys.executable, flow_cli, os.path.join(d, "screen_flow.json")],
+                [sys.executable, EXPORT_TOK, os.path.join(d, "art-handoff.json"), "--validate-handoff", "--target", "css"],
+                [sys.executable, VISUAL, "--tokens", os.path.join(d, "art-handoff.json")],
+                [sys.executable, STATIC, os.path.join(d, "greybox.html"), "--profile", "greybox"],
+            ):
+                r = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, f"{genre}/{style} failed on {cmd}:\n{r.stdout}\n{r.stderr}")
+            self.assertTrue(os.path.exists(os.path.join(d, "godot_theme.tres")))
+            self.assertTrue(os.path.exists(os.path.join(d, "GamePolishTokens.cs")))
+
+    def test_route_checklists_from_scratch(self):
+        r = subprocess.run([sys.executable, ROUTER, "--profile", "prototype", "--from-scratch", "--cases", "hud,shop", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        data = json.loads(r.stdout)
+        paths = [c["path"] for c in data["checklists"]]
+        self.assertIn("checklists/ui/architecture-flow.md", paths)
+        self.assertIn("checklists/cross-cutting/art-bible-kit.md", paths)
+        self.assertTrue(len(data["stage0Commands"]) >= 3)
+
 
 if __name__ == "__main__":
     unittest.main()

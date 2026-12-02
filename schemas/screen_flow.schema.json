@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nhnpro/game-polish/schemas/screen_flow.schema.json",
+  "title": "game-polish Stage 0 Multi-Screen Navigation Flow & HUD Plane Architecture (v5.0)",
+  "description": "Machine-checkable screen flow graph, Z-layer stack, modal queue policy, progressive unlock schedule, and 4-plane HUD allocation.",
+  "type": "object",
+  "required": ["schemaVersion", "game", "genre", "platform", "launchScreen", "corePlayScreen", "modalQueuePolicy", "screens"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "5.0" },
+    "game": { "type": "string", "minLength": 1 },
+    "genre": {
+      "type": "string",
+      "enum": ["card-battler", "survivor", "action-rpg", "puzzle", "shooter", "strategy", "custom"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["mobile-portrait", "mobile-landscape", "pc-console", "cross-platform"]
+    },
+    "launchScreen": { "type": "string", "minLength": 1 },
+    "corePlayScreen": { "type": "string", "minLength": 1 },
+    "modalQueuePolicy": {
+      "type": "object",
+      "required": ["maxSimultaneousBlocking", "queueRewards", "pauseGameplayOnModal"],
+      "properties": {
+        "maxSimultaneousBlocking": { "type": "integer", "const": 1 },
+        "queueRewards": { "type": "boolean" },
+        "pauseGameplayOnModal": { "type": "boolean" }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "layer", "role", "unlockStage", "transitions"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "enum": ["L0", "L1", "L2", "L3", "L4", "L5", "L6"] },
+          "role": { "type": "string", "enum": ["launch", "hub", "gameplay", "menu", "sheet", "modal", "confirm", "system"] },
+          "unlockStage": { "type": "integer", "minimum": 0 },
+          "isHubTab": { "type": "boolean" },
+          "backTarget": { "type": ["string", "null"] },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["to", "label"],
+              "properties": {
+                "to": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "destructive": { "type": "boolean" },
+                "guardedByConfirm": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hudPlanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "data", "plane", "visionZone"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "data": { "type": "string", "minLength": 1 },
+          "plane": { "type": "string", "enum": ["diegetic", "spatial", "meta", "non-diegetic"] },
+          "visionZone": { "type": "string", "enum": ["foveal", "peripheral"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# Complete Genre UI/UX Starter Blueprints
+
+Six battle-tested whole-game UI blueprints mapping core loop, screen topology, HUD plane allocation, 100% screen budget, and signature tactile craft so new projects start from proven ergonomics instead of blank-canvas guesswork.
+
+## Contents
+
+- §1 Action Roguelite / Survivor Blueprint
+- §2 Collectible Card Battler / Deckbuilder Blueprint
+- §3 Action RPG / Equipment & Inventory Blueprint
+- §4 Casual Puzzle / Match-3 Blueprint
+- §5 Live-Ops Storefront, Season Pass & Progression Track Blueprint
+- §6 PC & Console 10-Foot Action / Shooter Blueprint
+
+## §1 Action Roguelite / Survivor Blueprint
+
+**Rule:** Structure Survivor / Action Roguelite games around an **82–90% unobstructed thumb-playfield** (`L0`) with a compact single-row top HUD (`<= 14%` chrome: Level/XP bar, Wave timer, Kills, Gold, Pause) and floating virtual thumb-stick on touch; present mid-run Level-Up drafts as an **open-overlay 3-up equal-column game-card row** (staying 3-up down to `~350 px`) beneath a live loadout bar over the dimmed arena; and anchor the Hub around a central Hero stage (`45–55%`), single primary `PLAY` CTA, and 4–5 tab bottom dock (morphing to a left thumb rail in mobile landscape).
+
+**Why:** Fast survival dodging demands uninterrupted arena sightlines, while mid-run draft picks require instant horizontal comparison against current weapons and passives.
+
+**Check:** Verify playfield area `>= 82%`, HUD chrome `<= 15–20%`, 3-up aligned Level-Up cards at `390 × 844`, and `launch -> play <= 2` taps (`[value]`).
+
+**Wrong → Right:** Squeezing a survival arena between thick top/bottom banners and dumping Level-Up skills into a vertical SaaS list modal → full-bleed arena with thin top HUD, open-overlay 3-up colour-coded skill cards and floating thumb controls.
+
+**Source:** https://www.nngroup.com/articles/visual-hierarchy-ux-definition/ ; https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+
+## §2 Collectible Card Battler / Deckbuilder Blueprint
+
+**Rule:** Structure Card Battlers around a **center-clamped playfield Hero** (3 lanes or board grid) that never stretches edge-to-edge on widescreen — orbiting Energy and Stakes/Turn anchors into left/right margins on `16:9` / `21:9` while keeping opposing angled corner actions (`Retreat` left, `End Turn` right) in the bottom thumb zone; render hero cards with **5-plane fake-3D parallax, frame-break depth and dual shape+colour Cost/Power badges**; pair Deck Building with a **pinned compact deck tray above a 4-column scrollable collection grid** (desaturating unowned cards); and use an active-tab expanding bottom dock on the Lobby.
+
+**Why:** Card players need simultaneous board-state legibility, unmistakable Cost vs. Power scanning, tactile card handling, and effortless 1-tap deck editing on mobile and desktop alike.
+
+**Check:** Verify center-clamped board on landscape with side-orbiting anchors, dual shape+colour stat badges, 5-plane card tilt/drag physics, and pinned deck tray above scrollable collection (`[look]`).
+
+**Wrong → Right:** Stretching 3 lanes across 1,920 px with flat single-plane cards and a separate multi-step deck wizard → center-clamped arena, orbiting Energy/Stakes, 5-plane fake-3D frame-break cards and live top-tray deck builder.
+
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+
+## §3 Action RPG / Equipment & Inventory Blueprint
+
+**Rule:** Structure Action RPGs with **spatial enemy health/cast bars** in the world paired with a tight bottom-anchored skill/potion cluster (`<= 16%` HUD area) keeping central combat open; build Equipment & Inventory around a **split paper-doll + filterable item grid** on wide screens (or tabbed sheet on phones) featuring an automatic **side-by-side Equipped vs. Inspected stat-delta comparison** (`+12 ATK` green up-arrow vs `-4 DEF` red down-arrow) so players evaluate loot without memorizing numbers.
+
+**Why:** Loot-heavy RPGs collapse into tedious back-and-forth tabbing unless players can filter quickly and see exact stat deltas against equipped gear in one glance.
+
+**Check:** Inspect inventory & gear swap on phone and desktop: rarity is conveyed by frame/glow + icon tier, stat deltas show clear colour + directional arrows, and unequipped comparison requires zero mental math (`[look]`).
+
+**Wrong → Right:** Full-screen spreadsheet tables requiring players to tap back and forth between Character and Bag to compare two swords → unified Equipment + Bag view with instant Equipped vs. Selected delta arrows.
+
+**Source:** https://www.gamedeveloper.com/design/user-interface-design-in-video-games ; https://www.gameuidatabase.com
+
+## §4 Casual Puzzle / Match-3 Blueprint
+
+**Rule:** Structure Puzzle & Match-3 games around a **centered square or near-square Hero board (`55–68%` viewport area, tuning start)** framed by a high-contrast chunky top Goal & Moves counter (`<= 15%`) and a compact bottom Booster tray (`<= 12%`) with large, unmistakable tap targets; keep the Meta Home screen focused on **1 central world-renovation or level-map Hero + 1 oversized `PLAY` CTA** (`launch -> play = 1` tap from hub) and clear red-dot counts on claimable chests/events.
+
+**Why:** Casual puzzle players play one-handed in 2-minute sessions; oversized moves/goals read instantly at thumb glance, and zero-friction 1-tap level entry drives session flow.
+
+**Check:** Verify board occupies `55–68%` cleanly with intact square tile aspect ratios (`<= 2%` distortion), moves/goals sit top-center with tabular digits, and boosters never crowd tile edges (`[value]`).
+
+**Wrong → Right:** Shrinking a Match-3 board to 35% of the screen beneath giant promotional headers and cramped booster icons → dominant centered board Hero with chunky top goals/moves and generous thumb-zone boosters.
+
+**Source:** https://www.behance.net/gallery/243499321/Match-Villains-UX-Driven-Pre-Level-In-Game-UI-Design ; https://www.behance.net/gallery/234807517/Match-Villains-Case-Study
+
+## §5 Live-Ops Storefront, Season Pass & Progression Track Blueprint
+
+**Rule:** Structure vertical in-game Shops with **3-up equal offer cards inside colour-banded horizontal shelves** (featured bundles using structural 2-column or full-width hero scale contrast) paired with a **sticky top section-jump icon strip**; structure Season Passes with a **split Hero Reward Spotlight beside/above a scrolling milestone track** clearly separating `FREE` vs. `PREMIUM` tiers by value and badge; and require clear real-money/currency pricing with a confirm step and double-press guard.
+
+**Why:** Long scrolling stores without section jumps cause player drop-off, while identical flat offer tiles fail to distinguish daily freebies, cosmetic spotlights and bundles.
+
+**Check:** Verify 3-up aligned shop cards, sticky jump bar, distinct free vs. premium track cues, honest price readouts and single-transaction double-tap protection (`[look]`).
+
+**Wrong → Right:** An unorganized single-column scroll of identical dark rectangles with unclear bundle contents and no section navigation → colour-banded 3-up shelves, sticky jump strip, featured scale contrast and spotlighted Season Pass milestones.
+
+**Source:** https://www.tiffanysmart.com/work/marvel-snap ; https://www.deconstructoroffun.com/blog/2023/5/23/marvel-snap-the-definitive-deconstruction
+
+## §6 PC & Console 10-Foot Action / Shooter Blueprint
+
+**Rule:** Structure PC, Console and Handheld-PC (`1280×800` Steam Deck to `4K` living-room TV) games around a **5% TV overscan safe margin**, **reticle-adjacent spatial cues** (ammo arc, hit marker, directional damage indicator) for foveal combat reads, a **radial quick-wheel** for multi-item selection via analog stick, and **100% controller-native navigation** (bumper/shoulder tab switching, thick high-contrast focus frames, `>= 28 px` at `1080p` readable text, and live dynamic Xbox/PlayStation/Keyboard glyph swapping).
+
+**Why:** Couch viewing distances (2–3 m) and gamepad navigation punish mouse-centric small menus, tiny corner text and linear lists of 12 weapons.
+
+**Check:** Navigate every screen using keyboard/controller only with zero mouse touches, verify 5% safe-zone insets, test live input-glyph switching, and verify radial/bumper ergonomics (`[value]`).
+
+**Wrong → Right:** Shipping a tiny `12 px` mouse-only inventory screen and edge-hugging HUD straight to console/handheld → 5% safe margin, `>= 28 px` 1080p typography, reticle-adjacent cues, radial wheel and instant bumper/D-pad flow.
+
+**Source:** https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101 ; https://partner.steamgames.com/doc/steamdeck/recommendations
