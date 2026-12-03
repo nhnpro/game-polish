@@ -1,27 +1,38 @@
-# game-polish (v8.0)
+# game-polish (v8.1)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
 UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
-art bibles, unified Style Anchors, reusable component kits and 8 genre
-blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and
-4-band aspect-ratio geometry gates; Stage B **De-Webification** (destroying
-SaaS navbars, pill-badge spam, native dropdowns and empty icon boxes),
-**baked sculpted 9-slice architectural chrome**, real painted game art with
-**mandatory frame-breaking silhouettes**, multi-plane fake-3D cards,
-tactile controls and perceptual/CVD QA.
+art bibles, unified Style Anchors, reusable component kits and **9 genre
+blueprints**; Stage A monochrome greyboxing, 100% screen-area budgets,
+4-band aspect-ratio geometry gates and **PC ↔ Mobile topology inversion**;
+Stage B **De-Webification** (destroying SaaS navbars, pill-badge spam,
+native dropdowns and empty icon boxes), **baked sculpted 9-slice
+architectural chrome**, real painted game art with **mandatory
+frame-breaking silhouettes**, multi-plane fake-3D cards, tactile
+controls and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
 schemas, a **from-scratch project scaffolder**, a **procedural seamless
-texture & sculpted 9-slice chrome baker**, and drop-in native Geometry
-Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and **Unreal
-Engine 5**.
+texture & sculpted 9-slice chrome baker** (`7` themes × `9` assets), and
+drop-in native Geometry Gate adapters for **Web**, **Godot 4**,
+**Unity 6/7**, and **Unreal Engine 5**.
 
 ## Showcase
 
-### 1. Action-Roguelike UI (`v8.0` De-Webified AAA Craft · `15/15` Ship Static + `0`-Defect Runtime Walk)
+### 1. Cross-Platform Auto-Battler UI — Riot *TFT* PC vs. Mobile Redesign (`v8.1` · `15/15` Ship Static + `0`-Defect Walk)
+
+Same game, **two platform-native UI topologies** (never just shrunk desktop CSS!): on **PC (`1440×810`)**, permanent bottom Hextech shop console (`Buy XP [F]`, `Refresh [D]`, elevated `54g` arch, `2-STAR READY` pair shimmer), full hexagonal trait ladder, 8-player scouting rail, Prismatic Augment Armory & live AD/AP/True damage meter; on **Mobile Landscape (`844×390`)**, Riot's structural inversion — **collapsible top overlay shop drawer** freeing the bottom 9-slot touch bench, **bottom-left/bottom-right two-thumb econ wings (`>= 44 dp`)**, **top-left slide-out 2D touch item drawer** with live recipe previews, and compact hex/avatar edge rails:
+
+![Cross-platform Auto-Battler UI: PC 1440x810 mouse-and-hotkey architecture vs Mobile 844x390 two-thumb inverted top-shop topology](docs/images/tft-pc-vs-mobile.jpg)
+
+| PC (`1440×810`): Bottom Hextech Shop, Full Trait Ladder & 8-Player Scout Rail | Mobile (`844×390`): Inverted Top Shop Drawer, Two-Thumb Econ Wing & Clear Bench |
+|---|---|
+| ![Riot TFT PC UI recreation: Hextech brass-and-slate 4-edge HUD, glowing isometric hex board, hexagonal trait ladder and 5 cost-coded champion splash cards](docs/images/tft-pc-shop-hero.jpg) | ![Riot TFT Mobile UI recreation: collapsible top shop drawer, bottom-left Buy XP, bottom-right Refresh and Gold/Shop toggle, clear 9-slot touch bench and compact hex/avatar rails](docs/images/tft-mobile-shop-hero.jpg) |
+
+### 2. Action-Roguelike UI (`v8.0` De-Webified AAA Craft · `15/15` Ship Static + `0`-Defect Runtime Walk)
 
 Full-bleed dimmed sanctum staging, **frame-breaking character portrait** overlapping a **baked 9-slice Greek meander plaque**, painted diamond medallions, contextual keyword glossary, and zero SaaS pills or top navbars:
 
@@ -31,13 +42,13 @@ Full-bleed dimmed sanctum staging, **frame-breaking character portrait** overlap
 |---|---|
 | ![Altar of Ashes: full-bleed painted tarot grid, pop-scaled focus card, amethyst wings, spectral hand Grasp dial and 9-slice hammered-bronze CTA](docs/images/sanctum-altar-hero.jpg) | ![Live Sanctum Combat HUD: sculpted 9-slice boss and player gauges, vertical diamond boon rail and engraved diegetic key triggers](docs/images/sanctum-combat-hud.jpg) |
 
-### 2. Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
+### 3. Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
 
 Even textured UI still looks AI-generated when Stage B merely paints gradients over a web-app skeleton (persistent top navbar, `Epic`/`Rare` pill badges, empty icon boxes labeled `Active`/`Inactive`, caged rectangles). **`v8.0` enforces a mandatory De-Webification pass**—transmuting web chrome into sculpted 9-slice architecture, frame-breaking silhouettes, art-first slots, visual illumination state, and live-world staging:
 
 ![Before (v7.4 AI web-app layout) vs After (v8.0 De-Webified AAA game craft: frame-breaking portrait, baked 9-slice Greek plaque, art-first tarot and sculpted combat HUD)](docs/images/v74-vs-v80-dewebification.jpg)
 
-### 3. 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
+### 4. 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
 
 Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow graph → `Stage A` monochrome greybox → `Stage B` painted game art, sculpted diegetic chrome, seamless carved stone rail & perceptual QA):
 
@@ -47,15 +58,15 @@ Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and 
 
 ![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to painted game art](docs/images/pipeline-progression.jpg)
 
-### 4. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
+### 5. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
 
-Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **24 seamlessly-tileable surface textures** (verified 2×2 tiled with zero border seams) plus **30 transparent sculpted 9-slice frames, crested buttons, diamond/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
+Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **28 seamlessly-tileable surface textures** across 7 themes (including `hextech-brass` with 6-sided hexagonal medallions) plus **35 transparent sculpted 9-slice frames, crested buttons, diamond/hex/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
 
-| 30 Sculpted 9-Slice RGBA Chrome Sprites (6 Themes × 5 Parts) | 24 Seamless Toroidal-fBm Surface Textures (2×2 Tiled Seam Proof) |
+| Sculpted 9-Slice RGBA Chrome Sprites (Frames, Crests, Medallions, Gauges) | Seamless Toroidal-fBm Surface Textures (2×2 Tiled Seam Proof) |
 |---|---|
-| ![Sculpted 9-slice architectural chrome sprite sheet across all 6 themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg) | ![Procedural seamless UI texture presets tiled 2x2 across all 6 themes: stone, vellum, hammered and brushed metal, wood, tarot foil and sci-fi surfaces](docs/images/seamless-textures-sheet.jpg) |
+| ![Sculpted 9-slice architectural chrome sprite sheet across themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg) | ![Procedural seamless UI texture presets tiled 2x2 across themes: stone, vellum, hammered and brushed metal, wood, tarot foil and sci-fi surfaces](docs/images/seamless-textures-sheet.jpg) |
 
-### 5. Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
+### 6. Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
 
 Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy spread, focal highlight concentration, and Machado color-vision deficiency simulation (`lumaSpread=133.0`, `squintContrast=76.0`, `cvdRetention=1.06`):
 
@@ -66,22 +77,22 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
 - `SKILL.md` — the **Three-Stage From-Scratch Pipeline** (**Stage 0:**
   Core Loop → Screen Flow Graph, 4-Plane HUD & 60-30-10 Art Bible /
   Style Anchor / Component Kit; **Stage A:** Triage → 100% Space Budget →
-  Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout →
-  Geometry Gate; **Stage B:** De-Webification Pass, Baked 9-Slice
-  Architectural Chrome, Real Painted Game Art, Frame-Breaking Silhouettes
-  & Tactile Pass → Non-Regression Diff, Perceptual Visual QA & Honest
-  Report), three profiles (`greybox`, `prototype`, `ship`), 18
-  non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (782 items)**
+  Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout &
+  PC↔Mobile Topology Inversion → Geometry Gate; **Stage B:**
+  De-Webification Pass, Baked 9-Slice Architectural Chrome, Real Painted
+  Game Art, Frame-Breaking Silhouettes & Tactile Pass → Non-Regression
+  Diff, Perceptual Visual QA & Honest Report), three profiles (`greybox`,
+  `prototype`, `ship`), 18 non-negotiables, and the routing table.
+- `checklists/` — **49 deduplicated pass/fail checklists (784 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **35 topic files (672 rules)** with compact tables of
+- `references/` — **35 topic files (674 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-art-craft §1–§15`, `slop-tells §1–§30`,
-  `game-ui-architecture`, `hud-planes-cognition`, `art-bible-assets`,
-  and `genre-blueprints`).
+  `genre-blueprints §1–§9`, `adaptive-responsive §1–§13`,
+  `game-ui-architecture`, `hud-planes-cognition`, and `art-bible-assets`).
 - `schemas/` — canonical machine-checkable JSON Schemas:
   - `schemas/screen_flow.schema.json` (Stage 0 Navigation Graph, Z-layer
     stack `L0–L6`, modal queue policy & 4-plane HUD allocation)
@@ -90,7 +101,7 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   - `schemas/art_handoff.schema.json` (Stage A → Stage B Hero/budget,
     art-slot bounds, and W3C DTCG 2025.10 token manifest)
 - `scripts/` — deterministic, security-linted creation & verification tools:
-  - `init_game_ui.py` — **one-command from-scratch scaffolder** (8 genres
+  - `init_game_ui.py` — **one-command from-scratch scaffolder** (9 genres
     × 6 CVD-verified 60-30-10 style presets × 4 platforms; emits
     `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
     Gate-A-passing multi-screen `greybox.html`, and Godot/Unity tokens)
@@ -122,10 +133,11 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   - `export_tokens.py` — W3C DTCG 2025.10 handoff validator & exporter
     to `greybox-css`, `css`, `godot-tres`, `unity-uss`, and `unity-cs`
   - `bake_ui_textures.py` — **procedural seamless texture & sculpted
-    9-slice chrome baker** (pure Python + Pillow toroidal fBm; 6 themes ×
-    4 tileable materials + `--chrome` 30 transparent RGBA 9-slice frames,
-    crested buttons, medallions, gauge housings & dividers + `manifest.json`
-    `sliceInsets` & optional CSS data-URI variables)
+    9-slice chrome baker** (pure Python + Pillow toroidal fBm; 7 themes ×
+    4 tileable materials including `hextech-brass` + `--chrome` 35
+    transparent RGBA 9-slice frames, crested buttons, diamond/hex/octagonal
+    medallions, gauge housings & dividers + `manifest.json` `sliceInsets`
+    & optional CSS data-URI variables)
   - `check_stage_diff.py` — automated Stage A → Stage B Non-Regression
     Invariant gate (Hero area drift ≤ 3%, zero new defects, CTA ceilings)
   - `validate_gate_report.py` — universal multi-engine gate validator

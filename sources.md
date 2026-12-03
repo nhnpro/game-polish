@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across 35 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 247 unique URLs across 35 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -41,6 +41,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across
 - https://gamedevcheatsheet.com/screen-reference
 - https://developer.android.com/blog/posts/google-play-adaptive-quality-standards
 - https://www.nngroup.com/articles/icon-usability/
+- https://jdonahoe-79621.medium.com/test-ebfb41053dd1
 
 ## From-Scratch UI Art Bible, Component Kit & Game-Art Asset Craft (`references/art-bible-assets.md`)
 
@@ -187,6 +188,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across
 - https://interfaceingame.com/games/hades/
 - https://www.creativebloq.com/art/digital-art/hades-ii-artwork
 - https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
+- https://www.riotgames.com/en/news/under-hood-league-client%E2%80%99s-hextech-ui
+- https://jdonahoe-79621.medium.com/test-ebfb41053dd1
+- https://medium.com/@ashwinidotx/tft-an-amazing-user-experience-6a0c2504db71
 
 ## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
 

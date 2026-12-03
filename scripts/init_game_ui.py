@@ -153,6 +153,21 @@ GENRES = {
             {"id": "vitals_boss_gold", "data": "Bottom-left HP/Magick, top-center split boss bars & bottom-right Gold", "plane": "non-diegetic", "visionZone": "peripheral"},
         ],
     },
+    "auto-battler": {
+        "archetype": "hud",
+        "coreLoop": "Scout 8-Player Lobby -> Buy & 2-Star Champions from 5-Card Shop -> Position on Hex Grid & Activate Traits -> Pick 1 of 3 Augments (Per-Card Reroll) -> Watch Auto-Combat & Live DPS Meter",
+        "signature": "4-edge peripheral Hextech HUD (>=68% open hex board): top stage/round timeline, left hexagonal trait synergy ladder, right 8-player scouting rail, bottom 5-card cost-coded shop with pair shimmer on PC — inverted to collapsible top shop drawer, bottom two-thumb econ wings & slide-out 2D item bench on landscape mobile",
+        "tabs": [("hub", "Play"), ("planner", "Planner"), ("tacticians", "Tacticians"), ("pass", "Pass")],
+        "playLabel": "FIND MATCH",
+        "heroTitle": "HEXTECH ARENA STAGE",
+        "budget": {"heroPct": 68, "primaryCtaPct": 10, "chromePct": 14, "breathingRoomPct": 8},
+        "hudPlanes": [
+            {"id": "hex_grid_pylons", "data": "Isometric hex placement tiles, 2-star merge bursts & interest-gold pylons", "plane": "diegetic", "visionZone": "foveal"},
+            {"id": "unit_star_bars", "data": "World-anchored unit star badges, HP/Mana bars & equipped item icons", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "pair_shimmer_timer", "data": "Top-breaking 2-star ready pair shimmer & urgent round countdown glow", "plane": "meta", "visionZone": "foveal"},
+            {"id": "four_edge_console", "data": "Stage timeline, hex trait rail, 8-player scout rail & PC bottom / mobile top shop", "plane": "non-diegetic", "visionZone": "peripheral"},
+        ],
+    },
 }
 
 

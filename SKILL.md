@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "8.0"
+  version: "8.1"
 ---
 
 # game-polish
@@ -44,9 +44,9 @@ to load ONLY the active stage's checklists (~550–700 tokens for Stage 0/A) and
 
 #### 0A. Core Loop → Screen Flow Graph & Modal Stack
 Map the core play, session and meta loops into the smallest viable screen
-inventory (game-ui-architecture §1–§8; genre-blueprints §1–§8). Bootstrap
+inventory (game-ui-architecture §1–§8; genre-blueprints §1–§9). Bootstrap
 or author `screen_flow.json` (`schemas/screen_flow.schema.json`) and verify:
-- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter|roguelike> --style <preset> --out <dir>`
+- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter|roguelike|auto-battler> --style <preset> --out <dir>`
 - `python3 scripts/check_flow_graph.py <screen_flow.json>`
 Enforce `launch -> corePlay <= 2` taps, `0` unreachable/dead-end screens,
 `<= 5` Day-1 hub tabs (progressive unlocks), strict `L0–L6` Z-layers with

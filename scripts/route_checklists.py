@@ -209,7 +209,7 @@ def route(profile, cases, audio=False, console=False, from_scratch=False, stage=
     want_stage_0 = stage == "0" or (stage == "all" and (from_scratch or "scratch" in resolved_cases or "architecture" in resolved_cases))
     if want_stage_0:
         stage_0_cmds = [
-            "python3 scripts/init_game_ui.py --name \"<Game>\" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter|roguelike> --style <sci-fi-glass|arcade-chunky|fantasy-parchment|tactical-clean|comic-shard|gothic-heist> --out ./ui-starter",
+            "python3 scripts/init_game_ui.py --name \"<Game>\" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter|roguelike|auto-battler> --style <sci-fi-glass|arcade-chunky|fantasy-parchment|tactical-clean|comic-shard|gothic-heist> --out ./ui-starter",
             "python3 scripts/check_flow_graph.py ./ui-starter/screen_flow.json",
             "python3 scripts/export_tokens.py ./ui-starter/art-handoff.json --validate-handoff --target greybox-css",
         ]
@@ -226,7 +226,7 @@ def route(profile, cases, audio=False, console=False, from_scratch=False, stage=
     if stage == "B" or (stage == "all" and profile != "greybox"):
         zoom_flag = " --zoom 200" if profile == "ship" else ""
         stage_b_cmds = [
-            "python3 scripts/bake_ui_textures.py --preset <dark-fantasy|underworld-occult|sci-fi-glass|cozy-wood|arcade-chunky|tactical-slate> --out ./ui-textures --chrome --css-vars",
+            "python3 scripts/bake_ui_textures.py --preset <dark-fantasy|underworld-occult|sci-fi-glass|cozy-wood|arcade-chunky|tactical-slate|hextech-brass> --out ./ui-textures --chrome --css-vars",
             f"python3 scripts/check_static.py <stage_b_path> --profile {profile}",
             "python3 scripts/check_contrast.py <fg:bg ...>",
             f"python3 scripts/check_web_runtime.py <stage_b_html> --hero \"<sel>\" --stage skinned --stress{zoom_flag} --audit-focus --audit-motion --walk-screens --shots ./shots --report gate_b.json",

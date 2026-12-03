@@ -472,13 +472,13 @@ class AuditScriptsTest(unittest.TestCase):
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
-        self.assertEqual(data["count"], 24)
+        self.assertEqual(data["count"], 28)
         self.assertTrue(os.path.exists(data["manifest"]))
         self.assertTrue(os.path.exists(data["css"]))
         with open(data["manifest"], encoding="utf-8") as fh:
             manifest = json.load(fh)
         self.assertEqual(manifest["tileSize"], 64)
-        self.assertEqual(len(manifest["textures"]), 24)
+        self.assertEqual(len(manifest["textures"]), 28)
         from PIL import Image
         for entry in manifest["textures"]:
             fpath = os.path.join(out_dir, entry["file"])
@@ -488,13 +488,13 @@ class AuditScriptsTest(unittest.TestCase):
         with open(data["css"], encoding="utf-8") as fh:
             css = fh.read()
         self.assertIn("--tex-dark-fantasy-obsidian-stone:", css)
-        self.assertIn("--tex-underworld-occult-tarot-foil:", css)
+        self.assertIn("--tex-hextech-brass-hextech-brass:", css)
 
     def test_v80_bake_ui_textures_chrome_sprites(self):
         baker = os.path.join(ROOT, "scripts", "bake_ui_textures.py")
         out_dir = tempfile.mkdtemp()
         r = subprocess.run(
-            [sys.executable, baker, "--preset", "underworld-occult", "--out", out_dir, "--size", "64", "--chrome", "--css-vars", "--json"],
+            [sys.executable, baker, "--preset", "hextech-brass", "--out", out_dir, "--size", "64", "--chrome", "--css-vars", "--json"],
             capture_output=True, text=True,
         )
         self.assertEqual(r.returncode, 0, r.stderr)

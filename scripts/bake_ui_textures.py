@@ -285,6 +285,12 @@ PRESETS = {
         ("bunker_concrete", "card", 0.95, lambda sz: bake_stone(sz, (52, 56, 58), (24, 26, 28, 110), (180, 186, 190, 18), 603, cracks=6)),
         ("tactical_brass", "metal", 1.0, lambda sz: bake_metal(sz, (164, 136, 68), 604, hammered=False)),
     ],
+    "hextech-brass": [
+        ("hextech_slate", "backdrop", 0.96, lambda sz: bake_stone(sz, (10, 22, 36), (4, 10, 18, 130), (10, 200, 185, 22), 701, cracks=7)),
+        ("arcane_vellum", "panel", 0.94, lambda sz: bake_vellum(sz, (15, 32, 46), (200, 170, 110, 16), 702)),
+        ("hextech_brass", "metal", 1.0, lambda sz: bake_metal(sz, (192, 158, 92), 703, hammered=False)),
+        ("piltover_steel", "card", 0.95, lambda sz: bake_metal(sz, (24, 46, 62), 704, hammered=False)),
+    ],
 }
 
 
@@ -349,6 +355,16 @@ CHROME_THEMES = {
         "accent_rgba": (198, 164, 78, 240),
         "cta_rgb": (168, 138, 62),
     },
+    "hextech-brass": {
+        "style": "hextech",
+        "metal_rgb": (192, 158, 92),
+        "hi_rgba": (244, 232, 200, 235),
+        "lo_rgba": (68, 50, 22, 235),
+        "ink_rgba": (7, 16, 28, 255),
+        "well_rgba": (10, 22, 36, 238),
+        "accent_rgba": (10, 200, 185, 245),
+        "cta_rgb": (22, 92, 114),
+    },
 }
 
 
@@ -382,6 +398,14 @@ def _draw_corner_studs(dr, w, h, inset, style, theme):
             dr.rectangle([cx - 18, cy - 18, cx + 18, cy + 18], fill=ink, outline=hi, width=3)
             dr.rectangle([cx - 12, cy - 12, cx + 12, cy + 12], fill=lo, outline=acc, width=2)
             dr.polygon([(cx, cy - 7), (cx + 7, cy), (cx, cy + 7), (cx - 7, cy)], fill=hi)
+        elif style == "hextech":
+            # Art-Deco Hextech beveled brass hex rivet with arcane cyan crystal core
+            r = 15
+            hex_pts = [(cx + r * math.cos(math.radians(60 * i - 30)), cy + r * math.sin(math.radians(60 * i - 30))) for i in range(6)]
+            dr.polygon(hex_pts, fill=ink, outline=hi, width=3)
+            r2 = 7
+            core_pts = [(cx + r2 * math.cos(math.radians(60 * i - 30)), cy + r2 * math.sin(math.radians(60 * i - 30))) for i in range(6)]
+            dr.polygon(core_pts, fill=acc, outline=hi, width=1)
         elif style == "scifi":
             # Crisp 45-degree illuminated bracket + bolt
             dr.polygon([(cx - 14, cy - 14), (cx + 14, cy - 14), (cx + 14, cy + 6), (cx + 6, cy + 14), (cx - 14, cy + 14)], fill=ink, outline=acc, width=3)
@@ -410,7 +434,7 @@ def bake_panel_frame_9slice(preset, seed):
     S = 512  # 2x supersample
     metal = bake_metal(256, theme["metal_rgb"], seed, hammered=(style in ("gothic", "greek", "wood")))
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    c = 36 if style in ("gothic", "scifi", "tactical") else (14 if style == "greek" else 28)
+    c = 38 if style in ("gothic", "scifi", "tactical", "hextech") else (14 if style == "greek" else 28)
 
     # 1. Outer dark forged outline silhouette
     dr = ImageDraw.Draw(im, "RGBA")
@@ -447,6 +471,10 @@ def bake_panel_frame_9slice(preset, seed):
     elif style == "scifi":
         for x in range(110, S - 110, 24):
             dr.rectangle([x, 22, x + 12, 28], fill=theme["accent_rgba"])
+    elif style == "hextech":
+        # Art-Deco central filigree chevron inlay on top & bottom brass rails
+        dr.polygon([(S // 2, 16), (S // 2 + 26, 27), (S // 2, 38), (S // 2 - 26, 27)], fill=theme["ink_rgba"], outline=theme["hi_rgba"], width=2)
+        dr.polygon([(S // 2, 21), (S // 2 + 12, 27), (S // 2, 33), (S // 2 - 12, 27)], fill=theme["accent_rgba"])
 
     _draw_corner_studs(dr, S, S, 36, style, theme)
     return im.resize((256, 256), Image.Resampling.LANCZOS)
@@ -459,7 +487,7 @@ def bake_button_crest_9slice(preset, seed):
     W, H = 512, 192
     metal = bake_metal(256, theme["cta_rgb"], seed, hammered=(style in ("gothic", "greek", "wood")))
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    notch = 46 if style in ("gothic", "greek", "scifi") else 28
+    notch = 46 if style in ("gothic", "greek", "scifi", "hextech") else 28
 
     # Outer forged border + bottom depth lip
     dr = ImageDraw.Draw(im, "RGBA")
@@ -489,15 +517,17 @@ def bake_button_crest_9slice(preset, seed):
 
 
 def bake_medallion_frame(preset, seed):
-    """160x160 RGBA beveled diamond/octagonal icon medallion with transparent center socket."""
+    """160x160 RGBA beveled diamond/hex/octagonal icon medallion with transparent center socket."""
     theme = CHROME_THEMES[preset]
     style = theme["style"]
     S = 320
     cx = cy = S // 2
-    metal = bake_metal(256, theme["metal_rgb"], seed, hammered=True)
+    metal = bake_metal(256, theme["metal_rgb"], seed, hammered=(style != "hextech"))
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
     def shape_pts(r):
+        if style == "hextech":
+            return [(cx + r * math.cos(math.radians(60 * i - 30)), cy + r * math.sin(math.radians(60 * i - 30))) for i in range(6)]
         if style in ("greek", "gothic"):
             return [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
         if style in ("scifi", "tactical"):

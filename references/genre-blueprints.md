@@ -12,6 +12,7 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 - §6 PC & Console 10-Foot Action / Shooter Blueprint
 - §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
 - §8 Action Roguelike & Build-Craft (Hades II Pattern)
+- §9 Auto-Battler & Tactical Shop (Teamfight Tactics PC & Mobile Pattern)
 
 ## §1 Action Roguelite / Survivor Blueprint
 
@@ -108,5 +109,20 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 **Wrong → Right:** A bottom-center MMO hotbar blocking incoming ground projectiles, a cramped 6-card boon grid full of unexplained jargon, and a square avatar icon inside a dark chat box → `>= 80%` open arena with far-left diamond build rail and bottom-left vitals, 3 wide horizontal boon cards with right-aligned tabular deltas + contextual side-rail glossary, and a full-waist frame-breaking character portrait over the dimmed live world.
 
 **Source:** https://interfaceingame.com/games/hades/ ; https://www.creativebloq.com/art/digital-art/hades-ii-artwork ; https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
+
+---
+
+## §9 Auto-Battler & Tactical Shop (Teamfight Tactics PC & Mobile Pattern)
+
+**Rule:** Keep `>= 68%` (tuning start) of the isometric hex battlefield unobstructed by docking the four core auto-battler systems along the four viewport edges—top-center stage/round pip timeline (`4-2 · 24s`), far-left tier-coded hexagonal trait synergy ladder (`Prismatic > Gold > Silver > Bronze > Inactive` with highlighted active breakpoint), far-right 8-player Tactician HP & 1-click scouting rail, and a 5-card full-bleed cost-coded Champion Shop (`1g` Slate → `5g` Legendary Gold) with an elevated gold/streak arch and top-breaking `2-STAR READY` pair shimmer; during Augment selection, stage 3 tall crest-topped monolith cards with individual per-card rerolls and a `Peek Board` toggle, plus a toggleable right-side stacked Physical/Magic/True combat damage meter. On **landscape touch mobile**, **invert the topology rather than shrinking PC chrome**: move the 5-card Shop into a collapsible **top overlay drawer** toggled from a bottom-right thumb button (keeping the bottom 9-slot touch bench 100% clear of shop collisions), cluster **Buy XP** (bottom-left thumb) and **Refresh + Gold/Shop Toggle** (bottom-right thumb), replace 3D floor items with a **top-left slide-out 2D touch item drawer** with live recipe previews, compact side rails to hex-count badges and avatar+HP rings, and surface contextual **drag-to-sell drop zones** only while dragging a unit.
+
+**Why:** Auto-battlers compress economy math, synergy tracking, 8-player scouting, bench management and frantic 30-second rolldowns onto one screen. Muted slate-and-brass chrome reserves full saturation for cost tiers and trait breakpoints, while inverting the mobile shop to the top prevents thumb-dragged bench units from colliding with the shop tray.
+
+**Check:** Verify all four peripheral clusters leave the hex board unobstructed on PC (`1440 × 810`), check pair-upgrade shimmer and per-card Augment rerolls, and verify on mobile landscape (`844 × 390`) that the Shop opens as a collapsible top drawer while the bottom 9-slot bench, two-thumb econ corners, slide-out item drawer and compact side rails remain zero-overlap with `>= 44 dp` touch targets.
+
+**Wrong → Right:** Shrinking a 1080p bottom PC shop bar and wide text trait columns onto an `844 × 390` phone where bench drags collide with shop cards → inverting mobile layout into a collapsible top shop drawer, bottom-left Buy XP / bottom-right Refresh + Gold/Shop toggle, clear bottom 9-slot touch bench, top-left slide-out 2D item bench, and compact hex/avatar side rails.
+
+**Source:** https://www.riotgames.com/en/news/under-hood-league-client%E2%80%99s-hextech-ui ; https://jdonahoe-79621.medium.com/test-ebfb41053dd1 ; https://medium.com/@ashwinidotx/tft-an-amazing-user-experience-6a0c2504db71
+
 
 

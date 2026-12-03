@@ -19,6 +19,7 @@ For touch target sizes and safe-area insets see touch-responsive; for overflow p
 - §10 Keep foldable hinges, cutouts and dynamic mobile browser chrome clear
 - §11 Collapse labels to icon-only only when silhouettes are unmistakable and discoverable
 - §12 Verify live continuous adaptation across a five-point responsive matrix
+- §13 Invert control topology across PC and mobile instead of shrinking desktop HUDs
 
 ## §1 Define a four-stage progressive compaction ladder for every bar and panel
 **Rule:** Give every HUD bar, toolbar and panel an explicit four-stage compaction ladder as space narrows—Stage 0 (spacious: icon + full label + secondary stat), Stage 1 (fluid shrink: tighter scale spacing and clamped panel widths while keeping text readable), Stage 2 (compact: abbreviate numbers and collapse secondary labels to icon-only with badges, keeping primary action verbs), and Stage 3 (priority+ reorder and fold: move lowest-priority controls into a single overflow drawer or More button)—never clipping text or shrinking it below the platform minimum.
@@ -103,3 +104,11 @@ For touch target sizes and safe-area insets see touch-responsive; for overflow p
 **Check:** Run automated runtime checks and inspect screenshots across all five viewports (plus a shortened browser-chrome height like `390 × 664`); every viewport looks purposefully composed rather than squeezed or stretched.
 **Wrong → Right:** Testing only 390 × 844 and 1440 × 900 and shipping a broken 844 × 390 landscape view → all five matrix points verified with deliberate layout transitions between them.
 **Source:** https://developer.android.com/docs/quality-guidelines/adaptive-app-quality ; https://gamedevcheatsheet.com/screen-reference
+
+## §13 Invert control topology across PC and mobile instead of shrinking desktop HUDs
+**Rule:** When shipping the same complex strategy, card or auto-battler game across PC (mouse + hotkeys) and landscape mobile (two-thumb touch), **restructure widget topology around input ergonomics** rather than scaling desktop boxes down: move bottom-docked PC shop/card consoles into **collapsible top overlay drawers** on mobile whenever the bottom edge hosts a touch-draggable bench or board, split keyboard-hotkey actions (`Buy XP`, `Refresh`, `Shop Toggle`) into bottom-left and bottom-right `>= 44–48 dp` thumb wings, replace tiny 3D world pickups/items with **slide-out 2D touch trays**, compact full-text side rails into **icon + single-number** edge strips with tap-to-inspect popovers, and reveal destructive drop-zones (such as drag-to-sell) contextually only during an active drag.
+**Why:** Simply scaling a 1080p mouse-and-keyboard HUD down to a `844 × 390` phone produces illegible `8 px` text, unclickable shop cards and constant accidental drags between bench and shop. True cross-platform parity requires matching each platform's natural hand posture (Riot Games *Teamfight Tactics* PC vs. Mobile pattern).
+**Check:** Compare the desktop (`1440 × 810`) and landscape phone (`844 × 390`) layouts side-by-side: confirm mobile frees the bottom bench from permanent bottom shop chrome, anchors primary rolldown/action buttons in the left/right thumb corners (`>= 44 dp`), keeps text readable (`>= 11 px`), and preserves `>= 75%` open playfield when overlays collapse.
+**Wrong → Right:** Scaling a permanent 1080p bottom shop tray, 180 px text trait sidebar and 3D floor item pedestals to 45% size on a phone → inverting the mobile shop into a collapsible top drawer, freeing the bottom 9-slot touch bench, placing Buy XP & Refresh/Shop in the two bottom thumb corners, and moving items into a top-left slide-out 2D drawer.
+**Source:** https://jdonahoe-79621.medium.com/test-ebfb41053dd1 ; https://developer.android.com/games/large-screen/build-large-screen-games
+
