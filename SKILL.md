@@ -1,10 +1,10 @@
 ---
 name: game-polish
-description: Full from-scratch game UI/UX creation, architecture and polish skill across any engine or framework. Guides Stage 0 multi-screen information architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10 art bibles, reusable component kits and genre blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and 4-band aspect-ratio geometry gates; and Stage B game-art craft, fake-3D card parallax, tactile physics and perceptual/CVD QA. Use when creating a game UI/UX from scratch, designing, greyboxing, building, restyling, or reviewing any game UI or gameplay feedback.
+description: Full from-scratch game UI/UX creation, architecture and polish skill across any engine or framework. Guides Stage 0 multi-screen information architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10 art bibles, reusable component kits and genre blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and 4-band aspect-ratio geometry gates; and Stage B De-Webification, sculpted 9-slice architectural chrome, frame-breaking painted game art, fake-3D card parallax, tactile physics and perceptual/CVD QA. Use when creating a game UI/UX from scratch, designing, greyboxing, building, restyling, or reviewing any game UI or gameplay feedback.
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.5"
+  version: "8.0"
 ---
 
 # game-polish
@@ -106,18 +106,21 @@ input-switch shift across every viewport. **Loop Step 4 ↔ 5 until 100% PASS.**
 
 ### Stage B — Painted Game Art, Sculpted Framing, Feel & Final Audit
 
-#### 6. Painted Game Art, Full-Bleed Composition & Tactile Pass
-Export engine tokens (`scripts/export_tokens.py`), bake seamless surface
-textures (`scripts/bake_ui_textures.py --preset <theme> --out ./ui-textures`),
-**kill boxed web Hero containers** (bleed painted environments & characters
-edge-to-edge behind floating chrome with BMS 70/30 areas of rest and `<= 2`
-portrait lower control layers), author or generate cohesive **real painted
-art** for characters, bosses, cards and equipment (never primitive vector
-clipart), apply subtle surface patina, two-temperature lighting, intact
-sculpted rims (zero forced border-clipped shapes or blended tab corners),
-quiet receding secondary chrome behind one focal point with real Z-depth,
+#### 6. De-Webification, Sculpted 9-Slice Chrome, Painted Art & Tactile Pass
+Export engine tokens (`scripts/export_tokens.py`), bake seamless textures &
+sculpted 9-slice chrome (`scripts/bake_ui_textures.py --preset <theme> --out ./ui-textures --chrome`),
+**destroy web-app anatomy** (zero native dropdowns, kebab circles, pill-badge
+spam, persistent top navbars over combat/modal/ritual screens, flat pill
+bars or robotic `Active`/`Inactive` card labels), **kill boxed Hero
+containers** (bleed painted environments & characters edge-to-edge behind
+floating chrome with BMS 70/30 areas of rest and `<= 2` portrait lower
+control layers), author or generate cohesive **real painted art** (`>= 50%`
+coverage on collectible cards/boons/gear, never primitive clipart), stage
+**mandatory container-breaking Z-pop silhouettes** (overlapping portraits,
+pop-scaled focus cards, protruding crests) paired with intact 9-slice
+architectural moldings, muted secondary edges behind one focal point,
 arced physical card hands, spring depress, pooled particles and audio
-(game-art-craft §1–§12; art-bible-assets §4–§7; visual-language §20–§24;
+(game-art-craft §1–§15; art-bible-assets §4–§7; visual-language §20–§24;
 tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may
 never break Stage A geometry or size ceilings.
 
@@ -180,7 +183,7 @@ All paths live under `checklists/` and end in `.md`. Use
 15. **Real painted game art, never primitive vector clipart or emoji.** Cohesive painted characters, scenes, cards and icons sharing one Style Anchor. (icons §1–§3; art-bible-assets §4, §7; game-art-craft §3, §10)
 16. **Text fits its place.** Platform min size, translation growth, overflow policy, balanced headings, parameterized templates. (typography-numbers §15, §16, §22, §27, §35)
 17. **Real-feel tactile UI, never a dead flat form.** Single-light materiality, spring depress/rebound, gliding tabs, 5-plane fake-3D parallax, zero-lag puzzle cascades, dual-stick brawler & camera-cut tabs, kinetic counters, blocked micro-shake. (tactile-ui-feel §1–§4, §8–§12, §15–§18)
-18. **Full-bleed world craft, true Z-depth, single focus & natural sculpted forms.** Kill boxed Hero containers, forced clipped borders and blended tab corners; keep `<= 2` portrait lower layers, quiet secondary borders, creative diegetic framing & fanned cards. (touch-responsive §1, §4, §21; slop-tells §1; visual-language §1, §20–§24; game-art-craft §1–§12)
+18. **De-Webify Stage B: sculpted 9-slice chrome, frame-breaking depth & visual state.** Destroy SaaS navbars, native dropdowns, pill-badge spam, caged rectangles and robotic `Active`/`Inactive` card labels; bleed full-screen worlds, stage overlapping focal portraits & pop-scaled cards, mute secondary borders and use baked 9-slice architectural frames. (touch-responsive §1, §4, §21; slop-tells §1, §28–§30; visual-language §1, §20–§24; game-art-craft §1–§15)
 
 ## About the numbers
 

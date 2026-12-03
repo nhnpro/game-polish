@@ -26,3 +26,6 @@ Use when: always, last. This is the check for the recognisable marks of machine-
 - [ ] [look] Squint test: the most important thing on the screen is the first thing seen. (hierarchy-actions §12)
 - [ ] [value] Monospace type is kept to codes and aligned data, not used broadly for atmosphere. (slop-tells §22)
 - [ ] [look] Screens use real game art where imagery is needed rather than abstract shapes drawn in code. (slop-tells §25)
+- [ ] [value] No unstyled native dropdowns, three-dot overflow circles, or pill-badge spam (> 4 pill chips, tuning start) remain in game chrome. (slop-tells §28)
+- [ ] [look] Focal silhouettes break cleanly outside rectangular containers (overlapping portraits, pop-scaled focus cards, protruding crests) without occluding text. (slop-tells §29)
+- [ ] [look] Combat, ritual and choice screens drop persistent web-app top navbars and communicate card/slot state visually instead of printing robotic `Active`/`Inactive` status text. (slop-tells §30)

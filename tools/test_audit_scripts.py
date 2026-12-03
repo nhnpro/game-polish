@@ -490,6 +490,51 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertIn("--tex-dark-fantasy-obsidian-stone:", css)
         self.assertIn("--tex-underworld-occult-tarot-foil:", css)
 
+    def test_v80_bake_ui_textures_chrome_sprites(self):
+        baker = os.path.join(ROOT, "scripts", "bake_ui_textures.py")
+        out_dir = tempfile.mkdtemp()
+        r = subprocess.run(
+            [sys.executable, baker, "--preset", "underworld-occult", "--out", out_dir, "--size", "64", "--chrome", "--css-vars", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        data = json.loads(r.stdout)
+        self.assertEqual(data["count"], 4)
+        self.assertEqual(data["chromeCount"], 5)
+        with open(data["manifest"], encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        self.assertEqual(len(manifest["chrome"]), 5)
+        by_name = {c["name"]: c for c in manifest["chrome"]}
+        self.assertEqual(by_name["panel_frame_9slice"]["sliceInsets"], [48, 48, 48, 48])
+        self.assertEqual(by_name["button_crest_9slice"]["sliceInsets"], [44, 24, 44, 24])
+        from PIL import Image
+        with Image.open(os.path.join(out_dir, by_name["medallion_frame"]["file"])) as med:
+            self.assertEqual(med.mode, "RGBA")
+            # Center socket must be transparent alpha so icon art layers cleanly behind bezel
+            self.assertEqual(med.getpixel((med.width // 2, med.height // 2))[3], 0)
+        with open(data["css"], encoding="utf-8") as fh:
+            css = fh.read()
+        self.assertIn("--chrome-panel-frame-9slice:", css)
+        self.assertIn("--chrome-medallion-frame:", css)
+
+    def test_v80_static_dewebification_gates(self):
+        d = tempfile.mkdtemp()
+        slop = os.path.join(d, "saas.html")
+        with open(slop, "w", encoding="utf-8") as fh:
+            fh.write("""<!doctype html><style>
+            body{background:#12171f;padding-top:env(safe-area-inset-top);font-variant-numeric:tabular-nums}
+            button:focus-visible{outline:2px solid #fff}button:active{transform:scale(.98)}
+            @media(prefers-reduced-motion:reduce){*{transition:none}}
+            .p1{border-radius:999px}.p2{border-radius:999px}.p3{border-radius:999px}.p4{border-radius:999px}.p5{border-radius:999px}
+            </style><select><option>All</option></select><button>...</button>
+            <span>Active</span><span>Active</span><span>Inactive</span><script>let busy=false;</script>""")
+        r = subprocess.run([sys.executable, STATIC, slop, "--profile", "ship", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        by_id = {f["id"]: f["status"] for f in json.loads(r.stdout)["findings"]}
+        self.assertEqual(by_id["no_native_web_controls"], "FAIL")
+        self.assertEqual(by_id["no_pill_badge_spam"], "FAIL")
+        self.assertEqual(by_id["no_robotic_status_badges"], "FAIL")
+
 
 if __name__ == "__main__":
     unittest.main()

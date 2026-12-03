@@ -150,6 +150,9 @@ v Copy is specific to the game; no generic or repeated lines | slop-tells 26
 l Squint test: the most important thing on the screen is the first thing seen | hierarchy-actions 12
 v Monospace type is kept to codes and aligned data, not used broadly for atmosphere | slop-tells 22
 l Screens use real game art where imagery is needed rather than abstract shapes drawn in code | slop-tells 25
+v No unstyled native dropdowns, three-dot overflow circles, or pill-badge spam (> 4 pill chips, tuning start) remain in game chrome | slop-tells 28
+l Focal silhouettes break cleanly outside rectangular containers (overlapping portraits, pop-scaled focus cards, protruding crests) without occluding text | slop-tells 29
+l Combat, ritual and choice screens drop persistent web-app top navbars and communicate card/slot state visually instead of printing robotic `Active`/`Inactive` status text | slop-tells 30
 
 @ cross-cutting/no-overlap.md | No overlap, no clipping | always, for any screen. Overlap shows up at the extremes, so each check is run there.
 v A list, grid or map that continues past its edge shows a cue (scrollbar, edge fade or part-cut row), gone at the end | layout-overlap 17
@@ -353,6 +356,9 @@ l Hero Equipment floats ornate metallic gear sockets directly beside a full-body
 l Every backdrop, character portrait, card illustration, equipment icon and UI frame follows one written Style Anchor (medium, lighting angle, colour temperature and vignette) verified in a multi-screen cohesion sheet | game-art-craft 10
 l Portrait Home screens stack at most 2 lower control layers (1 focused Primary Play CTA + 1 Bottom Dock with zero redundant shortcut row or RPG stat dump) and balance upper chapter framing so >= 60–70% (tuning start) of the Hero breathes unobstructed | game-art-craft 11
 l Shaped buttons use intact sculpted rims (never border-chopping masks), tab rows avoid conflicting square-vs-rounded shapes, >= 80% (tuning start) of secondary borders recede quietly behind one clear focal point with atmospheric Z-depth, and screens use genre-native diegetic framing over generic app templates | game-art-craft 12
+v Stage B transmutes web-app widgets into game hardware: zero native dropdowns or kebab overflow circles, <= 4 pill-shaped badges (tuning start), no persistent top navbar over combat/modal/ritual screens, and tapered/notched metallic combat gauges | game-art-craft 13
+l Collectible cards, boons and gear slots carry >= 50% (tuning start) full-bleed painted art, express active/dormant state visually instead of printing `Active`/`Inactive` status text, and preserve dimmed atmospheric world continuity behind overlays | game-art-craft 14
+l Major plaques, CTAs and icon frames use true sculpted 9-slice architectural moldings or metallic bezels (`bake_ui_textures.py --chrome`) paired with deliberate container-breaking Z-pop silhouettes that never occlude readable text | game-art-craft 15
 
 
 

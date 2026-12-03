@@ -144,7 +144,7 @@ AUDIT_JS = """(heroSel) => {
       const a = rects[i].r, b = rects[j].r;
       const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      const sameOverlapGroup = rects[i].el.parentElement && rects[i].el.parentElement === rects[j].el.parentElement && rects[i].el.parentElement.matches("[data-allow-overlap], .card-fan");
+      const sameOverlapGroup = rects[i].el.parentElement && rects[i].el.parentElement === rects[j].el.parentElement && rects[i].el.parentElement.matches("[data-allow-overlap], .card-fan, .tarot-grid");
       if (ox > 2 && oy > 2 && !sameOverlapGroup && !rects[i].el.contains(rects[j].el) && !rects[j].el.contains(rects[i].el)) {
         overlaps.push(`${rects[i].label} x ${rects[j].label}`);
       }
@@ -298,7 +298,10 @@ SURFACE_AUDIT_JS = """() => {
     const fg = parseRgba(cs.color);
     if (!fg || relLuma(fg) >= 0.20) continue;
     const bg = parseRgba(cs.backgroundColor);
-    const hasCssBg = (cs.backgroundImage && cs.backgroundImage !== "none") || (bg && bg.a > 0.2 && relLuma(bg) > 0.22);
+    const hasCssBg =
+      (cs.backgroundImage && cs.backgroundImage !== "none") ||
+      (cs.borderImageSource && cs.borderImageSource !== "none") ||
+      (bg && bg.a > 0.2 && relLuma(bg) > 0.22);
     if (hasCssBg) continue;
     const childSvgs = [...btn.querySelectorAll("svg")].filter(isVis);
     let hasValidSvgFill = false;
@@ -321,9 +324,29 @@ SURFACE_AUDIT_JS = """() => {
     }
   }
 
+  const nativeSelects = [...document.querySelectorAll("select")].filter(isVis).map(labelOf);
+  let pillBadgeCount = 0;
+  let artMediaCount = 0;
+  for (const el of document.querySelectorAll("img,canvas,svg,[style],div,section,button,span,aside")) {
+    if (!isVis(el)) continue;
+    const tag = el.tagName;
+    const cs = getComputedStyle(el);
+    if (tag === "IMG" || tag === "CANVAS" || (cs.borderImageSource && cs.borderImageSource !== "none") || (cs.backgroundImage && cs.backgroundImage.includes("url("))) {
+      artMediaCount += 1;
+    }
+    const r = el.getBoundingClientRect();
+    const rad = parseFloat(cs.borderTopLeftRadius || "0");
+    if (r.height > 10 && r.height <= 42 && r.width > r.height * 1.35 && rad >= r.height * 0.48 && (el.innerText || "").trim().length > 0 && (el.innerText || "").trim().length <= 24) {
+      pillBadgeCount += 1;
+    }
+  }
+
   return {
     brokenSvgRefs: [...new Set(brokenSvgRefs)].slice(0, 8),
     lowContrastBtns: [...new Set(lowContrastBtns)].slice(0, 8),
+    nativeSelects: [...new Set(nativeSelects)].slice(0, 6),
+    pillBadgeCount,
+    artMediaCount,
   };
 }"""
 
@@ -541,6 +564,8 @@ def main():
                 "overflowX": metrics["overflowX"], "overlaps": metrics["overlaps"],
                 "spills": metrics["spills"], "offscreen": metrics["offscreen"],
                 "brokenSvgRefs": surface["brokenSvgRefs"], "lowContrastBtns": surface["lowContrastBtns"],
+                "nativeSelects": surface["nativeSelects"], "pillBadgeCount": surface["pillBadgeCount"],
+                "artMediaCount": surface["artMediaCount"],
                 "minFontPx": metrics["minFontPx"], "tabLayoutShiftPx": shift,
                 "chromePct": metrics["chromePct"], "heroPct": metrics["heroPct"],
                 "maxBtnW": metrics["maxBtnW"], "maxBtnH": metrics["maxBtnH"],

@@ -33,6 +33,9 @@ measured research. Detailed rules live in the topic files named in each entry.
 - §25 Do not fake imagery with abstract shapes
 - §26 Cut generic and repeated copy
 - §27 Do not put grey text on coloured panels
+- §28 Do not ship SaaS pill badges, native dropdowns or three-dot overflow circles in game chrome
+- §29 Do not cage every character, card and crest inside flush sterile rectangles
+- §30 Do not wrap game screens in a persistent web navbar or print engineer telemetry labels
 
 ## §1 State a design direction before applying any ban
 **Rule:** Before building, write down who the game is for, its genre, its reference games and the UI's intended look, and derive choices from that; do not rely on this list of bans alone.
@@ -225,3 +228,25 @@ measured research. Detailed rules live in the topic files named in each entry.
 **Check:** Find text with channels between 80 and 180 and a spread under 15 on a coloured ancestor (see colour-contrast §13).
 **Wrong → Right:** Grey subtitle on a green panel → pale green subtitle.
 **Source:** https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md
+
+## §28 Do not ship SaaS pill badges, native dropdowns or three-dot overflow circles in game chrome
+**Rule:** Keep pill-shaped tag chips to 4 or fewer per screen (tuning start) and replace unstyled native dropdown menus and generic three-dot kebab buttons with genre-native sculpted selectors, wax/crest seals, or bottom key-legend actions.
+**Why:** Pill-badge spam (`Epic`, `Rare`, `Tier +3`, currency pills), browser-default dropdown boxes and kebab circles instantly reveal a web-app skeleton under dark game paint.
+**Check:** Scan for unstyled native dropdown controls, three-dot overflow triggers and excessive pill-radius badge rules (> 4 selectors fails). See game-art-craft §13.
+**Wrong → Right:** Rounded purple `Epic` pill, native rarity `<select>` box and circular `...` kebab icon → sculpted metallic rarity crest, bare engraved small-caps label and diegetic ribbon tabs.
+**Source:** https://dev.to/olehvolos/users-can-tell-when-your-ui-was-ai-generated-and-they-dont-like-it-33kn ; https://nngroup.com/articles/genui-vs-vibe
+
+## §29 Do not cage every character, card and crest inside flush sterile rectangles
+**Rule:** On hero, boon, altar and featured shop screens, let at least one focal element break cleanly across its container boundary (character portrait overlapping a modal column, selected card pop-scaling over neighbours, or ornamental crest wings protruding past a frame edge) while keeping all text and tap targets unobstructed.
+**Why:** Every visual element trapped inside flush clipped boxes produces rigid spreadsheet geometry that players immediately clock as machine-generated UI.
+**Check:** Inspect full-screen renders: confirm deliberate focal frame-breaks paired with sculpted 9-slice panel/medallion framing rather than bare thin-bordered rectangles. See game-art-craft §7 and §15.
+**Wrong → Right:** Every portrait, icon and card trapped inside neat `10 px` rounded rectangles with uniform spacing → character portrait breaking over the left architectural column and focused tarot card pop-scaling cleanly over adjacent slots.
+**Source:** https://www.gamedeveloper.com/design/6-game-ui-you-should-study ; https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design
+
+## §30 Do not wrap game screens in a persistent web navbar or print engineer telemetry labels
+**Rule:** Remove persistent website-style top header bars from combat, modal and ritual screens (use a minimal bottom key-legend bar and full-bleed world staging instead), and never print robotic status captions (`Active`, `Inactive`, `Equipped`, `9 ITEMS`, `82% UNOBSTRUCTED`) when visual illumination, desaturation or diegetic art already communicates state.
+**Why:** A shared SaaS top bar across combat and upgrade screens plus database-style status labels on empty icon cards are hallmark tells of AI-built prototypes.
+**Check:** Inspect each screen for persistent web-app navbars and robotic status/telemetry copy; confirm state reads visually via illuminated foil vs. desaturated dormant art. See game-art-craft §13 and §14.
+**Wrong → Right:** Top bar `GAME · UI LAB | Tabs | Obols` over nine empty boxes labeled `Active` / `Inactive` → dimmed live sanctum backdrop, bottom key-legend strip `[1] Boons [2] Altar [3] HUD`, and full-bleed art cards whose active glow reads without a single status word.
+**Source:** https://dev.to/olehvolos/users-can-tell-when-your-ui-was-ai-generated-and-they-dont-like-it-33kn ; https://nngroup.com/articles/genui-vs-vibe
+

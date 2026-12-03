@@ -25,6 +25,10 @@ VISIBLE_BORDER_RE = re.compile(r"(?:^|;)\s*border(?:-(?:top|bottom|left|right))?
 SVG_BLOCK_RE = re.compile(r"<svg\b[^>]*>.*?</svg>", re.I | re.S)
 SVG_URL_REF_RE = re.compile(r"url\(\s*#([A-Za-z_][\w-]*)\s*\)")
 SVG_ID_DEF_RE = re.compile(r"""\bid\s*=\s*["']([A-Za-z_][\w-]*)["']""")
+NATIVE_SELECT_RE = re.compile(r"<select\b", re.I)
+KEBAB_BTN_RE = re.compile(r"<button\b[^>]*>\s*(?:\.\.\.|…|⋮|⋯|•••)\s*</button>", re.I)
+PILL_RADIUS_RE = re.compile(r"border-radius\s*:\s*(?:9999?px|99px|50px)\b", re.I)
+ROBOTIC_STATUS_RE = re.compile(r">\s*(?:Active|Inactive|Fog Locked|Unrevealed)\s*<")
 
 PRESENCE_CHECKS = [
     ("fixed_width_digits", "typography-numbers §2", "prototype",
@@ -64,6 +68,7 @@ def scan(target, profile="ship"):
 
     emoji_hits, lorem_hits, indigo_hits, bw_hits = [], [], [], []
     clipped_border_hits, cross_svg_hits = [], []
+    native_ctrl_hits, pill_selectors, robotic_status_hits = [], [], []
     for p in files:
         rel = os.path.relpath(p, base)
         ext = os.path.splitext(p)[1].lower()
@@ -89,8 +94,19 @@ def scan(target, profile="ship"):
                     body = m.group(2)
                     if CLIP_POLY_RE.search(body) and VISIBLE_BORDER_RE.search(body):
                         clipped_border_hits.append(f"{rel} ({sel[:42]})")
+                    if PILL_RADIUS_RE.search(body):
+                        pill_selectors.append(f"{rel} ({sel[:36]})")
 
         if ext in (".html", ".htm"):
+            for m in NATIVE_SELECT_RE.finditer(text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                native_ctrl_hits.append(f"{rel}:{line_no} (<select>)")
+            for m in KEBAB_BTN_RE.finditer(text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                native_ctrl_hits.append(f"{rel}:{line_no} (kebab button)")
+            for m in ROBOTIC_STATUS_RE.finditer(text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                robotic_status_hits.append(f"{rel}:{line_no}")
             for m in SVG_BLOCK_RE.finditer(text):
                 svg = m.group(0)
                 refs = set(SVG_URL_REF_RE.findall(svg))
@@ -125,6 +141,15 @@ def scan(target, profile="ship"):
             severity=art_sev)
         add("self_contained_svg_fills", "game-art-craft §12", not cross_svg_hits,
             "all inline SVG url(#id) fills locally defined" if not cross_svg_hits else f"cross-SVG url(#id) ref missing local def at {', '.join(cross_svg_hits[:4])}",
+            severity=art_sev)
+        add("no_native_web_controls", "slop-tells §28 / game-art-craft §13", not native_ctrl_hits,
+            "none found" if not native_ctrl_hits else f"native web-app control in Stage B: {', '.join(native_ctrl_hits[:4])}",
+            severity=art_sev)
+        add("no_pill_badge_spam", "slop-tells §28 / game-art-craft §13", len(pill_selectors) <= 4,
+            f"{len(pill_selectors)} pill-radius selector(s) (<= 4)" if len(pill_selectors) <= 4 else f"pill-badge spam ({len(pill_selectors)} > 4): {', '.join(pill_selectors[:4])}",
+            severity=art_sev)
+        add("no_robotic_status_badges", "slop-tells §30 / game-art-craft §14", len(robotic_status_hits) < 3,
+            "state expressed visually without status-badge spam" if len(robotic_status_hits) < 3 else f"robotic status text repeated {len(robotic_status_hits)}x at {', '.join(robotic_status_hits[:4])}",
             severity=art_sev)
 
     full = "\n".join(corpus)

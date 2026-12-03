@@ -16,6 +16,9 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 - §10 Unified style anchor and cross-asset cohesion pass
 - §11 Home-screen vertical balance and bottom-stack discipline
 - §12 Natural sculpted geometry, true Z-depth, single focus and diegetic creativity
+- §13 De-Webification pass: destroy SaaS controls, pill-badge spam and persistent navbar sandwiches
+- §14 Art-first cards, theatrical world continuity and visual state over engineer telemetry
+- §15 Mandatory frame-breaking silhouettes and sculpted 9-slice architectural carpentry
 
 ## §1 Full-bleed living world canvas (kill the boxed Hero)
 
@@ -182,5 +185,48 @@ Engine-agnostic game art principles that separate hand-crafted shipped games (*H
 **Wrong → Right:** A polygon-clipped yellow rectangle button with missing side borders above a square active tab sticking out of a rounded bar and identical bright gold borders on every panel → an intact sculpted gold crest button with continuous metallic rim and drop-shadow, a seamless carved-stone dock with a warm glowing hearth-light active indicator, muted dark-iron secondary edges, hanging heraldic quest pennant, curved armory sockets, and a circular hammered-gold End-Turn medallion.
 
 **Source:** Game Developer (*6 Game UI You Should Study*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; ArtStation (*Design Principles in Concept Art and Design — Silhouette & Focus*): https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design; Pixune (*Atmospheric Perspective & Visual Hierarchy*): https://pixune.com/blog/principles-of-game-art-design/
+
+---
+
+## §13 De-Webification pass: destroy SaaS controls, pill-badge spam and persistent navbar sandwiches
+
+**Rule:** During the Stage A → Stage B transition, never merely paint dark gradients onto the Stage A greybox wireframe; explicitly **transmute every web-app control into game-world anatomy**: ban rounded pill-badge spam (`<= 4` pill shapes per screen, tuning start — encode rarity and currency via metallic filigree crests, wax seals, glow auras or engraved type), ban unstyled native dropdown menus and generic three-dot overflow circles in primary gameplay/meta screens, ban persistent web-app top header/footer navbars across combat, modal and ritual screens (replace with a minimal bottom key-legend strip and full-bleed theatrical framing), and replace flat pill progress bars with sculpted tapered or notched gauges with metallic end-caps.
+
+**Why:** Even with dark textures and gold text, a screen built out of rounded `Epic` pills, native dropdown boxes, kebab `...` buttons, flat pill health bars and a persistent website header bar is recognized instantly by players as AI-generated web-app UI. Real studio games replace every utilitarian web widget with diegetic hardware belonging to the game's setting.
+
+**Check:** Hide the background illustration and inspect the UI chrome alone: confirm zero unstyled native dropdowns, zero three-dot overflow circles, `<= 4` pill-shaped tags, zero persistent website header bar over modal/combat/altar screens, and sculpted end-caps on primary combat gauges.
+
+**Wrong → Right:** A persistent top navbar (`GAME · LAB | Tabs | 342 Obols pill`), purple `Epic` rounded pills, native rarity dropdown, and flat rounded HP bar → a borderless theatrical sanctum with an engraved Greek pediment header, bare rarity small-caps + medallion glow, tapered 9-slice hammered-bronze HP/boss gauges, and a whisper-quiet bottom key-legend strip.
+
+**Source:** Game Developer (*6 Game UI You Should Study*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; NN/g (*GenUI vs. Vibe*): https://nngroup.com/articles/genui-vs-vibe
+
+---
+
+## §14 Art-first cards, theatrical world continuity and visual state over engineer telemetry
+
+**Rule:** Never populate playable cards, boons, tarot arcana or gear grids with empty dark boxes holding a tiny line icon and robotic status text (`Active`, `Inactive`, `Equipped`, `Fog Locked`, `9 ITEMS`, `4/6`); give every collectible slot rich full-bleed painted art occupying `>= 50%` (tuning start) of its surface, communicate active/dormant/locked state **visually** (illuminated border aura and full colour vs. darkened desaturated stone), and preserve atmospheric world continuity (dimmed live arena, engraved stone altar or torchlit vault) behind every meta, inventory and choice screen instead of dropping into a flat solid void.
+
+**Why:** Printing `"Active"` / `"Inactive"` in plain sans-serif inside empty bordered rectangles turns fantasy rituals into database tables and immediately broadcasts machine-made mockups. Players read glowing illuminated art vs. dormant desaturated stone in under 100 ms with zero text clutter, and seeing the dimmed live world behind choice plaques keeps immersion unbroken.
+
+**Check:** Inspect every card grid, boon modal and inventory screen: confirm zero robotic status captions (`Active`, `Inactive`, `Equipped`, `9 ITEMS`) where visual illumination/desaturation already conveys state, verify `>= 50%` painted illustration coverage on card/item tiles, and confirm atmospheric world depth behind every overlay screen.
+
+**Wrong → Right:** Nine dark empty rounded rectangles each showing a 16 px monochrome moon/cup icon and `"Active"` / `"Fog Locked"` labels on a flat dark slate background → nine full-bleed hand-inked tarot paintings where active cards glow with emerald foil and dormant cards rest desaturated over a faint engraved celestial astrolabe stone floor.
+
+**Source:** ArtStation (*Balatro / Hearthstone / Gwent Physical Card Craft*): https://www.artstation.com/blogs/retrostyle-games1/PQMKA/balatro-game-art-style-a-complete-visual-breakdown; Pixune (*Atmospheric Perspective & Visual Hierarchy*): https://pixune.com/blog/principles-of-game-art-design/
+
+---
+
+## §15 Mandatory frame-breaking silhouettes and sculpted 9-slice architectural carpentry
+
+**Rule:** Replace plain thin-bordered rounded rectangles on primary plaques, modals, CTAs and icon frames with **real sculpted 9-slice architectural frames** (chamfered/stepped metallic moldings, corner studs/finials, beveled diamond or octagonal medallions, and tapered ornamental dividers—bakeable with `scripts/bake_ui_textures.py --chrome`), and stage at least one deliberate **container-breaking Z-pop silhouette** on every major choice, altar, hero or shop screen (speaker portrait overlapping a modal column, selected card pop-scaling `1.15×–1.45×` over neighbouring grid cells, or ornamental crest wings breaking cleanly outside a focal plaque) without ever occluding readable text or neighbouring click targets.
+
+**Why:** Keeping every single portrait, icon, card and ornament politely caged inside flush `1 px` rectangular boxes creates sterile spreadsheet rigidity that screams "AI template." Real AAA game UI uses architectural 9-slice relief frames paired with bold foreground silhouette overlaps to create unmistakable theatrical depth.
+
+**Check:** Inspect full-resolution renders of every major screen: verify primary panels/CTAs/medallions use true sculpted 9-slice or layered metallic frames (never bare `1 px` uniform rounded borders), confirm intentional container-breaking overlap on focal subjects/selected cards, and verify zero text or interactive hit-target occlusion from the overlap.
+
+**Wrong → Right:** A speakerless 1 px rounded box holding flat icon rows and a rigid non-overlapping card grid → a full-scale hand-inked hero portrait whose radiant starburst breaks cleanly across the carved 9-slice Greek pediment column beside diamond metallic medallions, and a selected tarot card pop-scaling over its neighbours beside sculpted amethyst wings.
+
+**Source:** Game Developer (*6 Game UI You Should Study — Framing Ornament vs. Clean Interiors*): https://www.gamedeveloper.com/design/6-game-ui-you-should-study; ArtStation (*Silhouette Heartbeat & Overlap Depth*): https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design
+
 
 

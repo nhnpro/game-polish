@@ -226,7 +226,7 @@ def route(profile, cases, audio=False, console=False, from_scratch=False, stage=
     if stage == "B" or (stage == "all" and profile != "greybox"):
         zoom_flag = " --zoom 200" if profile == "ship" else ""
         stage_b_cmds = [
-            "python3 scripts/bake_ui_textures.py --preset <dark-fantasy|underworld-occult|sci-fi-glass|cozy-wood|arcade-chunky|tactical-slate> --out ./ui-textures --css-vars",
+            "python3 scripts/bake_ui_textures.py --preset <dark-fantasy|underworld-occult|sci-fi-glass|cozy-wood|arcade-chunky|tactical-slate> --out ./ui-textures --chrome --css-vars",
             f"python3 scripts/check_static.py <stage_b_path> --profile {profile}",
             "python3 scripts/check_contrast.py <fg:bg ...>",
             f"python3 scripts/check_web_runtime.py <stage_b_html> --hero \"<sel>\" --stage skinned --stress{zoom_flag} --audit-focus --audit-motion --walk-screens --shots ./shots --report gate_b.json",

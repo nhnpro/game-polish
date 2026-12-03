@@ -52,6 +52,12 @@ STATIC_PERTURBATIONS = [
      lambda s: s.replace("@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }", "")),
     ("missing_safe_area", "safe_area",
      lambda s: s.replace("padding-top: env(safe-area-inset-top);", "")),
+    ("native_select_web_control", "no_native_web_controls",
+     lambda s: s.replace("</button>", "</button><select><option>All</option></select>")),
+    ("pill_badge_spam_injected", "no_pill_badge_spam",
+     lambda s: s.replace("</style>", ".p1{border-radius:999px}.p2{border-radius:999px}.p3{border-radius:999px}.p4{border-radius:999px}.p5{border-radius:999px}</style>")),
+    ("robotic_status_badges_injected", "no_robotic_status_badges",
+     lambda s: s.replace("</button>", "</button><span>Active</span><span>Active</span><span>Inactive</span>")),
 ]
 
 CONTRAST_CASES = [

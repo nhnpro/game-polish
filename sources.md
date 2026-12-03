@@ -115,6 +115,7 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across
 - https://80.lv/articles/sculpting-nature-inspired-bas-reliefs-on-a-stone-wall-in-a-moody-ancient-forest-environment
 - https://aaltodoc.aalto.fi/bitstreams/8d4e206c-198c-46dc-b78c-195a788e659c/download
 - https://www.reddit.com/r/magicTCG/comments/2u4ouo/after_reading_about_how_maro_would_change_the/
+- https://nngroup.com/articles/genui-vs-vibe
 
 ## Game feel — cross-cutting principles (`references/game-feel.md`)
 
@@ -460,6 +461,8 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across
 - https://docs.unity3d.com/Manual/sprite/9-slice/9-slicing.html
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102
 - https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101
+- https://www.gamedeveloper.com/design/6-game-ui-you-should-study
+- https://www.artstation.com/linodriegheart/blog/9AmX/design-principles-in-concept-art-and-design
 
 ## States (`references/states.md`)
 

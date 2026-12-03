@@ -1,4 +1,4 @@
-# game-polish (v7.5)
+# game-polish (v8.0)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
@@ -6,20 +6,34 @@ UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
 art bibles, unified Style Anchors, reusable component kits and 8 genre
 blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and
-4-band aspect-ratio geometry gates; Stage B real painted game art,
-full-bleed world framing, sculpted diegetic chrome, multi-plane fake-3D
-cards, tactile puzzle/brawler/hero-shooter/roguelike controls and
-perceptual/CVD QA.
+4-band aspect-ratio geometry gates; Stage B **De-Webification** (destroying
+SaaS navbars, pill-badge spam, native dropdowns and empty icon boxes),
+**baked sculpted 9-slice architectural chrome**, real painted game art with
+**mandatory frame-breaking silhouettes**, multi-plane fake-3D cards,
+tactile controls and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
-schemas, a **from-scratch project scaffolder**, and drop-in native
-Geometry Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and
-**Unreal Engine 5**.
+schemas, a **from-scratch project scaffolder**, a **procedural seamless
+texture & sculpted 9-slice chrome baker**, and drop-in native Geometry
+Gate adapters for **Web**, **Godot 4**, **Unity 6/7**, and **Unreal
+Engine 5**.
 
 ## Showcase
 
-### 4-Screen Medieval Portrait RPG Card Battle (`v7.2` · `100/100` Ship Gate)
+### Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
+
+Even textured UI still looks AI-generated when Stage B merely paints gradients over a web-app skeleton (persistent top navbar, `Epic`/`Rare` pill badges, empty icon boxes labeled `Active`/`Inactive`, caged rectangles). **`v8.0` enforces a mandatory De-Webification pass**—replacing web chrome with baked 9-slice architectural moldings, frame-breaking character portraits & pop-scaled tarot cards, art-first slots, visual illumination state, and dimmed live-world staging:
+
+![Before (v7.4 AI web-app layout) vs After (v8.0 De-Webified AAA game craft: frame-breaking portrait, baked 9-slice Greek plaque, art-first tarot and sculpted combat HUD)](docs/images/v74-vs-v80-dewebification.jpg)
+
+### Procedural Sculpted 9-Slice Chrome & Seamless Surface Baker (`scripts/bake_ui_textures.py --chrome`)
+
+Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **24 seamless surface tiles** plus **30 transparent sculpted 9-slice frames, crested buttons, diamond/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
+
+![Sculpted 9-slice architectural chrome sprite sheet across all 6 themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg)
+
+### 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
 
 Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow graph → `Stage A` monochrome greybox → `Stage B` painted game art, sculpted diegetic chrome, seamless carved stone rail & perceptual QA):
 
@@ -27,9 +41,9 @@ Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow gr
 
 ### From Greybox & Generic AI Clipart to Handcrafted Game Art
 
-Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and **before (`v6.0` boxed AI web-app layout)** against **`v7.2` game-art-craft** (full-bleed painted worlds, hanging heraldic pennant dropdown, single focal point per screen, intact sculpted rims, curved armory arc, and circular hammered-gold End-Turn coin):
+Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and **before (`v6.0` boxed AI web-app layout)** against **painted game-art-craft** (full-bleed painted worlds, hanging heraldic pennant dropdown, single focal point per screen, intact sculpted rims, curved armory arc, and circular hammered-gold End-Turn coin):
 
-![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to v7.2 painted game art](docs/images/pipeline-progression.jpg)
+![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to painted game art](docs/images/pipeline-progression.jpg)
 
 ### Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
 
@@ -43,19 +57,21 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   Core Loop → Screen Flow Graph, 4-Plane HUD & 60-30-10 Art Bible /
   Style Anchor / Component Kit; **Stage A:** Triage → 100% Space Budget →
   Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout →
-  Geometry Gate; **Stage B:** Real Painted Game Art, Full-Bleed World
-  Composition, Sculpted Chrome & Tactile Pass → Non-Regression Diff,
-  Perceptual Visual QA & Honest Report), three profiles (`greybox`,
-  `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (776 items)**
+  Geometry Gate; **Stage B:** De-Webification Pass, Baked 9-Slice
+  Architectural Chrome, Real Painted Game Art, Frame-Breaking Silhouettes
+  & Tactile Pass → Non-Regression Diff, Perceptual Visual QA & Honest
+  Report), three profiles (`greybox`, `prototype`, `ship`), 18
+  non-negotiables, and the routing table.
+- `checklists/` — **49 deduplicated pass/fail checklists (782 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **35 topic files (666 rules)** with compact tables of
+- `references/` — **35 topic files (672 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
-  (including `game-art-craft`, `game-ui-architecture`,
-  `hud-planes-cognition`, `art-bible-assets`, and `genre-blueprints`).
+  (including `game-art-craft §1–§15`, `slop-tells §1–§30`,
+  `game-ui-architecture`, `hud-planes-cognition`, `art-bible-assets`,
+  and `genre-blueprints`).
 - `schemas/` — canonical machine-checkable JSON Schemas:
   - `schemas/screen_flow.schema.json` (Stage 0 Navigation Graph, Z-layer
     stack `L0–L6`, modal queue policy & 4-plane HUD allocation)
@@ -76,16 +92,18 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
     budget calculator (supports `--from-scratch` and `--stage 0|A|B` to
     keep per-stage context ultra-lean)
   - `check_contrast.py` — WCAG 2.1 + APCA Lc hex pair checker
-  - `check_static.py` — static slop & structural craft scanner
-    (`--profile greybox|prototype|ship`, including clipped-border button
-    and cross-SVG gradient fill checks)
+  - `check_static.py` — static slop & De-Webification craft scanner
+    (`--profile greybox|prototype|ship`, catching clipped-border buttons,
+    cross-SVG gradient refs, native `<select>` / kebab buttons, pill-badge
+    spam, and robotic `Active`/`Inactive` status badges)
   - `check_web_runtime.py` / `check_web_runtime.mjs` — Playwright 6-point
     Geometry Gate across all 4 `W/H` bands: all-sibling overlaps, text
     spill/clipping, off-screen controls, font floors, broken hidden-tab
-    SVG fills & low-contrast dark-on-dark buttons, `--walk-screens`
-    multi-tab & `--probe-triggers` modal walker, `--stress` (`1.45×`
-    strings + `999,999` digits), `--zoom 200`, `--audit-focus`,
-    `--audit-motion`, and `--report` JSON envelope
+    SVG fills, low-contrast buttons (with 9-slice `border-image` support),
+    runtime De-Webification telemetry (`nativeSelects`, `pillBadgeCount`,
+    `artMediaCount`), `--walk-screens` multi-tab & `--probe-triggers`
+    modal walker, `--stress` (`1.45×` strings + `999,999` digits),
+    `--zoom 200`, `--audit-focus`, `--audit-motion`, and `--report` JSON
   - `check_visual_a11y.py` — pure Python + Pillow perceptual QA gate:
     8 px blur squint-test + focal concentration (`focalHighlightPct`),
     greyscale value-hierarchy spread, Machado
@@ -93,11 +111,11 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
     sheets, and CIELAB ΔE palette separability
   - `export_tokens.py` — W3C DTCG 2025.10 handoff validator & exporter
     to `greybox-css`, `css`, `godot-tres`, `unity-uss`, and `unity-cs`
-  - `bake_ui_textures.py` — **procedural seamless UI texture baker**
-    (pure Python + Pillow toroidal fBm; 6 themes × 4 coordinated materials
-    = 24 tileable stone, vellum, hammered/brushed metal, wood, tarot foil
-    & sci-fi surface textures + engine-agnostic `manifest.json` & optional
-    CSS data-URI variables)
+  - `bake_ui_textures.py` — **procedural seamless texture & sculpted
+    9-slice chrome baker** (pure Python + Pillow toroidal fBm; 6 themes ×
+    4 tileable materials + `--chrome` 30 transparent RGBA 9-slice frames,
+    crested buttons, medallions, gauge housings & dividers + `manifest.json`
+    `sliceInsets` & optional CSS data-URI variables)
   - `check_stage_diff.py` — automated Stage A → Stage B Non-Regression
     Invariant gate (Hero area drift ≤ 3%, zero new defects, CTA ceilings)
   - `validate_gate_report.py` — universal multi-engine gate validator
@@ -106,10 +124,10 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
     runnable UE5 Python/UMG adapter with `--self-test` CI verification)
 - `examples/` — interactive wrong-vs-right gallery with live Stage A ↔
   Stage B & Squint/Greyscale/CVD simulator; open `examples/index.html`.
-- `evals/` — seeded-bug perturbation benchmark, Playwright behavioral
-  evals (`survivor`, `greybox-pipeline`), and 10-scenario 100-point
-  multi-model compliance harness (`evals/multi_model/`, with `--flow`
-  Stage 0 and `--walk-screens` multi-tab scoring).
+- `evals/` — seeded-bug perturbation benchmark (`16/16`), Playwright
+  behavioral evals (`survivor`, `greybox-pipeline`), and 10-scenario
+  100-point multi-model compliance harness (`evals/multi_model/`, with
+  `--flow` Stage 0 and `--walk-screens` multi-tab scoring).
 - `sources.md` — deduplicated index of every cited URL.
 
 ## Install
@@ -136,8 +154,8 @@ python3 tools/package_skill.py --zip
 python3 tools/build_checklists.py                         # rebuild checklists/ from docs/checklist-src/
 python3 tools/sync_docs.py                                # sync reference TOCs and deduplicated sources.md
 python3 tools/lint.py . --check-orphans --check-security  # format, spec, orphan & AST script-security lint
-python3 -m unittest discover -s tools -p "test_*.py" -v   # 46 unit tests
-python3 evals/perturbation/run_perturbation_eval.py       # 13/13 seeded-bug perturbation eval
+python3 -m unittest discover -s tools -p "test_*.py" -v   # 48 unit tests
+python3 evals/perturbation/run_perturbation_eval.py       # 16/16 seeded-bug perturbation eval
 python3 evals/behavioral/run_survivor_eval.py             # 26/26 Survivor.io Playwright eval
 python3 evals/behavioral/run_greybox_pipeline_eval.py     # 15/15 Greybox-First Playwright eval
 ```
