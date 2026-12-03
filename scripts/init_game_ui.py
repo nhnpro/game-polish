@@ -138,6 +138,21 @@ GENRES = {
             {"id": "chunked_hp_abilities", "data": "Chunked HP bar, keycap abilities, Q Ult & optional ally strip", "plane": "non-diegetic", "visionZone": "peripheral"},
         ],
     },
+    "roguelike": {
+        "archetype": "lobby",
+        "coreLoop": "Tune Arcana Altar & Keepsake -> Clear Combat Chamber (>=80% open arena) -> Pick 1 of 3 Horizontal Boons (Live Glossary Rail) -> Spend Gold at Mid-Run Shop -> Defeat Guardian -> Return to Crossroads",
+        "signature": "Peripheral >=80% open isometric combat HUD with far-left diamond boon rail, 3 wide horizontal boon cards + auto-populated right-rail keyword glossary, frame-breaking portraits, and diegetic radial Grasp budget altar",
+        "tabs": [("hub", "Run"), ("altar", "Altar"), ("keepsakes", "Relics"), ("codex", "Codex")],
+        "playLabel": "BEGIN NIGHT",
+        "heroTitle": "CROSSROADS HERO STAGE",
+        "budget": {"heroPct": 54, "primaryCtaPct": 11, "chromePct": 14, "breathingRoomPct": 21},
+        "hudPlanes": [
+            {"id": "ground_telegraphs", "data": "High-luminance spawn rings & attack telegraphs", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "low_hp_pulse", "data": "Pulsing low-HP bar & Death-Defiance warning", "plane": "meta", "visionZone": "foveal"},
+            {"id": "diamond_boon_rail", "data": "Far-left active build-slot diamond medallions (+N overflow)", "plane": "non-diegetic", "visionZone": "peripheral"},
+            {"id": "vitals_boss_gold", "data": "Bottom-left HP/Magick, top-center split boss bars & bottom-right Gold", "plane": "non-diegetic", "visionZone": "peripheral"},
+        ],
+    },
 }
 
 

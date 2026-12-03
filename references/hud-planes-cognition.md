@@ -13,6 +13,7 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 - §7 Teach new mechanics via a two-beat in-board spotlight and surgical cell cutout
 - §8 Anchor combat HP, segmented ammo, carrier count and ultimate readiness directly to characters in world space
 - §9 Pair ability screens with live preview clips, chunk HP into fixed ticks, and expose persistent ally status in team games
+- §10 Contextual keyword glossary rails, diegetic loadout budget meters and progressive grid discovery
 
 ## §1 Assign every HUD cue to its optimal presentation plane (Diegetic, Spatial, Meta, Non-Diegetic)
 
@@ -125,6 +126,19 @@ Stage 0 cognitive UX rules for deciding where each piece of gameplay information
 **Wrong → Right:** A text-only 600-word hero skill sheet, an unsegmented flat HP bar and teammate death/health hidden exclusively inside a full-screen Scoreboard → structured glyph list + live looping skill preview, 25-HP chunked white health bar + cyan bonus shield, and an optional compact corner ally strip complementing the `Tab` Scoreboard.
 
 **Source:** https://interfaceingame.com/games/marvel-rivals/ ; https://esportsinsider.com/marvel-rivals-vs-overwatch-2
+
+## §10 Contextual keyword glossary rails, diegetic loadout budget meters and progressive grid discovery
+
+**Rule:** On build-craft overlays, upgrade cards and mid-run shops, keep card copy to **1–2 concise lines** and auto-populate **contextual side-rail glossary callout cards** strictly for the bolded status/mechanic keywords present on the currently focused choice (never bury definitions inside nested popups or 100-word walls); represent finite loadout capacity (such as Grasp or Perk Points) with a **diegetic radial segmented budget meter integrated into world iconography** beside an enlarged frameless center focus preview and clickable preset tabs; reveal large meta-upgrade grids **progressively via adjacency fog-of-war** instead of dumping 25 locked cards on Hour 1; and keep the **relevant spend currency visible inside every shop overlay** plus a single-row bottom input legend.
+
+**Why:** Side-rail contextual glossaries teach complex synergies just-in-time without punishing veterans with prose bloat; a diegetic radial budget meter anchored to world art communicates remaining capacity instantaneously while reinforcing fantasy identity; adjacency reveal prevents Day-1 decision paralysis; and showing currency inside shops eliminates needless close-check-reopen loops.
+
+**Check:** Focus a boon, shop offer or loadout card containing bolded keywords: confirm matching concise glossary cards appear cleanly in the side margin without overlapping the choice rows, verify the budget meter shows exact `used / max` radial segments + numeric readout, confirm locked grids reveal neighbors progressively, and confirm current spend balance stays visible inside shops alongside a single bottom input-prompt bar (`[look]`).
+
+**Wrong → Right:** A 25-card loadout wall with a plain text `Points: 18/30` label, mysterious unglossed status terms like `Blitz` or `Origination` and a shop that hides the player's gold balance → progressive adjacency-revealed grid with breakout focus scale (`~1.35×`, tuning start), frameless center inspection, diegetic radial budget ring with preset deck tabs, auto-populated right-rail keyword glossary cards, and visible shop balance.
+
+**Source:** https://interfaceingame.com/games/hades/ ; https://www.creativebloq.com/art/digital-art/hades-ii-artwork ; https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
+
 
 
 

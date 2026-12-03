@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.3"
+  version: "7.4"
 ---
 
 # game-polish
@@ -44,9 +44,9 @@ to load ONLY the active stage's checklists (~550–700 tokens for Stage 0/A) and
 
 #### 0A. Core Loop → Screen Flow Graph & Modal Stack
 Map the core play, session and meta loops into the smallest viable screen
-inventory (game-ui-architecture §1–§8; genre-blueprints §1–§7). Bootstrap
+inventory (game-ui-architecture §1–§8; genre-blueprints §1–§8). Bootstrap
 or author `screen_flow.json` (`schemas/screen_flow.schema.json`) and verify:
-- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter> --style <preset> --out <dir>`
+- `python3 scripts/init_game_ui.py --name "<Game>" --genre <card-battler|survivor|action-rpg|puzzle|shooter|brawler|hero-shooter|roguelike> --style <preset> --out <dir>`
 - `python3 scripts/check_flow_graph.py <screen_flow.json>`
 Enforce `launch -> corePlay <= 2` taps, `0` unreachable/dead-end screens,
 `<= 5` Day-1 hub tabs (progressive unlocks), strict `L0–L6` Z-layers with
@@ -57,8 +57,8 @@ unidirectional state-store binding, pooled burst UI and clean red-dot rules.
 Assign every gameplay cue to its optimal Fagerholt & Lorentzon plane
 (**Diegetic / Spatial / Meta / Non-Diegetic**) and foveal vs. peripheral
 vision zone (`<= 4` active combat clusters; 10-second play-first FTUE;
-world-anchored brawler & chunked hero-shooter HUD patterns)
-(hud-planes-cognition §1–§9). Lock the **60-30-10 palette**, **unified Style
+world-anchored brawler, chunked hero-shooter & roguelike glossary/budget HUD
+patterns) (hud-planes-cognition §1–§10). Lock the **60-30-10 palette**, **unified Style
 Anchor** (medium, two-temperature light, patina), **shape grammar**,
 **3-role typography** and **8-part Component Kit** in `art-handoff.json`
 (art-bible-assets §1–§3; game-art-craft §10).

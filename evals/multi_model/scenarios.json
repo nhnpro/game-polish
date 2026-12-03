@@ -73,6 +73,14 @@
       "cases": ["hud", "lobby", "ability", "craft"],
       "heroSelector": "#hero-stage",
       "prompt": "Build a 6v6 third-person hero shooter HUD + hero-select overlay unified by one ~10-degree angled shard motif: curved-edge roster leaving >=65% 3D stage open, >=85% open combat sightline, chunked 25-HP bar, keycap ability cluster + Q Ultimate shard, radial ping wheel, and optional ally status strip."
+    },
+    {
+      "id": "S10-action-roguelike-boon-arcana",
+      "title": "Isometric Action Roguelike HUD, 3-Choice Boon Overlay & Arcana Budget Altar",
+      "profile": "ship",
+      "cases": ["hud", "inventory", "popup", "craft"],
+      "heroSelector": "#roguelike-stage",
+      "prompt": "Build an isometric action roguelike UI suite: >=80% open combat HUD with far-left diamond boon rail, bottom-left HP/Magick/Death-Defiance pips & split top boss bars; a 3-choice horizontal Boon overlay with frame-breaking speaker portrait, right-aligned tabular deltas & auto-populated right-rail keyword glossary cards; and an Altar loadout grid with breakout focus scale and diegetic radial Grasp budget meter."
     }
   ]
 }

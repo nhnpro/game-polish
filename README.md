@@ -1,14 +1,15 @@
-# game-polish (v7.3)
+# game-polish (v7.4)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
 UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
-art bibles, unified Style Anchors, reusable component kits and 7 genre
+art bibles, unified Style Anchors, reusable component kits and 8 genre
 blueprints; Stage A monochrome greyboxing, 100% screen-area budgets and
 4-band aspect-ratio geometry gates; Stage B real painted game art,
 full-bleed world framing, sculpted diegetic chrome, multi-plane fake-3D
-cards, tactile puzzle/brawler/hero-shooter controls and perceptual/CVD QA.
+cards, tactile puzzle/brawler/hero-shooter/roguelike controls and
+perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
@@ -46,12 +47,12 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   Composition, Sculpted Chrome & Tactile Pass → Non-Regression Diff,
   Perceptual Visual QA & Honest Report), three profiles (`greybox`,
   `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (774 items)**
+- `checklists/` — **49 deduplicated pass/fail checklists (776 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **35 topic files (664 rules)** with compact tables of
+- `references/` — **35 topic files (666 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-art-craft`, `game-ui-architecture`,
   `hud-planes-cognition`, `art-bible-assets`, and `genre-blueprints`).
@@ -63,7 +64,7 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   - `schemas/art_handoff.schema.json` (Stage A → Stage B Hero/budget,
     art-slot bounds, and W3C DTCG 2025.10 token manifest)
 - `scripts/` — deterministic, security-linted creation & verification tools:
-  - `init_game_ui.py` — **one-command from-scratch scaffolder** (7 genres
+  - `init_game_ui.py` — **one-command from-scratch scaffolder** (8 genres
     × 6 CVD-verified 60-30-10 style presets × 4 platforms; emits
     `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
     Gate-A-passing multi-screen `greybox.html`, and Godot/Unity tokens)
@@ -101,7 +102,7 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
 - `examples/` — interactive wrong-vs-right gallery with live Stage A ↔
   Stage B & Squint/Greyscale/CVD simulator; open `examples/index.html`.
 - `evals/` — seeded-bug perturbation benchmark, Playwright behavioral
-  evals (`survivor`, `greybox-pipeline`), and 9-scenario 100-point
+  evals (`survivor`, `greybox-pipeline`), and 10-scenario 100-point
   multi-model compliance harness (`evals/multi_model/`, with `--flow`
   Stage 0 and `--walk-screens` multi-tab scoring).
 - `sources.md` — deduplicated index of every cited URL.

@@ -11,6 +11,7 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 - §5 Live-Ops Storefront, Season Pass & Progression Track Blueprint
 - §6 PC & Console 10-Foot Action / Shooter Blueprint
 - §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
+- §8 Action Roguelike & Build-Craft (Hades II Pattern)
 
 ## §1 Action Roguelite / Survivor Blueprint
 
@@ -95,4 +96,17 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 **Wrong → Right:** Crowding a landscape brawler lobby with 12 overlapping popups, hiding ammo in the top-left corner and dumping 5 active ability buttons on a Level-1 newcomer → uncluttered 3D Hero center stage + tilted `PLAY`, world-space HP/3-pip ammo/Super foot-ring, dual-mode aim stick with center-cancel, and progressively unlocked mastery slots.
 
 **Source:** https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars ; https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon ; https://medium.com/@matt.sullivan28/a-brief-look-brawl-stars-ux-ui-562f6225b7e3
+
+## §8 Action Roguelike & Build-Craft (Hades II Pattern)
+
+**Rule:** Structure isometric action-roguelike UI around four clear pillars: (1) **Peripheral Combat HUD (`>= 80%` open arena, tuning start)** pinning HP, Magick/Charge and Death-Defiance pips to bottom-left, split dual-boss bars to top-center, compact run-gold to bottom-right, and active core build slots (`Attack`, `Special`, `Cast`, `Sprint`, `Gain` + `+N` overflow badge) as a slim far-left diamond medallion rail—never placing wide ability bars across bottom-center during high-speed dodge play; (2) **3-Choice Build-Craft Overlays** presenting exactly **3 wide horizontal choice rows** beside a **frame-breaking patron portrait** with right-aligned tabular stat deltas and live side-rail keyword glossary cards; (3) **Frame-Breaking Narrative Dialogue** floating an unboxed half-body portrait beside a sculpted nameplate crest overlapping a concise `2–3` line dialogue slab; and (4) **Diegetic Cabinet & Altar Meta Screens** (physical velvet/padlocked keepsake trays and budget-ringed card grids with persistent bottom input legends).
+
+**Why:** Isometric bullet-chaos demands peripheral sightlines and high-luminance ground telegraphs; 3 wide horizontal boon rows scan vertically in under one second without hiding stat comparisons; and frame-breaking portraits plus diegetic display cases turn high-frequency roguelike menus into extensions of the mythic world rather than spreadsheets.
+
+**Check:** Inspect Combat HUD, Boon/Shop Overlay, Dialogue and Meta Altar screens: verify `>= 80%` unobstructed combat arena, far-left active-slot diamond rail with `+N` overflow, exactly 3 wide horizontal build-choice rows with right-aligned tabular values, zero rectangular portrait boxes on dialogue/boon speakers, and visible spend currency inside mid-run shops (`[look]`).
+
+**Wrong → Right:** A bottom-center MMO hotbar blocking incoming ground projectiles, a cramped 6-card boon grid full of unexplained jargon, and a square avatar icon inside a dark chat box → `>= 80%` open arena with far-left diamond build rail and bottom-left vitals, 3 wide horizontal boon cards with right-aligned tabular deltas + contextual side-rail glossary, and a full-waist frame-breaking character portrait over the dimmed live world.
+
+**Source:** https://interfaceingame.com/games/hades/ ; https://www.creativebloq.com/art/digital-art/hades-ii-artwork ; https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
+
 

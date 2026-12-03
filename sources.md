@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 241 unique URLs across 35 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 244 unique URLs across 35 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -183,6 +183,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 241 unique URLs across
 - https://www.deconstructoroffun.com/blog/2024/9/30/4-x-reasons-why-squad-busters-suffers-while-brawl-stars-soars
 - https://www.deconstructoroffun.com/blog/2024/2/11/brawl-stars-to-the-moon
 - https://medium.com/@matt.sullivan28/a-brief-look-brawl-stars-ux-ui-562f6225b7e3
+- https://interfaceingame.com/games/hades/
+- https://www.creativebloq.com/art/digital-art/hades-ii-artwork
+- https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
 
 ## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
 
@@ -227,6 +230,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 241 unique URLs across
 - https://pixune.com/blog/best-examples-mobile-game-ui-design/
 - https://interfaceingame.com/games/marvel-rivals/
 - https://esportsinsider.com/marvel-rivals-vs-overwatch-2
+- https://interfaceingame.com/games/hades/
+- https://www.creativebloq.com/art/digital-art/hades-ii-artwork
+- https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
 
 ## HUD (`references/hud.md`)
 

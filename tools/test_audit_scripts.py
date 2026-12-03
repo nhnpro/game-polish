@@ -362,10 +362,11 @@ class AuditScriptsTest(unittest.TestCase):
             data = json.load(fh)
         self.assertEqual(data["schemaVersion"], "6.0")
         ids = [s["id"] for s in data["scenarios"]]
-        self.assertEqual(len(ids), 9)
+        self.assertEqual(len(ids), 10)
         self.assertIn("S7-match3-puzzle-board", ids)
         self.assertIn("S8-landscape-brawler-hud", ids)
         self.assertIn("S9-hero-shooter-select-hud", ids)
+        self.assertIn("S10-action-roguelike-boon-arcana", ids)
 
         scorer = os.path.join(ROOT, "evals", "multi_model", "score_submission.py")
         r_help = subprocess.run([sys.executable, scorer, "--help"], capture_output=True, text=True)
