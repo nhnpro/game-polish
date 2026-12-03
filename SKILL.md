@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.2"
+  version: "7.3"
 ---
 
 # game-polish
@@ -123,7 +123,7 @@ never break Stage A geometry or size ceilings.
 #### 7. Final Regression, Perceptual Visual QA & Honest Report
 Re-run `check_static.py --profile <prototype|ship>`, `check_contrast.py`,
 and the full runtime + perceptual gates:
-- `python3 scripts/check_web_runtime.py <target> --hero "<sel>" --stage skinned --stress --audit-focus --audit-motion --shots ./shots --report gate_b.json` (plus `--zoom 200` for `ship`)
+- `python3 scripts/check_web_runtime.py <target> --hero "<sel>" --stage skinned --stress --audit-focus --audit-motion --walk-screens --shots ./shots --report gate_b.json` (plus `--zoom 200` for `ship`)
 - `python3 scripts/check_stage_diff.py gate_a.json gate_b.json` (Hero drift ≤ 3%)
 - `python3 scripts/check_visual_a11y.py --shots-dir ./shots --out-dir ./qa_sheets --tokens <handoff.json>`
 Go through matched checklists (`[value]` from scripts/code; `[look]` from

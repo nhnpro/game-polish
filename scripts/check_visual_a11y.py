@@ -220,12 +220,15 @@ def audit_image(path, out_dir=None, min_luma_spread=35.0):
     p95 = percentile_from_hist(g_hist, 95)
     luma_spread = round(p95 - p05, 1)
 
-    # 2. Squint-test focal saliency: compare top-5% vs median blurred luminance
+    # 2. Squint-test focal saliency: compare top-5% vs median blurred luminance + focal highlight concentration
     sq_hist = squint.convert("L").histogram()
     sq_p05 = percentile_from_hist(sq_hist, 5)
     sq_p50 = percentile_from_hist(sq_hist, 50)
     sq_p95 = percentile_from_hist(sq_hist, 95)
     squint_focal_contrast = round(max(abs(sq_p95 - sq_p50), abs(sq_p50 - sq_p05)), 1)
+    sq_total = max(1, sum(sq_hist))
+    hi_thresh = int(round(sq_p50 + 0.65 * max(1.0, sq_p95 - sq_p50)))
+    focal_highlight_pct = round(100.0 * sum(sq_hist[min(255, max(0, hi_thresh)):]) / sq_total, 1)
 
     # 3. Distinct-value collapse check under CVD (deuteranopia luminance spread vs original)
     d_hist = deut.convert("L").histogram()
@@ -258,12 +261,15 @@ def audit_image(path, out_dir=None, min_luma_spread=35.0):
         sheet.save(contact_sheet, optimize=True)
 
     issues = []
+    warnings = []
     if luma_spread < min_luma_spread:
         issues.append(f"Low greyscale value spread ({luma_spread} < {min_luma_spread}); hierarchy reads flat")
     if squint_focal_contrast < 18.0:
         issues.append(f"Weak 8px squint focal contrast ({squint_focal_contrast} < 18.0); Hero/CTA does not pop")
     if cvd_retention < 0.75:
         issues.append(f"Deuteranopia luminance retention too low ({cvd_retention} < 0.75)")
+    if focal_highlight_pct > 55.0:
+        warnings.append(f"Diffused focal highlights ({focal_highlight_pct}% > 55%); mute secondary chrome so one anchor leads")
 
     return {
         "image": path,
@@ -271,8 +277,10 @@ def audit_image(path, out_dir=None, min_luma_spread=35.0):
         "lumaSpread": luma_spread,
         "medianLuma": round(p50, 1),
         "squintFocalContrast": squint_focal_contrast,
+        "focalHighlightPct": focal_highlight_pct,
         "deuteranopiaLumaRetention": cvd_retention,
         "contactSheet": contact_sheet,
+        "warnings": warnings,
         "issues": issues,
         "ok": len(issues) == 0,
     }

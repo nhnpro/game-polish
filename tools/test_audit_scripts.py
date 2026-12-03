@@ -371,6 +371,96 @@ class AuditScriptsTest(unittest.TestCase):
         r_help = subprocess.run([sys.executable, scorer, "--help"], capture_output=True, text=True)
         self.assertEqual(r_help.returncode, 0)
         self.assertIn("--flow", r_help.stdout)
+        self.assertIn("--walk-screens", r_help.stdout)
+
+    def test_v73_static_clipped_border_and_cross_svg_refs(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_static  # noqa: E402
+        d = tempfile.mkdtemp()
+        bad = os.path.join(d, "bad.html")
+        with open(bad, "w", encoding="utf-8") as fh:
+            fh.write("""<!doctype html><style>
+            .cta { border: 2px solid #fef3c7; clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%); font-variant-numeric: tabular-nums; padding: env(safe-area-inset-top); }
+            button:focus-visible { outline: 2px solid #fbbf24; } button:active { transform: scale(.97); }
+            @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+            </style><script>let busy=false;</script>
+            <svg viewBox="0 0 100 40"><defs><linearGradient id="g1"><stop offset="0%" stop-color="#fde68a"/></linearGradient></defs><path d="M0 0h100v40H0z" fill="url(#g1)"/></svg>
+            <svg viewBox="0 0 100 40"><path d="M0 0h100v40H0z" fill="url(#g1)"/></svg>""")
+        r_bad = check_static.scan(bad, profile="ship")
+        by_id = {f["id"]: f["status"] for f in r_bad["findings"]}
+        self.assertTrue(r_bad["failed"])
+        self.assertEqual(by_id["no_clipped_border_buttons"], "FAIL")
+        self.assertEqual(by_id["self_contained_svg_fills"], "FAIL")
+
+        good = os.path.join(d, "good.html")
+        with open(good, "w", encoding="utf-8") as fh:
+            fh.write("""<!doctype html><style>
+            .cta { border: none; font-variant-numeric: tabular-nums; padding: env(safe-area-inset-top); }
+            button:focus-visible { outline: 2px solid #fbbf24; } button:active { transform: scale(.97); }
+            @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+            </style><script>let busy=false;</script>
+            <svg viewBox="0 0 100 40"><defs><linearGradient id="gA"><stop offset="0%" stop-color="#fde68a"/></linearGradient></defs><path d="M0 0h100v40H0z" fill="url(#gA)"/></svg>
+            <svg viewBox="0 0 100 40"><defs><linearGradient id="gB"><stop offset="0%" stop-color="#fde68a"/></linearGradient></defs><path d="M0 0h100v40H0z" fill="url(#gB)"/></svg>""")
+        r_good = check_static.scan(good, profile="ship")
+        by_id_g = {f["id"]: f["status"] for f in r_good["findings"]}
+        self.assertFalse(r_good["failed"])
+        self.assertEqual(by_id_g["no_clipped_border_buttons"], "PASS")
+        self.assertEqual(by_id_g["self_contained_svg_fills"], "PASS")
+
+    def test_v73_runtime_walk_screens_catches_hidden_svg_and_contrast(self):
+        rt_cli = os.path.join(ROOT, "scripts", "check_web_runtime.py")
+        d = tempfile.mkdtemp()
+        broken = os.path.join(d, "broken_tabs.html")
+        with open(broken, "w", encoding="utf-8") as fh:
+            fh.write("""<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+            <style>
+              body{margin:0;background:#14100d;color:#f5efe6;font-family:sans-serif}
+              .view{display:none;padding:16px}.view.active{display:block}
+              .cta{position:relative;width:220px;height:48px;background:transparent;border:none;color:#14100d;font-weight:700}
+              .cta svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+              .cta span{position:relative;z-index:1}
+              nav{display:flex;gap:8px;padding:12px}
+              nav button{min-height:44px;padding:0 16px;background:#261f1a;color:#f5efe6;border:1px solid #b08748}
+            </style>
+            <section id="v-home" class="view active">
+              <button class="cta"><svg viewBox="0 0 220 48"><defs><linearGradient id="homeGrad"><stop offset="0%" stop-color="#fde68a"/></linearGradient></defs><rect width="220" height="48" fill="url(#homeGrad)"/></svg><span>PLAY</span></button>
+            </section>
+            <section id="v-hero" class="view">
+              <button id="btn-forge" class="cta"><svg viewBox="0 0 220 48"><rect width="220" height="48" fill="url(#homeGrad)"/></svg><span>FORGE</span></button>
+            </section>
+            <nav>
+              <button data-tab="home" class="active" onclick="go('home')">Home</button>
+              <button data-tab="hero" onclick="go('hero')">Hero</button>
+            </nav>
+            <script>function go(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+t));}</script>""")
+        r = subprocess.run(
+            [sys.executable, rt_cli, broken, "--sizes", "390x844", "--walk-screens", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 1, "Expected broken hidden-tab SVG gradient to fail --walk-screens")
+        rows = json.loads(r.stdout)
+        self.assertFalse(rows[0]["ok"])
+        walk = rows[0]["screenWalk"]
+        self.assertEqual(len(walk), 1)
+        self.assertFalse(walk[0]["ok"])
+        self.assertTrue(walk[0]["brokenSvgRefs"])
+        self.assertTrue(walk[0]["lowContrastBtns"])
+
+    def test_v73_visual_focal_concentration_metric(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_visual_a11y  # noqa: E402
+        from PIL import Image, ImageDraw
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "focal.png")
+        im = Image.new("RGB", (200, 300), (16, 14, 12))
+        dr = ImageDraw.Draw(im)
+        dr.rectangle([40, 210, 160, 260], fill=(245, 190, 60))
+        im.save(p)
+        res = check_visual_a11y.audit_image(p)
+        self.assertTrue(res["ok"])
+        self.assertIn("focalHighlightPct", res)
+        self.assertLess(res["focalHighlightPct"], 35.0)
+        self.assertEqual(res["warnings"], [])
 
 
 if __name__ == "__main__":

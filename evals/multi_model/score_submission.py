@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--flow", default=None, help="Optional Stage 0 screen_flow.json for IA flow-graph scoring")
     ap.add_argument("--greybox", default=None, help="Optional Stage A greybox HTML for stage-diff scoring")
     ap.add_argument("--handoff", default=None, help="Optional W3C DTCG art-handoff.json")
+    ap.add_argument("--walk-screens", action="store_true", help="Click through all primary nav tabs during runtime audit")
+    ap.add_argument("--probe-triggers", default=None, help="Optional comma-separated modal trigger selectors to probe during --walk-screens")
     ap.add_argument("--profile", choices=("prototype", "ship"), default="prototype")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -67,7 +69,7 @@ def main():
     earned += st_pts
     breakdown["staticAudit"] = {"points": st_pts, "max": 20, "fails": fails}
 
-    # 2 & 3. Runtime Geometry Gate + --stress + --audit-focus + --audit-motion (30 + 15 pts)
+    # 2 & 3. Runtime Geometry Gate + --stress + --audit-focus + --audit-motion (+ optional --walk-screens) (30 + 15 pts)
     possible += 45
     rt_cmd = [
         sys.executable, os.path.join(SCRIPTS, "check_web_runtime.py"),
@@ -76,11 +78,25 @@ def main():
     ]
     if args.hero:
         rt_cmd += ["--hero", args.hero]
+    if args.walk_screens:
+        rt_cmd += ["--walk-screens"]
+    if args.probe_triggers:
+        rt_cmd += ["--probe-triggers", args.probe_triggers]
     rc_rt, out_rt, _ = run_cmd(rt_cmd)
     rows = json.loads(out_rt) if out_rt.strip().startswith("[") else []
     geom_pass = sum(
         1 for r in rows
-        if not r["errors"] and not r["overflowX"] and not r["overlaps"] and not r["spills"] and not r["offscreen"] and r["tabLayoutShiftPx"] <= 1.0
+        if (
+            not r["errors"]
+            and not r["overflowX"]
+            and not r["overlaps"]
+            and not r["spills"]
+            and not r["offscreen"]
+            and not r.get("brokenSvgRefs")
+            and not r.get("lowContrastBtns")
+            and r["tabLayoutShiftPx"] <= 1.0
+            and all(s.get("ok", True) for s in (r.get("screenWalk") or []))
+        )
     )
     fm_pass = sum(
         1 for r in rows

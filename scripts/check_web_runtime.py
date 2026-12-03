@@ -98,15 +98,36 @@ AUDIT_JS = """(heroSel) => {
   const ratioBand = ratio < 0.75 ? "portrait" : ratio <= 1.25 ? "square" : ratio <= 1.9 ? "landscape" : "ultrawide";
   const overflowX = document.documentElement.scrollWidth > vw + 1;
 
-  const isVis = (el) => {
-    const r = el.getBoundingClientRect();
+  const visibleRect = (el) => {
     const cs = getComputedStyle(el);
-    return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
+    if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity || "1") <= 0.05) return null;
+    const raw = el.getBoundingClientRect();
+    if (raw.width <= 1 || raw.height <= 1) return null;
+    let left = raw.left, top = raw.top, right = raw.right, bottom = raw.bottom;
+    let p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      const pcs = getComputedStyle(p);
+      const clipX = pcs.overflowX === "auto" || pcs.overflowX === "scroll" || pcs.overflowX === "hidden" || pcs.overflowX === "clip";
+      const clipY = pcs.overflowY === "auto" || pcs.overflowY === "scroll" || pcs.overflowY === "hidden" || pcs.overflowY === "clip";
+      if (clipX || clipY) {
+        const pr = p.getBoundingClientRect();
+        if (clipX) { left = Math.max(left, pr.left); right = Math.min(right, pr.right); }
+        if (clipY) { top = Math.max(top, pr.top); bottom = Math.min(bottom, pr.bottom); }
+        if (right - left <= 1 || bottom - top <= 1) return null;
+      }
+      p = p.parentElement;
+    }
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
   };
+  const isVis = (el) => !!visibleRect(el);
   const labelOf = (el) => el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\\s+/)[0] : "");
 
-  const interactive = [...document.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => isVis(el) && !el.disabled);
-  const leafText = [...document.querySelectorAll("h1,h2,h3,h4,p,label,span,strong,small,li,[role=status],[role=alert]")].filter((el) => {
+  // If a blocking modal dialog is currently visible, audit elements inside that dialog rather than colliding with dimmed background chrome.
+  const openModal = [...document.querySelectorAll('[role="dialog"][aria-modal="true"]')].find((d) => isVis(d)) || null;
+  const root = openModal || document;
+
+  const interactive = [...root.querySelectorAll("button,a,input,select,[role=button],[role=tab],[tabindex]")].filter((el) => isVis(el) && !el.disabled);
+  const leafText = [...root.querySelectorAll("h1,h2,h3,h4,p,label,span,strong,small,li,[role=status],[role=alert]")].filter((el) => {
     if (!isVis(el)) return false;
     if (el.closest("svg")) return false;
     return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -116,14 +137,15 @@ AUDIT_JS = """(heroSel) => {
     if (!interactive.some((b) => b === t || b.contains(t))) checkEls.push(t);
   }
 
-  const rects = checkEls.map((el) => ({ el, label: labelOf(el), r: el.getBoundingClientRect() }));
+  const rects = checkEls.map((el) => ({ el, label: labelOf(el), r: visibleRect(el) })).filter((x) => x.r);
   const overlaps = [];
   for (let i = 0; i < rects.length; i++) {
     for (let j = i + 1; j < rects.length; j++) {
       const a = rects[i].r, b = rects[j].r;
       const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (ox > 2 && oy > 2 && !rects[i].el.contains(rects[j].el) && !rects[j].el.contains(rects[i].el)) {
+      const sameOverlapGroup = rects[i].el.parentElement && rects[i].el.parentElement === rects[j].el.parentElement && rects[i].el.parentElement.matches("[data-allow-overlap], .card-fan");
+      if (ox > 2 && oy > 2 && !sameOverlapGroup && !rects[i].el.contains(rects[j].el) && !rects[j].el.contains(rects[i].el)) {
         overlaps.push(`${rects[i].label} x ${rects[j].label}`);
       }
     }
@@ -131,7 +153,8 @@ AUDIT_JS = """(heroSel) => {
 
   const offscreen = [];
   for (const el of interactive) {
-    const r = el.getBoundingClientRect();
+    const r = visibleRect(el);
+    if (!r) continue;
     if (r.left < -2 || r.top < -2 || r.right > vw + 2 || r.bottom > vh + 2) {
       offscreen.push(labelOf(el));
     }
@@ -139,7 +162,7 @@ AUDIT_JS = """(heroSel) => {
 
   const spills = [];
   let minFont = Infinity;
-  for (const el of document.querySelectorAll("*")) {
+  for (const el of root.querySelectorAll("*")) {
     const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (!hasText || !isVis(el)) continue;
     const cs = getComputedStyle(el);
@@ -222,6 +245,89 @@ ACTIVE_FOCUS_JS = """() => {
 }"""
 
 
+SURFACE_AUDIT_JS = """() => {
+  const isVis = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 1 && r.height > 1 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity || "1") > 0.05;
+  };
+  const labelOf = (el) => el.tagName + (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\\s+/)[0] : "");
+  const isNodeHidden = (node) => {
+    let cur = node;
+    while (cur && cur.nodeType === 1) {
+      if (getComputedStyle(cur).display === "none") return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+  const parseRgba = (s) => {
+    const m = /rgba?\\(\\s*([\\d.]+)\\s*,\\s*([\\d.]+)\\s*,\\s*([\\d.]+)(?:\\s*,\\s*([\\d.]+))?/.exec(s || "");
+    if (!m) return null;
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  };
+  const relLuma = (c) => {
+    const lin = (v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+  };
+
+  const brokenSvgRefs = [];
+  for (const svg of document.querySelectorAll("svg")) {
+    if (!isVis(svg)) continue;
+    const shapes = svg.querySelectorAll("[fill],[stroke]");
+    for (const sh of shapes) {
+      for (const attr of ["fill", "stroke"]) {
+        const val = sh.getAttribute(attr) || "";
+        const m = /url\\(\\s*#([^)\\s]+)\\s*\\)/.exec(val);
+        if (!m) continue;
+        const refId = m[1];
+        const target = document.getElementById(refId);
+        const ownerSvg = target ? target.closest("svg") : null;
+        if (!target || (ownerSvg && isNodeHidden(ownerSvg))) {
+          brokenSvgRefs.push(`${labelOf(svg)}->#${refId}`);
+        }
+      }
+    }
+  }
+
+  const lowContrastBtns = [];
+  for (const btn of document.querySelectorAll("button,[role=button]")) {
+    if (!isVis(btn) || btn.disabled) continue;
+    const txt = (btn.innerText || "").trim();
+    if (!txt) continue;
+    const cs = getComputedStyle(btn);
+    const fg = parseRgba(cs.color);
+    if (!fg || relLuma(fg) >= 0.20) continue;
+    const bg = parseRgba(cs.backgroundColor);
+    const hasCssBg = (cs.backgroundImage && cs.backgroundImage !== "none") || (bg && bg.a > 0.2 && relLuma(bg) > 0.22);
+    if (hasCssBg) continue;
+    const childSvgs = [...btn.querySelectorAll("svg")].filter(isVis);
+    let hasValidSvgFill = false;
+    for (const s of childSvgs) {
+      const fills = [...s.querySelectorAll("path,rect,circle,polygon,ellipse")].map((el) => el.getAttribute("fill") || "");
+      for (const f of fills) {
+        if (!f || f === "none" || f === "transparent") continue;
+        const um = /url\\(\\s*#([^)\\s]+)\\s*\\)/.exec(f);
+        if (um) {
+          const tgt = document.getElementById(um[1]);
+          const osvg = tgt ? tgt.closest("svg") : null;
+          if (tgt && (!osvg || !isNodeHidden(osvg))) hasValidSvgFill = true;
+        } else {
+          hasValidSvgFill = true;
+        }
+      }
+    }
+    if (!hasValidSvgFill) {
+      lowContrastBtns.push(`${labelOf(btn)}("${txt.slice(0, 20)}")`);
+    }
+  }
+
+  return {
+    brokenSvgRefs: [...new Set(brokenSvgRefs)].slice(0, 8),
+    lowContrastBtns: [...new Set(lowContrastBtns)].slice(0, 8),
+  };
+}"""
+
+
 def run_focus_audit(page, total_interactive):
     page.evaluate("() => { window.__gpFocusIds = new WeakMap(); window.__gpFocusSeq = 1; window.__gpLastFocusEl = null; }")
     steps = min(max(total_interactive + 2, 4), 32)
@@ -259,6 +365,87 @@ def run_focus_audit(page, total_interactive):
     }
 
 
+def walk_screens(page, w, h, shots_dir=None, probe_triggers=None):
+    tabs = page.evaluate("""() => {
+      const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return !el.disabled && r.width > 1 && r.height > 1 && cs.display !== "none" && cs.visibility !== "hidden";
+      });
+      let els = pick("nav button[data-tab], nav [role=tab]");
+      if (els.length < 2) els = pick("[role=tablist] [role=tab]");
+      return els.map((el, idx) => ({
+        idx,
+        id: el.dataset.tab || el.getAttribute("aria-label") || el.innerText.trim() || ("tab" + idx),
+        active: el.classList.contains("active") || el.getAttribute("aria-current") === "page" || el.getAttribute("aria-selected") === "true",
+        selector: el.dataset.tab ? `nav button[data-tab="${el.dataset.tab}"]` : null,
+      }));
+    }""")
+    if len(tabs) < 2:
+        return []
+    initial = next((t for t in tabs if t["active"]), tabs[0])
+    results = []
+    for t in tabs:
+        if t["idx"] == initial["idx"]:
+            continue
+        if t["selector"]:
+            page.locator(t["selector"]).first.click()
+        else:
+            page.locator("[role=tablist] [role=tab]").nth(t["idx"]).click()
+        page.wait_for_timeout(160)
+        m = page.evaluate(AUDIT_JS, None)
+        surf = page.evaluate(SURFACE_AUDIT_JS)
+        if shots_dir:
+            safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in str(t["id"]).lower())
+            page.screenshot(path=os.path.join(shots_dir, f"{w}x{h}_{safe}.png"))
+        tab_ok = (
+            (not m["overflowX"])
+            and (not m["overlaps"])
+            and (not m["spills"])
+            and (not m["offscreen"])
+            and (not surf["brokenSvgRefs"])
+            and (not surf["lowContrastBtns"])
+        )
+        results.append({
+            "screen": t["id"],
+            "ok": tab_ok,
+            "overflowX": m["overflowX"],
+            "overlaps": m["overlaps"],
+            "spills": m["spills"],
+            "offscreen": m["offscreen"],
+            "brokenSvgRefs": surf["brokenSvgRefs"],
+            "lowContrastBtns": surf["lowContrastBtns"],
+        })
+        if probe_triggers:
+            for sel in probe_triggers:
+                loc = page.locator(sel)
+                if loc.count() > 0 and loc.first.is_visible():
+                    loc.first.click()
+                    page.wait_for_timeout(140)
+                    msurf = page.evaluate(SURFACE_AUDIT_JS)
+                    mm = page.evaluate(AUDIT_JS, None)
+                    mok = (not mm["overflowX"]) and (not mm["offscreen"]) and (not msurf["brokenSvgRefs"]) and (not msurf["lowContrastBtns"])
+                    results.append({
+                        "screen": f"{t['id']}:{sel}",
+                        "ok": mok,
+                        "overflowX": mm["overflowX"],
+                        "overlaps": mm["overlaps"],
+                        "spills": mm["spills"],
+                        "offscreen": mm["offscreen"],
+                        "brokenSvgRefs": msurf["brokenSvgRefs"],
+                        "lowContrastBtns": msurf["lowContrastBtns"],
+                    })
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(80)
+    # Restore initial tab cleanly
+    if initial["selector"]:
+        page.locator(initial["selector"]).first.click()
+    else:
+        page.locator("[role=tablist] [role=tab]").nth(initial["idx"]).click()
+    page.wait_for_timeout(120)
+    return results
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
@@ -268,6 +455,8 @@ def main():
     ap.add_argument("--zoom", type=int, default=100, help="Root text zoom percentage (e.g. 200 for WCAG 200%% text scale)")
     ap.add_argument("--audit-focus", action="store_true", help="Audit keyboard Tab focus-graph, traps & focus-not-obscured")
     ap.add_argument("--audit-motion", action="store_true", help="Audit CLS layout-shift and rAF frame timing")
+    ap.add_argument("--walk-screens", action="store_true", help="Click through every primary nav tab and audit geometry, SVG fills & button contrast")
+    ap.add_argument("--probe-triggers", default=None, help="Comma-separated selectors to click during --walk-screens (e.g. '#btn-hero-primary') to audit open modals")
     ap.add_argument("--stage", choices=("greybox", "skinned"), default="skinned")
     ap.add_argument("--shots", "--capture-dir", dest="shots", default=None)
     ap.add_argument("--report", default=None, help="Write unified v4.0 geometry_gate.schema.json report to FILE")
@@ -310,6 +499,7 @@ def main():
                 page.wait_for_timeout(60)
 
             metrics = page.evaluate(AUDIT_JS, args.hero)
+            surface = page.evaluate(SURFACE_AUDIT_JS)
             page.keyboard.press("Tab")
             page.wait_for_timeout(80)
             shift = page.evaluate(SHIFT_JS, metrics["beforeTops"])
@@ -323,15 +513,24 @@ def main():
             if args.shots:
                 page.screenshot(path=os.path.join(args.shots, f"{w}x{h}.png"))
 
+            screen_walk = None
+            if args.walk_screens:
+                probes = [s.strip() for s in args.probe_triggers.split(",") if s.strip()] if args.probe_triggers else None
+                screen_walk = walk_screens(page, w, h, shots_dir=args.shots, probe_triggers=probes)
+
+            walk_ok = all(s["ok"] for s in screen_walk) if screen_walk else True
             ok = (
                 (not errors)
                 and (not metrics["overflowX"])
                 and (not metrics["overlaps"])
                 and (not metrics["spills"])
                 and (not metrics["offscreen"])
+                and (not surface["brokenSvgRefs"])
+                and (not surface["lowContrastBtns"])
                 and (shift <= 1.0)
                 and (focus_audit["ok"] if focus_audit else True)
                 and (motion_audit["ok"] if motion_audit else True)
+                and walk_ok
             )
             if not ok:
                 any_fail = True
@@ -341,10 +540,12 @@ def main():
                 "stress": args.stress, "zoomPct": args.zoom, "ok": ok, "errors": errors,
                 "overflowX": metrics["overflowX"], "overlaps": metrics["overlaps"],
                 "spills": metrics["spills"], "offscreen": metrics["offscreen"],
+                "brokenSvgRefs": surface["brokenSvgRefs"], "lowContrastBtns": surface["lowContrastBtns"],
                 "minFontPx": metrics["minFontPx"], "tabLayoutShiftPx": shift,
                 "chromePct": metrics["chromePct"], "heroPct": metrics["heroPct"],
                 "maxBtnW": metrics["maxBtnW"], "maxBtnH": metrics["maxBtnH"],
                 "focusAudit": focus_audit, "motionAudit": motion_audit,
+                "screenWalk": screen_walk,
             }
             summary.append(row)
             ctx.close()
@@ -371,26 +572,34 @@ def main():
             tags.append("STRESS")
         if args.zoom != 100:
             tags.append(f"ZOOM {args.zoom}%")
+        if args.walk_screens:
+            tags.append("WALK")
         mode = f" [{' '.join(tags)}]" if tags else ""
         for row in summary:
             st = "PASS" if row["ok"] else "FAIL"
             hero_s = f" | hero={row['heroPct']}%" if row["heroPct"] is not None else ""
             foc_s = f" | focus={row['focusAudit']['visitedCount']}/{row['focusAudit']['totalInteractive']}" if row["focusAudit"] else ""
             mot_s = f" | cls={row['motionAudit']['cls']} maxMs={row['motionAudit']['maxFrameMs']}" if row["motionAudit"] else ""
+            walk_s = f" | screens={sum(1 for s in row['screenWalk'] if s['ok'])}/{len(row['screenWalk'])}" if row["screenWalk"] else ""
             print(
                 f"  [{st}]{mode} {row['viewport']:9s} ({row['ratioBand']:9s} {row['ratio']:.2f}) "
                 f"| overflowX={row['overflowX']} | overlaps={len(row['overlaps'])} | spills={len(row['spills'])} "
-                f"| offscreen={len(row['offscreen'])} | minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px "
-                f"| chrome={row['chromePct']}%{hero_s} | maxBtn={row['maxBtnW']}x{row['maxBtnH']}px{foc_s}{mot_s} | errors={len(row['errors'])}"
+                f"| offscreen={len(row['offscreen'])} | svgFills={len(row['brokenSvgRefs'])} | btnContrast={len(row['lowContrastBtns'])} "
+                f"| minFont={row['minFontPx']}px | tabShift={row['tabLayoutShiftPx']}px "
+                f"| chrome={row['chromePct']}%{hero_s} | maxBtn={row['maxBtnW']}x{row['maxBtnH']}px{foc_s}{mot_s}{walk_s} | errors={len(row['errors'])}"
             )
             if not row["ok"]:
-                for k in ("overlaps", "spills", "offscreen", "errors"):
+                for k in ("overlaps", "spills", "offscreen", "brokenSvgRefs", "lowContrastBtns", "errors"):
                     if row[k]:
                         print(f"      {k}: {row[k]}")
                 if row["focusAudit"] and not row["focusAudit"]["ok"]:
                     print(f"      focusAudit: {row['focusAudit']}")
                 if row["motionAudit"] and not row["motionAudit"]["ok"]:
                     print(f"      motionAudit: {row['motionAudit']}")
+                if row["screenWalk"]:
+                    for sc in row["screenWalk"]:
+                        if not sc["ok"]:
+                            print(f"      screen[{sc['screen']}]: {sc}")
     return 1 if any_fail else 0
 
 

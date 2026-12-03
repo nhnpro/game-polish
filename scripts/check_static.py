@@ -19,6 +19,12 @@ EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55]")
 LOREM_RE = re.compile(r"\b(lorem ipsum|dolor sit amet|placeholder text|todo: replace)\b", re.I)
 INDIGO_SLOP_RE = re.compile(r"#6366f1\b|linear-gradient\([^)]*(#6366f1|#4f46e5|#7c3aed)[^)]*(#3b82f6|#2563eb|#06b6d4)", re.I)
 PURE_BW_BG_RE = re.compile(r"(background(?:-color)?\s*:\s*)(#000(?:000)?|#fff(?:fff)?|black|white)\b", re.I)
+CSS_BLOCK_RE = re.compile(r"([^{}@/]+?)\{([^{}]+)\}", re.S)
+CLIP_POLY_RE = re.compile(r"clip-path\s*:\s*polygon\(", re.I)
+VISIBLE_BORDER_RE = re.compile(r"(?:^|;)\s*border(?:-(?:top|bottom|left|right))?\s*:\s*(?!0(?:\D|$)|none\b)[^;]*\b[1-9]\d*(?:\.\d+)?px\b", re.I)
+SVG_BLOCK_RE = re.compile(r"<svg\b[^>]*>.*?</svg>", re.I | re.S)
+SVG_URL_REF_RE = re.compile(r"url\(\s*#([A-Za-z_][\w-]*)\s*\)")
+SVG_ID_DEF_RE = re.compile(r"""\bid\s*=\s*["']([A-Za-z_][\w-]*)["']""")
 
 PRESENCE_CHECKS = [
     ("fixed_width_digits", "typography-numbers §2", "prototype",
@@ -57,11 +63,14 @@ def scan(target, profile="ship"):
     corpus = []
 
     emoji_hits, lorem_hits, indigo_hits, bw_hits = [], [], [], []
+    clipped_border_hits, cross_svg_hits = [], []
     for p in files:
         rel = os.path.relpath(p, base)
+        ext = os.path.splitext(p)[1].lower()
         with open(p, encoding="utf-8", errors="replace") as fh:
-            lines = fh.read().splitlines()
-        corpus.append("\n".join(lines))
+            text = fh.read()
+        lines = text.splitlines()
+        corpus.append(text)
         for idx, l in enumerate(lines, 1):
             if EMOJI_RE.search(l):
                 emoji_hits.append(f"{rel}:{idx}")
@@ -71,6 +80,27 @@ def scan(target, profile="ship"):
                 indigo_hits.append(f"{rel}:{idx}")
             if PURE_BW_BG_RE.search(l):
                 bw_hits.append(f"{rel}:{idx}")
+
+        if ext in (".html", ".htm", ".css"):
+            css_sources = [text] if ext == ".css" else re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.I | re.S)
+            for css in css_sources:
+                for m in CSS_BLOCK_RE.finditer(css):
+                    sel = " ".join(m.group(1).strip().split())
+                    body = m.group(2)
+                    if CLIP_POLY_RE.search(body) and VISIBLE_BORDER_RE.search(body):
+                        clipped_border_hits.append(f"{rel} ({sel[:42]})")
+
+        if ext in (".html", ".htm"):
+            for m in SVG_BLOCK_RE.finditer(text):
+                svg = m.group(0)
+                refs = set(SVG_URL_REF_RE.findall(svg))
+                if not refs:
+                    continue
+                defs = set(SVG_ID_DEF_RE.findall(svg))
+                missing = sorted(refs - defs)
+                if missing:
+                    line_no = text.count("\n", 0, m.start()) + 1
+                    cross_svg_hits.append(f"{rel}:{line_no} (#{', #'.join(missing)})")
 
     def add(check_id, ref, ok, detail, severity="fail"):
         findings.append({
@@ -89,6 +119,13 @@ def scan(target, profile="ship"):
         add("no_pure_black_white_bg", "slop-tells §23", not bw_hits,
             "none found" if not bw_hits else f"pure black/white background at {', '.join(bw_hits[:5])}",
             severity="warn")
+        art_sev = "fail" if profile == "ship" else "warn"
+        add("no_clipped_border_buttons", "game-art-craft §12", not clipped_border_hits,
+            "none found" if not clipped_border_hits else f"clip-path polygon chops border in {', '.join(clipped_border_hits[:4])}",
+            severity=art_sev)
+        add("self_contained_svg_fills", "game-art-craft §12", not cross_svg_hits,
+            "all inline SVG url(#id) fills locally defined" if not cross_svg_hits else f"cross-SVG url(#id) ref missing local def at {', '.join(cross_svg_hits[:4])}",
+            severity=art_sev)
 
     full = "\n".join(corpus)
     for cid, ref, tier, rx in PRESENCE_CHECKS:
