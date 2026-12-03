@@ -21,33 +21,43 @@ Engine 5**.
 
 ## Showcase
 
-### Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
+### 1. Action-Roguelike UI (`v8.0` De-Webified AAA Craft · `15/15` Ship Static + `0`-Defect Runtime Walk)
 
-Even textured UI still looks AI-generated when Stage B merely paints gradients over a web-app skeleton (persistent top navbar, `Epic`/`Rare` pill badges, empty icon boxes labeled `Active`/`Inactive`, caged rectangles). **`v8.0` enforces a mandatory De-Webification pass**—replacing web chrome with baked 9-slice architectural moldings, frame-breaking character portraits & pop-scaled tarot cards, art-first slots, visual illumination state, and dimmed live-world staging:
+Full-bleed dimmed sanctum staging, **frame-breaking character portrait** overlapping a **baked 9-slice Greek meander plaque**, painted diamond medallions, contextual keyword glossary, and zero SaaS pills or top navbars:
+
+![Sanctum of Night — Boons of Aphrodite: frame-breaking hero portrait, baked 9-slice Greek column plaque, diamond medallions and keyword glossary](docs/images/sanctum-boons-hero.jpg)
+
+| Altar of Ashes (Art-First Tarot + Pop-Scale Break + Spectral Grasp) | Live Sanctum Combat HUD (`84%+` Open Arena + 9-Slice Gauges) |
+|---|---|
+| ![Altar of Ashes: full-bleed painted tarot grid, pop-scaled focus card, amethyst wings, spectral hand Grasp dial and 9-slice hammered-bronze CTA](docs/images/sanctum-altar-hero.jpg) | ![Live Sanctum Combat HUD: sculpted 9-slice boss and player gauges, vertical diamond boon rail and engraved diegetic key triggers](docs/images/sanctum-combat-hud.jpg) |
+
+### 2. Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
+
+Even textured UI still looks AI-generated when Stage B merely paints gradients over a web-app skeleton (persistent top navbar, `Epic`/`Rare` pill badges, empty icon boxes labeled `Active`/`Inactive`, caged rectangles). **`v8.0` enforces a mandatory De-Webification pass**—transmuting web chrome into sculpted 9-slice architecture, frame-breaking silhouettes, art-first slots, visual illumination state, and live-world staging:
 
 ![Before (v7.4 AI web-app layout) vs After (v8.0 De-Webified AAA game craft: frame-breaking portrait, baked 9-slice Greek plaque, art-first tarot and sculpted combat HUD)](docs/images/v74-vs-v80-dewebification.jpg)
 
-### Procedural Sculpted 9-Slice Chrome & Seamless Surface Baker (`scripts/bake_ui_textures.py --chrome`)
-
-Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **24 seamless surface tiles** plus **30 transparent sculpted 9-slice frames, crested buttons, diamond/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
-
-![Sculpted 9-slice architectural chrome sprite sheet across all 6 themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg)
-
-### 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
+### 3. 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
 
 Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow graph → `Stage A` monochrome greybox → `Stage B` painted game art, sculpted diegetic chrome, seamless carved stone rail & perceptual QA):
 
 ![Ironcrown Oath 4-screen showcase: Home Keep, Hero Armory, Grimoire, and Battle HUD](docs/images/showcase-4screens.jpg)
 
-### From Greybox & Generic AI Clipart to Handcrafted Game Art
-
 Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and **before (`v6.0` boxed AI web-app layout)** against **painted game-art-craft** (full-bleed painted worlds, hanging heraldic pennant dropdown, single focal point per screen, intact sculpted rims, curved armory arc, and circular hammered-gold End-Turn coin):
 
 ![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to painted game art](docs/images/pipeline-progression.jpg)
 
-### Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
+### 4. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
 
-Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy spread, and Machado color-vision deficiency simulation (`lumaSpread=133.0`, `squintContrast=76.0`, `cvdRetention=1.06`):
+Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **24 seamlessly-tileable surface textures** (verified 2×2 tiled with zero border seams) plus **30 transparent sculpted 9-slice frames, crested buttons, diamond/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
+
+| 30 Sculpted 9-Slice RGBA Chrome Sprites (6 Themes × 5 Parts) | 24 Seamless Toroidal-fBm Surface Textures (2×2 Tiled Seam Proof) |
+|---|---|
+| ![Sculpted 9-slice architectural chrome sprite sheet across all 6 themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg) | ![Procedural seamless UI texture presets tiled 2x2 across all 6 themes: stone, vellum, hammered and brushed metal, wood, tarot foil and sci-fi surfaces](docs/images/seamless-textures-sheet.jpg) |
+
+### 5. Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
+
+Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy spread, focal highlight concentration, and Machado color-vision deficiency simulation (`lumaSpread=133.0`, `squintContrast=76.0`, `cvdRetention=1.06`):
 
 ![Automated 5-panel perceptual QA contact sheet: Original, 8px Squint, Greyscale, Deuteranopia, and Tritanopia](docs/images/perceptual-qa-sheet.jpg)
 
