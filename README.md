@@ -1,4 +1,4 @@
-# game-polish (v7.4)
+# game-polish (v7.5)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
@@ -93,6 +93,11 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
     sheets, and CIELAB ΔE palette separability
   - `export_tokens.py` — W3C DTCG 2025.10 handoff validator & exporter
     to `greybox-css`, `css`, `godot-tres`, `unity-uss`, and `unity-cs`
+  - `bake_ui_textures.py` — **procedural seamless UI texture baker**
+    (pure Python + Pillow toroidal fBm; 6 themes × 4 coordinated materials
+    = 24 tileable stone, vellum, hammered/brushed metal, wood, tarot foil
+    & sci-fi surface textures + engine-agnostic `manifest.json` & optional
+    CSS data-URI variables)
   - `check_stage_diff.py` — automated Stage A → Stage B Non-Regression
     Invariant gate (Hero area drift ≤ 3%, zero new defects, CTA ceilings)
   - `validate_gate_report.py` — universal multi-engine gate validator
@@ -131,7 +136,7 @@ python3 tools/package_skill.py --zip
 python3 tools/build_checklists.py                         # rebuild checklists/ from docs/checklist-src/
 python3 tools/sync_docs.py                                # sync reference TOCs and deduplicated sources.md
 python3 tools/lint.py . --check-orphans --check-security  # format, spec, orphan & AST script-security lint
-python3 -m unittest discover -s tools -p "test_*.py" -v   # 45 unit tests
+python3 -m unittest discover -s tools -p "test_*.py" -v   # 46 unit tests
 python3 evals/perturbation/run_perturbation_eval.py       # 13/13 seeded-bug perturbation eval
 python3 evals/behavioral/run_survivor_eval.py             # 26/26 Survivor.io Playwright eval
 python3 evals/behavioral/run_greybox_pipeline_eval.py     # 15/15 Greybox-First Playwright eval

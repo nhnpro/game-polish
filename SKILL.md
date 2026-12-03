@@ -4,7 +4,7 @@ description: Full from-scratch game UI/UX creation, architecture and polish skil
 license: MIT
 metadata:
   author: nhnpro
-  version: "7.4"
+  version: "7.5"
 ---
 
 # game-polish
@@ -107,14 +107,15 @@ input-switch shift across every viewport. **Loop Step 4 ↔ 5 until 100% PASS.**
 ### Stage B — Painted Game Art, Sculpted Framing, Feel & Final Audit
 
 #### 6. Painted Game Art, Full-Bleed Composition & Tactile Pass
-Export engine tokens (`scripts/export_tokens.py`), **kill boxed web Hero
-containers** (bleed painted environments & characters edge-to-edge behind
-floating chrome with BMS 70/30 areas of rest and `<= 2` portrait lower
-control layers), author or generate cohesive **real painted art** for
-characters, bosses, cards and equipment (never primitive vector clipart),
-apply subtle surface patina, two-temperature lighting, intact sculpted
-rims (zero forced border-clipped shapes or blended tab corners), quiet
-receding secondary chrome behind one focal point with real Z-depth,
+Export engine tokens (`scripts/export_tokens.py`), bake seamless surface
+textures (`scripts/bake_ui_textures.py --preset <theme> --out ./ui-textures`),
+**kill boxed web Hero containers** (bleed painted environments & characters
+edge-to-edge behind floating chrome with BMS 70/30 areas of rest and `<= 2`
+portrait lower control layers), author or generate cohesive **real painted
+art** for characters, bosses, cards and equipment (never primitive vector
+clipart), apply subtle surface patina, two-temperature lighting, intact
+sculpted rims (zero forced border-clipped shapes or blended tab corners),
+quiet receding secondary chrome behind one focal point with real Z-depth,
 arced physical card hands, spring depress, pooled particles and audio
 (game-art-craft §1–§12; art-bible-assets §4–§7; visual-language §20–§24;
 tactile-ui-feel §15–§18). **Non-Regression Invariant:** art and fonts may

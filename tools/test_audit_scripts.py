@@ -463,6 +463,33 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertLess(res["focalHighlightPct"], 35.0)
         self.assertEqual(res["warnings"], [])
 
+    def test_v75_bake_ui_textures_all_presets(self):
+        baker = os.path.join(ROOT, "scripts", "bake_ui_textures.py")
+        out_dir = tempfile.mkdtemp()
+        r = subprocess.run(
+            [sys.executable, baker, "--preset", "all", "--out", out_dir, "--size", "64", "--css-vars", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        data = json.loads(r.stdout)
+        self.assertEqual(data["count"], 24)
+        self.assertTrue(os.path.exists(data["manifest"]))
+        self.assertTrue(os.path.exists(data["css"]))
+        with open(data["manifest"], encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        self.assertEqual(manifest["tileSize"], 64)
+        self.assertEqual(len(manifest["textures"]), 24)
+        from PIL import Image
+        for entry in manifest["textures"]:
+            fpath = os.path.join(out_dir, entry["file"])
+            self.assertTrue(os.path.exists(fpath))
+            with Image.open(fpath) as im:
+                self.assertEqual(im.size, (64, 64))
+        with open(data["css"], encoding="utf-8") as fh:
+            css = fh.read()
+        self.assertIn("--tex-dark-fantasy-obsidian-stone:", css)
+        self.assertIn("--tex-underworld-occult-tarot-foil:", css)
+
 
 if __name__ == "__main__":
     unittest.main()
