@@ -23,11 +23,21 @@ drop-in native Geometry Gate adapters for **Web**, **Godot 4**,
 ## Live Interactive Demos
 
 > **Try all demos live in your browser (GitHub Pages):** **[https://nhnpro.github.io/game-polish/](https://nhnpro.github.io/game-polish/)**
-> - [TFT PC (`1440×810`)](https://nhnpro.github.io/game-polish/?demo=tft-pc) · [TFT Mobile (`844×390`)](https://nhnpro.github.io/game-polish/?demo=tft-mobile) · [Sanctum Roguelike (`v8.0`)](https://nhnpro.github.io/game-polish/?demo=sanctum) · [Ironcrown RPG (`390×844`)](https://nhnpro.github.io/game-polish/?demo=ironcrown) · [Craft Gallery](https://nhnpro.github.io/game-polish/?demo=gallery)
+> - [TFT PC (`1440×810`)](https://nhnpro.github.io/game-polish/?demo=tft-pc) · [TFT Mobile (`844×390`)](https://nhnpro.github.io/game-polish/?demo=tft-mobile) · [Cyberpunk 2D RPG](https://nhnpro.github.io/game-polish/?demo=cyberpunk) · [Sanctum Roguelike (`v8.0`)](https://nhnpro.github.io/game-polish/?demo=sanctum) · [Ironcrown RPG (`390×844`)](https://nhnpro.github.io/game-polish/?demo=ironcrown) · [Craft Gallery](https://nhnpro.github.io/game-polish/?demo=gallery)
 
 ## Showcase
 
-### 1. Cross-Platform Auto-Battler UI — Riot *TFT* PC vs. Mobile Redesign (`v8.1` · `15/15` Ship Static + `0`-Defect Walk)
+### 1. 2D Neo-Noir Cyberpunk RPG — *NEON VEIL // SECTOR 09* (`15/15` Ship Static + `0`-Defect Walk)
+
+A completely different genre & aesthetic built with the `sci-fi-glass` baked texture + 9-slice hardware preset, acid cyber-yellow/crimson/optic-cyan 60-30-10 discipline (zero generic purple-pink SaaS slop), full-bleed 2D rainy Neo-Kowloon exploration with **frame-breaking dialogue portrait & branching stat-check choices**, a **2D anatomical Cyberware Rig** with live stat deltas & capacity limits, and **2D side-view turn-based Cyber-Combat** with Monoblade strikes, Quickhacks, and kinetic damage popups:
+
+![NEON VEIL // SECTOR 09 — 2D Cyberpunk RPG street exploration with frame-breaking fixer dialogue portrait, live rain reflections, spatial hotspots and branching stat-checks](docs/images/cyberpunk-street-hero.jpg)
+
+| Ripperdoc 2D Anatomical Cyberware Rig (6 Body Slots + Live Deltas) | 2D Side-View Tactical Cyber-Combat (Monoblade, Quickhacks & Turn Ribbon) |
+|---|---|
+| ![NEON VEIL Ripperdoc 2D anatomical cyberware loadout hologram with 6 clickable body slots, humanity capacity gauge and live stat delta inspector](docs/images/cyberpunk-cyberware-rig.jpg) | ![NEON VEIL 2D side-view cyberpunk combat on a rain-lit maglev rooftop with target lock, enemy intents, kinetic damage popups and tactical cyberdeck actions](docs/images/cyberpunk-combat-2d.jpg) |
+
+### 2. Cross-Platform Auto-Battler UI — Riot *TFT* PC vs. Mobile Redesign (`v8.1` · `15/15` Ship Static + `0`-Defect Walk)
 
 Same game, **two platform-native UI topologies** (never just shrunk desktop CSS!): on **PC (`1440×810`)**, permanent bottom Hextech shop console (`Buy XP [F]`, `Refresh [D]`, elevated `54g` arch, `2-STAR READY` pair shimmer), full hexagonal trait ladder, 8-player scouting rail, Prismatic Augment Armory & live AD/AP/True damage meter; on **Mobile Landscape (`844×390`)**, Riot's structural inversion — **collapsible top overlay shop drawer** freeing the bottom 9-slot touch bench, **bottom-left/bottom-right two-thumb econ wings (`>= 44 dp`)**, **top-left slide-out 2D touch item drawer** with live recipe previews, and compact hex/avatar edge rails:
 
@@ -37,7 +47,7 @@ Same game, **two platform-native UI topologies** (never just shrunk desktop CSS!
 |---|---|
 | ![Riot TFT PC UI recreation: Hextech brass-and-slate 4-edge HUD, glowing isometric hex board, hexagonal trait ladder and 5 cost-coded champion splash cards](docs/images/tft-pc-shop-hero.jpg) | ![Riot TFT Mobile UI recreation: collapsible top shop drawer, bottom-left Buy XP, bottom-right Refresh and Gold/Shop toggle, clear 9-slot touch bench and compact hex/avatar rails](docs/images/tft-mobile-shop-hero.jpg) |
 
-### 2. Action-Roguelike UI (`v8.0` De-Webified AAA Craft · `15/15` Ship Static + `0`-Defect Runtime Walk)
+### 3. Action-Roguelike UI (`v8.0` De-Webified AAA Craft · `15/15` Ship Static + `0`-Defect Runtime Walk)
 
 Full-bleed dimmed sanctum staging, **frame-breaking character portrait** overlapping a **baked 9-slice Greek meander plaque**, painted diamond medallions, contextual keyword glossary, and zero SaaS pills or top navbars:
 
@@ -47,13 +57,13 @@ Full-bleed dimmed sanctum staging, **frame-breaking character portrait** overlap
 |---|---|
 | ![Altar of Ashes: full-bleed painted tarot grid, pop-scaled focus card, amethyst wings, spectral hand Grasp dial and 9-slice hammered-bronze CTA](docs/images/sanctum-altar-hero.jpg) | ![Live Sanctum Combat HUD: sculpted 9-slice boss and player gauges, vertical diamond boon rail and engraved diegetic key triggers](docs/images/sanctum-combat-hud.jpg) |
 
-### 3. Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
+### 4. Breaking the "AI Web-App" Ceiling (`v7.4` → `v8.0` De-Webification)
 
 Even textured UI still looks AI-generated when Stage B merely paints gradients over a web-app skeleton (persistent top navbar, `Epic`/`Rare` pill badges, empty icon boxes labeled `Active`/`Inactive`, caged rectangles). **`v8.0` enforces a mandatory De-Webification pass**—transmuting web chrome into sculpted 9-slice architecture, frame-breaking silhouettes, art-first slots, visual illumination state, and live-world staging:
 
 ![Before (v7.4 AI web-app layout) vs After (v8.0 De-Webified AAA game craft: frame-breaking portrait, baked 9-slice Greek plaque, art-first tarot and sculpted combat HUD)](docs/images/v74-vs-v80-dewebification.jpg)
 
-### 4. 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
+### 5. 4-Screen Medieval Portrait RPG Card Battle (`100/100` Ship Gate)
 
 Built end-to-end with the three-stage pipeline (`Stage 0` architecture & flow graph → `Stage A` monochrome greybox → `Stage B` painted game art, sculpted diegetic chrome, seamless carved stone rail & perceptual QA):
 
@@ -63,7 +73,7 @@ Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and 
 
 ![Pipeline progression from Stage A greybox and v6.0 boxed AI UI to painted game art](docs/images/pipeline-progression.jpg)
 
-### 5. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
+### 6. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
 
 Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **28 seamlessly-tileable surface textures** across 7 themes (including `hextech-brass` with 6-sided hexagonal medallions) plus **35 transparent sculpted 9-slice frames, crested buttons, diamond/hex/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
 
@@ -71,7 +81,7 @@ Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emi
 |---|---|
 | ![Sculpted 9-slice architectural chrome sprite sheet across themes: panel frames, crested buttons, medallions, gauge housings and dividers](docs/images/sculpted-chrome-sheet.jpg) | ![Procedural seamless UI texture presets tiled 2x2 across themes: stone, vellum, hammered and brushed metal, wood, tarot foil and sci-fi surfaces](docs/images/seamless-textures-sheet.jpg) |
 
-### 6. Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
+### 7. Automated Perceptual & Color-Vision QA (`scripts/check_visual_a11y.py`)
 
 Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy spread, focal highlight concentration, and Machado color-vision deficiency simulation (`lumaSpread=133.0`, `squintContrast=76.0`, `cvdRetention=1.06`):
 
