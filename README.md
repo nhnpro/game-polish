@@ -20,6 +20,11 @@ texture & sculpted 9-slice chrome baker** (`7` themes × `9` assets), and
 drop-in native Geometry Gate adapters for **Web**, **Godot 4**,
 **Unity 6/7**, and **Unreal Engine 5**.
 
+## Live Interactive Demos
+
+> **Try all demos live in your browser (GitHub Pages):** **[https://nhnpro.github.io/game-polish/](https://nhnpro.github.io/game-polish/)**
+> - [TFT PC (`1440×810`)](https://nhnpro.github.io/game-polish/?demo=tft-pc) · [TFT Mobile (`844×390`)](https://nhnpro.github.io/game-polish/?demo=tft-mobile) · [Sanctum Roguelike (`v8.0`)](https://nhnpro.github.io/game-polish/?demo=sanctum) · [Ironcrown RPG (`390×844`)](https://nhnpro.github.io/game-polish/?demo=ironcrown) · [Craft Gallery](https://nhnpro.github.io/game-polish/?demo=gallery)
+
 ## Showcase
 
 ### 1. Cross-Platform Auto-Battler UI — Riot *TFT* PC vs. Mobile Redesign (`v8.1` · `15/15` Ship Static + `0`-Defect Walk)
