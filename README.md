@@ -27,15 +27,15 @@ drop-in native Geometry Gate adapters for **Web**, **Godot 4**,
 
 ## Showcase
 
-### 1. 2D Neo-Noir Cyberpunk RPG — *NEON VEIL // SECTOR 09* (`15/15` Ship Static + `0`-Defect Walk)
+### 1. 2D Cyberpunk RPG (*Cyberpunk 2077 2.0* Tuned) — *NEON VEIL // SECTOR 09* (`15/15` Ship Static + `0`-Defect Walk)
 
-A completely different genre & aesthetic built with the `sci-fi-glass` baked texture + 9-slice hardware preset, acid cyber-yellow/crimson/optic-cyan 60-30-10 discipline (zero generic purple-pink SaaS slop), full-bleed 2D rainy Neo-Kowloon exploration with **frame-breaking dialogue portrait & branching stat-check choices**, a **2D anatomical Cyberware Rig** with live stat deltas & capacity limits, and **2D side-view turn-based Cyber-Combat** with Monoblade strikes, Quickhacks, and kinetic damage popups:
+Researched and tuned directly from *Cyberpunk 2077* Update 2.0/2.1 UI architecture: **crimson-obsidian + coral-red + ice-cyan + acid-yellow** color grammar, **Kiroshi Optics curved corner HUD** (`perspective` vitals, segmented Cyberdeck RAM, Kabuki radar, yellow-diamond mission tracker & Update 2.1 `[C]` Optic FX toggle), full-bleed painted Night City Kabuki alley with **Crimson Holocall portrait & Yellow-Story vs. Cyan-Intel attribute-check dialogue**, **Ripperdoc 2.0** (far-left vertical Cyberware Capacity w/ Edgerunner Overclock zone + Armor pillar, 45° ribbon cables, Tier 3–5+ upgrades), and **Arasaka Deck 2D Combat** with Sandevistan slash trails and a toggleable **`[TAB]` Kiroshi Quickhack Scanner**:
 
-![NEON VEIL // SECTOR 09 — 2D Cyberpunk RPG street exploration with frame-breaking fixer dialogue portrait, live rain reflections, spatial hotspots and branching stat-checks](docs/images/cyberpunk-street-hero.jpg)
+![NEON VEIL // SECTOR 09 — 2D Cyberpunk 2077-inspired RPG street exploration with painted Kabuki alley, curved Kiroshi HUD, crimson Holocall feed and Yellow/Cyan attribute-check dialogue](docs/images/cyberpunk-street-hero.jpg)
 
-| Ripperdoc 2D Anatomical Cyberware Rig (6 Body Slots + Live Deltas) | 2D Side-View Tactical Cyber-Combat (Monoblade, Quickhacks & Turn Ribbon) |
+| Ripperdoc 2.0 (Vertical Capacity & Armor Gauges + 45° Ribbon Cables) | Arasaka Deck 2D Combat + `[TAB]` Kiroshi Quickhack Scanner Overlay |
 |---|---|
-| ![NEON VEIL Ripperdoc 2D anatomical cyberware loadout hologram with 6 clickable body slots, humanity capacity gauge and live stat delta inspector](docs/images/cyberpunk-cyberware-rig.jpg) | ![NEON VEIL 2D side-view cyberpunk combat on a rain-lit maglev rooftop with target lock, enemy intents, kinetic damage popups and tactical cyberdeck actions](docs/images/cyberpunk-combat-2d.jpg) |
+| ![NEON VEIL Ripperdoc 2.0 cyberware loadout with far-left vertical Cyberware Capacity and Armor pillars, 45-degree ribbon cables, tier rarity and in-ripperdoc tier upgrade](docs/images/cyberpunk-cyberware-rig.jpg) | ![NEON VEIL Arasaka Deck 2D combat with Kiroshi Quickhack Scanner overlay, RAM upload queue, target data dossier and painted combat standees](docs/images/cyberpunk-combat-2d.jpg) |
 
 ### 2. Cross-Platform Auto-Battler UI — Riot *TFT* PC vs. Mobile Redesign (`v8.1` · `15/15` Ship Static + `0`-Defect Walk)
 
