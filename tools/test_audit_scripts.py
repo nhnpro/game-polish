@@ -472,13 +472,13 @@ class AuditScriptsTest(unittest.TestCase):
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
-        self.assertEqual(data["count"], 28)
+        self.assertEqual(data["count"], 32)
         self.assertTrue(os.path.exists(data["manifest"]))
         self.assertTrue(os.path.exists(data["css"]))
         with open(data["manifest"], encoding="utf-8") as fh:
             manifest = json.load(fh)
         self.assertEqual(manifest["tileSize"], 64)
-        self.assertEqual(len(manifest["textures"]), 28)
+        self.assertEqual(len(manifest["textures"]), 32)
         from PIL import Image
         for entry in manifest["textures"]:
             fpath = os.path.join(out_dir, entry["file"])
@@ -534,6 +534,33 @@ class AuditScriptsTest(unittest.TestCase):
         self.assertEqual(by_id["no_native_web_controls"], "FAIL")
         self.assertEqual(by_id["no_pill_badge_spam"], "FAIL")
         self.assertEqual(by_id["no_robotic_status_badges"], "FAIL")
+
+    def test_v82_cyberpunk_rpg_scaffold_and_chrome(self):
+        d = tempfile.mkdtemp()
+        scaffolder = os.path.join(ROOT, "scripts", "init_game_ui.py")
+        flow_checker = os.path.join(ROOT, "scripts", "check_flow_graph.py")
+        baker = os.path.join(ROOT, "scripts", "bake_ui_textures.py")
+
+        # 1. Scaffold cyberpunk-rpg with cyberpunk-noir style & validate flow graph
+        ui_dir = os.path.join(d, "cp_ui")
+        r = subprocess.run(
+            [sys.executable, scaffolder, "--name", "Neon Veil", "--genre", "cyberpunk-rpg", "--style", "cyberpunk-noir", "--platform", "pc-console", "--out", ui_dir],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        rf = subprocess.run([sys.executable, flow_checker, os.path.join(ui_dir, "screen_flow.json")], capture_output=True, text=True)
+        self.assertEqual(rf.returncode, 0, rf.stderr + rf.stdout)
+
+        # 2. Bake cyberpunk-noir textures + 9-slice chrome sprites
+        tex_dir = os.path.join(d, "cp_tex")
+        rb = subprocess.run(
+            [sys.executable, baker, "--preset", "cyberpunk-noir", "--out", tex_dir, "--size", "64", "--chrome", "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(rb.returncode, 0, rb.stderr)
+        data = json.loads(rb.stdout)
+        self.assertEqual(data["count"], 4)
+        self.assertEqual(data["chromeCount"], 5)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""From-Scratch Game UI/UX Stage 0 + Stage A Scaffolder for game-polish (v6.0).
+"""From-Scratch Game UI/UX Stage 0 + Stage A Scaffolder for game-polish (v8.2).
 
 Bootstraps a complete, verified multi-screen game UI foundation from a blank page:
   1. screen_flow.json    — Stage 0 Navigation Graph, Z-layer stack, Modal Queue & 4-Plane HUD
@@ -168,6 +168,21 @@ GENRES = {
             {"id": "four_edge_console", "data": "Stage timeline, hex trait rail, 8-player scout rail & PC bottom / mobile top shop", "plane": "non-diegetic", "visionZone": "peripheral"},
         ],
     },
+    "cyberpunk-rpg": {
+        "archetype": "hud",
+        "coreLoop": "Explore District & Take Holocall Contracts -> Pass Attribute-Check Dialogue -> Install & Upgrade Chrome at Ripperdoc (Capacity/Armor) -> Breach & Fight via Optical Quickhack Scanner -> Earn Eddies & Street Cred",
+        "signature": "Curved optical corner HUD (>=75% open world) with chromatic toggle, Crimson Holocall + Yellow-vs-Cyan attribute-check dialogue, Ripperdoc dual vertical Capacity/Armor pillars with 45-deg ribbon cables, and toggleable Quickhack Scanner overlay",
+        "tabs": [("hub", "District"), ("cyberware", "Ripperdoc"), ("scanner", "Deck"), ("journal", "Jobs")],
+        "playLabel": "JACK IN",
+        "heroTitle": "DISTRICT EXPLORATION STAGE",
+        "budget": {"heroPct": 75, "primaryCtaPct": 9, "chromePct": 12, "breathingRoomPct": 4},
+        "hudPlanes": [
+            {"id": "ar_world_pins", "data": "Spatial AR quest diamonds, access-point breach pins & clinic markers", "plane": "spatial", "visionZone": "foveal"},
+            {"id": "kiroshi_scanner_veil", "data": "Toggleable time-dilated optical scanner, quickhack queue & target dossier", "plane": "diegetic", "visionZone": "foveal"},
+            {"id": "optic_chromatic_pulse", "data": "Optional chromatic aberration split & low-HP crimson vignette", "plane": "meta", "visionZone": "foveal"},
+            {"id": "curved_vitals_radar", "data": "Inward-tilted HP/RAM blocks, district radar & yellow-diamond quest tracker", "plane": "non-diegetic", "visionZone": "peripheral"},
+        ],
+    },
 }
 
 
@@ -184,6 +199,33 @@ STYLES = {
         # Pre-verified for WCAG >= 4.5 & Machado CVD Delta-E >= 12
         "semantic": {
             "primary": "#f59e0b", "info": "#38bdf8", "danger": "#ef4444", "accent": "#7c3aed",
+        },
+    },
+    "cyberpunk-noir": {
+        "label": "Cyberpunk Crimson-Obsidian & Kiroshi Optics",
+        "shapeGrammar": "45-degree chamfered brackets, angled ribbon-cable traces & optical scanlines",
+        "displayFont": "Angular Industrial Tech Display (Rajdhani / Chakra Petch)",
+        "bodyFont": "Crisp Grotesque Sans + Tabular Monospace Telemetry",
+        "colors": {
+            "bg": "#080408", "surface": "#14060c", "card": "#1d0913", "border": "#7a1b30",
+            "ink": "#f8fafc", "muted": "#b8a8b4", "focus": "#fcee0a",
+        },
+        # Pre-verified for WCAG >= 4.5 & Machado CVD Delta-E >= 12
+        "semantic": {
+            "primary": "#fcee0a", "info": "#55ead4", "danger": "#f53b49", "accent": "#ff7a2f",
+        },
+    },
+    "hextech-brass": {
+        "label": "Hextech Slate & Bevelled Brass",
+        "shapeGrammar": "6-sided hexagonal medallions, bevelled brass moldings & elevated gold arches",
+        "displayFont": "Engraved Art-Deco Serif Display",
+        "bodyFont": "Clean Humanist Sans + Tabular Numerals",
+        "colors": {
+            "bg": "#06101c", "surface": "#0b1a2a", "card": "#12263a", "border": "#c8aa6e",
+            "ink": "#f0e6d2", "muted": "#9eb4c6", "focus": "#67f5e8",
+        },
+        "semantic": {
+            "primary": "#c8aa6e", "info": "#0ac8b9", "danger": "#e11d48", "accent": "#7c3aed",
         },
     },
     "arcade-chunky": {

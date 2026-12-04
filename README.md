@@ -1,10 +1,10 @@
-# game-polish (v8.1)
+# game-polish (v8.2)
 
 An open [Agent Skills](https://agentskills.io)-compatible skill for AI
 coding agents. It takes agents **from a blank page to shippable game
 UI/UX and gameplay feedback**: Stage 0 multi-screen information
 architecture, navigation flow graphs, 4-plane HUD allocation, 60-30-10
-art bibles, unified Style Anchors, reusable component kits and **9 genre
+art bibles, unified Style Anchors, reusable component kits and **10 genre
 blueprints**; Stage A monochrome greyboxing, 100% screen-area budgets,
 4-band aspect-ratio geometry gates and **PC ↔ Mobile topology inversion**;
 Stage B **De-Webification** (destroying SaaS navbars, pill-badge spam,
@@ -15,10 +15,10 @@ controls and perceptual/CVD QA.
 
 Core rules are 100% engine-agnostic (measurements, ratios, timings and
 behaviours valid in any engine or framework), paired with unified
-schemas, a **from-scratch project scaffolder**, a **procedural seamless
-texture & sculpted 9-slice chrome baker** (`7` themes × `9` assets), and
-drop-in native Geometry Gate adapters for **Web**, **Godot 4**,
-**Unity 6/7**, and **Unreal Engine 5**.
+schemas, a **from-scratch project scaffolder** (`10` genres × `8` styles),
+a **procedural seamless texture & sculpted 9-slice chrome baker** (`8`
+themes × `9` assets), and drop-in native Geometry Gate adapters for
+**Web**, **Godot 4**, **Unity 6/7**, and **Unreal Engine 5**.
 
 ## Live Interactive Demos
 
@@ -75,7 +75,7 @@ Comparing **Stage A monochrome greybox** (verified geometry & area budgets) and 
 
 ### 6. Procedural Seamless Textures & Sculpted 9-Slice Chrome Baker (`scripts/bake_ui_textures.py --chrome`)
 
-Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **28 seamlessly-tileable surface textures** across 7 themes (including `hextech-brass` with 6-sided hexagonal medallions) plus **35 transparent sculpted 9-slice frames, crested buttons, diamond/hex/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
+Pure Python + Pillow toroidal fBm texture & supersampled RGBA sprite baker—emitting **32 seamlessly-tileable surface textures** across 8 themes (including `hextech-brass` and `cyberpunk-noir`) plus **40 transparent sculpted 9-slice frames, crested buttons, diamond/hex/octagonal medallions, notched gauge housings, and filigree dividers** with exact `sliceInsets` in `manifest.json`:
 
 | Sculpted 9-Slice RGBA Chrome Sprites (Frames, Crests, Medallions, Gauges) | Seamless Toroidal-fBm Surface Textures (2×2 Tiled Seam Proof) |
 |---|---|
@@ -89,24 +89,24 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
 
 ## What is in it
 
-- `SKILL.md` — the **Three-Stage From-Scratch Pipeline** (**Stage 0:**
-  Core Loop → Screen Flow Graph, 4-Plane HUD & 60-30-10 Art Bible /
-  Style Anchor / Component Kit; **Stage A:** Triage → 100% Space Budget →
-  Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive Relayout &
+- `SKILL.md` — a crisp, lean (**112 lines**) director's manual for the
+  **Three-Stage From-Scratch Pipeline** (**Stage 0:** Core Loop → Screen
+  Flow Graph, 4-Plane HUD & 60-30-10 Art Bible; **Stage A:** 100% Space
+  Budget → Monochrome Greybox + W3C DTCG 2025.10 Handoff → Responsive &
   PC↔Mobile Topology Inversion → Geometry Gate; **Stage B:**
-  De-Webification Pass, Baked 9-Slice Architectural Chrome, Real Painted
-  Game Art, Frame-Breaking Silhouettes & Tactile Pass → Non-Regression
-  Diff, Perceptual Visual QA & Honest Report), three profiles (`greybox`,
-  `prototype`, `ship`), 18 non-negotiables, and the routing table.
-- `checklists/` — **49 deduplicated pass/fail checklists (784 items)**
+  De-Webification, Baked 9-Slice Chrome, Real Painted Art, Frame-Breaking
+  Depth & Tactile Feel → Non-Regression Diff & Perceptual QA), three
+  profiles (`greybox`, `prototype`, `ship`), **12 architectural laws**,
+  and the checklist routing table.
+- `checklists/` — **49 deduplicated pass/fail checklists (785 items)**
   by case: Stage 0 (`ui/architecture-flow`, `cross-cutting/art-bible-kit`),
   screens (`ui/greybox-gate`, `ui/hud`, `ui/menus`, `ui/shop-purchase`,
   etc.), components, gameplay moments, and cross-cutting concerns
   (including dedicated `cross-cutting/visual-craft` and `anti-slop`).
-- `references/` — **35 topic files (674 rules)** with compact tables of
+- `references/` — **35 topic files (675 rules)** with compact tables of
   contents, reasons, checks, wrong-to-right examples and citations
   (including `game-art-craft §1–§15`, `slop-tells §1–§30`,
-  `genre-blueprints §1–§9`, `adaptive-responsive §1–§13`,
+  `genre-blueprints §1–§10`, `adaptive-responsive §1–§13`,
   `game-ui-architecture`, `hud-planes-cognition`, and `art-bible-assets`).
 - `schemas/` — canonical machine-checkable JSON Schemas:
   - `schemas/screen_flow.schema.json` (Stage 0 Navigation Graph, Z-layer
@@ -116,9 +116,9 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   - `schemas/art_handoff.schema.json` (Stage A → Stage B Hero/budget,
     art-slot bounds, and W3C DTCG 2025.10 token manifest)
 - `scripts/` — deterministic, security-linted creation & verification tools:
-  - `init_game_ui.py` — **one-command from-scratch scaffolder** (9 genres
-    × 6 CVD-verified 60-30-10 style presets × 4 platforms; emits
-    `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
+  - `init_game_ui.py` — **one-command from-scratch scaffolder** (`10`
+    genres × `8` CVD-verified 60-30-10 style presets × `4` platforms;
+    emits `screen_flow.json`, `art-handoff.json`, `ui_architecture.md`, a
     Gate-A-passing multi-screen `greybox.html`, and Godot/Unity tokens)
   - `check_flow_graph.py` — Stage 0 navigation graph validator (`launch ->
     play <= 2` taps, 0 unreachable/dead-end screens, guarded destructive
@@ -148,11 +148,11 @@ Every screen is checked with 8 px blur squint testing, greyscale value-hierarchy
   - `export_tokens.py` — W3C DTCG 2025.10 handoff validator & exporter
     to `greybox-css`, `css`, `godot-tres`, `unity-uss`, and `unity-cs`
   - `bake_ui_textures.py` — **procedural seamless texture & sculpted
-    9-slice chrome baker** (pure Python + Pillow toroidal fBm; 7 themes ×
-    4 tileable materials including `hextech-brass` + `--chrome` 35
-    transparent RGBA 9-slice frames, crested buttons, diamond/hex/octagonal
-    medallions, gauge housings & dividers + `manifest.json` `sliceInsets`
-    & optional CSS data-URI variables)
+    9-slice chrome baker** (pure Python + Pillow toroidal fBm; `8` themes ×
+    `4` tileable materials including `hextech-brass` & `cyberpunk-noir` +
+    `--chrome` `40` transparent RGBA 9-slice frames, crested buttons,
+    diamond/hex/octagonal medallions, gauge housings & dividers +
+    `manifest.json` `sliceInsets` & optional CSS data-URI variables)
   - `check_stage_diff.py` — automated Stage A → Stage B Non-Regression
     Invariant gate (Hero area drift ≤ 3%, zero new defects, CTA ceilings)
   - `validate_gate_report.py` — universal multi-engine gate validator
@@ -191,7 +191,7 @@ python3 tools/package_skill.py --zip
 python3 tools/build_checklists.py                         # rebuild checklists/ from docs/checklist-src/
 python3 tools/sync_docs.py                                # sync reference TOCs and deduplicated sources.md
 python3 tools/lint.py . --check-orphans --check-security  # format, spec, orphan & AST script-security lint
-python3 -m unittest discover -s tools -p "test_*.py" -v   # 48 unit tests
+python3 -m unittest discover -s tools -p "test_*.py" -v   # 49 unit tests
 python3 evals/perturbation/run_perturbation_eval.py       # 16/16 seeded-bug perturbation eval
 python3 evals/behavioral/run_survivor_eval.py             # 26/26 Survivor.io Playwright eval
 python3 evals/behavioral/run_greybox_pipeline_eval.py     # 15/15 Greybox-First Playwright eval

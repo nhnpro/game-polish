@@ -1,6 +1,6 @@
 # Complete Genre UI/UX Starter Blueprints
 
-Six battle-tested whole-game UI blueprints mapping core loop, screen topology, HUD plane allocation, 100% screen budget, and signature tactile craft so new projects start from proven ergonomics instead of blank-canvas guesswork.
+Ten battle-tested whole-game UI blueprints mapping core loop, screen topology, HUD plane allocation, 100% screen budget, and signature tactile craft so new projects start from proven ergonomics instead of blank-canvas guesswork.
 
 ## Contents
 
@@ -13,6 +13,7 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 - §7 Landscape Mobile Action Brawler / Arena MOBA Blueprint
 - §8 Action Roguelike & Build-Craft (Hades II Pattern)
 - §9 Auto-Battler & Tactical Shop (Teamfight Tactics PC & Mobile Pattern)
+- §10 Cyberpunk & Narrative Action RPG (Cyberpunk 2077 2.0 Pattern)
 
 ## §1 Action Roguelite / Survivor Blueprint
 
@@ -110,8 +111,6 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 
 **Source:** https://interfaceingame.com/games/hades/ ; https://www.creativebloq.com/art/digital-art/hades-ii-artwork ; https://medium.com/@JoDoe/how-hades-creates-a-responsive-underworld-915715a7c2a
 
----
-
 ## §9 Auto-Battler & Tactical Shop (Teamfight Tactics PC & Mobile Pattern)
 
 **Rule:** Keep `>= 68%` (tuning start) of the isometric hex battlefield unobstructed by docking the four core auto-battler systems along the four viewport edges—top-center stage/round pip timeline (`4-2 · 24s`), far-left tier-coded hexagonal trait synergy ladder (`Prismatic > Gold > Silver > Bronze > Inactive` with highlighted active breakpoint), far-right 8-player Tactician HP & 1-click scouting rail, and a 5-card full-bleed cost-coded Champion Shop (`1g` Slate → `5g` Legendary Gold) with an elevated gold/streak arch and top-breaking `2-STAR READY` pair shimmer; during Augment selection, stage 3 tall crest-topped monolith cards with individual per-card rerolls and a `Peek Board` toggle, plus a toggleable right-side stacked Physical/Magic/True combat damage meter. On **landscape touch mobile**, **invert the topology rather than shrinking PC chrome**: move the 5-card Shop into a collapsible **top overlay drawer** toggled from a bottom-right thumb button (keeping the bottom 9-slot touch bench 100% clear of shop collisions), cluster **Buy XP** (bottom-left thumb) and **Refresh + Gold/Shop Toggle** (bottom-right thumb), replace 3D floor items with a **top-left slide-out 2D touch item drawer** with live recipe previews, compact side rails to hex-count badges and avatar+HP rings, and surface contextual **drag-to-sell drop zones** only while dragging a unit.
@@ -124,5 +123,14 @@ Six battle-tested whole-game UI blueprints mapping core loop, screen topology, H
 
 **Source:** https://www.riotgames.com/en/news/under-hood-league-client%E2%80%99s-hextech-ui ; https://jdonahoe-79621.medium.com/test-ebfb41053dd1 ; https://medium.com/@ashwinidotx/tft-an-amazing-user-experience-6a0c2504db71
 
+## §10 Cyberpunk & Narrative Action RPG (Cyberpunk 2077 2.0 Pattern)
 
+**Rule:** Structure cyberpunk and optical-HUD narrative RPGs around four cohesive pillars: (1) **Curved Optical Peripheral HUD (`>= 75%` open world sightline, tuning start)** tilting corner vitals (slanted HP + distinct segmented RAM blocks) and corner district radar/yellow-diamond quest tracker gently inward, keeping decorative micro-telemetry low-contrast so it never competes with actionable controls, and providing an explicit player toggle to disable chromatic aberration; (2) **World-First Holocall & Dual-Colour Branching Dialogue** pairing a compact scanlined Holocall portrait with floating choices that reserve one primary accent colour (such as acid yellow) strictly for story-advancing actions and a secondary cool tint (cyan) for optional intel (dimming once asked), displaying attribute-check requirements (`7/7 INT`, locked `4/6 BODY`) inline; (3) **Capacity-Gated Cyberware / Augment Screen** pinning dual vertical **Capacity** (with an overclock warning zone) and **chrome-driven Armor** pillars on the far left beside an anatomical wireframe linked to tier-coded body slots by 45° ribbon-cable traces and an in-screen Tier Upgrade action; and (4) **Toggleable Optical Scanner Overlay** entering time-dilated scanning mode during combat/exploration—hiding non-essential quest clutter while surfacing a left-hand Quickhack upload queue (RAM cost + upload time) and a right-hand Target Data Dossier (affiliation, threat, weaknesses, bounty, live upload bar).
 
+**Why:** Generic neon-blue sci-fi frames blur together and high-density decorative FUI sabotages legibility. Reserving saturated accent colours for story commitment, separating optional intel visually, tying Armor to a bounded Capacity pillar, and isolating Quickhack telemetry inside an on-demand Optical Scanner keep immersion razor-sharp without crowding core play.
+
+**Check:** Verify open world sightline `>= 75%` (tuning start), distinct story-progression vs. optional-intel dialogue colours with inline attribute checks, an accessible chromatic-aberration toggle, far-left vertical Capacity + Armor pillars with 45° slot traces in the Ripperdoc/Augment screen, and clean quest-tracker suppression when the Optical Scanner overlay is active (`[look]`).
+
+**Wrong → Right:** Flat dark-blue sci-fi boxes with identical-colour dialogue buttons, decorative FUI text competing with HP/RAM, and a spreadsheet implant list → crimson-obsidian/cyan/yellow semantic hierarchy, inward-tilted optical corner HUD with optional chromatic toggle, yellow-vs-cyan attribute-check dialogue + Holocall, dual vertical Capacity/Armor Ripperdoc screen, and a toggleable Quickhack Scanner overlay.
+
+**Source:** https://interfaceingame.com/articles/cyberpunk-2077-ux-ui-critique/ ; https://www.cyberpunk.net/en/news/49129/whats-coming-in-2-0-cyberware ; https://www.cyberpunk.net/en/news/49591/update-2-1-accessibility-features

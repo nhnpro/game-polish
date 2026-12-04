@@ -1,6 +1,6 @@
 # Sources
 
-Generated from `references/*.md` by `tools/sync_docs.py`. 247 unique URLs across 35 reference files.
+Generated from `references/*.md` by `tools/sync_docs.py`. 250 unique URLs across 35 reference files.
 
 ## Accessibility (`references/accessibility.md`)
 
@@ -191,6 +191,9 @@ Generated from `references/*.md` by `tools/sync_docs.py`. 247 unique URLs across
 - https://www.riotgames.com/en/news/under-hood-league-client%E2%80%99s-hextech-ui
 - https://jdonahoe-79621.medium.com/test-ebfb41053dd1
 - https://medium.com/@ashwinidotx/tft-an-amazing-user-experience-6a0c2504db71
+- https://interfaceingame.com/articles/cyberpunk-2077-ux-ui-critique/
+- https://www.cyberpunk.net/en/news/49129/whats-coming-in-2-0-cyberware
+- https://www.cyberpunk.net/en/news/49591/update-2-1-accessibility-features
 
 ## Greybox-first two-stage UI/UX workflow (`references/greybox-workflow.md`)
 

@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Procedural Seamless UI Surface Texture Baker for game-polish (v7.5).
+"""Procedural Seamless UI Surface Texture & 9-Slice Chrome Baker for game-polish (v8.2).
 
-Generates deterministic, tileable organic surface textures (PNG/JPEG) plus an
-engine-agnostic manifest.json (and optional CSS data-URI variables) using pure
-Python + Pillow so Stage B UI panels, backdrops, cards and metallic frames never
-look like flat plastic web gradients.
+Generates deterministic, tileable toroidal-fBm surface textures (PNG/JPEG) plus
+optional supersampled transparent RGBA 9-slice panel frames, crested buttons,
+medallions, gauge housings and dividers with exact sliceInsets in manifest.json.
 
-Presets (6 themes x 4 coordinated materials = 24 seamless textures):
+Presets (8 themes x 4 seamless materials = 32 textures; +40 chrome sprites with --chrome):
   - dark-fantasy      : obsidian_stone, dark_vellum, hammered_gold, forged_iron
   - underworld-occult : underworld_slate, spectral_vellum, tarot_foil, antique_bronze
   - sci-fi-glass      : brushed_titanium, carbon_weave, holo_scan_glass, anodized_cyan
   - cozy-wood         : warm_parchment, carved_oak, woven_linen, burnished_copper
   - arcade-chunky     : matte_cardstock, halftone_canvas, painted_wood, enamel_gold
   - tactical-slate    : gunmetal_steel, canvas_ripstop, bunker_concrete, tactical_brass
+  - hextech-brass     : hextech_slate, arcane_vellum, hextech_brass, piltover_steel
+  - cyberpunk-noir    : crimson_carbon, blood_steel, kiroshi_scan, anodized_crimson
 
 Usage:
-  python3 scripts/bake_ui_textures.py --preset dark-fantasy --out ./ui-textures
-  python3 scripts/bake_ui_textures.py --preset all --out ./ui-textures --size 256 --css-vars --json
+  python3 scripts/bake_ui_textures.py --preset cyberpunk-noir --out ./ui-textures --chrome
+  python3 scripts/bake_ui_textures.py --preset all --out ./ui-textures --size 256 --chrome --css-vars --json
 """
 import argparse
 import base64
@@ -291,6 +292,12 @@ PRESETS = {
         ("hextech_brass", "metal", 1.0, lambda sz: bake_metal(sz, (192, 158, 92), 703, hammered=False)),
         ("piltover_steel", "card", 0.95, lambda sz: bake_metal(sz, (24, 46, 62), 704, hammered=False)),
     ],
+    "cyberpunk-noir": [
+        ("crimson_carbon", "backdrop", 0.96, lambda sz: bake_weave(sz, (16, 6, 12), 6, 5.0, 801)),
+        ("blood_steel", "panel", 0.94, lambda sz: bake_metal(sz, (34, 14, 24), 802, hammered=False)),
+        ("kiroshi_scan", "card", 0.90, lambda sz: bake_scan_glass(sz, (20, 8, 16), (85, 234, 212, 24), 803)),
+        ("anodized_crimson", "metal", 1.0, lambda sz: bake_metal(sz, (176, 32, 58), 804, hammered=False)),
+    ],
 }
 
 
@@ -364,6 +371,16 @@ CHROME_THEMES = {
         "well_rgba": (10, 22, 36, 238),
         "accent_rgba": (10, 200, 185, 245),
         "cta_rgb": (22, 92, 114),
+    },
+    "cyberpunk-noir": {
+        "style": "scifi",
+        "metal_rgb": (198, 42, 68),
+        "hi_rgba": (252, 238, 10, 235),
+        "lo_rgba": (48, 8, 20, 240),
+        "ink_rgba": (8, 4, 8, 255),
+        "well_rgba": (18, 6, 13, 236),
+        "accent_rgba": (85, 234, 212, 245),
+        "cta_rgb": (235, 218, 14),
     },
 }
 
